@@ -1,0 +1,47 @@
+{
+ "case": "C01_cox_beta_ift",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "C01_cox_beta_ift#sys",
+  "ir": "(* (+ (* (const -1/1) (nuisance S0 (obs T)) (nuisance kappa (obs T) (obs X))) (* (const -1/1) (nuisance S0 (obs T)) (obs Delta) (obs X)) (* (nuisance S1 (obs T)) (obs Delta))) (^ (E (+ (* (^ (nuisance S0 (obs T)) -1) (const -1/1) (nuisance S2 (obs T)) (obs Delta)) (* (^ (nuisance S0 (obs T)) -2) (^ (nuisance S1 (obs T)) 2) (obs Delta)))) -1) (^ (nuisance S0 (obs T)) -1))",
+  "ir_sha": "cd83fcf0880ae69b721dd51ae7ad3ada31b22440ca85aa00e20368ac49f7f384",
+  "run_candidate_sha": "cd83fcf0880ae69b721dd51ae7ad3ada31b22440ca85aa00e20368ac49f7f384",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{- \\Delta_{star} X_{star} S_{0}{\\left(T_{star} \\right)} + \\Delta_{star} S_{1}{\\left(T_{star} \\right)} - S_{0}{\\left(T_{star} \\right)} \\kappa{\\left(T_{star},X_{star} \\right)}}{\\mathbb{E}\\!\\left[- \\frac{\\Delta S_{2}{\\left(T \\right)}}{S_{0}{\\left(T \\right)}} + \\frac{\\Delta S_{1}^{2}{\\left(T \\right)}}{S_{0}^{2}{\\left(T \\right)}}\\right] S_{0}{\\left(T_{star} \\right)}}",
+  "sstr": "(-Delta_star*X_star*S0(T_star) + Delta_star*S1(T_star) - S0(T_star)*kappa(T_star, X_star))/(Expectation(-Delta*S2(T)/S0(T) + Delta*S1(T)**2/S0(T)**2)*S0(T_star))",
+  "text_sha256": "cb775178035acc2751bd738a700c642be208cd6c150e846331a29e80833a9ebf",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "C01_cox_beta_ift#ctl:C01_w_scale",
+   "key": null,
+   "status": "not_bridged_case"
+  },
+  {
+   "cand_id": "C01_cox_beta_ift#ctl:C01_parametric_score",
+   "key": null,
+   "status": "not_bridged_case"
+  },
+  {
+   "cand_id": "C01_cox_beta_ift#ctl:C01_frozen_risk_sets",
+   "key": null,
+   "status": "not_bridged_case"
+  },
+  {
+   "cand_id": "C01_cox_beta_ift#ctl:C01_no_exp_factor",
+   "key": null,
+   "status": "not_bridged_case"
+  },
+  {
+   "cand_id": "C01_cox_beta_ift#ctl:C01_info_missing_square",
+   "key": null,
+   "status": "not_bridged_case"
+  },
+  {
+   "cand_id": "C01_cox_beta_ift#ctl:C01_uncentered_plus_beta",
+   "key": null,
+   "status": "not_bridged_case"
+  }
+ ]
+}

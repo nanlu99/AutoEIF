@@ -1,0 +1,30 @@
+ADAPTIVE EXAMPLE (composed policy values under adaptive sampling)
+request: adaptive_request.json sha256 94d938568086cf3094e883df1e584bd4c071c49e954e9a466703abd34aba78c6
+independent exact-rational recomputation (fractions only):
+  [ok] independent psi_1, psi_2 == 1/3, 3/4: ['1/3', '3/4']
+  [ok] independent target psi_1^2/psi_2 == 4/27: 4/27
+  [ok] independent chain partials == [8/9, -16/81]
+  [ok] 16 histories, probabilities sum to 1
+  [ok] independent candidate: mean 0 and both score pairings equal the derivative actions
+  [ok] independent retained derivative: mean 0 and the same two pairings
+  [ok] candidate differs from the retained derivative (a different function)
+AutoEIF run (solve_request, family predictable_functional):
+  [ok] AutoEIF status is a pass status: CONDITIONAL_CERTIFICATE
+  [ok] AutoEIF target == 4/27: 4/27
+  [ok] AutoEIF component values == 1/3, 3/4
+  [ok] AutoEIF chain partials == [8/9, -16/81]: ['8/9', '-16/81']
+  [ok] AutoEIF candidate has 16 history values
+  [ok] AutoEIF candidate == independent candidate on all 16 histories
+  [ok] AutoEIF retained derivative == independent retained derivative
+  [ok] AutoEIF: both score equations hold exactly (residuals 0): ['0', '0']
+  [ok] AutoEIF: retained-derivative pairing residuals 0
+  [ok] scope: finite-horizon experiment; tangent DECLARED; no asymptotic/CLT/CI claim
+  [ok] Lean: all six acceptance gates true: {"allowed_axioms": true, "candidate_bound": true, "contained": true, "kernel_status": true, "retained_derivative_bound": true, "statement_bound": true}
+  [ok] Lean: only standard axioms (no sorryAx): ['propext', 'Classical.choice', 'Quot.sound']
+AutoEIF leaf files: conditional_score.lean, conditional_score.lean.phases.json, report.json, request.json
+target value : 4/27  (psi_1, psi_2 = 1/3, 3/4)
+candidate on the 16 histories (cell order (a,y) in [(2,-1),(2,2),(5,-1),(5,2)], round-1 cell major):
+  -88/81, 44/81, -68/81, -32/81, 44/81, 176/81, 64/81, 100/81, -68/81, 64/81, -16/27, -4/27, -32/81, 100/81, -4/27, 8/27
+report status: CONDITIONAL_CERTIFICATE | formal: CONDITIONAL_CERTIFICATE
+proof scope  : {"axiom_audit": "PASS", "candidate_membership": "PROVED", "candidate_representation": "PROVED", "certification_basis": "COMPILED_DERIVATIVE", "certified_eif_relative_to_compiled_derivative": true, "contract_version": 3, "functional_derivative_lean": "NONE", "lean_typechecked": true, "notes": ["Conditional finite score-span certificate for every component and every fixed linear contrast on one shared experiment.", "The compiled-derivative-relative claim uses the independently retained native IR and the DECLARED score tangent. It does not establish that this tangent is the full statistical-model tangent."], "retained_derivative_binding": "BOUND", "symbolic_derivative": "TRUSTED_COMPILER", "symbolic_derivative_numeric_check": "PASS", "tangent_connection": "DECLARED", "undischarged": ["T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.", "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."]}
+RESULT: PASS

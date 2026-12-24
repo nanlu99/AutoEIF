@@ -1,0 +1,6 @@
+{
+ "case": "D03_ipsi_delta_one",
+ "violated_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+ "intended": "float_literal",
+ "desc": "estimand.delta := 0.5 (float)"
+}

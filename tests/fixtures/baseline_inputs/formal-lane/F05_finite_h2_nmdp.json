@@ -1,0 +1,110 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:42:32+00:00",
+  "tree_digest": "2580e6ae1a7b1431"
+ },
+ "benchmark_id": "F05_finite_h2_nmdp",
+ "comparison_status": "EXACT_REFERENCE_FORM",
+ "declared_entry_surface": "mdp",
+ "entry_surface": "mdp",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "A",
+ "error": "",
+ "expression_size": {
+  "chars": 304,
+  "nodes": 47,
+  "ops": 21
+ },
+ "family": "F",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "2a85073aa7e19f5507d272d842aedd3d697841dcf9f9cc6ae343a13d101ffd87",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "\u03c1_0(a, s) = pi_e(a, s)\u00b7f_S0(s)/f_S0_A0(s, a) and \u03c1_1(a1, s0, a0, s1) = pi_e(a1, s1)\u00b7f_S0_A0_S1(s0, a0, s1)/f_S0_A0_S1_A1(s0, a0, s1, a1): \u03c0^e/\u03c0^b_t, the heads verified against the DSL derivation's density bindings (history-prefix marginals of one perturbed joint density)",
+     "Q_1(h) = E[R | S0, A0, S1, A1 = h] (definition)",
+     "V_1(h) = E[R\u00b7\u03c1_1 | S0, A0, S1 = h] = f_S0_A0_S1(h)\u00b7E[R\u00b7pi_e(A1, S1)/f_S0_A0_S1_A1(h, A1) | h] (definition; linearity at the pinned history)",
+     "Q_0(s0, a0) = E[V_1(S0, A0, S1) | S0, A0 = (s0, a0)] (definition)",
+     "U(s0) = E[\u03c1_0\u00b7V_1 | S0 = s0] (definition, sequential form)",
+     "psi = \u03a8(P) = E[R\u00b7\u03c1_0\u00b7\u03c1_1] = the typed candidate's centring atom (checked)"
+    ]
+   },
+   "checks": [
+    "model: the estimand declares Kallus and Uehara's non-Markov model M1 (statistical_model = 'M1', the MDP builder's history='full')",
+    "structure: two stages, states S0, S1 (lebesgue reference measure), actions A0, A1 (discrete), terminal reward R; besides the joint density only the declared-Fixed evaluation policy pi_e(action, state); no free scalar; the registry lays the joint density out in trajectory order",
+    "functional: compiler.lower(DSL) == compiler.lower(the production two-stage policy-value target), up to bound-variable names"
+   ],
+   "spec": {
+    "estimand": {
+     "kind": "trajectory_policy_value",
+     "policy": "pi_e",
+     "stages": [
+      [
+       "S0",
+       "A0",
+       null
+      ],
+      [
+       "S1",
+       "A1",
+       "R"
+      ]
+     ],
+     "state_measure": "lebesgue"
+    },
+    "model": {
+     "kind": "nmdp",
+     "observation": [
+      "S0",
+      "A0",
+      "S1",
+      "A1",
+      "R"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": null,
+   "finite": "PASS"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "trajectory_policy_value",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "R_star*rho_0(A0_star, S0_star)*rho_1(A1_star, S0_star, A0_star, S1_star) - psi - Q_0(S0_star, A0_star)*rho_0(A0_star, S0...",
+ "raw_output_chars": 304,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_REFERENCE_MATCH"
+}

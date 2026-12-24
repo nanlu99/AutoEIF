@@ -1,0 +1,146 @@
+{
+  "scope": "Exact-arithmetic corroboration of the constants in docs/nonregularity.md. Corroboration, not proof; no Lean kernel run; no claim about laws outside the two explicitly stated ones.",
+  "witness_law_P0": {
+    "description": "L fair on {0,1}; A ~ Uniform[0,1] independent of L; Y | A=a,L=l ~ N(a,1); c = 1/2.",
+    "psi05": "3/8",
+    "psi07": "1/2",
+    "kappa_P_A_gt_c": "1/2",
+    "score_norm_squared": "256/315",
+    "threshold_policy_derivative_in_h": "8*sqrt(h)/15 + 1/(2*sqrt(h))",
+    "point_evaluation_derivative_in_h": "1/sqrt(h)",
+    "rows": [
+      {
+        "h": "1/4",
+        "score_norm_squared": "256/315",
+        "score_norm": "16*sqrt(35)/105",
+        "E05_derivative": "19/15",
+        "E07_derivative": "2",
+        "E05_ratio_to_score_norm": "19*sqrt(35)/80"
+      },
+      {
+        "h": "1/16",
+        "score_norm_squared": "256/315",
+        "score_norm": "16*sqrt(35)/105",
+        "E05_derivative": "32/15",
+        "E07_derivative": "4",
+        "E05_ratio_to_score_norm": "2*sqrt(35)/5"
+      },
+      {
+        "h": "1/64",
+        "score_norm_squared": "256/315",
+        "score_norm": "16*sqrt(35)/105",
+        "E05_derivative": "61/15",
+        "E07_derivative": "8",
+        "E05_ratio_to_score_norm": "61*sqrt(35)/80"
+      },
+      {
+        "h": "1/256",
+        "score_norm_squared": "256/315",
+        "score_norm": "16*sqrt(35)/105",
+        "E05_derivative": "241/30",
+        "E07_derivative": "16",
+        "E05_ratio_to_score_norm": "241*sqrt(35)/160"
+      },
+      {
+        "h": "1/1024",
+        "score_norm_squared": "256/315",
+        "score_norm": "16*sqrt(35)/105",
+        "E05_derivative": "961/60",
+        "E07_derivative": "32",
+        "E05_ratio_to_score_norm": "961*sqrt(35)/320"
+      }
+    ],
+    "replays_witness_01": true
+  },
+  "qmd_remainder": {
+    "hellinger_affinity": "exp(-b**2/8)",
+    "cross_term": "b**2*exp(-b**2/8)/4",
+    "G_of_b": "(-2*b**2 + (b**2 + 8)*exp(b**2/8) - 8)*exp(-b**2/8)/4",
+    "G_series_at_0": "b**4*(72 - 5*b**2)/1536",
+    "leading_coefficient_G_over_b4": "3/64",
+    "sup_G_over_b4_on_0_1_exact_grid": "400000000*(-160001/20000 + 320001*exp(1/320000)/40000)*exp(-1/320000)",
+    "sup_G_over_b4_on_0_1_float": 0.046874918619880676,
+    "conclusion": "G(b) = (3/64) b^4 + O(b^6); quartic remainder gives QMD for each FIXED h. No uniformity in h is claimed."
+  },
+  "general_law_coefficient": {
+    "support_term_bound": "8*G*sqrt(h)/15",
+    "point_evaluation_term": "kappa/sqrt(h)",
+    "condition": "kappa = P(A > c) > 0",
+    "limit_if_kappa_positive": "oo",
+    "limit_if_kappa_zero": "0"
+  },
+  "negative_control_law_P1": {
+    "description": "L fair on {0,1}; A | L ~ Uniform[0,1/2] (density 2); Y | A=a,L=l ~ N(a,1); c = 1/2; kappa = P(A>c) = 0. Left-neighbourhood version condition identifies m(c,l).",
+    "psi05": "1/4",
+    "psi05_equals_EY": true,
+    "psi07": "1/2",
+    "score_norm_squared": "256/315",
+    "threshold_policy_derivative_in_h": "16*sqrt(h)/15",
+    "point_evaluation_derivative_in_h": "1/sqrt(h)",
+    "rows": [
+      {
+        "h": "1/4",
+        "score_norm_squared": "256/315",
+        "E05_derivative": "8/15",
+        "E05_ratio_to_score_norm": "sqrt(35)/10",
+        "E07_derivative": "2"
+      },
+      {
+        "h": "1/16",
+        "score_norm_squared": "256/315",
+        "E05_derivative": "4/15",
+        "E05_ratio_to_score_norm": "sqrt(35)/20",
+        "E07_derivative": "4"
+      },
+      {
+        "h": "1/64",
+        "score_norm_squared": "256/315",
+        "E05_derivative": "2/15",
+        "E05_ratio_to_score_norm": "sqrt(35)/40",
+        "E07_derivative": "8"
+      },
+      {
+        "h": "1/256",
+        "score_norm_squared": "256/315",
+        "E05_derivative": "1/15",
+        "E05_ratio_to_score_norm": "sqrt(35)/80",
+        "E07_derivative": "16"
+      },
+      {
+        "h": "1/1024",
+        "score_norm_squared": "256/315",
+        "E05_derivative": "1/30",
+        "E05_ratio_to_score_norm": "sqrt(35)/160",
+        "E07_derivative": "32"
+      }
+    ],
+    "E05_ratio_bound": "sqrt(35)/10",
+    "verdict": "E05 at P1: point-evaluation contribution CANCELS, derivative -> 0, Cauchy-Schwarz not contradicted, and the target equals E[Y] whose influence function is Y - Psi. The E05 theorem is conditional. E07 at P1: derivative still 1/sqrt(h) -> oo, coefficient is identically 1, so the obstruction is unconditional in this model."
+  },
+  "engine_singular_screen": {
+    "E05_lmtp_threshold_negative": {
+      "eif_claim": "NOT_AN_L2_FUNCTION",
+      "is_efficient_influence_function": false,
+      "regularity_status": "SINGULAR_TERM_SURVIVES",
+      "is_l2_candidate": false,
+      "surviving_singular_terms": 4,
+      "qualification": "This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function. Whether the target parameter admits an EIF at all is a separate question this check does not decide.",
+      "claims_target_has_no_eif": false,
+      "scope_note": "SINGULAR_TERM_SURVIVES is a verdict on THIS CANDIDATE only (statement 3). It is not, and is not reported as, a proof that the target admits no EIF (statement 2)."
+    },
+    "E07_dose_response_point_negative": {
+      "eif_claim": "NOT_AN_L2_FUNCTION",
+      "is_efficient_influence_function": false,
+      "regularity_status": "SINGULAR_TERM_SURVIVES",
+      "is_l2_candidate": false,
+      "surviving_singular_terms": 4,
+      "qualification": "This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function. Whether the target parameter admits an EIF at all is a separate question this check does not decide.",
+      "claims_target_has_no_eif": false,
+      "scope_note": "SINGULAR_TERM_SURVIVES is a verdict on THIS CANDIDATE only (statement 3). It is not, and is not reported as, a proof that the target admits no EIF (statement 2)."
+    }
+  },
+  "input_fixture_sha256": {
+    "benchmarks/literature_eif/specs/E05_lmtp_threshold_negative.py": "b2336a1a697018e146cc0db5dd4478bf56e2e2d79ba0255e5916263671d9adcf",
+    "benchmarks/literature_eif/specs/E07_dose_response_point_negative.py": "e6a2b19a0dfbbad08cd2e2b4dd7c8e674487bd6453f52b6d68a39309baeeedb3"
+  }
+}

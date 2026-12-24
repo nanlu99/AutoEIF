@@ -1,0 +1,7 @@
+{
+ "case": "A13_iterated_mean",
+ "violated_check": "from_dict|estimand.program: target node must be an object with an op string",
+ "src": "A13_iterated_mean__175b8b1cd37a055901cc",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: estimand.program: target node must be an object with an op string"
+}

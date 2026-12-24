@@ -1,0 +1,72 @@
+{
+ "spec_file": "ref_specs/A03_second_moment.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "moment",
+   "of": "Y",
+   "power": 2
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "Y"
+   ],
+   "assumptions": [
+    "Observations are i.i.d. draws from P."
+   ]
+  }
+ },
+ "seconds": 102.8672308921814,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "representer_full_tangent",
+ "candidate_sha": "642c49913e2d0c296d94b4e78e8f45a2d85e405af2c241cdc41875e53be44d2b",
+ "derivative_sha": "642c49913e2d0c296d94b4e78e8f45a2d85e405af2c241cdc41875e53be44d2b",
+ "candidate_sympy": "Y_star**2 - Expectation(Y**2)",
+ "candidate_latex": "Y_{star}^{2} - \\mathbb{E}\\!\\left[Y^{2}\\right]",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "PROVED_NAMED_PATH_CLASS",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "\u03a8 is defined in Lean from the estimand and its derivative is proved, but only along BOUNDED AFFINE paths dP_t/dP = 1 + t\u00b7s. StatLean's `derivative_spec` quantifies over every QMD path with score in T; no theorem here bridges the two, so this is not a model-valid pathwise derivative.",
+   "The score must be bounded. An unbounded score in the tangent space is not covered.",
+   "WHERE THE BRIDGE SITS IN THE FILE. By default the bridge theorem `psiFun_derivative_is_hRepr_inner` is a declaration of the certificate \u2014 it elaborates, and `#print axioms` audits it \u2014 but the HEADLINE theorem's type does not quote it, so deleting the whole functional block leaves a file that still compiles. This is the designed boundary: the core verdict is the representation statement. Setting `routes.STRONG_BRIDGE_HEADLINE` puts the derivative clause into the headline's own type, at which point deleting the block is a compile error; that headline has no independently rendered expected type, so it reports lean_typechecked=False.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant, which defines the same functional on mean-zero scores (binding: EQUAL_MOD_CONSTANT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "\u03a8 \u2192 D\u03a8 is not proved by a statement-bound theorem on this run. A bridge declaration in the certificate carries the step along one named path class, but its type is not re-elaborated outside the artifact and the headline does not quote it, so it is what the route reported, not an independently bound result."
+  ],
+  "contract_version": 3
+ }
+}

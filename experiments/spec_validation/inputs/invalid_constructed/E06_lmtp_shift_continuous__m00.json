@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "shifted_policy_mean",
+  "treatment": "A",
+  "covariate": "L",
+  "delta": "delta"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "A",
+   "L"
+  ]
+ }
+}

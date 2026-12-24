@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "stochastic_dose_response",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "L"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "Y",
+   "A",
+   "L"
+  ]
+ }
+}

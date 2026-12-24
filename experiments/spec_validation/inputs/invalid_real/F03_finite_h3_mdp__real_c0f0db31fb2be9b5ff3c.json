@@ -1,0 +1,62 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   "S_0",
+   "A_0",
+   null,
+   "S_1",
+   "A_1",
+   null,
+   "S_2",
+   "A_2",
+   "R"
+  ],
+  "state_measure": "lebesgue",
+  "policy": "pi^e"
+ },
+ "model": {
+  "kind": "nmdp",
+  "observation": [
+   "S_0",
+   "A_0",
+   "S_1",
+   "A_1",
+   "S_2",
+   "A_2",
+   "R"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "bounded_rewards",
+    "reward": "R",
+    "upper_bound": "R_{max}"
+   },
+   {
+    "kind": "overlap",
+    "evaluation_policy": "pi^e",
+    "behaviour_policy": "pi^b",
+    "constant": "C"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "S_2",
+     "A_2"
+    ],
+    "right": [
+     "S_0",
+     "A_0"
+    ],
+    "given": [
+     "S_1",
+     "A_1"
+    ]
+   }
+  ],
+  "assumptions": [
+   "Bounded rewards: 0 <= R <= R_max almost surely.",
+   "Overlap: pi^e_t(a|s) <= C * pi^b_t(a|s) for t = 0, 1, 2 and almost every (s, a)."
+  ]
+ }
+}

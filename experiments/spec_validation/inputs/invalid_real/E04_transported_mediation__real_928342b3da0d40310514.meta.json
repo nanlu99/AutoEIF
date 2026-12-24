@@ -1,0 +1,7 @@
+{
+ "case": "E04_transported_mediation",
+ "violated_check": "from_dict|estimand.program: fixed law requires exactly these fields: coordinates, kind, support, weights",
+ "src": "E04_transported_mediation__928342b3da0d40310514",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: estimand.program: fixed law requires exactly these fields: coordinates, kind, support, weights"
+}

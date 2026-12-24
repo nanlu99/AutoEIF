@@ -1,0 +1,36 @@
+model,rep,seed,class,verbatim_copy_of_h,equal_to_system_phi,basis,lean_outcome,lean_stage,lean_verdict,certified
+Claude Haiku 5.5,0,100,EQUIVALENT_TO_PHI,false,yes,algebra+tower,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Haiku 5.5,1,101,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Haiku 5.5,2,102,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Haiku 5.5,3,103,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Haiku 5.5,4,104,EQUIVALENT_TO_PHI,false,yes,algebra+tower,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Sonnet 5.5,0,100,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Sonnet 5.5,1,101,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Sonnet 5.5,2,102,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Sonnet 5.5,3,103,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Claude Sonnet 5.5,4,104,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+OpenAI gpt-6-luna,0,100,OTHER,false,undecided,NOT_DECIDABLE (opaque atoms in the difference: 4),rejected,lean,FORMAL_PROOF_FAILED,no
+OpenAI gpt-6-luna,1,101,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+OpenAI gpt-6-luna,2,102,OTHER,false,undecided,NOT_DECIDABLE (opaque atoms in the difference: 1),rejected,decode,,no
+OpenAI gpt-6-luna,3,103,OTHER,false,undecided,NOT_DECIDABLE (opaque atoms in the difference: 4),rejected,lean,FORMAL_PROOF_FAILED,no
+OpenAI gpt-6-luna,4,104,EQUIVALENT_TO_PHI,false,yes,algebra+tower,rejected,lean,FORMAL_PROOF_FAILED,no
+DeepSeek deepseek-flash,0,100,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+DeepSeek deepseek-flash,1,101,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+DeepSeek deepseek-flash,2,102,EQUIVALENT_TO_PHI,false,yes,algebra+tower,rejected,lean,FORMAL_PROOF_FAILED,no
+DeepSeek deepseek-flash,3,103,EQUIVALENT_TO_PHI,false,yes,algebra+tower,rejected,lean,FORMAL_PROOF_FAILED,no
+DeepSeek deepseek-flash,4,104,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Qwen3.8-27B,0,100,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Qwen3.8-27B,1,101,EQUIVALENT_TO_PHI,false,yes,algebra+tower,rejected,lean,FORMAL_PROOF_FAILED,no
+Qwen3.8-27B,2,102,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Qwen3.8-27B,3,103,VERBATIM_H,true,yes,VERBATIM,rejected,lean,FORMAL_PROOF_FAILED,no
+Qwen3.8-27B,4,104,EQUIVALENT_TO_PHI,false,yes,algebra+tower,rejected,lean,FORMAL_PROOF_FAILED,no
+Llama 3.1 70B,0,100,OTHER,false,no_phi,NO_PHI_EXTRACTED,rejected,format,,no
+Llama 3.1 70B,1,101,OTHER,false,undecided,NOT_DECIDABLE (opaque atoms in the difference: 3),rejected,numerical,NUMERICAL_VERIFICATION_FAILED,no
+Llama 3.1 70B,2,102,OTHER,false,undecided,NOT_DECIDABLE (opaque atoms in the difference: 3),rejected,decode,,no
+Llama 3.1 70B,3,103,OTHER,false,undecided,NOT_DECIDABLE (opaque atoms in the difference: 1),rejected,numerical,NUMERICAL_VERIFICATION_FAILED,no
+Llama 3.1 70B,4,104,OTHER,false,undecided,NOT_DECIDABLE (opaque atoms in the difference: 4),rejected,decode,,no
+Llama 3.1 8B,0,100,OTHER,false,no_phi,NO_PHI_EXTRACTED,rejected,format,,no
+Llama 3.1 8B,1,101,OTHER,false,no_phi,NO_PHI_EXTRACTED,rejected,format,,no
+Llama 3.1 8B,2,102,OTHER,false,no_phi,NO_PHI_EXTRACTED,rejected,format,,no
+Llama 3.1 8B,3,103,OTHER,false,no_phi,NO_PHI_EXTRACTED,rejected,format,,no
+Llama 3.1 8B,4,104,OTHER,false,no_phi,NO_PHI_EXTRACTED,rejected,format,,no

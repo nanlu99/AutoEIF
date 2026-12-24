@@ -1,0 +1,95 @@
+{
+ "case": "F05_finite_h2_nmdp",
+ "kind": "trajectory_policy_value",
+ "model": "nmdp",
+ "observation": [
+  "S0",
+  "A0",
+  "S1",
+  "A1",
+  "R"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.5800626277923584,
+ "raw": "(R_star*f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*pi_e(A0_star, S0_star)*pi_e(A1_star, S1_star) - Expectation(R*f_S0(S0)*f_S0_A0_S1(S0, A0, S1)*pi_e(A0, S0)*pi_e(A1, S1)/(f_S0_A0(S0, A0)*f_S0_A0_S1_A1(S0, A0, S1, A1)))*f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star) + f_S0(S0_star)*f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*Expectation(f_S0_A0_S1(S0_star, A0, S1)*pi_e(A0, S0_star)*Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0_star, A0, S1, A1), A0, S1, Eq(S0, S0_star))/f_S0_A0(S0_star, A0), Eq(S0, S0_star)) + f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*pi_e(A0_star, S0_star)*Expectation(R*pi_e(A1, S1_star)/f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1), Eq(S0, S0_star), Eq(A0, A0_star), Eq(S1, S1_star)) - f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*pi_e(A0_star, S0_star)*pi_e(A1_star, S1_star)*Expectation(R, Eq(S0, S0_star), Eq(A0, A0_star), Eq(S1, S1_star), Eq(A1, A1_star)) - f_S0(S0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*pi_e(A0_star, S0_star)*Expectation(f_S0_A0_S1(S0_star, A0_star, S1)*Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0_star, A0_star, S1, A1), S1, Eq(S0, S0_star), Eq(A0, A0_star)), Eq(S0, S0_star), Eq(A0, A0_star)))/(f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star))",
+ "raw_srepr": "Mul(Pow(Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Integer(-1)), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True)), Integer(-1)), Add(Mul(Symbol('R_star', real=True), Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Function('pi_e')(Symbol('A1_star', real=True), Symbol('S1_star', real=True))), Mul(Integer(-1), Expectation(Mul(Symbol('R', real=True), Function('f_S0')(Symbol('S0', real=True)), Pow(Function('f_S0_A0')(Symbol('S0', real=True), Symbol('A0', real=True)), Integer(-1)), Function('f_S0_A0_S1')(Symbol('S0', real=True), Symbol('A0', real=True), Symbol('S1', real=True)), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0', real=True), Symbol('A0', real=True), Symbol('S1', real=True), Symbol('A1', real=True)), Integer(-1)), Function('pi_e')(Symbol('A0', real=True), Symbol('S0', real=True)), Function('pi_e')(Symbol('A1', real=True), Symbol('S1', real=True)))), Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True))), Mul(Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True)), Expectation(Mul(Pow(Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0', real=True)), Integer(-1)), Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0', real=True), Symbol('S1', real=True)), Function('pi_e')(Symbol('A0', real=True), Symbol('S0_star', real=True)), Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0', real=True), Symbol('S1', real=True), Symbol('A1', real=True)), Integer(-1)), Function('pi_e')(Symbol('A1', real=True), Symbol('S1', real=True))), Symbol('A0', real=True), Symbol('S1', real=True), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)))), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)))), Mul(Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True)), Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1', real=True)), Integer(-1)), Function('pi_e')(Symbol('A1', real=True), Symbol('S1_star', real=True))), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True)), Equality(Symbol('S1', real=True), Symbol('S1_star', real=True)))), Mul(Integer(-1), Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Function('pi_e')(Symbol('A1_star', real=True), Symbol('S1_star', real=True)), Expectation(Symbol('R', real=True), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True)), Equality(Symbol('S1', real=True), Symbol('S1_star', real=True)), Equality(Symbol('A1', real=True), Symbol('A1_star', real=True)))), Mul(Integer(-1), Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Expectation(Mul(Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1', real=True)), Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1', real=True), Symbol('A1', real=True)), Integer(-1)), Function('pi_e')(Symbol('A1', real=True), Symbol('S1', real=True))), Symbol('S1', real=True), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True)))), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True))))))",
+ "compiled": "(R_star*f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*pi_e(A0_star, S0_star)*pi_e(A1_star, S1_star) - Expectation(R*f_S0(S0)*f_S0_A0_S1(S0, A0, S1)*pi_e(A0, S0)*pi_e(A1, S1)/(f_S0_A0(S0, A0)*f_S0_A0_S1_A1(S0, A0, S1, A1)))*f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star) + f_S0(S0_star)*f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*Expectation(f_S0_A0_S1(S0_star, A0, S1)*pi_e(A0, S0_star)*Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0_star, A0, S1, A1), A0, S1, Eq(S0, S0_star))/f_S0_A0(S0_star, A0), Eq(S0, S0_star)) + f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*pi_e(A0_star, S0_star)*Expectation(R*pi_e(A1, S1_star)/f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1), Eq(S0, S0_star), Eq(A0, A0_star), Eq(S1, S1_star)) - f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*pi_e(A0_star, S0_star)*pi_e(A1_star, S1_star)*Expectation(R, Eq(S0, S0_star), Eq(A0, A0_star), Eq(S1, S1_star), Eq(A1, A1_star)) - f_S0(S0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*pi_e(A0_star, S0_star)*Expectation(f_S0_A0_S1(S0_star, A0_star, S1)*Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0_star, A0_star, S1, A1), S1, Eq(S0, S0_star), Eq(A0, A0_star)), Eq(S0, S0_star), Eq(A0, A0_star)))/(f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star))",
+ "compiled_srepr": "Mul(Pow(Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Integer(-1)), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True)), Integer(-1)), Add(Mul(Symbol('R_star', real=True), Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Function('pi_e')(Symbol('A1_star', real=True), Symbol('S1_star', real=True))), Mul(Integer(-1), Expectation(Mul(Symbol('R', real=True), Function('f_S0')(Symbol('S0', real=True)), Pow(Function('f_S0_A0')(Symbol('S0', real=True), Symbol('A0', real=True)), Integer(-1)), Function('f_S0_A0_S1')(Symbol('S0', real=True), Symbol('A0', real=True), Symbol('S1', real=True)), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0', real=True), Symbol('A0', real=True), Symbol('S1', real=True), Symbol('A1', real=True)), Integer(-1)), Function('pi_e')(Symbol('A0', real=True), Symbol('S0', real=True)), Function('pi_e')(Symbol('A1', real=True), Symbol('S1', real=True)))), Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True))), Mul(Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True)), Expectation(Mul(Pow(Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0', real=True)), Integer(-1)), Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0', real=True), Symbol('S1', real=True)), Function('pi_e')(Symbol('A0', real=True), Symbol('S0_star', real=True)), Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0', real=True), Symbol('S1', real=True), Symbol('A1', real=True)), Integer(-1)), Function('pi_e')(Symbol('A1', real=True), Symbol('S1', real=True))), Symbol('A0', real=True), Symbol('S1', real=True), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)))), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)))), Mul(Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True)), Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1', real=True)), Integer(-1)), Function('pi_e')(Symbol('A1', real=True), Symbol('S1_star', real=True))), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True)), Equality(Symbol('S1', real=True), Symbol('S1_star', real=True)))), Mul(Integer(-1), Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Function('pi_e')(Symbol('A1_star', real=True), Symbol('S1_star', real=True)), Expectation(Symbol('R', real=True), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True)), Equality(Symbol('S1', real=True), Symbol('S1_star', real=True)), Equality(Symbol('A1', real=True), Symbol('A1_star', real=True)))), Mul(Integer(-1), Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1_star', real=True), Symbol('A1_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Expectation(Mul(Function('f_S0_A0_S1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1', real=True)), Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0_S1_A1')(Symbol('S0_star', real=True), Symbol('A0_star', real=True), Symbol('S1', real=True), Symbol('A1', real=True)), Integer(-1)), Function('pi_e')(Symbol('A1', real=True), Symbol('S1', real=True))), Symbol('S1', real=True), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True)))), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True))))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "pi_e"
+ ],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {
+  "f_S0_A0_S1_A1": {
+   "coordinates": [
+    "S0",
+    "A0",
+    "S1",
+    "A1"
+   ],
+   "modality": [
+    "continuous",
+    "discrete",
+    "continuous",
+    "discrete"
+   ],
+   "integrated_out": [
+    "R"
+   ],
+   "role": "partial_marginal_of_joint"
+  },
+  "f_S0_A0": {
+   "coordinates": [
+    "S0",
+    "A0"
+   ],
+   "modality": [
+    "continuous",
+    "discrete"
+   ],
+   "integrated_out": [
+    "S1",
+    "A1",
+    "R"
+   ],
+   "role": "partial_marginal_of_joint"
+  },
+  "f_S0_A0_S1": {
+   "coordinates": [
+    "S0",
+    "A0",
+    "S1"
+   ],
+   "modality": [
+    "continuous",
+    "discrete",
+    "continuous"
+   ],
+   "integrated_out": [
+    "A1",
+    "R"
+   ],
+   "role": "partial_marginal_of_joint"
+  },
+  "f_S0": {
+   "coordinates": [
+    "S0"
+   ],
+   "modality": [
+    "continuous"
+   ],
+   "integrated_out": [
+    "A0",
+    "S1",
+    "A1",
+    "R"
+   ],
+   "role": "rv_marginal_of_joint"
+  }
+ },
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

@@ -1,0 +1,375 @@
+{
+  "adjudication": {
+    "adjudicator_version": "autoeif.adjudication.v1",
+    "certified": false,
+    "controls": {},
+    "identification": "OBSERVED_DATA_TARGET",
+    "mechanism": "NONE",
+    "model_sha256": "8c371c879891dbba6b4379f6177ba94d97ed2e344ed8701596d40d3f6f9d7acf",
+    "open_conditions": [],
+    "request_sha256": "03ac125d94896987eb7396c9f383e619f06d8b2d2d2680b02c374b973f33235a",
+    "scope": "NONE",
+    "search_complete": true,
+    "selected_by": "the declared model and the target; no candidate is read",
+    "structural_reason": "no full-data model is declared: the target is a functional of the observed-data law",
+    "target_sha256": "15e7ed0efc8352e78fc140ed872a3f2ff5871ea2bf61b94ac20454ebf91a41cc",
+    "theorem_reference": "",
+    "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+    "witness": {},
+    "witness_sha256": ""
+  },
+  "candidate": {
+    "latex": "\\frac{Y_{star} p_{0}{\\left(X_{star} \\right)} \\delta_{1 R_{star}} - p_{0}{\\left(X_{star} \\right)} y{\\left(X_{star} \\right)} \\delta_{1 R_{star}}}{f_{X R}{\\left(X_{star},1 \\right)}}",
+    "sympy_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), Function('p_0')(Symbol('X_star', real=True)), KroneckerDelta(Integer(1), Symbol('R_star', real=True))), Mul(Integer(-1), Function('p_0')(Symbol('X_star', real=True)), Function('y')(Symbol('X_star', real=True)), KroneckerDelta(Integer(1), Symbol('R_star', real=True)))), Pow(Function('f_X_R')(Symbol('X_star', real=True), Integer(1)), Integer(-1)))",
+    "text": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)"
+  },
+  "certified_eif": false,
+  "compiled_derivative": {
+    "latex": "\\int\\limits_{-\\infty}^{\\infty} \\left(- \\frac{\\left(- f_{X}{\\left(X \\right)} + \\delta\\left(X - X_{star}\\right)\\right) p_{0}{\\left(X \\right)} \\left(\\int\\limits_{-\\infty}^{\\infty} \\frac{Y f{\\left(X,1,Y \\right)}}{\\int\\limits_{-\\infty}^{\\infty} f{\\left(X,1,Y \\right)}\\, dY}\\, dY\\right) \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} f{\\left(X,R,Y \\right)}\\, dR\\, dY}{f_{X}^{2}{\\left(X \\right)}} + \\frac{p_{0}{\\left(X \\right)} \\left(\\int\\limits_{-\\infty}^{\\infty} \\frac{Y f{\\left(X,1,Y \\right)}}{\\int\\limits_{-\\infty}^{\\infty} f{\\left(X,1,Y \\right)}\\, dY}\\, dY\\right) \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\left(- f{\\left(X,R,Y \\right)} + \\delta\\left(R - R_{star}\\right) \\delta\\left(X - X_{star}\\right) \\delta\\left(Y - Y_{star}\\right)\\right)\\, dR\\, dY}{f_{X}{\\left(X \\right)}} + \\frac{p_{0}{\\left(X \\right)} \\left(\\int\\limits_{-\\infty}^{\\infty} \\left(\\frac{Y \\left(- f{\\left(X,1,Y \\right)} + \\delta\\left(1 - R_{star}\\right) \\delta\\left(X - X_{star}\\right) \\delta\\left(Y - Y_{star}\\right)\\right)}{\\int\\limits_{-\\infty}^{\\infty} f{\\left(X,1,Y \\right)}\\, dY} - \\frac{Y f{\\left(X,1,Y \\right)} \\int\\limits_{-\\infty}^{\\infty} \\left(- f{\\left(X,1,Y \\right)} + \\delta\\left(1 - R_{star}\\right) \\delta\\left(X - X_{star}\\right) \\delta\\left(Y - Y_{star}\\right)\\right)\\, dY}{\\left(\\int\\limits_{-\\infty}^{\\infty} f{\\left(X,1,Y \\right)}\\, dY\\right)^{2}}\\right)\\, dY\\right) \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} f{\\left(X,R,Y \\right)}\\, dR\\, dY}{f_{X}{\\left(X \\right)}}\\right)\\, dX",
+    "sympy_srepr": "Integral(Add(Mul(Integer(-1), Add(Mul(Integer(-1), Function('f_X')(Symbol('X', real=True))), DiracDelta(Add(Symbol('X', real=True), Mul(Integer(-1), Symbol('X_star', real=True))))), Pow(Function('f_X')(Symbol('X', real=True)), Integer(-2)), Function('p_0')(Symbol('X', real=True)), Integral(Mul(Symbol('Y', real=True), Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Pow(Integral(Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-1))), Tuple(Symbol('Y', real=True), -oo, oo)), Integral(Function('f')(Symbol('X', real=True), Symbol('R', real=True), Symbol('Y', real=True)), Tuple(Symbol('R', real=True), -oo, oo), Tuple(Symbol('Y', real=True), -oo, oo))), Mul(Pow(Function('f_X')(Symbol('X', real=True)), Integer(-1)), Function('p_0')(Symbol('X', real=True)), Integral(Mul(Symbol('Y', real=True), Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Pow(Integral(Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-1))), Tuple(Symbol('Y', real=True), -oo, oo)), Integral(Add(Mul(Integer(-1), Function('f')(Symbol('X', real=True), Symbol('R', real=True), Symbol('Y', real=True))), Mul(DiracDelta(Add(Symbol('R', real=True), Mul(Integer(-1), Symbol('R_star', real=True)))), DiracDelta(Add(Symbol('X', real=True), Mul(Integer(-1), Symbol('X_star', real=True)))), DiracDelta(Add(Symbol('Y', real=True), Mul(Integer(-1), Symbol('Y_star', real=True)))))), Tuple(Symbol('R', real=True), -oo, oo), Tuple(Symbol('Y', real=True), -oo, oo))), Mul(Pow(Function('f_X')(Symbol('X', real=True)), Integer(-1)), Function('p_0')(Symbol('X', real=True)), Integral(Add(Mul(Symbol('Y', real=True), Add(Mul(Integer(-1), Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True))), Mul(DiracDelta(Add(Integer(1), Mul(Integer(-1), Symbol('R_star', real=True)))), DiracDelta(Add(Symbol('X', real=True), Mul(Integer(-1), Symbol('X_star', real=True)))), DiracDelta(Add(Symbol('Y', real=True), Mul(Integer(-1), Symbol('Y_star', real=True)))))), Pow(Integral(Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-1))), Mul(Integer(-1), Symbol('Y', real=True), Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Integral(Add(Mul(Integer(-1), Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True))), Mul(DiracDelta(Add(Integer(1), Mul(Integer(-1), Symbol('R_star', real=True)))), DiracDelta(Add(Symbol('X', real=True), Mul(Integer(-1), Symbol('X_star', real=True)))), DiracDelta(Add(Symbol('Y', real=True), Mul(Integer(-1), Symbol('Y_star', real=True)))))), Tuple(Symbol('Y', real=True), -oo, oo)), Pow(Integral(Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-2)))), Tuple(Symbol('Y', real=True), -oo, oo)), Integral(Function('f')(Symbol('X', real=True), Symbol('R', real=True), Symbol('Y', real=True)), Tuple(Symbol('R', real=True), -oo, oo), Tuple(Symbol('Y', real=True), -oo, oo)))), Tuple(Symbol('X', real=True), -oo, oo))",
+    "text": "Integral(-(-f_X(X) + DiracDelta(X - X_star))*p_0(X)*Integral(Y*f(X, 1, Y)/Integral(f(X, 1, Y), (Y, -oo, oo)), (Y, -oo, oo))*Integral(f(X, R, Y), (R, -oo, oo), (Y, -oo, oo))/f_X(X)**2 + p_0(X)*Integral(Y*f(X, 1, Y)/Integral(f(X, 1, Y), (Y, -oo, oo)), (Y, -oo, oo))*Integral(-f(X, R, Y) + DiracDelta(R - R_star)*DiracDelta(X - X_star)*DiracDelta(Y - Y_star), (R, -oo, oo), (Y, -oo, oo))/f_X(X) + p_0(X)*Integral(Y*(-f(X, 1, Y) + DiracDelta(1 - R_star)*DiracDelta(X - X_star)*DiracDelta(Y - Y_star))/Integral(f(X, 1, Y), (Y, -oo, oo)) - Y*f(X, 1, Y)*Integral(-f(X, 1, Y) + DiracDelta(1 - R_star)*DiracDelta(X - X_star)*DiracDelta(Y - Y_star), (Y, -oo, oo))/Integral(f(X, 1, Y), (Y, -oo, oo))**2, (Y, -oo, oo))*Integral(f(X, R, Y), (R, -oo, oo), (Y, -oo, oo))/f_X(X), (X, -oo, oo))"
+  },
+  "conditions": [
+    {
+      "discharged": false,
+      "kind": "justification_gap",
+      "origin": "fixed_measure_provenance",
+      "statement": "this functional integrates a P-dependent nuisance against the fixed weight(s) p_0. Along the literal point-mass path used to justify this engine, a point mass moves the nuisance only on a null set of that fixed measure, so the point-mass derivative need not equal the pathwise derivative (Luedtke, Carone & van der Laan 2015, p. 876). The formula may still be the correct EIF -- it is the JUSTIFICATION that this engine does not supply here.",
+      "target": "p_0",
+      "target_expression": {
+        "latex": "p_{0}{\\left(X \\right)}",
+        "sympy_srepr": "Function('p_0')(Symbol('X', real=True))",
+        "text": "p_0(X)"
+      }
+    },
+    {
+      "discharged": false,
+      "kind": "open_condition",
+      "origin": "declared_fixed_function",
+      "statement": "p_0 is a density with respect to the declared dominating measure and is absolutely continuous with respect to the law's corresponding (selected) measure; this run records the declaration and does not establish domination",
+      "target": "p_0",
+      "target_expression": null
+    }
+  ],
+  "declared_model": {
+    "assumptions": [],
+    "description": "Locally nonparametric joint-density model over the observation coordinates declared here, with their stated continuous/discrete domains. The target and any fixed functions are exactly those in the imported case input. Regularity, domination, positivity, integrability and any causal interpretation are NOT discharged by this run.",
+    "fixed_functions": [
+      {
+        "coordinates": [
+          "X"
+        ],
+        "definition": "Lebesgue density of the fixed, known reference population G_0 on the covariate coordinate X. G_0 does not vary with the law F; this run records that declaration and does not establish that G_0 is dominated by the selected measure.",
+        "name": "p_0",
+        "role": "fixed_reference_density"
+      }
+    ],
+    "observation": [
+      {
+        "continuous": true,
+        "name": "X"
+      },
+      {
+        "continuous": false,
+        "name": "R"
+      },
+      {
+        "continuous": true,
+        "name": "Y"
+      }
+    ],
+    "regression_version": null,
+    "scalar_parameters": [],
+    "supports": [],
+    "tangent": "nonparametric_joint"
+  },
+  "density_bindings": {
+    "bindings": {
+      "f_X": {
+        "base": "f",
+        "coordinates": [
+          "X"
+        ],
+        "definition_srepr": "Integral(Function('f')(Symbol('X', real=True), Symbol('R', real=True), Symbol('Y', real=True)), Tuple(Symbol('R', real=True), -oo, oo), Tuple(Symbol('Y', real=True), -oo, oo))",
+        "definition_str": "Integral(f(X, R, Y), (R, -oo, oo), (Y, -oo, oo))",
+        "integrated_out": [
+          "R",
+          "Y"
+        ],
+        "modality": [
+          "continuous"
+        ],
+        "name": "f_X",
+        "perturbed": true,
+        "reference_measure": [
+          "Lebesgue"
+        ],
+        "role": "rv_marginal_of_joint"
+      },
+      "f_X_R": {
+        "base": "f",
+        "coordinates": [
+          "X",
+          "R"
+        ],
+        "definition_srepr": "Integral(Function('f')(Symbol('X', real=True), Symbol('R', real=True), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo))",
+        "definition_str": "Integral(f(X, R, Y), (Y, -oo, oo))",
+        "integrated_out": [
+          "Y"
+        ],
+        "modality": [
+          "continuous",
+          "discrete"
+        ],
+        "name": "f_X_R",
+        "perturbed": true,
+        "reference_measure": [
+          "Lebesgue",
+          "counting"
+        ],
+        "role": "partial_marginal_of_joint"
+      },
+      "p_0": {
+        "base": "declared_by_caller",
+        "coordinates": [
+          "X"
+        ],
+        "definition_srepr": "",
+        "definition_str": "Lebesgue density of the fixed, known reference population G_0 on the covariate coordinate X. G_0 does not vary with the law F; this run records that declaration and does not establish that G_0 is dominated by the selected measure.",
+        "integrated_out": [],
+        "modality": [
+          "continuous"
+        ],
+        "name": "p_0",
+        "perturbed": false,
+        "reference_measure": [
+          "Lebesgue"
+        ],
+        "role": "fixed_reference_density"
+      }
+    },
+    "table_sha256": "9752cf99b02f6ac98ff62545a667be20e1ec574bd2bb1dae98a39850872bc623"
+  },
+  "derivation_assumptions": [
+    "[unverified] this functional integrates a P-dependent nuisance against the fixed weight(s) p_0. Along the literal point-mass path used to justify this engine, a point mass moves the nuisance only on a null set of that fixed measure, so the point-mass derivative need not equal the pathwise derivative (Luedtke, Carone & van der Laan 2015, p. 876). The formula may still be the correct EIF -- it is the JUSTIFICATION that this engine does not supply here."
+  ],
+  "eif_claim": "CONDITIONAL_ON_UNDISCHARGED_ASSUMPTIONS",
+  "environment": {
+    "autoeif": "0.5.1",
+    "executable": "/private/redacted",
+    "git": {
+      "commit": "a0d80a45fafbf61f9d719dff133b0602a3be2b9f",
+      "working_tree": ""
+    },
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.10.9",
+    "python_sources_sha256": "f1e850f7083b73a92682cd0109fa6866292b4667241e957899247c4ee205ed38",
+    "sympy": "1.14.0"
+  },
+  "error": null,
+  "fixed_functions": [
+    {
+      "base": "declared_by_caller",
+      "coordinates": [
+        "X"
+      ],
+      "definition_srepr": "",
+      "definition_str": "Lebesgue density of the fixed, known reference population G_0 on the covariate coordinate X. G_0 does not vary with the law F; this run records that declaration and does not establish that G_0 is dominated by the selected measure.",
+      "integrated_out": [],
+      "modality": [
+        "continuous"
+      ],
+      "name": "p_0",
+      "perturbed": false,
+      "reference_measure": [
+        "Lebesgue"
+      ],
+      "role": "fixed_reference_density"
+    }
+  ],
+  "formal_status": "NOT_ATTEMPTED",
+  "identities": {
+    "candidate_sha256": "24d44e2c58180f1956d44f96f7cc4104c905b3249e36e490bc77ded2b99c34a0",
+    "compiled_derivative_sha256": "fbcb4536599c1944ad2a60e165128da2cfa8b657bfa3dd0ed7fbfcc10471a97a",
+    "conditions_sha256": "45cb084c2c4d2a98e0544dc066061c5db45825e8f4c8f467f956058a77927a3b",
+    "declared_model_sha256": "8c371c879891dbba6b4379f6177ba94d97ed2e344ed8701596d40d3f6f9d7acf",
+    "derivation_assumptions_sha256": "34555d3102eb75bb496bcf3b597d490196e0a7f2ee6bd151428398c9ee75193d",
+    "input_sha256": "21a38e1744b0a5bc54ed88e8f431d694afe40017132a358acfc8be039eb06050",
+    "lowered_target_sha256": "15eda8db5308a36ca1de6a0b4f8f6c21146453fa349b4e4f2606b886abe0e987",
+    "regularity_sha256": "00a517a092f63d2dba56e5fd965a077ad7a43c1e9341977092ee1e21c939bc25",
+    "run_binding_sha256": "823aee932f03df7ed159c2391df014760de306d918eb28c28de0e47c89608faf",
+    "source_snapshot_sha256": "526171219ec22f5bf542796de72ceaa0e8525f7b9eb4045dfededc422b9ae19c"
+  },
+  "input": {
+    "actual_observation": [
+      {
+        "continuous": true,
+        "name": "X"
+      },
+      {
+        "continuous": false,
+        "name": "R"
+      },
+      {
+        "continuous": true,
+        "name": "Y"
+      }
+    ],
+    "estimand": {
+      "fields": {
+        "expr": {
+          "fields": {
+            "given": [],
+            "over": [
+              {
+                "fields": {
+                  "continuous": true,
+                  "name": "X"
+                },
+                "type": "RV"
+              }
+            ],
+            "target": {
+              "sympy_srepr": "Mul(Pow(Function('f_X')(Symbol('X', real=True)), Integer(-1)), Function('p_0')(Symbol('X', real=True)), Function('y')(Symbol('X', real=True)))"
+            }
+          },
+          "type": "Expectation"
+        }
+      },
+      "type": "Estimand"
+    },
+    "nuisances": [
+      {
+        "fields": {
+          "expr": {
+            "fields": {
+              "given": [
+                {
+                  "sympy_srepr": "Equality(Symbol('R', real=True), Integer(1))"
+                },
+                {
+                  "sympy_srepr": "Symbol('X', real=True)"
+                }
+              ],
+              "over": [],
+              "target": {
+                "fields": {
+                  "continuous": true,
+                  "name": "Y"
+                },
+                "type": "RV"
+              }
+            },
+            "type": "Expectation"
+          },
+          "name": "y",
+          "params": []
+        },
+        "type": "Nuisance"
+      }
+    ]
+  },
+  "lowered_target": {
+    "latex": "\\int\\limits_{-\\infty}^{\\infty} \\frac{p_{0}{\\left(X \\right)} \\left(\\int\\limits_{-\\infty}^{\\infty} \\frac{Y f{\\left(X,1,Y \\right)}}{\\int\\limits_{-\\infty}^{\\infty} f{\\left(X,1,Y \\right)}\\, dY}\\, dY\\right) \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} f{\\left(X,R,Y \\right)}\\, dR\\, dY}{f_{X}{\\left(X \\right)}}\\, dX",
+    "sympy_srepr": "Integral(Mul(Pow(Function('f_X')(Symbol('X', real=True)), Integer(-1)), Function('p_0')(Symbol('X', real=True)), Integral(Mul(Symbol('Y', real=True), Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Pow(Integral(Function('f')(Symbol('X', real=True), Integer(1), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-1))), Tuple(Symbol('Y', real=True), -oo, oo)), Integral(Function('f')(Symbol('X', real=True), Symbol('R', real=True), Symbol('Y', real=True)), Tuple(Symbol('R', real=True), -oo, oo), Tuple(Symbol('Y', real=True), -oo, oo))), Tuple(Symbol('X', real=True), -oo, oo))",
+    "text": "Integral(p_0(X)*Integral(Y*f(X, 1, Y)/Integral(f(X, 1, Y), (Y, -oo, oo)), (Y, -oo, oo))*Integral(f(X, R, Y), (R, -oo, oo), (Y, -oo, oo))/f_X(X), (X, -oo, oo))"
+  },
+  "nonregularity_statement": null,
+  "numerical_status": "NOT_ATTEMPTED",
+  "open_conditions": [
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "lowered_target",
+      "origins": [
+        "lowered_target",
+        "compiled_derivative"
+      ],
+      "statement": "f_X(X) > 0"
+    },
+    {
+      "discharged": false,
+      "kind": "nonzero_denominator",
+      "origin": "lowered_target",
+      "origins": [
+        "lowered_target",
+        "compiled_derivative"
+      ],
+      "statement": "Integral(f(X, 1, Y), (Y, -oo, oo)) != 0"
+    },
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "compiled_derivative",
+      "statement": "f_X(X_star) > 0"
+    },
+    {
+      "discharged": false,
+      "kind": "nonzero_denominator",
+      "origin": "compiled_derivative",
+      "statement": "Integral(f(X_star, 1, Y), (Y, -oo, oo)) != 0"
+    },
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "candidate",
+      "statement": "f_X_R(X_star, 1) > 0"
+    }
+  ],
+  "outcome": "DERIVED_UNVERIFIED",
+  "proof_scope": {
+    "axiom_audit": "FAIL",
+    "candidate_membership": "UNVERIFIED",
+    "candidate_representation": "UNVERIFIED",
+    "certified_eif_relative_to_compiled_derivative": false,
+    "contract_version": 3,
+    "functional_derivative_lean": "NONE",
+    "lean_typechecked": false,
+    "notes": [],
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "UNSUPPORTED",
+    "tangent_connection": "UNVERIFIED",
+    "undischarged": [
+      "NO KERNEL-CHECKED TYPED WITNESS. Nothing ties the headline theorem to a declared statement, so nothing establishes WHICH proposition was proved — even if the file compiled with a clean axiom audit. Every Lean row is therefore at its weakest value, whatever the route intended.",
+      "The axiom audit did not pass. Either a declaration rests on something outside Lean's three standard axioms, or no audit ran — and an audit that never ran is not a pass.",
+      "No independent numerical check ran, so the compiled symbolic step carries no falsification evidence on this run.",
+      "Nothing establishes that the candidate represents the compiled derivative on T.",
+      "No tangent-space semantics were established.",
+      "Membership φ ∈ T was not established.",
+      "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove Ψ → DΨ on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation.",
+      "No retained-derivative binding was recorded for this certificate, so nothing ties its derivative to the one AutoEIF compiled and no claim relative to the compiled derivative is made."
+    ]
+  },
+  "regularity": {
+    "is_l2_candidate": true,
+    "obligations": [],
+    "qualification": "",
+    "status": "NO_SINGULAR_ATOMS",
+    "terms": []
+  },
+  "reproduction": {
+    "command": [
+      "/private/redacted",
+      "/private/redacted",
+      "--case",
+      "B01_reference_population_mean",
+      "--output",
+      "/private/redacted"
+    ],
+    "command_executed": false,
+    "source_correspondence": "NOT_VERIFIED",
+    "source_sha256": "526171219ec22f5bf542796de72ceaa0e8525f7b9eb4045dfededc422b9ae19c",
+    "working_directory": "/private/redacted"
+  },
+  "scalar_parameters": [],
+  "schema": "autoeif.dsl_derivation_report.v1",
+  "tangent_geometry": "nonparametric_joint",
+  "verification_ir": {
+    "candidate_sha256": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+    "density_table_sha256": "9752cf99b02f6ac98ff62545a667be20e1ec574bd2bb1dae98a39850872bc623",
+    "identification_obligations": [],
+    "identification_obligations_discharged": false,
+    "serialization": "(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (nuisance y (obs X))) (* (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (obs Y))) (^ (nuisance f_X_R (obs X) (const 1/1)) -1))",
+    "status": "ENCODED_NOT_VERIFIED"
+  }
+}

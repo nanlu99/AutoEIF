@@ -1,0 +1,97 @@
+AutoEIF arm C3 (template c3.v1). Do not use any tool. Answer from the information in this message only.
+
+You are a careful mathematical statistician. A software kernel has already differentiated the target functional for you. Your job is the remaining modelling step: use the model's tangent space.
+
+=== 1. THE PROBLEM (English) ===
+**Observed data.** We observe $n$ independent and identically distributed copies of $O = (X, A, Y)$, drawn from an unknown distribution $P$. Here $X$ is a covariate taking values in a measurable space $\mathcal{X}$ (for example $\mathbb{R}^d$), $A$ takes values in a measurable space $\mathcal{A}$ (for example a finite set or $\mathbb{R}^k$; $A$ need not be binary), and $Y$ is real-valued.
+
+**Statistical model.** Write the joint law in its sequential factorisation: the marginal law of $X$, then the conditional law of $A$ given $X$, then the conditional law of $Y$ given $(X, A)$. In the model:
+
+- the marginal law of $X$ is unrestricted;
+- the conditional law of $A$ given $X = x$ is a known, fixed probability kernel $\pi_0(\cdot \mid x)$ on $\mathcal{A}$, the same for every $P$ in the model (for example, $A$ is assigned by the investigator according to a known randomisation scheme);
+- the conditional law of $Y$ given $(X, A)$ is unrestricted, subject only to $E_P[Y^2] < \infty$.
+
+These conditions define the model; there are no other restrictions.
+
+**Target functional.**
+$$\Psi(P) = E_P[Y].$$
+
+=== 2. THE SAME PROBLEM AS A TYPED SPECIFICATION (JSON, exactly as the kernel reads it) ===
+{
+  "estimand": {
+    "kind": "mean",
+    "of": "Y"
+  },
+  "model": {
+    "kind": "factorized",
+    "observation": [
+      "X",
+      "A",
+      "Y"
+    ],
+    "factors": [
+      {
+        "of": "X",
+        "given": [],
+        "status": "unrestricted"
+      },
+      {
+        "of": "A",
+        "given": [
+          "X"
+        ],
+        "status": "known"
+      },
+      {
+        "of": "Y",
+        "given": [
+          "X",
+          "A"
+        ],
+        "status": "unrestricted"
+      }
+    ],
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "The treatment mechanism p(A | X) is known exactly, not estimated."
+    ]
+  }
+}
+
+=== 3. THE KERNEL'S PATHWISE DERIVATIVE h ===
+The kernel computed, symbolically, a function h of the observation O with the property: for every regular one-dimensional submodel through P in the NONPARAMETRIC model (every mean-zero direction s is allowed), d/dt Psi(P_t) = E_P[h(O) s(O)]. h need not be centred. h - E_P[h] is therefore the nonparametric (unrestricted-model) influence function; it is in general NOT the efficient influence function of the model in section 4.
+Notation of the kernel (used for h and for your answer):
+  - X_star is the coordinate X of the observation O, i.e. the point at which the function is evaluated.
+  - Expectation(g) is E_P[g(O)]: a number; the coordinates written bare (without _star) inside g are the variables averaged over.
+  - Expectation(g, C1, C2) is the conditional mean E_P[g | C1, C2]. Written with C1_star, C2_star it is evaluated at the observation (a function of O). Written with bare C1, C2 inside an enclosing Expectation, it is a function of the averaged variables.
+  - Arithmetic: + - * / and integer powers (**).
+  - Observed coordinates: X, A, Y (observation O = (X, A, Y)). There are no registered functions in this problem.
+h is, in this notation:
+    h = Y_star - Expectation(Y)
+
+=== 4. THE MODEL'S TANGENT SPACE, AS THE KERNEL DECLARES IT ===
+T = T_X ⊕ T_Y ⊊ L²₀(P); block(s) A removed as known — p(X) unrestricted; p(A | X) known; p(Y | X, A) unrestricted
+In words: p(X) and p(Y | X, A) are unrestricted, p(A | X) is known, so there is no score block for A. T_X is the set of mean-zero functions of X; T_Y is the set of functions g(X, A, Y) with E_P[g | X, A] = 0.
+
+=== 5. YOUR TASK ===
+Return the efficient influence function of Psi in the model of section 4, that is, the projection of h - E_P[h] onto the tangent space T (in L2(P)). Return it as a function of the observation O, in the notation of section 3, with every conditional mean, density and policy written as in h.
+
+=== 6. OUTPUT CONTRACT ===
+The reply is a JSON object with exactly the two keys "task_sha256" and "candidate_ir":
+  {"task_sha256": "<the 64 hex characters given below, copied exactly>", "candidate_ir": {"version": 1, "node": <node>}}
+(the optional key "sha256" inside candidate_ir may be left out). Reply with the JSON object and nothing else.
+<node> is built only from these constructors (every field is required; numbers are JSON strings):
+  {"op": "const", "value": "<integer, p/q or decimal>"}
+  {"op": "obs", "name": "<observed coordinate>"}
+  {"op": "add", "args": [<node>, ...]}      {"op": "mul", "args": [<node>, ...]}
+  {"op": "pow", "base": <node>, "power": <integer>}                (division: power -1)
+  {"op": "indicator", "target": <node>, "value": "<number>"}      (1{target = value})
+  {"op": "expectation", "law": "P", "body": <body>}                (E_P[body], a number)
+  {"op": "condexp", "law": "P", "body": <body>, "given": ["<coordinate>", ...]}   (E_P[body | given coordinates], a function of the observation)
+A <body> inside expectation/condexp is a node built only from const, obs, add, mul, pow, indicator (no nested expectation/condexp).
+The model's observed coordinates are the only allowed "obs" names. There are no registered functions in this task (registered_functions is absent), so no other function may appear.
+Example of the format: the derivative h of section 3 is, as a candidate_ir:
+{"node":{"args":[{"args":[{"body":{"name":"Y","op":"obs"},"law":"P","op":"expectation"},{"op":"const","value":"-1"}],"op":"mul"},{"name":"Y","op":"obs"}],"op":"add"},"sha256":"074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050","version":1}
+task_sha256 = 686c1ea030f15a39a2762dec3241e4098331e29b4510cef7ce9bd4d67a1ce874
+The frozen task (source and the kernel's derivative) is:
+{"allowed_change":"candidate_ir only; source, support, model and derivative are fixed","retained_derivative_ir":{"node":{"args":[{"args":[{"body":{"name":"Y","op":"obs"},"law":"P","op":"expectation"},{"op":"const","value":"-1"}],"op":"mul"},{"name":"Y","op":"obs"}],"op":"add"},"sha256":"074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050","version":1},"retained_derivative_sha256":"074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050","schema":"autoeif_candidate_task_v1","source_spec":{"estimand":{"kind":"mean","of":"Y"},"model":{"assumptions":["Observations are i.i.d. draws from P.","The treatment mechanism p(A | X) is known exactly, not estimated."],"factors":[{"given":[],"of":"X","status":"unrestricted"},{"given":["X"],"of":"A","status":"known"},{"given":["X","A"],"of":"Y","status":"unrestricted"}],"kind":"factorized","observation":["X","A","Y"]}},"source_spec_sha256":"2fb20995fc48ac987a7f374fefbaf9e483c4800c7f14f1e9ccbc3f3cc08eddf2","task_sha256":"686c1ea030f15a39a2762dec3241e4098331e29b4510cef7ce9bd4d67a1ce874"}

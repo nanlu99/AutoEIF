@@ -1,0 +1,1 @@
+(* (+ (* (E (obs Y)) (const -1/1) (obs Z)) (* (E (obs Z)) (obs Y))) (^ (E (obs Z)) -2))

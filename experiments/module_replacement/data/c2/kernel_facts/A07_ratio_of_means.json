@@ -1,0 +1,23 @@
+{
+ "case": "A07_ratio_of_means",
+ "kind": "ratio_of_means",
+ "model": "nonparametric",
+ "observation": [
+  "Y",
+  "Z"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.28861451148986816,
+ "raw": "(Y_star*Expectation(Z) - Z_star*Expectation(Y))/Expectation(Z)**2",
+ "raw_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), Expectation(Symbol('Z', real=True))), Mul(Integer(-1), Symbol('Z_star', real=True), Expectation(Symbol('Y', real=True)))), Pow(Expectation(Symbol('Z', real=True)), Integer(-2)))",
+ "compiled": "(Y_star*Expectation(Z) - Z_star*Expectation(Y))/Expectation(Z)**2",
+ "compiled_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), Expectation(Symbol('Z', real=True))), Mul(Integer(-1), Symbol('Z_star', real=True), Expectation(Symbol('Y', real=True)))), Pow(Expectation(Symbol('Z', real=True)), Integer(-2)))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

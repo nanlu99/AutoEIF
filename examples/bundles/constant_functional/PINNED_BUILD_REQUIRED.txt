@@ -1,0 +1,6 @@
+# StatLean modules this certificate imports whose prebuilt .olean files are
+# not known to be identical to the pinned StatLean source (0e16c01ad98bfc76110491598c334ce8aec273ee).
+# Build each listed module from that source into the directory named by
+# AUTOEIF_LEAN_LOCAL_BUILD before running verify_bundle.sh. One module per
+# line; lines starting with '#' are comments.
+# No module is listed: the prebuilt .olean files suffice.

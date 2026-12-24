@@ -1,0 +1,7 @@
+{
+ "case": "F04_infinite_discounted",
+ "violated_check": "validate|_ accepts Kallus and Uehara_factorized_declared_unrestricted_unrestricted_known_s state law and behaviour policy fixed). Got: no declared conditional independence (model.conditional_independence absen",
+ "src": "F04_infinite_discounted__5d72ec4067392fc6b201",
+ "model": "Claude Sonnet 5.5",
+ "orig_detail": "the translated specification is not valid: 'discounted_policy_value' accepts Kallus and Uehara's model M_3 (Definition 3) only, declared as model 'factorized' over the transition in order [S, A, R, S_next] with conditional_independence 'declared' and exactly the factors p(S), p(A | S), p(R | S, A) a"
+}

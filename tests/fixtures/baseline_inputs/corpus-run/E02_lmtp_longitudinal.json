@@ -1,0 +1,532 @@
+{
+  "benchmark_id": "E02_lmtp_longitudinal",
+  "family": "E",
+  "short_name": "LMTP over two time points (sequential-intervention constructor)",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "frontier",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790412051.968106,
+  "finished_at": 1790413565.348873,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "REPRESENTATION_FAILURE",
+  "equivalence_level": "D",
+  "comparison_status": "REFERENCE_NOT_MACHINE_READABLE",
+  "numerical_status": "PASS",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 1513.380662864074,
+  "derivation_seconds": 14.728510787710547,
+  "raw_output": "(A1_star*L1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_1(0, L1_star) - A1_star*L1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_1(1, L1_star) - A1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_1(0, L1_star) + A1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_1(1, L1_star) + A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) - A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) + A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) + A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) - A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) + A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) - A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) - A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) + A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) - A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) + A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) + A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) - A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, ",
+  "normalized_output": "(A1_star*L1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_1(0, L1_star) - A1_star*L1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_1(1, L1_star) - A1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_1(0, L1_star) + A1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_1(1, L1_star) + A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) - A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) + A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) + A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) - A2_star*L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) + A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) - A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) - A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) + A2_star*L1_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) - A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) + A2_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) + A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) + A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star) - A2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star)) + L1_star*L2_star*Y_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2(L1_star, 1, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(0, A2_star)*KroneckerDelta(1, A1_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 1), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 1, L2_star)*KroneckerDelta(1, A1_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(1, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(1, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star)) - L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2(L1_star, 0, L2_star)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 1)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 1, L2_star, 1)*m_2(0, L1_star, 0, L2_star)*KroneckerDelta(0, A1_star)*KroneckerDelta(0, A2_star)*Expectation(A2, Eq(L1, L1_star), Eq(A1, 0), Eq(L2, L2_star))*Expectation(A1, Eq(L1, L1_star)) + L1_star*L2_star*f_L1(L1_star)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, ",
+  "latex_output": "\\frac{A_{1 star} L_{1 star} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{1}{\\left(0,L_{1 star} \\right)} - A_{1 star} L_{1 star} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{1}{\\left(1,L_{1 star} \\right)} - A_{1 star} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{1}{\\left(0,L_{1 star} \\right)} + A_{1 star} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{1}{\\left(1,L_{1 star} \\right)} + A_{2 star} L_{1 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} - A_{2 star} L_{1 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - A_{2 star} L_{1 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} + A_{2 star} L_{1 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - A_{2 star} L_{1 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} + A_{2 star} L_{1 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + A_{2 star} L_{1 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} - A_{2 star} L_{1 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - A_{2 star} L_{1 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} + A_{2 star} L_{1 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + A_{2 star} L_{1 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} - A_{2 star} L_{1 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + A_{2 star} L_{1 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} - A_{2 star} L_{1 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - A_{2 star} L_{1 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} + A_{2 star} L_{1 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + A_{2 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - A_{2 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + A_{2 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} - A_{2 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - A_{2 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} + A_{2 star} L_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - A_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + A_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - A_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} + A_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(0,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + A_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} - A_{2 star} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} \\delta_{0 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},1,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} \\delta_{1 A_{1 star}} \\delta_{1 A_{2 star}} - L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},1,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} \\delta_{1 A_{1 star}} \\delta_{1 A_{2 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},1,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} \\delta_{1 A_{1 star}} \\delta_{1 A_{2 star}} \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; L_{1} = L_{1 star},\\,A_{1} = 1,\\,L_{2} = L_{2 star}\\right] + L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},1,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} \\delta_{1 A_{1 star}} \\delta_{1 A_{2 star}} \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; L_{1} = L_{1 star},\\,A_{1} = 1,\\,L_{2} = L_{2 star}\\right] \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},1,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{2 star}} \\delta_{1 A_{1 star}} + L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},1,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{2 star}} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},1,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{2 star}} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; L_{1} = L_{1 star},\\,A_{1} = 1,\\,L_{2} = L_{2 star}\\right] - L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},0 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},1,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{2 star}} \\delta_{1 A_{1 star}} \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; L_{1} = L_{1 star},\\,A_{1} = 1,\\,L_{2} = L_{2 star}\\right] \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},0,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{1 star}} \\delta_{1 A_{2 star}} + L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},0,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{1 star}} \\delta_{1 A_{2 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},0,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{1 star}} \\delta_{1 A_{2 star}} \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; L_{1} = L_{1 star},\\,A_{1} = 0,\\,L_{2} = L_{2 star}\\right] - L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},0,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{1 star}} \\delta_{1 A_{2 star}} \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; L_{1} = L_{1 star},\\,A_{1} = 0,\\,L_{2} = L_{2 star}\\right] \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] + L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},0,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{1 star}} \\delta_{0 A_{2 star}} - L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},0,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\right)} \\delta_{0 A_{1 star}} \\delta_{0 A_{2 star}} \\mathbb{E}\\!\\left[A_{1} \\;\\middle|\\; L_{1} = L_{1 star}\\right] - L_{1 star} L_{2 star} {Y^{\\ast}} f_{L1}{\\left(L_{1 star} \\right)} f_{L1 A1}{\\left(L_{1 star},1 \\right)} f_{L1 A1 L2}{\\left(L_{1 star},0,L_{2 star} \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},0,L_{2 star},1 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},0 \\right)} f_{L1 A1 L2 A2}{\\left(L_{1 star},1,L_{2 star},1 \\righ",
+  "expression_size": {
+    "ops": 4178,
+    "nodes": 9099,
+    "chars": 62770
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 13.8528,
+    "peak_ops": 9878,
+    "biggest_reduction_pass": "refold",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": -1,
+        "nodes": -1,
+        "chars": 97
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0067,
+        "ok": true,
+        "error": "",
+        "ops_delta": -70,
+        "ops": 69,
+        "nodes": 289,
+        "chars": 893
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 0.0103,
+        "ok": true,
+        "error": "",
+        "ops_delta": -414,
+        "ops": 483,
+        "nodes": 1558,
+        "chars": 5175
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0003,
+        "ok": true,
+        "error": "",
+        "ops_delta": -9395,
+        "ops": 9878,
+        "nodes": 44294,
+        "chars": 170360
+      },
+      {
+        "pass": "refold",
+        "seconds": 3.4039,
+        "ok": true,
+        "error": "",
+        "ops_delta": 6559,
+        "ops": 3319,
+        "nodes": 13432,
+        "chars": 59515
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 1.7167,
+        "ok": true,
+        "error": "",
+        "ops_delta": -859,
+        "ops": 4178,
+        "nodes": 9099,
+        "chars": 62770
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 1.4987,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 4178,
+        "nodes": 9099,
+        "chars": 62770
+      }
+    ]
+  },
+  "comparison": {
+    "status": "REFERENCE_NOT_MACHINE_READABLE",
+    "level": "E",
+    "difference": "",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "",
+    "detail": "no machine-comparable reference expression was transcribed; the report carries the human-auditable side-by-side only"
+  },
+  "numerical": {
+    "laws": [
+      {
+        "law": "law0",
+        "psi": "4463/9000",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.49100279612482856,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.9711347578939181,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.18968387697467734,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.021037176002955026,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0021270117308077,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0002129370552948041,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0002129370552948041
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.1647196913580247,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0013328314751015204
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.00013430849954777302
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 1.344125092444316e-05
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 1.3442292515602872e-06
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.08028088888888889,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0014534253112933315
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.00014852648426727673
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 1.4885256886208654e-05
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 1.4888525608864032e-06
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.9711347578939181,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.18968387697467734,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.021037176002955026,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0021270117308077,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0002129370552948041,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0002129370552948041
+        }
+      },
+      {
+        "law": "law1",
+        "psi": "5153/8925",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.5500291894314118,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 1.6186995505415507,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.36677667923435425,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.042188390121107505,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.004283461942266408,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0004290036077976406,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0004290036077976406
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.1768219710206858,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.003864414310236213
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0004002865952045877
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 4.017267529315838e-05
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 4.018713479556238e-06
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": 0.02517560870502047,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0002021861376129399
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 2.0637571989655417e-05
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 2.0680424750073835e-06
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 2.0684719816097327e-07
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 1.6186995505415507,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.36677667923435425,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.042188390121107505,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.004283461942266408,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0004290036077976406,
+              "at": {
+                "L1": "1",
+                "A1": "1",
+                "L2": "1",
+                "A2": "1",
+                "Y": "0"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0004290036077976406
+        }
+      }
+    ],
+    "reference_selfcheck": "PASS",
+    "status": "PASS",
+    "max_abs_difference": 0.0,
+    "unmapped_atoms": []
+  },
+  "reference_selfcheck": "PASS",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "AutoEIF's output is interpreted atom by atom under the exact finite law by specs/E00_common.FiniteEvaluator (the alphabet-free layer); the reference is Theorem 2 transcribed independently.",
+    "no machine-readable reference; numerical agreement only"
+  ],
+  "adjudication": {
+    "formula_agreement": "REFERENCE_NOT_MACHINE_READABLE",
+    "numerical_evidence": "PASS",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T09:06:06+00:00"
+  }
+}

@@ -1,0 +1,84 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   [
+    "S_0",
+    "A_0",
+    "null"
+   ],
+   [
+    "S_1",
+    "A_1",
+    "R"
+   ]
+  ],
+  "policy": "π^e",
+  "state_measure": "sigma_A"
+ },
+ "model": {
+  "kind": "mdp",
+  "observation": [
+   "S_0",
+   "A_0",
+   "S_1",
+   "A_1",
+   "R"
+  ],
+  "assumptions": [
+   "Bounded rewards.",
+   "Overlap.",
+   "Fixed evaluation policy."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "unknown",
+    "of": "P",
+    "given": []
+   },
+   {
+    "kind": "bounded_rewards",
+    "R": "R",
+    "R_max": "R_{max}"
+   },
+   {
+    "kind": "overlap",
+    "pi_e": "π^e",
+    "pi_b": "π^b",
+    "C": "C",
+    "t": [
+     "t = 0",
+     "t = 1"
+    ]
+   },
+   {
+    "kind": "known_component",
+    "of": "P_0",
+    "given": []
+   },
+   {
+    "kind": "known_component",
+    "of": "P_1",
+    "given": [
+     "S_0",
+     "A_0"
+    ]
+   },
+   {
+    "kind": "unknown",
+    "of": "P_R",
+    "given": [
+     "S_1",
+     "A_1"
+    ]
+   },
+   {
+    "kind": "fixed",
+    "of": "pi_e",
+    "given": [
+     "S_0"
+    ]
+   }
+  ]
+ }
+}

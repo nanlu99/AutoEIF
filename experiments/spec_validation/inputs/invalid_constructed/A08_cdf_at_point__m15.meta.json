@@ -1,0 +1,6 @@
+{
+ "case": "A08_cdf_at_point",
+ "violated_check": "from_dict|_ is not an exact rational: _",
+ "intended": "out_of_range_parameter",
+ "desc": "estimand.at := 'a'"
+}

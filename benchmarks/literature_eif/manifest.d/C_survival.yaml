@@ -1,0 +1,319 @@
+version: 1
+description: >
+  Family C - the survival deep dive. One estimand, the Cox proportional-hazards
+  log hazard ratio beta, approached down two different routes, so that the
+  report can say precisely which part of a failure belongs to the mathematics,
+  which to the representation, and which to the input language.
+
+  C01 is the failure case: the implicit-function route on the
+  partial-likelihood score, the one that "would not simplify". C02 is the
+  score-operator route, the same target reached by composing the four operator
+  equations of the textbook derivation. They are not scored the same way and
+  that is the point of the pair.
+
+  Both citations are ATTRIBUTED_UNVERIFIED and are not upgraded: the van der
+  Vaart section number and the Andersen-Gill paper were not checked against the
+  sources themselves, and the text of the van der Vaart passage used here has no
+  page, section or author. "Not obviously
+  synthesized" is not the same as "verified primary", and the distinction is
+  kept.
+
+_shared:
+  vdv_cox: &vdv_cox
+    bibkey: vandervaart1998
+    text: "A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998."
+    location: >
+      Chapter 25 (Semiparametric Models), the worked Cox-model example - score
+      operator, adjoint, information operator and efficient score under right
+      censoring. The example is cited as Sec. 25.12.1 (and
+      CoxScoreOperator.cite prints "van der Vaart Sec. 25.12 (Cox PH)").
+      That section number is an attribution and was NOT confirmed against the
+      book. The transcription used here carries no numbering of its own.
+    verification: ATTRIBUTED_UNVERIFIED
+  ag1982: &ag1982
+    bibkey: andersengill1982
+    text: >
+      P. K. Andersen and R. D. Gill, "Cox's regression model for counting
+      processes: a large sample study", Annals of Statistics 10(4):1100-1120, 1982.
+    location: >
+      The counting-process / martingale form of the influence function for the
+      Cox regression coefficient: phi = I_beta^{-1} int_0^inf (X - scriptE(s;beta)) dM(s),
+      with dM(s) = dN(s) - Y(s) exp(beta X) dLambda_0(s). The paper itself was not read for this row.
+    verification: ATTRIBUTED_UNVERIFIED
+
+benchmarks:
+
+  - benchmark_id: C01_cox_beta_ift
+    short_name: Cox coefficient beta, implicit-function route
+    source_type: classic_paper
+    source_citation: *ag1982
+    source_location: "Andersen and Gill (1982); the van der Vaart passage, Chapter 25"
+    observed_data: >
+      O = (T, Delta, X) with T = min(T*, C), Delta = 1{T* <= C}, X a covariate;
+      i.i.d. draws. C is conditionally independent of T* given X.
+    statistical_model: >
+      Cox proportional hazards, lambda(t | X) = lambda_0(t) exp(beta X), with
+      lambda_0 an unrestricted baseline hazard and the censoring law G(c | x)
+      unspecified. Semiparametric: the nuisance is infinite-dimensional.
+    estimand: >
+      Psi(P) = beta, the log hazard ratio, defined implicitly as the root of the
+      population partial-likelihood score
+      E[ Delta * ( X - scriptE(T; beta) ) ] = 0 with
+      scriptE(t; beta) = E[X e^{beta X} 1{T >= t}] / E[e^{beta X} 1{T >= t}],
+      in the nonparametric model (the partial-likelihood root). The row is on the
+      beta scale: the input is the typed kind cox_score_root with scale "log"
+      (target beta = log w(P), candidate phi_w / w), certified by composition
+      with the hazard-ratio certificate (see results/BASELINE_CHANGES.md,
+      "C01 on the beta scale"). In van der Vaart's Cox model the Cox coefficient is also the target of the
+      C02 row.
+    model_restrictions:
+      - "proportional hazards: the covariate acts multiplicatively on the hazard"
+      - "conditionally independent right censoring given X"
+      - "a finite tau with P(C >= tau) > 0 and P(T* > tau) > 0 (van der Vaart's assumption)"
+    nuisance_functions:
+      "lambda_0(t)": "baseline hazard; infinite-dimensional, profiled out by the partial likelihood"
+      "G(c | x)": "censoring distribution; left unspecified"
+      "scriptE(t; beta)": "risk-set average covariate S1/S0"
+      "I_beta": "efficient Fisher information for beta"
+    assumptions:
+      - "i.i.d. draws from P"
+      - "beta is the unique root of the population partial-likelihood score"
+      - "S0(t; beta) bounded away from zero on the observation window"
+    reference_eif:
+      latex: "\\phi_\\beta(O) = \\mathcal{I}_\\beta^{-1}\\Bigl[\\Delta\\bigl(X - \\mathcal{E}(T)\\bigr) - \\int_0^{T} \\bigl(X - \\mathcal{E}(s)\\bigr) w^{X} d\\Lambda_0(s)\\Bigr]"
+      centered: true
+      machine_readable: REFERENCE_BETA
+      citation: *ag1982
+      transcription_note: >
+        The Andersen-Gill martingale form (i) with dM written out, on the
+        beta scale (the typed kind's scale "log": phi_beta = phi_w / w) and on
+        the discrete-time transcription of references/C01_cox_beta_ift: the
+        compensator integral (kappa) and the information (minus the Jacobian
+        expectation) are the two population objects the derivation prints,
+        identified by definition of S_k and of the Breslow increment
+        (specs/C01_cox_beta_ift, _symbolic).
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - implicit_function_theorem
+      - ratio
+      - martingale_integral_representation
+      - counting_process
+      - hazard_survival_representation
+      - stieltjes_integral
+    difficulty: frontier
+    entry_surface: typed_spec
+    autoeif_input_file: benchmarks/literature_eif/specs/json/cox_score_root_log.json
+    case_module: benchmarks.literature_eif.specs.C01_cox_beta_ift
+    reference_module: benchmarks.literature_eif.references.C01_cox_beta_ift
+    proof_scope: >
+      Scale: the input, the reference and the candidate are for beta itself
+      (typed kind cox_score_root, scale "log": beta = log w, candidate phi_w / w,
+      in which w does not appear); the certificate for beta composes the
+      hazard-ratio certificate below. Numerical layer: the typed
+      kind cox_score_root computes w(P) exactly from the typed score (the cleared
+      score is a polynomial in w; one positive root, a repeated root refused as
+      singular information) and S0, S1, S2 and the compensator from their
+      definitions, with no code shared with C02; PASS on the kind's default laws
+      (their roots are irrational: isolated to 2^-128 in exact rational arithmetic,
+      so those runs are marked inexact) and an exact PASS on C01's own laws (root
+      w = 2, error exactly 0); the reference's discrete transcription equals the
+      candidate pointwise under the closed risk set.
+      Lean layer: the typed input is certified directly (the hazard-ratio
+      certificate for w, composed with the delta method for beta = log w by the
+      log-scale add-on of the prelude) relative to the compiled derivative
+      by lean/proofs/CoxScoreRoot.lean: the representer -(U + kappa(T, X))/A with
+      U = Delta (X - S1(T)/S0(T)), kappa the risk-set compensator, every nuisance
+      symbol bound to its definition at the closed risk set 1{T >= t}, and A the
+      derivative of the estimand's own score functional, PROVED from the risk-set
+      definitions (dS_k/dw = S_{k+1}/w); kappa is bound to the distribution
+      derivative of the score functional along the tilted laws (1 + tau s) P
+      (through the risk-set nuisance derivatives and Fubini), so both partial
+      derivatives of the implicit-function formula are proved; E[kappa] = 0 by
+      Fubini and E[U] = 0 by the root; the candidate bound almost surely; a
+      nonvacuity witness with administrative censoring and root w = 2 refutes the
+      frozen, open-boundary and sign mutants. The certificate concerns the
+      observed-data functional w(P) in the nonparametric model (tangent space all
+      of L2_0(P)): the proportional-hazards and censoring restrictions above are
+      not used, and membership of the candidate in the PH model's tangent space
+      is not proved here (C02's score-operator route). The implicit-function step
+      is computed by the compiler and enters the certificate as the compiled
+      derivative. The certificate's
+      law hypotheses follow the reference paper, Andersen and Gill (1982), in the
+      i.i.d. form of their Theorem 4.1: (4.2), E{sup over a neighbourhood of
+      beta0 of Z^2 e^(beta Z)} finite, is the field ag_moments (on the w scale,
+      E[(1 + X^2)((w - eps)^X + (w + eps)^X)] finite for some 0 < eps < w);
+      Condition D's s0 bounded away from zero (from (4.3)) is risk_lb; (4.4),
+      positive-definite information, is info_ne; plus the binary event and the
+      root. Because this certificate is in the nonparametric model, where the
+      proportional-hazards martingale variance is not available, the
+      square-integrability of the influence function is stated as covariate
+      moments: DX_L2 (E[Delta X^2] finite: a second moment of the covariate only
+      at observed events; it replaces E[X^2] finite, since the proof only
+      uses Delta X; Lean checks it suffices and, in CoxScoreRootStrict.lean, that a law satisfies
+      every hypothesis with E[X^2] infinite) and exp_L2 (E[(1 + X^2) w^(2X)]
+      finite; essentially necessary for the compensator kappa to be in L2,
+      except where the cumulative baseline hazard Lambda_0(T) is 0; Tsiatis's
+      second-moment condition at the root, which Andersen and Gill, p. 1110,
+      call stronger than natural in their PH setting). The bounded
+      covariate (van der Vaart's simplifying assumption) makes the proof easier
+      and implies all of these (of_bounded_covariate), but is NOT adopted. The
+      reworked prelude, its witness and a certificate in the route's layout
+      compile with standard axioms only.
+    tags: [slow, survival]
+    notes: >
+      The derivation behind the typed kind is statable on the public DSL: the risk sets are
+      parameterised nuisances, S0 = Nuisance("S0", E(w^X 1{T >= t}), params=(t,)),
+      S1 likewise, and the score Delta (X - S1(T)/S0(T)) is an ordinary
+      expression in them, so ImplicitEstimand(parameter=w, equation=E(score))
+      is the whole input. The influence function is assembled by construction
+      as -(d_w M)^{-1} [u(o*) + E_P[D_P u](o*)], the defining relation
+      E_P[u] = 0 dropping the centring term as a stated structural assumption,
+      so no Bartlett residual (a multiple of the defining score, zero at
+      beta_true but not a symbolic identity) arises; the propagated term is the compensator integral and the held
+      S2 atom inside the information is the risk-set second moment at the
+      outer observation's time.
+
+  - benchmark_id: C02_cox_beta_score_operator
+    short_name: Cox beta, score-operator route
+    source_type: textbook
+    source_citation: *vdv_cox
+    source_location: "van der Vaart, Chapter 25, the Cox-model example (cited as Sec. 25.12.1)"
+    observed_data: "O = (Y, Delta, Z) with Y = min(T*, C), Delta = 1{T* <= C}, Z a bounded covariate."
+    statistical_model: >
+      Cox proportional hazards under right censoring, exactly the model of the
+      cited passage: density
+      [e^{theta z} lambda(y) e^{-e^{theta z} Lambda(y)} (1 - F_{C|Z}(y|z))]^delta
+      [e^{-e^{theta z} Lambda(y)} f_{C|Z}(y|z)]^{1-delta} p_Z(z),
+      with Lambda an unrestricted cumulative baseline hazard.
+    estimand: "Psi(P) = theta, the log hazard ratio."
+    model_restrictions:
+      - "proportional hazards"
+      - "conditionally independent right censoring given Z"
+      - "Z bounded; Z not almost surely a function of Y (with the conditional tau condition below, needed for Itilde > 0)"
+    nuisance_functions:
+      "Lambda": "cumulative baseline hazard; the infinite-dimensional nuisance"
+      "L0(s,theta)": "E[1{Y >= s} e^{theta Z}] - the at-risk weight"
+      "L1(s,theta)": "E[1{Y >= s} Z e^{theta Z}]"
+      "L2(s,theta)": "E[1{Y >= s} Z^2 e^{theta Z}]"
+      "Itilde_theta": "efficient information, int_0^inf (L0 L2 - L1^2)/L0 dLambda"
+    reference_eif:
+      latex: >
+        \phi_\theta(O)=\frac{\Delta\left(Z-\frac{L_1(Y,\theta)}{L_0(Y,\theta)}\right)
+        -e^{\theta Z}\int_{[0,Y]}\left(Z-\frac{L_1(t,\theta)}{L_0(t,\theta)}\right)d\Lambda(t)}
+        {\int_0^{\infty}\frac{L_0L_2-L_1^2}{L_0}(t,\theta)\,d\Lambda(t)}
+      centered: true
+      machine_readable: REFERENCE
+      citation: *vdv_cox
+      transcription_note: >
+        The source writes the efficient information as
+        Itilde = E[e^{theta Z}(Z - L1/L0(y))^{otimes 2} G(y|Z)] dLambda(y). It is
+        transcribed here as int (L0 L2 - L1^2)/L0 dLambda, which follows from the
+        definitions of L0, L1, L2 alone: E[e^{theta Z}(Z - L1/L0)^2 1{Y >= s}]
+        = L2 - 2(L1/L0)L1 + (L1/L0)^2 L0 = (L0 L2 - L1^2)/L0. That one line is
+        the entire gap between what the source prints and what is compared, and
+        it is written out in references/C02_cox_beta_score_operator.
+      notation_map:
+        "Delta": "Delta (AutoEIF's symbol carries assumption metadata)"
+        "Z": "Z"
+        "L_1(Y,theta)/L_0(Y,theta)": "L1(Y, theta) / L0(Y, theta)"
+        "int_{[0,Y]} (Z - L1/L0) dLambda, times -e^{theta Z}": "Integral((-Z*L0(_t, theta) + L1(_t, theta))*dLambda(_t)*exp(Z*theta)/L0(_t, theta), (_t, 0, Y)) - same integrand, with AutoEIF's per-integral Dummy '_t' replaced by the single Symbol 't' the reference uses"
+        "Itilde_theta": "Integral((L0(_t, theta)*L2(_t, theta) - L1(_t, theta)**2)*dLambda(_t)/L0(_t, theta), (_t, 0, oo))"
+    assumptions:
+      - "i.i.d. draws from P"
+      - "Z bounded and not a.s. a function of Y, so (under the conditional tau condition) the efficient information is positive"
+      - "L0(s, theta) bounded away from zero on [0, tau]"
+      - "a finite tau with P(C >= tau | Z) = P(C = tau | Z) > 0 almost surely and P(T* > tau) > 0 (conditional reading, see notes)"
+      - "events can occur before tau: the baseline cumulative hazard satisfies Lambda(tau) > 0 (tacit in the source, see notes)"
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - adjoint_solve
+      - hazard_survival_representation
+      - stieltjes_integral
+      - counting_process
+      - ratio
+    difficulty: hard
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/C02_cox_beta_score_operator.py
+    case_module: benchmarks.literature_eif.specs.C02_cox_beta_score_operator
+    reference_module: benchmarks.literature_eif.references.C02_cox_beta_score_operator
+    proof_scope: >
+      the dsl input lifts (autoeif.lift, check 1: the declared theta-score and
+      CoxScoreOperator do what the production builder's do, for exactly one of six
+      role assignments; check 3: the DSL candidate equals the typed candidate up to
+      integration-variable names) to the typed kind cox_ph_score_operator on the
+      model cox_proportional_hazards -- van der Vaart's Cox model, whose tangent
+      space is DERIVED, not supplied: lean/proofs/CoxScoreOperatorFull.lean proves
+      every generator (theta-score, baseline-hazard scores B a, covariate scores
+      b(Z) - E b(Z), censoring scores M^C_c) is the score of a submodel of the model
+      differentiable in quadratic mean, and the tangent space is their closed span
+      (the StatLean complement,
+      lean/statlean_ext, is inlined into the certificate byte for byte). Route
+      cox_score_operator: ONE headline carrying both forms of the design,
+      each with its own hypotheses -- (1) the MODEL form, VdVModel.cox_vdv_full:
+      van der Vaart's density with respect to (Lambda x delta_1 + mu x delta_0) x
+      law(Z), a conditional censoring density w.r.t. a finite measure mu, |Z| <= K
+      and Delta in {0, 1} almost surely, Lambda finite and atomless,
+      nonzero efficient information; with its corollary VdVPrintedCond.cox_full for
+      every law of van der Vaart's model as printed with the conditional end-time
+      condition and Lambda(tau) > 0 (decisions 8, 10, 19: positive information
+      DERIVED); (2) the OBSERVED-DATA form, CoxScoreLaw.cox_full_isEIF_ref: the
+      event and censoring compensator identities on the observed law (CoxScoreLaw +
+      CensoringLaw), with Delta in {0, 1} and |Z| <= K almost surely as well
+      (the proofs pass to the observation modified on a null set,
+      CoxScoreLaw.toPW). The rendered
+      candidate is bound to phi = Itilde^{-1}(elldot - B a*) almost surely; the
+      theta-score and score operator the derivative (the theta-coordinate;
+      every form STATES that it exists and is unique, and the model forms that
+      theta moves as theta + t along the theta-generator's submodel and stays
+      put along the nuisance generators') is specified on are rendered from the
+      estimand and bound by rfl. Scope: candidate_representation PROVED,
+      candidate_membership PROVED, tangent_connection PROVED,
+      functional_derivative_lean NONE. Numerics: the finite-law layer of this
+      module is C01's contract on the theta scale and shares C01's formula (see
+      the module); the typed kind's continuous layer (autoeif.numeric_cox) checks
+      the candidate against the model's own scores at continuous-time laws of the
+      model.
+    tags: [slow, survival]
+    notes: >
+      Tau condition: van der Vaart prints it as P(C >= tau) = P(C = tau) > 0. Read unconditionally
+      it does not, with "Z not a.s. a function of Y", imply positive efficient
+      information: if the groups Z = 0 and Z = 1 are all censored at 0.5 and the
+      baseline hazard is zero before 0.6, every printed condition holds, only
+      Z = 2 is ever at risk at an event time, and the information is 0 (found by
+      hand reasoning; not checked in Lean). His
+      own argument needs P(Y >= y | Z) > 0, which the conditional reading
+      P(C >= tau | Z) = P(C = tau | Z) > 0 a.s. gives; the assumption is recorded
+      that way. Nothing proved depends on it: the certificate assumes
+      nonzero efficient information directly, as his model does.
+
+      Events before tau: his claim that the efficient
+      information is positive also tacitly needs events before tau,
+      Lambda(tau) > 0; otherwise the information integral over [0, tau] is 0
+      whatever the other conditions. With it, the conditional tau condition and
+      his identifiability, positivity follows (G(y|Z) > 0 for y <= tau, so zero
+      information would force Z to be a.s. constant, i.e. a function of Y); this
+      is derived in Lean, not assumed, in the bridge from his printed model.
+
+      The contrast case for C01, and the one that shows the difficulty was never
+      in the differentiation. Composing the four operator equations lands on the
+      published formula: after notation renaming only - AutoEIF's assumption-carrying
+      symbols and its two distinct per-integral Dummies named '_t', mapped onto the
+      reference's plain symbols - phi_auto - phi_ref reduces to 0 and the case is
+      EquivalenceLevel A. No statistical identity is used; the notation map contains
+      no algebra.
+
+      The numerical layer pins beta_true exactly: the laws are constructed so that
+      w = e^{beta_true} = 2, which makes every ingredient of phi exactly rational
+      (X is binary, so e^{beta X} in {1, 2}) and makes E_P[phi] exactly 0. Psi
+      itself is log 2 and therefore irrational; it is solved for by 60-digit
+      Decimal bisection, which only ever enters the von Mises difference
+      quotients, whose smallest step is 1e-5. phi_ref is computed at the exact
+      w = 2 and is exact. See the spec module for why the root always exists.
+
+      What a pass certifies is bounded, and the bound is recorded in
+      approximation_note: Psi is the partial-likelihood Z-functional, defined at
+      every law on the support and equal to the Cox coefficient at a
+      proportional-hazards law; the three benchmark laws are generic finite laws
+      and are not in general PH laws.

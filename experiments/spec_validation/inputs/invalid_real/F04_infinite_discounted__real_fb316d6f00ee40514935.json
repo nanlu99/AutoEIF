@@ -1,0 +1,85 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "policy": "evaluation_policy",
+  "state_measure": "lebesgue",
+  "stages": [
+   [
+    "state",
+    "action",
+    null
+   ],
+   [
+    "state",
+    "action",
+    "reward"
+   ]
+  ]
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "state",
+   "action",
+   "reward",
+   "state"
+  ],
+  "factors": [
+   [
+    "state"
+   ],
+   [
+    "action",
+    "state"
+   ],
+   [
+    "reward",
+    "state",
+    "action"
+   ],
+   [
+    "state",
+    "action"
+   ]
+  ],
+  "assumptions": [
+   "Positivity and base measure: p(s) > 0 for σ_ℒ(S)-almost every s, and π^b(a | s) > 0 for σ_ℒ(S) ⊗ σ_ℒ(A)-almost every (s, a).",
+   "Bounded rewards: 0 <= R <= R_max almost surely.",
+   "Overlap: there is a constant C < ∞ such that π^e(a | s) <= C * π^b(a | s) for almost every (s, a).",
+   "(1-γ)*sum(t >= 0)γ^t * Pr(S^e_t in B) <= C * P(S in B) for every measurable B ⊆ S.",
+   "γ = 1/2",
+   "π^e is a known, fixed, time-invariant Markov kernel.",
+   "ν_0 is a known, fixed probability distribution on S."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "treatment": "index/state",
+    "given": []
+   },
+   {
+    "kind": "discrete",
+    "of": "index/action"
+   },
+   {
+    "kind": "bounded",
+    "of": "index/reward"
+   },
+   {
+    "kind": "overlap",
+    "treatment": "index/action",
+    "given": "index/state"
+   },
+   {
+    "kind": "consistency",
+    "treatment": "index/state",
+    "outcome": "index/state"
+   },
+   {
+    "kind": "known_component",
+    "of": "evaluating policy/index/action",
+    "given": "index/state"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "case": "E06_lmtp_shift_continuous",
+ "violated_check": "from_dict|unknown estimand fields: _",
+ "intended": "unknown_field",
+ "desc": "estimand.bogus added"
+}

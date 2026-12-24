@@ -1,0 +1,66 @@
+{
+ "_comment": [
+  "A FACTORIZED model: p(Y,A,X) = p(Y|A,X) p(A|X) p(X), with the treatment",
+  "mechanism p(A|X) declared KNOWN -- a randomised experiment, say.",
+  "",
+  "The tangent space is DERIVED from those statuses, not declared. Marking",
+  "p(A|X) known drops its score block, so T = T_X + T_Y is a proper subspace",
+  "of L2_0(P). That ENLARGES the set of influence functions and lowers the",
+  "efficiency bound.",
+  "",
+  "This example is included because the answer is NOT the nonparametric",
+  "influence function. For Psi = E[Y], knowing p(A|X) genuinely improves",
+  "the bound, so the nonparametric influence function Y - E[Y] is still an",
+  "influence function but is no longer the EFFICIENT one -- it has a nonzero",
+  "component in the dropped block. The system detects this exactly and, by",
+  "default, replaces it with its projection onto the tangent space (the",
+  "report warns THE REPORTED EIF IS A PROJECTION). The projected candidate",
+  "ends NUMERICALLY_VERIFIED_ONLY without Lean, and FORMALLY_VERIFIED with",
+  "the pinned Lean environment (see docs/example-outputs.md). With",
+  "project_onto_tangent=False the unprojected candidate is kept and the",
+  "verdict is CANDIDATE_NOT_EFFICIENT_FOR_MODEL instead.",
+  "",
+  "Contrast examples/specs/mar_mean_aipw.json: for that functional the bound",
+  "is unchanged by knowing the propensity (Hahn 1998), and the AIPW influence",
+  "function does lie in the smaller tangent space. The compiler was not told",
+  "either fact."
+ ],
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "X",
+   "A",
+   "Y"
+  ],
+  "factors": [
+   {
+    "of": "X",
+    "given": [],
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "given": [
+     "X"
+    ],
+    "status": "known"
+   },
+   {
+    "of": "Y",
+    "given": [
+     "X",
+     "A"
+    ],
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "The treatment mechanism p(A | X) is known exactly, not estimated."
+  ]
+ }
+}

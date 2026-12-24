@@ -1,0 +1,95 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "Sp",
+  "policy": "pi_e",
+  "initial_law": "nu_0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "Sp"
+  ],
+  "factors": [
+   {
+    "of": "S",
+    "given": [],
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "given": [
+     "S"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "R",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "Sp",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are i.i.d. transitions (S, A, R, S') drawn from P.",
+   "R and S' are conditionally independent given (S, A).",
+   "The state density p, the behaviour density pi^b, the reward kernel P_R and the transition density k are all unknown and unrestricted; the law of S need not be stationary or related to nu_0.",
+   "Positivity: p(s) > 0 for almost every s, and pi^b(a | s) > 0 for almost every (s, a).",
+   "Bounded rewards: 0 <= R <= R_max almost surely, for a known constant R_max.",
+   "Overlap: pi^e(a | s) <= C pi^b(a | s) for almost every (s, a), and (1 - gamma) sum_t gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B.",
+   "pi^e is a known, fixed, time-invariant Markov kernel; nu_0 is a known, fixed initial state law; gamma = 1/2. None of these depends on P."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "R"
+    ],
+    "right": [
+     "Sp"
+    ],
+    "given": [
+     "S",
+     "A"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "Positivity: p(s) > 0 for almost every s and pi^b(a | s) > 0 for almost every (s, a)."
+   },
+   {
+    "kind": "other",
+    "text": "Bounded rewards: 0 <= R <= R_max almost surely, R_max known."
+   },
+   {
+    "kind": "other",
+    "text": "Overlap: pi^e(a | s) <= C pi^b(a | s) almost everywhere, and (1 - gamma) sum_t gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B."
+   },
+   {
+    "kind": "other",
+    "text": "pi^e (time-invariant Markov kernel), nu_0 (initial law) and gamma = 1/2 are known, fixed and do not depend on P."
+   }
+  ]
+ }
+}

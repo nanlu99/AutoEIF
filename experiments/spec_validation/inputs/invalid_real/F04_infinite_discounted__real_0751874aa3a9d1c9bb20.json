@@ -1,0 +1,88 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S_next",
+  "policy": "pi_e",
+  "initial_law": "nu0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_next"
+  ],
+  "factors": [
+   {
+    "of": "S",
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "status": "unrestricted"
+   },
+   {
+    "of": "R",
+    "status": "unrestricted"
+   },
+   {
+    "of": "S_next",
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are n i.i.d. transitions (S, A, R, S_next) drawn from P.",
+   "p(s) > 0 for sigma_S-almost every s, so sigma_S is absolutely continuous with respect to the law of S.",
+   "pi^b(a | s) > 0 for sigma_S x sigma_A-almost every (s, a).",
+   "Rewards are bounded: 0 <= R <= R_max almost surely, for a known constant R_max < infinity.",
+   "Overlap: pi^e(a | s) <= C pi^b(a | s) for almost every (s, a), and (1 - gamma) sum_t gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B, for a constant C < infinity.",
+   "pi^e is a known, fixed, time-invariant Markov kernel, with pi^e(. | s) a probability density with respect to sigma_A for each s.",
+   "nu0 is a known, fixed initial-state distribution, and gamma = 1/2.",
+   "R and S_next are conditionally independent given (S, A)."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "R"
+    ],
+    "right": [
+     "S_next"
+    ],
+    "given": [
+     "S",
+     "A"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "p(s) > 0 for sigma_S-almost every s, so sigma_S is absolutely continuous with respect to the law of S."
+   },
+   {
+    "kind": "other",
+    "text": "pi^b(a | s) > 0 for sigma_S x sigma_A-almost every (s, a)."
+   },
+   {
+    "kind": "other",
+    "text": "Rewards are bounded: 0 <= R <= R_max almost surely, for a known constant R_max < infinity."
+   },
+   {
+    "kind": "other",
+    "text": "Overlap: pi^e(a | s) <= C pi^b(a | s) for almost every (s, a), and (1 - gamma) sum_t gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B, for a constant C < infinity."
+   },
+   {
+    "kind": "other",
+    "text": "pi^e is a known, fixed, time-invariant Markov kernel with density pi^e(. | s) with respect to sigma_A; nu0 is a known, fixed initial-state distribution."
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "case": "A08_cdf_at_point",
+ "kind": "cdf",
+ "model": "nonparametric",
+ "observation": [
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.2924621105194092,
+ "raw": "-Expectation(Heaviside(1/2 - Y, 1)) + Heaviside(1/2 - Y_star, 1)",
+ "raw_srepr": "Add(Mul(Integer(-1), Expectation(Heaviside(Add(Rational(1, 2), Mul(Integer(-1), Symbol('Y', real=True))), Integer(1)))), Heaviside(Add(Rational(1, 2), Mul(Integer(-1), Symbol('Y_star', real=True))), Integer(1)))",
+ "compiled": "-Expectation(Heaviside(1/2 - Y, 1)) + Heaviside(1/2 - Y_star, 1)",
+ "compiled_srepr": "Add(Mul(Integer(-1), Expectation(Heaviside(Add(Rational(1, 2), Mul(Integer(-1), Symbol('Y', real=True))), Integer(1)))), Heaviside(Add(Rational(1, 2), Mul(Integer(-1), Symbol('Y_star', real=True))), Integer(1)))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

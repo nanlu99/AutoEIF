@@ -1,0 +1,73 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "Sp",
+  "policy": "pi_e",
+  "initial_law": "nu_0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "Sp"
+  ],
+  "factors": [
+   {
+    "coordinate": "S",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "A",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "R",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "Sp",
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are i.i.d. transitions (S, A, R, S') from P.",
+   "P factorizes as p(s) pi^b(a|s) P_R(dr|s,a) k(s'|s,a), so R and S' are conditionally independent given (S, A); all four factors are unknown and otherwise unrestricted, and the law of S need not be stationary or related to nu_0.",
+   "Positivity: p(s) > 0 for almost every s, and pi^b(a|s) > 0 for almost every (s, a).",
+   "Bounded rewards: 0 <= R <= R_max almost surely, with R_max known and finite.",
+   "Overlap: pi^e(a|s) <= C pi^b(a|s) for almost every (s, a), and (1-gamma) sum_t gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B.",
+   "pi^e (the evaluation policy), nu_0 (the initial state law) and gamma = 1/2 are known, fixed, and do not depend on P."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "P factorizes as p(s) pi^b(a|s) P_R(dr|s,a) k(s'|s,a); R and S' are conditionally independent given (S, A); all factors unknown and unrestricted; S need not be stationary."
+   },
+   {
+    "kind": "other",
+    "text": "Positivity: p(s) > 0 a.e. and pi^b(a|s) > 0 a.e."
+   },
+   {
+    "kind": "other",
+    "text": "Bounded rewards: 0 <= R <= R_max a.s., R_max known."
+   },
+   {
+    "kind": "other",
+    "text": "Overlap: pi^e(a|s) <= C pi^b(a|s) a.e., and the discounted state-occupancy measure of pi^e is bounded by C times the law of S."
+   },
+   {
+    "kind": "other",
+    "text": "pi^e, nu_0 and gamma = 1/2 are known, fixed and independent of P."
+   }
+  ]
+ }
+}

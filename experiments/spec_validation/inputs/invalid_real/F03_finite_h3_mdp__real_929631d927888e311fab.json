@@ -1,0 +1,71 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   [
+    "state",
+    "action",
+    "reward"
+   ]
+  ],
+  "policy": "evaluation_policy",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nmdp",
+  "observation": [
+   "S_0",
+   "A_0",
+   "S_1",
+   "A_1",
+   "S_2",
+   "A_2",
+   "R"
+  ],
+  "assumptions": [
+   "Bounded rewards: R in [0, R_max]",
+   "Overlap: pi_e_t(a | s) ≤ C pi_b_t(a | s) for t = 0, 1, 2 and almost every (s, a)"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "consistency",
+    "outcome": "R",
+    "given": [
+     "S_2",
+     "A_2"
+    ]
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "A_0",
+     "A_1",
+     "A_2",
+     "R"
+    ],
+    "right": [
+     "S_1",
+     "S_2"
+    ],
+    "given": [
+     "S_0"
+    ]
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "S_2",
+     "A_2",
+     "R"
+    ],
+    "right": [
+     "S_0",
+     "A_0",
+     "S_1",
+     "A_1"
+    ],
+    "given": []
+   }
+  ]
+ }
+}

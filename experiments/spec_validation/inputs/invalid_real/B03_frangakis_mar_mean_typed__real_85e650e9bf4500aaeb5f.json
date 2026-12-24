@@ -1,0 +1,34 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "Z",
+  "reference_density": "pZ",
+  "selected_density": "fZR",
+  "reference_measure": "counting"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "The law of O is unrestricted except for E_P[R Y^2] < ∞.",
+   "P(R = 1 | Z) is bounded away from zero.",
+   "Observations are i.i.d. draws from P.",
+   "E_P[R Y^2] < ∞."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "idd"
+   },
+   {
+    "kind": "other",
+    "text": "P(R = 1 | Z) is bounded away from zero."
+   }
+  ]
+ }
+}

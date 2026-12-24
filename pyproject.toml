@@ -1,0 +1,207 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autoeif"
+version = "0.5.1"
+description = "AutoEIF, a certifying system for deriving efficient influence functions: symbolic derivation, numerical falsification and, where a route applies, a Lean certificate."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "The AutoEIF Authors"}]
+keywords = [
+    "semiparametric",
+    "efficient influence function",
+    "causal inference",
+    "double machine learning",
+    "computer algebra",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["sympy>=1.13", "numpy>=1.24"]
+
+[project.optional-dependencies]
+# `pandas`, `scipy` and PyYAML are test dependencies (nothing in `src/` needs
+# them at import time); they are declared so that a clean environment can
+# collect the whole test suite.
+dev = ["pytest>=8.0", "pytest-xdist>=3.5", "hypothesis>=6",
+       "pandas>=2.0", "scipy>=1.10", "PyYAML>=6.0"]
+lint = ["ruff>=0.5"]
+typing = ["mypy>=1.10"]
+docs = [
+    "sphinx>=7",
+    "myst-parser>=2",
+    # docs/conf.py turns on MyST's ``linkify`` extension, which myst-parser
+    # does NOT pull in: it is an optional extra there, and without it the build
+    # aborts with "The ``linkify`` extension requires ``linkify-it-py``". The
+    # dependency therefore has to be declared here, or `pip install -e ".[docs]"`
+    # followed by sphinx-build fails from a clean environment.
+    "linkify-it-py>=2",
+    "sphinx-book-theme>=1.1",
+    "nbsphinx>=0.9",
+    "sphinx-copybutton>=0.5",
+    "sphinx-design>=0.5",
+    "ipykernel>=6",
+]
+
+[project.scripts]
+autoeif = "autoeif.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nanlu99/AutoEIF"
+Repository = "https://github.com/nanlu99/AutoEIF"
+Documentation = "https://github.com/nanlu99/AutoEIF/tree/main/docs"
+Issues = "https://github.com/nanlu99/AutoEIF/issues"
+Changelog = "https://github.com/nanlu99/AutoEIF/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autoeif"]
+
+# The hand-written Lean proofs are INLINED into every generated certificate, so
+# they are runtime data, not documentation. They live at `lean/proofs/` — one
+# copy, which the hand-proof tests compile directly — and the build copies that
+# directory into the wheel as a package resource. `functional_codegen.proof_source`
+# reads the resource first and falls back to the checkout path, so an installed
+# wheel works outside a source tree.
+[tool.hatch.build.targets.wheel.force-include]
+"lean/proofs" = "autoeif/formal/lean_proofs"
+
+# The StatLean complement: general StatLean modules a certificate states its
+# theorem against that the pinned StatLean revision does not contain. INLINED into the
+# certificates that import them (`formal/statlean_ext.py`), so they are runtime data
+# exactly as `lean/proofs` is, read the same way: resource first, checkout fallback.
+"lean/statlean_ext" = "autoeif/formal/lean_statlean_ext"
+
+# The trusted axiom auditor. `runner.audit_driver_source` reads this resource,
+# and when it is missing the audit cannot be performed at all — which the runner
+# correctly treats as a failure, so a wheel WITHOUT this line rejects every
+# certificate it is given, correct ones included. Packaging the driver is
+# therefore not a convenience; it is what makes an installed AutoEIF able to
+# reach a verdict.
+"lean/audit" = "autoeif/formal/lean_audit"
+
+# The bundle's own re-checker. `bundle.write_bundle` copies this script into
+# every bundle it writes and records `bash verify_bundle.sh .` as THE command
+# to run, so the script is runtime data too. `bundle.verifier_source` reads the
+# resource first, falls back to the checkout, and raises otherwise; without this
+# line an installed wheel could not write a self-contained bundle.
+"scripts/verify_bundle.sh" = "autoeif/bundle_scripts/verify_bundle.sh"
+
+# The shipped example specifications. `autoeif demo` runs one of these end to
+# end and is the documented "does it work?" command. Same force-include pattern
+# as the Lean proofs above; `cli._example_specs` reads the resource first and
+# falls back to the checkout path.
+"examples/specs" = "autoeif/example_specs"
+
+[tool.hatch.build.targets.sdist]
+# `scripts` is here because the wheel force-include above reads
+# `scripts/verify_bundle.sh`: without it in the sdist, building a wheel FROM the
+# sdist — the normal path for a source-only install — would have no verifier to
+# force-include, and the resulting wheel would write incomplete bundles. The
+# force-include and this list have to name the same files or one of the two
+# build paths is silently different from the other.
+# The root Markdown files are here because the documentation includes them
+# (`docs/architecture.md` includes ARCHITECTURE.md, `docs/changelog.md` includes
+# CHANGELOG.md), so a Sphinx build from the sdist needs them; `conftest.py` and
+# `lean-toolchain` are read by the shipped tests. `experiments/` is not part of the
+# sdist (use a git clone to reproduce the experiments).
+# Patterns are anchored to the repository root ("/src", not "src"), so a directory
+# of the same name deeper in the tree (for example experiments/*/scripts) is not
+# pulled in.
+include = ["/src", "/tests", "/lean", "/scripts", "/docs", "/examples", "/benchmarks", "/results", "/tools",
+           "/README.md", "/ARCHITECTURE.md", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md",
+           "/CITATION.cff", "/LICENSE", "/conftest.py", "/lean-toolchain", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# ``perf`` is deselected by default: those tests assert wall-clock budgets
+# calibrated on one machine and fail on slower hardware for reasons that have
+# nothing to do with correctness. Run them explicitly with
+# ``pytest -m perf``. Everything else — including the Hypothesis property
+# suite — is correctness and always runs.
+# ``sweep`` is deselected too: the exhaustive (estimand kind x model kind)
+# no-crash sweep needs about two CPU-hours. Run it with
+# ``pytest -m sweep -n 16 tests/test_law_dependent_scalars.py``.
+addopts = "-ra --strict-markers -m 'not perf and not sweep and not formal_resource'"
+markers = [
+    # --- literature EIF benchmark (benchmarks/literature_eif) -----------------
+    # These live outside `testpaths`, so a bare `pytest` never collects them and
+    # CI is unaffected. Run them by path:
+    #     pytest benchmarks/literature_eif/tests -m literature_eif
+    # The corpus is measured through scripts/run_literature_eif_benchmarks.py;
+    # these markers exist so a regression gate can select a subset of it.
+    "literature_eif: literature-sourced EIF benchmark cases",
+    "literature_eif_fast: the small representative smoke subset (safe for CI)",
+    "literature_eif_slow: expensive cases; release-time only",
+    "literature_eif_negative: cases where a correct system must REFUSE",
+    "literature_eif_rl: reinforcement-learning / off-policy-evaluation cases",
+    "literature_eif_survival: survival / censoring / counting-process cases",
+    "slow: long-running symbolic computation tests",
+    "lean_requirement: exercises the 'Lean is required' check (the suite otherwise lifts it on a host without Lean)",
+    "perf: performance budget tests (hardware-dependent; deselected by default)",
+    "sweep: exhaustive estimand x model no-crash sweep (own gate; deselected by default)",
+    "formal_resource: runs the real Lean kernel; deselected by default (run with -m formal_resource and the pinned toolchain)",
+    "optional_stronger: target-derivative certificate (Lean proof of Psi -> DPsi from the original source); requested by default in the CLI, not a gate of the core verdict",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+# E501 (line-too-long) is ignored repo-wide: the code has long symbolic
+# expressions and LaTeX strings.
+ignore = ["E501"]
+
+# A rule is disabled below only where the flagged pattern is deliberate and the
+# rewrite would make the code worse; a rule that finds a defect stays on
+# everywhere. Nothing here weakens a rule inside `formal/`, `numeric.py` or
+# `ir.py` (trust-boundary code).
+[tool.ruff.lint.per-file-ignores]
+# E402 — the public surface is assembled AFTER the helper definitions it needs
+# (`model()` in particular), so the re-export block genuinely cannot sit at the
+# top. Moving it there is an import cycle, not a style improvement.
+"src/autoeif/__init__.py" = ["E402"]
+
+# E402 — conftest prepends this checkout's `src/` to sys.path before importing
+# anything, which is the whole point of the file: an import above that line
+# would resolve against a pip-installed `autoeif` instead.
+"tests/conftest.py" = ["E402"]
+
+# The test suite only:
+#
+#  F841 — two deliberate idioms. `Y = RV("Y", continuous=True)` exists for its
+#    REGISTRY side effect and the name documents which variable was registered;
+#    and `Yv, Rv, Zv = Y.symbol(), R.symbol(), Z.symbol()` binds a whole
+#    observation's symbols where a test needs two of the three. The automatic
+#    fixes would turn `Z = cm.Z.symbol()` into a bare expression statement and
+#    delete documented intermediates. The rule stays ON for `src/` and
+#    `scripts/`.
+#  E702 — compact `T = RV("T"); D = RV("Delta"); Z = RV("Z")` model setup. One
+#    line per model rather than one per variable is easier to read in a file
+#    that declares dozens of them.
+#  E731/E741 — single sites: a one-line lambda DGP, and an `l` bound to a Lean
+#    line in a parser test. Not worth a rule exception each; not worth churn.
+"tests/**" = ["F841", "E702", "E731", "E741"]
+
+[tool.mypy]
+# `python_version` is deliberately NOT pinned: mypy uses the interpreter it runs
+# under, so each CI matrix job checks against its own version. Pinning "3.10"
+# would make mypy parse third-party stubs (e.g. numpy's 3.12-only `type X = ...`
+# statements) with 3.10 rules and fail. The supported floor is
+# `requires-python = ">=3.10"` above.
+ignore_missing_imports = true
+# Most modules are not fully annotated, so checking is not strict.
+check_untyped_defs = false

@@ -1,0 +1,68 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S_prime",
+  "policy": "pi_e",
+  "initial_law": "nu_0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nmdp",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_prime"
+  ],
+  "assumptions": [
+   "The law of S_prime given (S, A) and the reward distribution given (S, A) are unrestricted and independent of the initial law nu_0.",
+   "The state density p > 0 almost surely (sigma_S-absolutely continuous) and pi^b(a | s) > 0 almost surely.",
+   "0 <= R <= R_max almost surely.",
+   "There is a constant C such that pi^e(a | s) <= C pi^b(a | s) almost surely and (1-gamma) Sum_{t>=0} gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B.",
+   "The reward and next state given the current state and action are conditionally independent and have the same laws as the data."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "unconfoundedness",
+    "treatment": "A",
+    "outcome": "R",
+    "given": [
+     "S"
+    ]
+   },
+   {
+    "kind": "unconfoundedness",
+    "treatment": "A",
+    "outcome": "S_prime",
+    "given": [
+     "S"
+    ]
+   },
+   {
+    "kind": "positivity",
+    "given": [
+     "S"
+    ]
+   },
+   {
+    "kind": "positivity",
+    "treatment": "A",
+    "given": [
+     "S"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "0 <= R <= R_max."
+   },
+   {
+    "kind": "other",
+    "text": "Conditional independence and same laws for S_prime, R given (S, A)."
+   }
+  ]
+ }
+}

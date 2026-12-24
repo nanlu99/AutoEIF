@@ -1,0 +1,7 @@
+{
+ "case": "C02_cox_beta_score_operator",
+ "violated_check": "from_dict|model.structured_assumptions_ declares the conditional independence Y \u27c2 Delta | Z, but model kind _ compiles its tangent space from no factor parent sets, so the independence would be recorded and the",
+ "src": "C02_cox_beta_score_operator__a40051d4aa8e8c828364",
+ "model": "OpenAI gpt-6-luna",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[1] declares the conditional independence Y \u27c2 Delta | Z, but model kind 'cox_proportional_hazards' compiles its tangent space from no factor parent sets, so the independence would be recorded and then ignored by the tangent space"
+}

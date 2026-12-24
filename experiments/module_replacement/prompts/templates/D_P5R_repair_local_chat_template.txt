@@ -1,0 +1,7 @@
+# Local vLLM route (Qwen3.8-27B, Llama 3.1 70B/8B): chat messages, collect.py scaffolded().
+# messages = [{"role":"user","content":<<PROMPT>>}]
+# after each rejected reply: messages += [{"role":"assistant","content":<<REPLY_k>>}, {"role":"user","content": repair_text(<<STATUS_k>>, <<DETAIL_k>>)}]
+# repair_text(status, detail) is the following literal text (status/detail substituted):
+Your reply was rejected by AutoEIF's parser and nothing was run.
+Reason (<<STATUS>>): <<DETAIL>>
+Reply again with ONE corrected JSON object in the required shape and nothing else.

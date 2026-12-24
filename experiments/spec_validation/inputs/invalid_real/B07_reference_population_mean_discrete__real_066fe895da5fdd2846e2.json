@@ -1,0 +1,43 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "g0"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "The baseline covariate takes values in a known finite set.",
+   "The observations are independent and identically distributed.",
+   "P(X = x) > 0 and P(R = 1 | X = x) > 0 for every x in X.",
+   "E[R*Y^2] < infinity."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "X"
+   },
+   {
+    "kind": "discrete",
+    "of": "X"
+   },
+   {
+    "kind": "positivity",
+    "treatment": "R",
+    "given": [
+     "X"
+    ]
+   },
+   {
+    "kind": "iid"
+   }
+  ]
+ }
+}

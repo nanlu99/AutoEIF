@@ -1,0 +1,13 @@
+diff --git a/src/autoeif/pipeline.py b/src/autoeif/pipeline.py
+index e8d70ea..6a1873b 100644
+--- a/src/autoeif/pipeline.py
++++ b/src/autoeif/pipeline.py
+@@ -2875,6 +2875,8 @@ def _project_if_needed(spec: ProblemSpec, node: IRNode, out: "PipelineResult",
+     tangent = spec.model.tangent
+     if tangent.is_full:
+         return node
++    if os.environ.get("AUTOEIF_M3_OFF") == "1":  # experiment-only hook: M3 (projection onto the tangent space) bypassed
++        return node
+ 
+     unproven = False
+     if spec.estimand.kind == "trajectory_policy_value" and spec.model.kind == "mdp":

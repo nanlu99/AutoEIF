@@ -1,0 +1,32 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "Z",
+  "reference_measure": "lebesgue",
+  "selected_density": "f_{Z,R}",
+  "regression": "E[Y | R=1,Z]"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "E[R*Y^2] < ∞.",
+   "P(R = 1 | Z) >= c for some c > 0 almost surely."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "indicator": "R",
+    "given": [
+     "Z"
+    ]
+   }
+  ]
+ }
+}

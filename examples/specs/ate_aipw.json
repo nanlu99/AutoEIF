@@ -1,0 +1,47 @@
+{
+  "_comment": [
+    "The average treatment effect, as the contrast of two potential-outcome",
+    "means:  Psi = E_Z[E[Y|X=1,Z]] - E_Z[E[Y|X=0,Z]].",
+    "",
+    "Each arm is a potential-outcome mean (`potential_outcome_mean.json`);",
+    "`mar_mean` is the a=1 arm with the treatment coordinate called 'indicator'.",
+    "tests/cases/textbook/test_ex5_potential_outcome_mean.py checks both arms",
+    "against the textbook AIPW form.",
+    "",
+    "The derived influence function is verified symbolically to equal",
+    "    1{X=1}/pi1(Z) (Y - m1(Z)) - 1{X=0}/pi0(Z) (Y - m0(Z))",
+    "        + m1(Z) - m0(Z) - (psi_1 - psi_0),",
+    "the textbook AIPW ATE influence function. Note it carries TWO centring",
+    "scalars, one per arm: they are different numbers and collapsing them onto",
+    "a single plug-in Psi would be wrong.",
+    "",
+    "Identification is an ASSUMPTION, not something AutoEIF establishes. The",
+    "EIF is a property of the observed-data functional E_Z[E[Y|X=a,Z]]; that",
+    "this equals E[Y(a)] requires no unmeasured confounding and positivity,",
+    "both declared below.",
+    "",
+    "The treatment X is BINARY, and the spec says so: `treatment_levels` declares",
+    "its support {0, 1}. The exact numerical test laws then put mass on X in",
+    "{0, 1} only. Without the declaration they use three levels of X, and a",
+    "correct formula that writes P(X=0 | Z) as 1 - pi1(Z) (or uses X for 1{X=1})",
+    "is refuted at X = 2, a level this problem excludes."
+  ],
+  "estimand": {
+    "kind": "ate",
+    "outcome": "Y",
+    "treatment": "X",
+    "covariate": "Z",
+    "levels": [1, 0],
+    "treatment_levels": [0, 1]
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y", "X", "Z"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "No unmeasured confounding: Y(a) is independent of X given Z.",
+      "Positivity: 0 < P(X = a | Z) for both a = 1 and a = 0.",
+      "Consistency: the observed Y equals Y(X)."
+    ]
+  }
+}

@@ -1,0 +1,703 @@
+{
+  "benchmark_id": "A06_covariance",
+  "family": "A",
+  "short_name": "Covariance Cov(Y,Z)",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "calibration",
+  "declared_entry_surface": "typed_spec",
+  "started_at": 1790412053.321781,
+  "finished_at": 1790412057.043284,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "PASS_REFERENCE_MATCH",
+  "equivalence_level": "A",
+  "comparison_status": "EXACT_REFERENCE_FORM",
+  "numerical_status": "PASS",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "typed_spec",
+  "runtime_seconds": 3.7214609989896417,
+  "derivation_seconds": 0.32196594402194023,
+  "raw_output": "Y_star*Z_star - Y_star*Expectation(Z) - Z_star*Expectation(Y) + 2*Expectation(Y)*Expectation(Z) - Expectation(Y*Z)",
+  "normalized_output": "Y_star*Z_star - Y_star*Expectation(Z) - Z_star*Expectation(Y) + 2*Expectation(Y)*Expectation(Z) - Expectation(Y*Z)",
+  "latex_output": "Y_{star} Z_{star} - Y_{star} \\mathbb{E}\\!\\left[Z\\right] - Z_{star} \\mathbb{E}\\!\\left[Y\\right] + 2 \\mathbb{E}\\!\\left[Y\\right] \\mathbb{E}\\!\\left[Z\\right] - \\mathbb{E}\\!\\left[Y Z\\right]",
+  "expression_size": {
+    "ops": 15,
+    "nodes": 26,
+    "chars": 114
+  },
+  "profile": {},
+  "comparison": {
+    "status": "EXACT_REFERENCE_FORM",
+    "level": "A",
+    "difference": "0",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "both already centred",
+    "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+  },
+  "numerical": {
+    "laws": [
+      {
+        "law": "law0",
+        "psi": "-164258663/1585980500",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.4507231096454782,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.1255854389760782,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.01255854389760782,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.001255854389760782,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0001255854389760782,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 1.255854389760782e-05,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 1.255854389760782e-05
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": -0.03439347523553871,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.00706261615249105
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.000706261615249105
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 7.06261615249105e-05
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 7.06261615249105e-06
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.09838852021792414,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.03519564305346201
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.003519564305346201
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0003519564305346201
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 3.519564305346201e-05
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.1255854389760782,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.01255854389760782,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.001255854389760782,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0001255854389760782,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 1.255854389760782e-05,
+              "at": {
+                "Y": "0",
+                "Z": "0"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 1.255854389760782e-05
+        }
+      },
+      {
+        "law": "law1",
+        "psi": "49195297/11950580000",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.44070694313099373,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.12191903596310806,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.012191903596310807,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0012191903596310808,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.00012191903596310807,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 1.2191903596310806e-05,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 1.2191903596310806e-05
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": -0.16230242589120752,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0002287866221581728
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 2.287866221581728e-05
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 2.287866221581728e-06
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 2.287866221581728e-07
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.35307151205570264,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.01611868324481826
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0016118683244818262
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.00016118683244818264
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 1.6118683244818264e-05
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.12191903596310806,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.012191903596310807,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0012191903596310808,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.00012191903596310807,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 1.2191903596310806e-05,
+              "at": {
+                "Y": "2",
+                "Z": "2"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 1.2191903596310806e-05
+        }
+      },
+      {
+        "law": "law2",
+        "psi": "-825232117/16097138000",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.3265454408378371,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.1321039485590544,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.01321039485590544,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.001321039485590544,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.00013210394855905442,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 1.3210394855905441e-05,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 1.3210394855905441e-05
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": -0.12050727885610354,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.002676347102149214
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.00026763471021492137
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 2.676347102149214e-05
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 2.676347102149214e-06
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.22922936201497568,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.028205238938528672
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0028205238938528673
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.00028205238938528674
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 2.8205238938528673e-05
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.1321039485590544,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.01321039485590544,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.001321039485590544,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.00013210394855905442,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 1.3210394855905441e-05,
+              "at": {
+                "Y": "0",
+                "Z": "2"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 1.3210394855905441e-05
+        }
+      },
+      {
+        "law": "law3",
+        "psi": "27306055049/307968480000",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.3864633782756405,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.10781334695323365,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.010781334695323365,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0010781334695323366,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.00010781334695323366,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 1.0781334695323366e-05,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 1.0781334695323366e-05
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.04244413420937208,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.005958570914005464
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0005958570914005464
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 5.958570914005464e-05
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 5.9585709140054635e-06
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": 0.11555472965332683,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.02770763515842316
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.002770763515842316
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.00027707635158423163
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 2.7707635158423162e-05
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.10781334695323365,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.010781334695323365,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0010781334695323366,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.00010781334695323366,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 1.0781334695323366e-05,
+              "at": {
+                "Y": "2",
+                "Z": "0"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 1.0781334695323366e-05
+        }
+      }
+    ],
+    "reference_selfcheck": "PASS",
+    "status": "PASS",
+    "max_abs_difference": 0.0,
+    "unmapped_atoms": []
+  },
+  "reference_selfcheck": "PASS",
+  "autoeif_verdict": "NUMERICALLY_VERIFIED_ONLY",
+  "autoeif_route": "",
+  "tangent_status": "{'status': 'TANGENT_STRUCTURAL', 'describe': 'T = L\u00b2\u2080(P) (full; locally nonparametric model)', 'is_full': True, 'formal_entry_point': 'candidate_isEIF_of_full_tangent', 'membership': 'NOT_APPLICABLE', 'max_membership_residual': '0', 'projection_laws': 'OK', 'laws': ['uniform', 'skewed', 'near-degenerate'], 'obligations': [], 'excluded_directions_checked': 0, 'failures': [], 'warnings': []}",
+  "assumptions": [
+    "Observations are i.i.d. draws from P."
+  ],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "symbolic equality by algebra alone"
+  ],
+  "adjudication": {
+    "formula_agreement": "EXACT_REFERENCE_FORM",
+    "numerical_evidence": "PASS",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:40:57+00:00"
+  }
+}

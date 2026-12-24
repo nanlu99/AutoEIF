@@ -1,0 +1,57 @@
+{
+ "estimand": {
+  "kind": "expression",
+  "program": {
+   "version": 1,
+   "definitions": {},
+   "body": {
+    "op": "root",
+    "parameter": "parameter",
+    "equation": {
+     "op": "sub",
+     "args": [
+      {
+       "op": "const",
+       "value": "1/3"
+      },
+      {
+       "op": "coord",
+       "name": "Y",
+       "args": [
+        {
+         "op": "parameter",
+         "name": "parameter"
+        }
+       ]
+      }
+     ]
+    },
+    "bracket": [
+     "-10",
+     "10"
+    ],
+    "law": "P"
+   }
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "discrete",
+    "of": null
+   },
+   {
+    "kind": "other",
+    "text": "Y's distribution has a continuous Lebesgue density at the 1/3-quantile with stricly positive value."
+   },
+   {
+    "kind": "other",
+    "text": "Y's distribution is unrestricted away from the neighborhood around the 1/3-quantile."
+   }
+  ]
+ }
+}

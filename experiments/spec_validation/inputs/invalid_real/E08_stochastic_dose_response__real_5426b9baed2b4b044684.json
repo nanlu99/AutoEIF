@@ -1,0 +1,42 @@
+{
+ "estimand": {
+  "kind": "iterated_mean",
+  "of": {
+   "kind": "mean",
+   "outcome": "Y"
+  },
+  "given": {
+   "kind": "covariate",
+   "coordinate": "L"
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L",
+   "A",
+   "Y"
+  ],
+  "assumptions": [
+   "E_P[Y^2] < ∞",
+   "For P-almost every l, the conditional law of A given L = l has a density p_P(a | l) with respect to Lebesgue measure on _mathcal A_, and there is a constant c > 0 such that c ≤ p_P(a | l) ≤ 1/c for all a ∈ _mathcal A_ and P-almost every l."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "p_P(a | l)",
+    "given": [
+     "l"
+    ]
+   },
+   {
+    "kind": "iid",
+    "coordinates": [
+     "L",
+     "A",
+     "Y"
+    ]
+   }
+  ]
+ }
+}

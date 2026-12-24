@@ -1,0 +1,74 @@
+{
+ "case": "E06_lmtp_shift_continuous",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "E06_lmtp_shift_continuous#sys",
+  "ir": "(* (+ (* (E| (A L) (obs Y)) (const -1/1) (nuisance f_A_L (+ (* (const -1/1) (param delta)) (obs A)) (obs L))) (* (E|event ((A (+ (obs A) (param delta)))) (L) (obs Y)) (nuisance f_A_L (obs A) (obs L))) (* (const -1/1) (intQ (draw (law f_A_L (coord A Lebesgue (shift (param delta))) (coord L counting))) (held ) (E| (A L) (obs Y))) (nuisance f_A_L (obs A) (obs L))) (* (nuisance f_A_L (+ (* (const -1/1) (param delta)) (obs A)) (obs L)) (obs Y))) (^ (nuisance f_A_L (obs A) (obs L)) -1))",
+  "ir_sha": "cf313746ecedfa0ba8eec4c7cb0ea08771099fcfb5d523ac50dbc8accbece46f",
+  "run_candidate_sha": "cf313746ecedfa0ba8eec4c7cb0ea08771099fcfb5d523ac50dbc8accbece46f",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{Y_{star} f_{A L}{\\left(A_{star} - \\delta,L_{star} \\right)} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right] f_{A L}{\\left(A_{star} - \\delta,L_{star} \\right)} - f_{A L}{\\left(A_{star},L_{star} \\right)} \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A L}{\\left(A - \\delta,L \\right)}\\, dA\\, dL + f_{A L}{\\left(A_{star},L_{star} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A_{star} + \\delta,\\,L_{star}\\right]}{f_{A L}{\\left(A_{star},L_{star} \\right)}}",
+  "sstr": "(Y_star*f_A_L(A_star - delta, L_star) - Expectation(Y, A_star, L_star)*f_A_L(A_star - delta, L_star) - f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Expectation(Y, Eq(A, A_star + delta), L_star))/f_A_L(A_star, L_star)",
+  "text_sha256": "a961289aa9e9500b749be255bbba1a383bcd7c8d133e765ecd4a4ba49b0a83ef",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "E06_lmtp_shift_continuous#ctl:inverse_density_weight",
+   "key": "2330e1316bccdc727f16",
+   "status": "bridged",
+   "kernel_outcome": "other:REQUIRED_CHECKS_INCOMPLETE",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (density L (obs L))) (* (const -1/1) (intQ (draw (law f_A_L (coord A Lebesgue (shift (param delta))) (coord L counting))) (held ) (E| (A L) (obs Y)))) (E|event ((A (+ (obs A) (param delta)))) (L) (obs Y)))",
+   "ir_sha": "0e8fae7ec91a21574ffcdc34fc58e02d61708541cf4a3817350c788c35695584",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{L}{\\left(L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} - \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A L}{\\left(A - \\delta,L \\right)}\\, dA\\, dL + \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A_{star} + \\delta,\\,L_{star}\\right]",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_L(L_star)/f_A_L(A_star, L_star) - Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + Expectation(Y, Eq(A, A_star + delta), L_star)",
+   "text_sha256": "69074ebc2769224b2ede57543c408c7428904de8a5af9ff0e3d68a7be808f71b"
+  },
+  {
+   "cand_id": "E06_lmtp_shift_continuous#ctl:wrong_direction_ratio",
+   "key": "82d07c5797edd0c13ca3",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (nuisance f_A_L (+ (obs A) (param delta)) (obs L))) (* (const -1/1) (intQ (draw (law f_A_L (coord A Lebesgue (shift (param delta))) (coord L counting))) (held ) (E| (A L) (obs Y)))) (E|event ((A (+ (obs A) (param delta)))) (L) (obs Y)))",
+   "ir_sha": "c2ed882e692f71493520eef24953cd89b8a4629de49e6b05e572ab753e2d2111",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{A L}{\\left(A_{star} + \\delta,L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} - \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A L}{\\left(A - \\delta,L \\right)}\\, dA\\, dL + \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A_{star} + \\delta,\\,L_{star}\\right]",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_A_L(A_star + delta, L_star)/f_A_L(A_star, L_star) - Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + Expectation(Y, Eq(A, A_star + delta), L_star)",
+   "text_sha256": "1409d61782ddadbed730f55ed619cdc65237cac57a74283b13074e9de8e4bf66"
+  },
+  {
+   "cand_id": "E06_lmtp_shift_continuous#ctl:plugin_at_observed_exposure",
+   "key": "cbd79c231294f5fb99d2",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (nuisance f_A_L (+ (* (const -1/1) (param delta)) (obs A)) (obs L))) (* (const -1/1) (intQ (draw (law f_A_L (coord A Lebesgue (shift (param delta))) (coord L counting))) (held ) (E| (A L) (obs Y)))) (E| (A L) (obs Y)))",
+   "ir_sha": "c4004aa69764a89887ee36f8bac73ac586eab692fee1b843247a2e1a28dc4773",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{A L}{\\left(A_{star} - \\delta,L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} + \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right] - \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A L}{\\left(A - \\delta,L \\right)}\\, dA\\, dL",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_A_L(A_star - delta, L_star)/f_A_L(A_star, L_star) + Expectation(Y, A_star, L_star) - Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo))",
+   "text_sha256": "0e9ab29a7063709fb83b95c04ad2c983ce334fb741e84f48b860912dbd7c1045"
+  },
+  {
+   "cand_id": "E06_lmtp_shift_continuous#ctl:known_g_projection",
+   "key": null,
+   "status": "not_expressible"
+  },
+  {
+   "cand_id": "E06_lmtp_shift_continuous#ctl:uncentered",
+   "key": "0c207f931f71ba29382d",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (nuisance f_A_L (+ (* (const -1/1) (param delta)) (obs A)) (obs L))) (E|event ((A (+ (obs A) (param delta)))) (L) (obs Y)))",
+   "ir_sha": "3802d6ca811fb71edfae669c4c60fc682fea20399331b2e02be9a7b21bc8d47e",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{A L}{\\left(A_{star} - \\delta,L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} + \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A_{star} + \\delta,\\,L_{star}\\right]",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_A_L(A_star - delta, L_star)/f_A_L(A_star, L_star) + Expectation(Y, Eq(A, A_star + delta), L_star)",
+   "text_sha256": "81dc53ca844b25a9fc70923c1a862da6895ce38368c44efce4012ddd93c51ca0"
+  }
+ ]
+}

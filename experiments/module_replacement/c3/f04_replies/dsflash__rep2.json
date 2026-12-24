@@ -1,0 +1,12 @@
+{
+ "case": "F04_infinite_discounted",
+ "model": "DeepSeek deepseek-flash",
+ "model_tag": "dsflash",
+ "rep": 2,
+ "seed": 102,
+ "raw_record_sha256": "28669930386505ed4906dcdec1dd17064ba228b4def3b16d119ebb433a939477",
+ "prompt_sha256": "19b521f78b5c42b00b73505e6c1fe02c08ccc17a272596abc90fb51676bb8cd2",
+ "finish_reason": "stop",
+ "raw_text": "{\"phi\": \"d_e(S_star, A_star)*(2*R_star - 2*Expectation(R, A_star, S_star) - Expectation(v(S_next), A_star, S_star) + v(S_next_star))/(2*f_S_A(S_star, A_star))\"}",
+ "phi": "d_e(S_star, A_star)*(2*R_star - 2*Expectation(R, A_star, S_star) - Expectation(v(S_next), A_star, S_star) + v(S_next_star))/(2*f_S_A(S_star, A_star))"
+}

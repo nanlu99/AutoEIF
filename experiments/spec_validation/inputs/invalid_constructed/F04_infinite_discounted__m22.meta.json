@@ -1,0 +1,6 @@
+{
+ "case": "F04_infinite_discounted",
+ "violated_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+ "intended": "float_literal",
+ "desc": "estimand.gamma := 0.5 (float)"
+}

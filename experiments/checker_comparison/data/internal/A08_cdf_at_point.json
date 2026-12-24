@@ -1,0 +1,56 @@
+{
+ "case": "A08_cdf_at_point",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A08_cdf_at_point#sys",
+  "ir": "(+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step (+ (* (const -1/1) (obs Y)) (const 1/2))))",
+  "ir_sha": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+  "run_candidate_sha": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+  "same_as_run_candidate": true,
+  "latex": "- \\mathbb{E}\\!\\left[\\theta\\left(\\frac{1}{2} - Y, 1\\right)\\right] + \\theta\\left(\\frac{1}{2} - Y_{star}, 1\\right)",
+  "sstr": "-Expectation(Heaviside(1/2 - Y, 1)) + Heaviside(1/2 - Y_star, 1)",
+  "text_sha256": "02e40666b8450453272e54dd205678f1559e1e749d6f8510254e1d043e071816",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A08_cdf_at_point#ctl:uncentered_indicator",
+   "key": "397239a42a0db6e0a353",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(step (+ (* (const -1/1) (obs Y)) (const 1/2)))",
+   "ir_sha": "04918e6822850d702fc920a22450cde9c85d8e0be466c58a2207462018081f04",
+   "latex": "\\theta\\left(\\frac{1}{2} - Y_{star}, 1\\right)",
+   "sstr": "Heaviside(1/2 - Y_star, 1)",
+   "text_sha256": "c6de3dfb1d4ed794785937a6e0f9dc6ac3ce4bc33f0008dd09c51c593a6a5f19"
+  },
+  {
+   "cand_id": "A08_cdf_at_point#ctl:strict_inequality",
+   "key": "7ca4b625150a9357763d",
+   "status": "bridged",
+   "kernel_outcome": "rejected_lean",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step> (+ (* (const -1/1) (obs Y)) (const 1/2))))",
+   "ir_sha": "2266e5c2579647ed294702cc820e7e3f62266a59c29f0c7ed9e17dfd0d29f0f1",
+   "latex": "- \\mathbb{E}\\!\\left[\\theta\\left(\\frac{1}{2} - Y, 1\\right)\\right] + \\theta\\left(\\frac{1}{2} - Y_{star}, 0\\right)",
+   "sstr": "-Expectation(Heaviside(1/2 - Y, 1)) + Heaviside(1/2 - Y_star, 0)",
+   "text_sha256": "f386b1e9cd77a42673bed0c79acbbbf64dd2f8356625066805164425955e0b55"
+  },
+  {
+   "cand_id": "A08_cdf_at_point#ctl:quantile_confusion_density_weight",
+   "key": "dd3d5bb79cb9db36292e",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (^ (density Y (const 1/2)) -1))",
+   "ir_sha": "c39528a26d182f837a2e5c96c81016be824c902f4a1edf29f540479b3e55bc4d",
+   "latex": "\\frac{- \\mathbb{E}\\!\\left[\\theta\\left(\\frac{1}{2} - Y, 1\\right)\\right] + \\theta\\left(\\frac{1}{2} - Y_{star}, 1\\right)}{f_{Y}{\\left(\\frac{1}{2} \\right)}}",
+   "sstr": "(-Expectation(Heaviside(1/2 - Y, 1)) + Heaviside(1/2 - Y_star, 1))/f_Y(1/2)",
+   "text_sha256": "aebd3fc1ec599640405da96cbb6a45a99e35d8b21b6b86dbad5ec9ec455ddf5b"
+  }
+ ]
+}

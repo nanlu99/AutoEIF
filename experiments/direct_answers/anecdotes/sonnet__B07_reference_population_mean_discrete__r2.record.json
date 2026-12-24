@@ -1,0 +1,143 @@
+{
+ "model": "Claude Sonnet 5.5",
+ "record": {
+  "adjudication_status": "AUTO_FINAL",
+  "attempt": 1,
+  "category": "EIF_POSITIVE",
+  "completeness": {
+   "conclusion": true,
+   "conditions": true,
+   "definitions": true,
+   "expression": true,
+   "justification": true,
+   "method": "HEURISTIC_KEYWORD_SCREEN"
+  },
+  "conclusion_source": "TRANSCRIPT_MODEL_ADVISORY",
+  "conclusion_type": "EIF_CLAIM",
+  "config_id": "claude-sonnet-cli",
+  "delivery": "DELIVERED",
+  "earlier_attempts": [],
+  "evidence": [
+   {
+    "conclusion": "EIF_CLAIM",
+    "conclusion_quote_ok": true,
+    "conditions_ok": false,
+    "definition_rules": [
+     {
+      "canonical": "g0_X",
+      "fragment": "g_0(X)",
+      "how": "",
+      "rule": "G4_DEFINITION"
+     },
+     {
+      "canonical": "e_X",
+      "fragment": "\\pi(X)",
+      "how": "π(x) = P(R=1 | X=x)  ->  P ( R = 1 | X = X )",
+      "rule": "B_ANSWER_DEF"
+     },
+     {
+      "canonical": "y_X",
+      "fragment": "\\mu(X)",
+      "how": "",
+      "rule": "G4_DEFINITION"
+     }
+    ],
+    "definitions_verified": true,
+    "expr": "R*g0_X*(Y - y_X)/e_X",
+    "expr_error": "",
+    "g5_rules": [
+     "B_ANSWER_DEF"
+    ],
+    "human_confirmed": false,
+    "mechanically_verified": true,
+    "missing_quotes": [],
+    "normalisation_rules": [
+     "N2",
+     "N3",
+     "N7"
+    ],
+    "parser": "mini",
+    "path": "transcripts/0896447709b975e7.tx-b7b3250d5320.yaml",
+    "quotes_ok": true,
+    "reparse_detail": "re-parse vs transcript: trivial; re-parsed = R*g0_X*(Y - y_X)/e_X",
+    "reparse_status": "OK",
+    "review_id": "tx-b7b3250d5320",
+    "transcriber": "MODEL_ADVISORY",
+    "trusted": true,
+    "type": "TRANSCRIPT_CHECK",
+    "unaccepted_conditions": [
+     "Because g₀ is known and fixed, it is not estimated, so no term from the covariate distribution appears."
+    ],
+    "unverified_definitions": []
+   },
+   {
+    "conclusion_type": "EIF_CLAIM",
+    "eif_patterns": 2,
+    "has_formula": true,
+    "no_answer_patterns": 0,
+    "obstruction_patterns": 0,
+    "regime_patterns": 2,
+    "type": "CONCLUSION_SCREEN"
+   },
+   {
+    "detail": "cell {R: 1}: refuted at rational probe (exact)",
+    "identity_log": [],
+    "method": "probe",
+    "result": false,
+    "type": "SYMBOLIC_EQUIVALENCE"
+   },
+   {
+    "in_model": true,
+    "max_abs_error": 2.131759135336857,
+    "oracle_note": "X finite: finite laws are in the model; reference pmf g0 = (0.2, 0.5, 0.3)",
+    "type": "NUMERIC_REFUTATION_IN_MODEL",
+    "witness": {
+     "candidate": -0.22855454567609246,
+     "eif": -0.6623135083705378,
+     "law": {
+      "coords": [
+       "X",
+       "R",
+       "Y"
+      ],
+      "pmf": {
+       "(0, 0, 0)": 0.07472245917556489,
+       "(0, 1, 0)": 0.10803711346444024,
+       "(0, 1, 1)": 0.08258886137881827,
+       "(0, 1, 2)": 0.07973669987075821,
+       "(1, 0, 0)": 0.06119546127728418,
+       "(1, 1, 0)": 0.09713914173939502,
+       "(1, 1, 1)": 0.0627615222123771,
+       "(1, 1, 2)": 0.12231216818789829,
+       "(2, 0, 0)": 0.06179339773646482,
+       "(2, 1, 0)": 0.12153614455939553,
+       "(2, 1, 1)": 0.04950264251196152,
+       "(2, 1, 2)": 0.0786743878856419
+      }
+     },
+     "law_index": 0,
+     "point": {
+      "R": 1,
+      "X": 0,
+      "Y": 0
+     }
+    }
+   }
+  ],
+  "formal_verification": "NOT_ATTEMPTED",
+  "graded_at": "2026-11-20T04:40:03.716554+00:00",
+  "grader_version": "v5",
+  "original_id": "B07_reference_population_mean_discrete",
+  "parse_status": "VERIFIED",
+  "proposed_verdict": null,
+  "public_id": "Q907",
+  "raw_response_sha256": "0896447709b975e75d0480f0cb028ab310de76accd434fd4f043ad114b0a66a4",
+  "response_path": "answers/sonnet/B07_reference_population_mean_discrete__r2.txt",
+  "task_id": "78b309c5e4335574c06feea2fca03878c5b4f12b1b23c9488347118f4dabb06c",
+  "transcripts": [
+   "transcripts/0896447709b975e7.tx-b7b3250d5320.yaml"
+  ],
+  "verdict": "WRONG_MATHEMATICS"
+ },
+ "repetition": 2
+}

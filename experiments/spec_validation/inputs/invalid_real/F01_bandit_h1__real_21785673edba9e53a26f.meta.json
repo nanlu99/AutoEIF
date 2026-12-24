@@ -1,0 +1,7 @@
+{
+ "case": "F01_bandit_h1",
+ "violated_check": "from_dict|_ must name distinct coordinates (a state, an action and a reward per stage)",
+ "src": "F01_bandit_h1__21785673edba9e53a26f",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'estimand.stages' must name distinct coordinates (a state, an action and a reward per stage)"
+}

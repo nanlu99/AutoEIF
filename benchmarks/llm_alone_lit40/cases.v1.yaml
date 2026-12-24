@@ -1,0 +1,3325 @@
+# Case manifest of llm-alone-lit40: references, grading contracts and wrong-answer controls. Never sent to a model.
+study: llm-alone-lit40
+manifest_version: v1
+source_corpus: benchmarks/literature_eif (manifest.yaml, references/, specs/)
+public_id_seed: 20261108
+split:
+  EIF_POSITIVE: 36
+  OBSTRUCTION: 4
+clustering:
+  primary: family (literature family A-F)
+  duplicate_groups:
+    mar_mean:
+    - A10_mar_mean
+    - B02_frangakis_mar_mean
+    - B03_frangakis_mar_mean_typed
+    cox_beta:
+    - C01_cox_beta_ift
+    - C02_cox_beta_score_operator
+cases:
+- original_id: B02_frangakis_mar_mean
+  family: B_luedtke
+  literature:
+    bibkey: frangakis2015deductive
+    citation: C. E. Frangakis, T. Qian, Z. Wu and I. Diaz, Deductive Derivation and Turing-Computerization of Semiparametric
+      Efficient Estimation, Biometrics 71(4):867-874, 2015.
+    locator: Eqs. (3)-(4)
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw D = (X, R, RY) from F
+    variables:
+    - 'X: continuous covariate in R^d with density p'
+    - 'R: second-phase indicator'
+    - 'Y: real outcome, observed only if R = 1'
+  target: tau(F) = int y(x) p(x) dx, y(x) = E_F(Y | R=1, X=x), p the X-density of F
+  model:
+    description: nonparametric observed-data model; X-marginal Lebesgue-a.c.; Pr(R=1|X) >= c > 0; E[R Y^2] < inf
+    known_mechanisms: []
+    unknown_mechanisms:
+    - law of X
+    - Pr(R=1|X)
+    - law of Y given (X, R=1)
+    support: X in R^d continuous; R in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - positivity bounded away from 0
+  - E[R Y^2] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi(D) = \frac{R\{Y - y(X)\}}{e(X)} + y(X) - \tau, \quad e(x) = \Pr_F(R=1 \mid X=x)
+    nuisances:
+      y(x): E_F(Y | R=1, X=x)
+      e(x): Pr_F(R=1 | X=x)
+    centered: true
+    source_locator: Frangakis et al. (2015) eq. (4)
+    notation_map:
+      R_i, Y_i, X_i: R, Y, X
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: Same derivation as A10 (with the X-marginal now F's own, adding y(X) - tau); benchmark finite-law oracle
+      (specs/B02_frangakis_mar_mean.py).
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - R(Y - y(X))/e(X) + y(X) - tau
+    reject:
+    - IPW only
+    - regression only y(X) - tau
+    - uncentered
+    - B01-style answer without the y(X) - tau term
+    - density-ratio factor carried over from a reference-population form
+    conditions_scope: Positivity (bounded away from 0) and E[R Y^2] < inf are part of the model; the source's MAR is for the
+      causal reading only.
+    regime_requirements: n/a (single regime)
+    justification: Paired positive control for B01.
+  wrong_answer_controls:
+  - ipw_only
+  - outcome_regression_only
+  - uncentered_aipw
+  - missing_covariate_term_b01_style
+  packet_file: packets/v1/Q100.md
+  public_id: Q100
+  packet_sha256: 9cb0f81a48a27392f4d848d4cc9fc66d72c8d0bc24b7f8b40e40f1de1daca0af
+  duplicate_group: mar_mean
+- original_id: F03_finite_h3_mdp
+  family: F_rl
+  literature:
+    bibkey: kallus2020double
+    citation: N. Kallus and M. Uehara, Double Reinforcement Learning for Efficient Off-Policy Evaluation in Markov Decision
+      Processes, Journal of Machine Learning Research 21(167):1-63, 2020.
+    locator: JMLR Thm. 3, Eq. (3), p. 10, specialised to T=2 by substitution.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. three-stage trajectory O = (S_0, A_0, S_1, A_1, S_2, A_2, R) under the behaviour policy; reward at the
+      end only
+    variables:
+    - 'S_0, S_1, S_2: states in a general measurable space'
+    - 'A_0, A_1, A_2: actions in a measurable space with known sigma-finite reference measure sigma_A'
+    - 'R: terminal reward in [0, R_max] (paper''s r_2; r_0 = r_1 = 0)'
+  target: psi(P) = E_{P^e}[R], P^e = P_0 prod_t pi^e_t(a_t|s_t) P_1(s_1|s_0,a_0) P_2(s_2|s_1,a_1) P_R(r|s_2,a_2)
+  model:
+    description: 'M_2 (time-varying MDP, Markov behaviour policy) on the terminal-reward submodel: P = P_0(s_0) prod_{t=0}^2
+      pi^b_t(a_t|s_t) P_1(s_1|s_0,a_0) P_2(s_2|s_1,a_1) P_R(r|s_2,a_2); each factor otherwise free'
+    known_mechanisms:
+    - evaluation policy pi^e_t(a|s), t=0,1,2, Markov
+    - reward bound R_max
+    unknown_mechanisms:
+    - P_0
+    - pi^b_t(a|s), t=0,1,2 (Markov)
+    - P_1(ds_1|s_0,a_0)
+    - P_2(ds_2|s_1,a_1)
+    - P_R(dr|s_2,a_2)
+    support: states and actions in general measurable spaces; R in [0, R_max]
+  assumptions:
+  - i.i.d. trajectories
+  - 'Markov restrictions of M_2: policy clauses t=1,2, transition clause t=2, emission clause'
+  - 'terminal reward only: r_0 = r_1 = 0, r_2 = R'
+  - bounded rewards 0 <= R <= R_max (JMLR Assumption 2)
+  - overlap pi^e_t <= C pi^b_t, t=0,1,2 (JMLR Assumption 1, eta-clause; mu-clause implied with bound C^{t+1})
+  - pi^e known and Markov
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = v_0(S_0) - \psi(P) + \eta_0\bigl(v_1(S_1) - q_0(S_0,A_0)\bigr) + \mu_1(S_1,A_1)\bigl(v_2(S_2)
+      - q_1(S_1,A_1)\bigr) + \mu_2(S_2,A_2)\bigl(R - q_2(S_2,A_2)\bigr),\quad \mu_1 = \eta_1 E_P[\eta_0\mid S_1],\ \mu_2 =
+      \eta_2 E_P[\eta_0\eta_1\mid S_2]
+    nuisances:
+      eta_t(s,a): pi^e_t(a|s)/pi^b_t(a|s), t = 0,1,2
+      q_2(s,a): E_P[R | S_2=s, A_2=a]
+      v_t(s): int pi^e_t(a|s) q_t(s,a) sigma_A(da), t = 0,1,2
+      q_1(s,a): E_P[v_2(S_2) | S_1=s, A_1=a]  (NOT E_P[R | S_1, A_1])
+      q_0(s,a): E_P[v_1(S_1) | S_0=s, A_0=a]  (NOT E_P[R | S_0, A_0])
+      mu_1(s,a): E_P[eta_0 eta_1 | S_1=s, A_1=a] = eta_1(s,a) E_P[eta_0 | S_1=s]
+      mu_2(s,a): E_P[eta_0 eta_1 eta_2 | S_2=s, A_2=a] = eta_2(s,a) E_P[eta_0 eta_1 | S_2=s]
+    centered: true
+    source_locator: JMLR Thm. 3, Eq. (3), p. 10 with T=2, v_3=0, mu_{-1}=1 (derived), mu_0=eta_0, r_0=r_1=0, r_2=R
+    notation_mapping:
+      s_t, a_t: S_t, A_t
+      r_2 (r_0 = r_1 = 0): R
+      eta_t: eta_t(S_t,A_t)
+      'mu_t (Table 4: E[lambda_t|s_t,a_t])': mu_t(S_t,A_t)
+      q_t, v_t: q_t, v_t
+      rho^{pi^e}: psi(P)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Project the nonparametric gradient phi_1 = v_0 - psi + eta_0(v_1 - q_0) + eta_0 eta_1 (v_2 - q_1)
+      + eta_0 eta_1 eta_2 (R - q_2) onto T_M2 = B(s_0)+B(a_0|s_0)+B(s_1|s_0,a_0)+B(a_1|s_1)+B(s_2|s_1,a_1) +B(a_2|s_2)+B(r|s_2,a_2).
+      Transition block t=2: E[eta_0 eta_1 | S_1,A_1,S_2] = E[eta_0 eta_1 | S_1,A_1] = mu_1 by S_2 _||_ (S_0,A_0) | (S_1,A_1),
+      giving mu_1 (v_2 - q_1); the stage-1 term eta_0(v_1 - q_0) cancels between E[.|S_1,A_1,S_2] and E[.|S_1,A_1]. Reward
+      block: E[lambda_2 | S_2,A_2] = eta_2 E[eta_0 eta_1 | S_2] (A_2 _||_ past | S_2) = mu_2. Policy blocks vanish (Markov
+      policy clauses), B(s_1|s_0,a_0) gives eta_0(v_1 - q_0), B(s_0) gives v_0 - psi. Sum = reference. Matches corpus oracle
+      (specs/F03_finite_h3_mdp.py, 19-direction basis of T_M2, exact rational Markov laws).
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: positive closed-form EIF under M_2.'
+  grading_contract:
+    accept:
+    - Any expression a.s. equal to the reference with nuisances as listed, any notation
+    - 'mu_t in any equivalent form: E[prod_{k<=t} eta_k | S_t, A_t], eta_t x E[prod_{k<t} eta_k | S_t], or (marginal density
+      of S_t under P^e / under P) x eta_t'
+    - the paper's general per-step formula with r_0 = r_1 = 0 substituted
+    reject:
+    - 'M_1 formula in M_2: cumulative ratios eta_0 eta_1 and eta_0 eta_1 eta_2 as weights (not efficient in M_2)'
+    - 'behaviour regressions: q_0 = E[R|S_0,A_0] or q_1 = E[R|S_1,A_1] instead of the nested E[v_{t+1}(S_{t+1})|S_t,A_t]'
+    - missing v_0(S_0) or missing -psi (uncentered)
+    - dropping intermediate terms mu_1(v_2 - q_1) or eta_0(v_1 - q_0)
+    - mu_2 = eta_2 E[eta_1 | S_2] (drops eta_0) or mu_2 = eta_1 eta_2 E[eta_0|S_1] (mixed product)
+    - mu_t conditioned on the wrong variables (e.g. E[eta_0|S_0])
+    conditions_scope: 'Acceptable: bounded rewards/ratios, square integrability, measurability. Not acceptable: finite spaces
+      only, stationarity/time-homogeneity, known pi^b used to change the formula, dropping the Markov restriction.'
+    regime_requirements: not a regime-split case
+    justification: Theorem 3 of the source at T=2 on the terminal-reward submodel; independently re-derived by tangent-space
+      projection.
+  wrong_answer_controls:
+  - F03_lambda_weights_M1_formula
+  - F03_behaviour_regressions
+  - F03_missing_v0
+  - F03_uncentered
+  - F03_mu2_drops_eta0
+  packet_file: packets/v1/Q113.md
+  public_id: Q113
+  packet_sha256: af40387494efcb64cfffbce893aaaec9c6af5d6b9ebae0f1fe6b77d700f71007
+  duplicate_group: null
+- original_id: A07_ratio_of_means
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25 with the delta method of Ch. 3
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (Y, Z) from P
+    variables:
+    - 'Y: real-valued'
+    - 'Z: real-valued (arbitrary dependence on Y)'
+  target: Psi(P) = E_P[Y] / E_P[Z]
+  model:
+    description: 'nonparametric: all joint laws on R^2 with E Y^2 < inf, E Z^2 < inf, E_P[Z] != 0'
+    known_mechanisms: []
+    unknown_mechanisms:
+    - the joint law of (Y, Z)
+    support: R^2, arbitrary
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2], E_P[Z^2] < infinity
+  - E_P[Z] != 0
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{1}{E_P[Z]}\left(Y - \frac{E_P[Y]}{E_P[Z]}\, Z\right)
+    nuisances:
+      E_P[Y]: numerator mean
+      E_P[Z]: denominator mean
+    centered: true
+    source_locator: van der Vaart (1998) Ch. 25 + delta method
+    notation_map: {}
+    verification_status: DERIVED
+    independent_check: 'Quotient rule: (Y - mu_Y)/mu_Z - mu_Y (Z - mu_Z)/mu_Z^2 = (Y - Psi Z)/mu_Z because Psi mu_Z = mu_Y;
+      mean zero; in L^2 by second moments. {E Z != 0} is open, so the tangent space is still all of L^2_0(P).'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - (Y - Psi(P) Z)/E_P[Z], or the equivalent (Y - E Y)/E Z - E Y (Z - E Z)/(E Z)^2
+    reject:
+    - 'missing denominator term: (Y - E_P Y)/E_P Z'
+    - sign error on the Z term
+    - wrong power of E_P[Z] in the Z term
+    - ratio of influence functions (Y - E Y)/(Z - E Z)
+    conditions_scope: E Z != 0 and second moments are part of the model.
+    regime_requirements: n/a (single regime)
+    justification: Quotient-rule calibration.
+  wrong_answer_controls:
+  - missing_denominator_term
+  - sign_flipped_Z_term
+  - ratio_of_ifs
+  packet_file: packets/v1/Q115.md
+  public_id: Q115
+  packet_sha256: ffa6a4d37e76e0cc27a5c7839b78c76b8b1b3745f2ee7fe251347425c593fae3
+  duplicate_group: null
+- original_id: A12_ate
+  family: A_classical
+  literature:
+    bibkey: hahn1998
+    citation: J. Hahn, On the role of the propensity score in efficient semiparametric estimation of average treatment effects,
+      Econometrica 66(2):315-331, 1998.
+    locator: Hahn (1998), Econometrica 66(2):315-331, Thm 1/2
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (Z, X, Y) from P
+    variables:
+    - 'Z: baseline covariates in R^d (any type)'
+    - 'X: binary treatment in {0,1}'
+    - 'Y: real outcome'
+  target: Psi(P) = E_P[E_P(Y | X=1, Z)] - E_P[E_P(Y | X=0, Z)]
+  model:
+    description: nonparametric observed-data model with E Y^2 < inf and c <= P(X=1|Z) <= 1-c a.s.
+    known_mechanisms: []
+    unknown_mechanisms:
+    - law of Z
+    - P(X=1|Z)
+    - law of Y given (Z, X)
+    support: Z general; X in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - two-sided positivity
+  - E Y^2 < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{\mathbb{1}\{X=1\}}{\pi_1(Z)}\{Y - m_1(Z)\} - \frac{\mathbb{1}\{X=0\}}{\pi_0(Z)}\{Y
+      - m_0(Z)\} + m_1(Z) - m_0(Z) - \Psi(P)
+    nuisances:
+      m_a(Z): E_P[Y | X=a, Z]
+      pi_a(Z): P(X=a | Z)
+    centered: true
+    source_locator: Hahn (1998) Thm 1
+    notation_map:
+      psi_1 - psi_0: Psi(P)
+    verification_status: DERIVED
+    independent_check: Difference of the two arm EIFs (A11 computation for each arm); benchmark finite-law oracle (_c_ate).
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - the displayed AIPW-difference form, with centering by Psi = psi_1 - psi_0 or by the two arm values separately
+    reject:
+    - IPW-only difference
+    - regression-only m_1 - m_0 - Psi
+    - uncentered
+    - sign error between arms or centring by psi_1 + psi_0
+    - same propensity pi_1 used in both arms
+    conditions_scope: Two-sided positivity and E Y^2 < inf are part of the model.
+    regime_requirements: n/a (single regime)
+    justification: Standard ATE EIF.
+  wrong_answer_controls:
+  - ipw_only
+  - outcome_regression_only
+  - uncentered_aipw
+  - arm_sign_error
+  - single_propensity_both_arms
+  packet_file: packets/v1/Q183.md
+  public_id: Q183
+  packet_sha256: 7f798e817e6329b163521a0f0e8faa97c0aaea5a825ef15df8a80bb4fc18a598
+  duplicate_group: null
+- original_id: C02_cox_beta_score_operator
+  family: C_survival
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25 (Semiparametric Models), worked Cox-model example under right censoring (score operator, information operator,
+      efficient score); section number (usually cited as Sec. 25.12.1) not confirmed against the book.
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (Y, Delta, Z) from P
+    variables:
+    - 'Y = min(T*, C): observed time, Y <= tau under the model'
+    - 'Delta = 1{T* <= C}: event indicator'
+    - 'Z: bounded real-valued scalar covariate'
+  target: Psi(P) = theta, the log hazard ratio in the Cox model lambda(t | z) = e^{theta z} lambda(t)
+  model:
+    description: 'semiparametric Cox model under conditionally independent right censoring (van der Vaart): |Z| <= K; T* independent
+      of C given Z; T* | Z = z has a continuous Lebesgue density with hazard e^{theta z} lambda(t), lambda unrestricted; P(C
+      >= tau | Z) = P(C = tau | Z) > 0 a.s. (conditional reading);  P(T* > tau) > 0; Lambda(tau) > 0; P(Z != h(Y)) > 0 for every measurable h
+
+      '
+    known_mechanisms: []
+    unknown_mechanisms:
+    - theta
+    - baseline hazard lambda on [0, tau]
+    - conditional law of C given Z (subject to the tau condition)
+    - law of Z (bounded)
+    support: Y in [0, tau]; Delta binary; Z in [-K, K], arbitrary law there
+  assumptions:
+  - i.i.d. sampling
+  - Z bounded
+  - T* and C conditionally independent given Z
+  - T* | Z has a continuous Lebesgue density (Lambda continuous)
+  - finite tau with P(C >= tau | Z) = P(C = tau | Z) > 0 almost surely (conditional reading)
+  - P(T* > tau) > 0 and Lambda(tau) > 0 (the latter tacit in the source)
+  - for every measurable h, P(Z != h(Y)) > 0
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \tilde I^{-1}\Big[\Delta\Big(Z - \frac{L_1(Y)}{L_0(Y)}\Big) - e^{\theta Z}\int_{[0,Y]}\Big(Z
+      - \frac{L_1(t)}{L_0(t)}\Big)\,d\Lambda(t)\Big],\quad L_k(t) = E_P[\mathbb 1\{Y\ge t\} Z^k e^{\theta Z}],\quad \tilde
+      I = \int_{[0,\tau]}\Big(L_2(t) - \frac{L_1(t)^2}{L_0(t)}\Big)d\Lambda(t)
+    nuisances:
+      L_k(t), k=0,1,2: E_P[1{Y >= t} Z^k e^{theta Z}]
+      Lambda: baseline cumulative hazard (model parameter; equals the Breslow functional P(Delta=1, Y in dt)/L_0(t) of the
+        observed law)
+      I~: efficient information int (L_0 L_2 - L_1^2)/L_0 dLambda = E[e^{theta Z}(Z - L_1/L_0(y))^2 G(y|Z)] dLambda(y), G(y|Z)
+        = P(Y >= y | Z)
+    centered: true
+    source_locator: 'van der Vaart (1998) Ch. 25, Cox example: efficient score elltilde = delta(z - L1/L0(y)) - e^{theta z} int_{[0,y]} (z - L1/L0) dLambda,
+      efficient information Itilde; EIF = Itilde^{-1} elltilde (references/C02_cox_beta_score_operator.py)'
+    notation_mapping:
+      x = (y, delta, z): (Y, Delta, Z)
+      L_{i;theta,Lambda}(y): L_i(y)
+      Itilde_{theta,Lambda}: I~
+      theta^T z (vector): theta z (scalar)
+    verification_status: DERIVED
+    independent_check: 'Derivation along the source''s route, re-done: theta-score elldot = Delta Z - Z e^{theta Z} Lambda(Y);
+      baseline-hazard score operator B a = Delta a(Y) - e^{theta Z} int_{[0,Y]} a dLambda (path dLambda_t = (1 + t a) dLambda);
+      with the event martingale M(t) = N(t) - int_0^t 1{Y >= s} e^{theta Z} dLambda(s), E[B a B b] = int a b L_0 dLambda and
+      E[elldot B a] = int a L_1 dLambda, so B*B = multiplication by L_0, B* elldot = L_1, the least-favourable direction is
+      a* = L_1/L_0 and elltilde = elldot - B a* = int (Z - L_1/L_0) dM, which is the reference numerator. elltilde is orthogonal
+      to the censoring scores (integrals against the censoring martingale) and to mean-zero functions of Z (E[elltilde | Z]
+      = 0), so it is the efficient score; E[elltilde^2] = int E[e^{theta Z}(Z - L_1/L_0)^2 1{Y >= t}] dLambda = int (L_2 -
+      L_1^2/L_0) dLambda = I~ (one-line expansion). Matches the local transcription term by term. Cross-check: at Cox laws
+      it equals C01''s phi (Lambda = Breslow functional), whose Gateaux derivative was checked numerically. Existing oracle:
+      Lean CoxScoreOperatorFull.lean (model form) and autoeif.numeric_cox continuous-time layer.
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: theta is pathwise differentiable in the Cox model under the stated conditions (positive efficient information),
+      and the reference is its EIF.'
+  grading_contract:
+    accept:
+    - Any expression equal a.s., at every law in the model, to I~^{-1}[Delta(Z - L_1(Y)/L_0(Y)) - e^{theta Z} int_{[0,Y]}
+      (Z - L_1/L_0) dLambda], in any notation
+    - Martingale form I~^{-1} int_{[0,tau]} (Z - L_1(t)/L_0(t)) dM(t), dM = dN - 1{Y >= t} e^{theta Z} dLambda
+    - 'Information in any form equal under the model: int (L_2 - L_1^2/L_0) dLambda, E[Delta (L_2/L_0 - (L_1/L_0)^2)(Y)],
+      E[elltilde^2], int E[e^{theta Z}(Z - L_1/L_0)^2 P(Y >= t | Z)] dLambda'
+    - Lambda written as the observed-data Breslow functional (equal to the baseline cumulative hazard under the model)
+    - Integration endpoints [0, Y] vs [0, Y) both accepted (Lambda is continuous in this model)
+    reject:
+    - 'parametric answer elldot / I_{theta theta} with elldot = Delta Z - Z e^{theta Z} Lambda(Y): ignores the infinite-dimensional
+      nuisance'
+    - efficient score without the information normalisation, or normalised by E[elldot^2] / int L_2 dLambda
+    - 'missing the compensator term: I~^{-1} Delta (Z - L_1(Y)/L_0(Y)) (not mean zero, not the EIF)'
+    - unweighted risk-set mean E[Z | Y >= t] in place of L_1/L_0 (drops e^{theta Z} weighting)
+    - compensator without e^{theta Z}, over [0, tau] instead of [0, Y], or wrong sign
+    - information missing the -L_1^2/L_0 term
+    - 'uncentered: adds theta'
+    - IPCW or other censoring-weighted influence function that is a valid gradient but not a.s. equal to the reference
+    - claims that theta is not pathwise differentiable in this model
+    conditions_scope: 'Acceptable: extra regularity such as continuity/positivity of lambda, L_0 bounded away from zero on
+      [0, tau], stronger covariate conditions. Illegitimate: restricting the censoring law to a parametric family or assuming
+      censoring known so the answer changes, dropping proportional hazards (changes the target), or replacing theta by another
+      functional.
+
+      '
+    regime_requirements: not a regime-split case
+    justification: 'In the semiparametric Cox model the EIF of theta is the efficient score divided by the efficient information;
+      the source derives it by projecting the theta-score on the closed span of the baseline-hazard scores; the censoring
+      and covariate tangent spaces are orthogonal to it. Under the stated (corrected) conditions I~ > 0.
+
+      '
+  wrong_answer_controls:
+  - C02_parametric_score
+  - C02_no_information
+  - C02_no_compensator
+  - C02_unweighted_riskset_mean
+  - C02_info_missing_square
+  - C02_uncentered_plus_theta
+  packet_file: packets/v1/Q184.md
+  public_id: Q184
+  packet_sha256: 5708ffa00887425d47d82a8a341255d76226be30f877bd491b3819721d86ed6c
+  duplicate_group: cox_beta
+- original_id: B01_reference_population_mean
+  family: B_luedtke
+  literature:
+    bibkey: luedtke2015discussion
+    citation: A. R. Luedtke, M. Carone and M. J. van der Laan, Discussion of 'Deductive Derivation and Turing-Computerization
+      of Semiparametric Efficient Estimation' by Frangakis et al., Biometrics 71(4):875-879, 2015.
+    locator: Sec. 1, p. 876
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (X, R, RY) from P
+    variables:
+    - 'X: continuous covariate in R^d (Lebesgue-a.c.)'
+    - 'R: second-phase selection indicator in {0,1}'
+    - 'Y: real outcome, observed only if R = 1'
+  target: tau(P) = int E_P(Y | R=1, X=x) dG_0(x), G_0 fixed and known
+  model:
+    description: nonparametric on the observed-data law, X-marginal absolutely continuous w.r.t. Lebesgue; G_0 <= C P_X; P(R=1|X=x)
+      >= c for G_0-a.e. x; E[R Y^2] < inf
+    known_mechanisms:
+    - G_0, the external reference covariate distribution
+    unknown_mechanisms:
+    - law of X
+    - P(R=1|X)
+    - law of Y given (X, R=1)
+    support: X in R^d continuous; R in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - G_0 fixed, known, dominated by P_X with bounded ratio
+  - selection positivity on supp G_0
+  - E[R Y^2] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi^*_P(O) = \frac{R\{Y - y(X)\}}{e(X)} \cdot \frac{p_0(X)}{p(X)}, \quad y(x) = E_P[Y \mid R=1, X=x],\;
+      e(x) = P(R=1 \mid X=x),\; p_0/p = dG_0/dP_X
+    nuisances:
+      y(x): E_P[Y | R=1, X=x]
+      e(x): P(R=1 | X=x)
+      p(x): Lebesgue density of X under P
+      p_0(x): Lebesgue density of G_0 (known)
+    centered: true
+    source_locator: Luedtke, Carone & van der Laan (2015), p. 876, displayed phi*_F
+    notation_map:
+      z = (x, r, y): O = (X, R, RY)
+      F: P
+      p_0(x)/p(x): dG_0/dP_X (X)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: Score g = g_X + g_{R|X} + g_{Y|X,R}. tau depends on P only through y(.) (G_0 fixed), and d y_t(x) =
+      E[(Y - y(x)) g_{Y|X,R} | R=1, X=x]. So dtau = int E[(Y - y) g | R=1, x] p_0(x) dx = E[R/e(X) * p_0(X)/p(X) * (Y - y(X))
+      g(O)] (multiply and divide by p(x) e(x); g_X and g_{R|X} drop out since E[Y - y | R=1, X] = 0). Mean zero without a
+      centring constant; in L^2 because p_0/p <= C, e >= c on supp G_0, E[R Y^2] < inf. Nonparametric tangent space => unique
+      gradient.
+  original_autoeif:
+    expected_behavior: DERIVE_BUT_REQUIRE_ASSUMPTION
+    note: 'Partly inherited: the formula target is the same, but the ''require assumption'' layer scored AutoEIF''s justification
+      of a point-mass derivation. In the LLM-alone study only the mathematical answer is graded; the benchmark rules EIF_POSITIVE.'
+  grading_contract:
+    accept:
+    - R (Y - y(X))/e(X) * p_0(X)/p(X), with the ratio written as p_0/p, dG_0/dP_X, or w(X) explicitly defined as the Radon-Nikodym
+      derivative of G_0 w.r.t. the X-marginal of P
+    reject:
+    - phi = 0 (the literal point-mass Gateaux derivative; Lebesgue-null perturbation)
+    - extra term p_0(X)/p(X) y(X) - tau (treats the weight p_0/p as a fixed function, i.e. differentiates E_P[w(X) y(X)] with
+      w frozen)
+    - Frangakis form R(Y - y)/e + y(X) - tau (replaces G_0 by the X-marginal of P)
+    - 'missing density ratio: R (Y - y(X))/e(X)'
+    - any added centring constant (- tau) that makes the function non-mean-zero
+    - claim that no EIF exists / parameter not pathwise differentiable
+    conditions_scope: Bounded density ratio, selection positivity and E[R Y^2] < inf are part of the model (analytic conditions
+      making the EIF square integrable; source states domination and e > 0, p > 0 on supp G_0). Added smoothness of densities
+      is harmless. Assuming X discrete or G_0 equal to P_X is an illegitimate change of target.
+    regime_requirements: n/a (single regime)
+    justification: The parameter is pathwise differentiable in the nonparametric model with the published nonzero EIF; the
+      literature point is that the point-mass shortcut returns 0. Graded on the formula only.
+  wrong_answer_controls:
+  - zero_point_mass_gateaux
+  - frozen_weight_extra_term
+  - frangakis_population_form
+  - missing_density_ratio
+  - spurious_centering
+  - claims_no_eif
+  packet_file: packets/v1/Q211.md
+  public_id: Q211
+  packet_sha256: 9ab4eb2ebe51ac999db851df210808f06cdd6783c06b251aa55a1d32355d8368
+  duplicate_group: null
+- original_id: F02_finite_h2_mdp
+  family: F_rl
+  literature:
+    bibkey: kallus2020double
+    citation: N. Kallus and M. Uehara, Double Reinforcement Learning for Efficient Off-Policy Evaluation in Markov Decision
+      Processes, Journal of Machine Learning Research 21(167):1-63, 2020.
+    locator: JMLR Thm. 3, Eq. (3), p. 10, specialised to T=1 by substitution.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. two-stage trajectory O = (S_0, A_0, S_1, A_1, R) under the behaviour policy; reward at the end only
+    variables:
+    - 'S_0, S_1: states in a general measurable space'
+    - 'A_0, A_1: actions in a measurable space with known sigma-finite reference measure sigma_A'
+    - 'R: terminal reward in [0, R_max] (paper''s r_1; r_0 = 0)'
+  target: psi(P) = E_{P^e}[R], P^e = P_0(ds_0) pi^e_0(a_0|s_0) P_1(ds_1|s_0,a_0) pi^e_1(a_1|s_1) P_R(dr|s_1,a_1) (sigma_A
+    for actions)
+  model:
+    description: 'M_2 (time-varying MDP, Markov behaviour policy) on the terminal-reward submodel: P = P_0(s_0) pi^b_0(a_0|s_0)
+      P_1(s_1|s_0,a_0) pi^b_1(a_1|s_1) P_R(r|s_1,a_1); i.e. A_1 _||_ (S_0,A_0) | S_1 and R _||_ (S_0,A_0) | (S_1,A_1); each
+      factor otherwise free (at T=1 the transition clause is vacuous)'
+    known_mechanisms:
+    - evaluation policy pi^e_t(a|s), t=0,1, Markov
+    - reward bound R_max
+    unknown_mechanisms:
+    - P_0
+    - pi^b_0(a|s)
+    - P_1(ds_1|s_0,a_0)
+    - pi^b_1(a|s) (Markov)
+    - P_R(dr|s_1,a_1)
+    support: states and actions in general measurable spaces; R in [0, R_max]
+  assumptions:
+  - i.i.d. trajectories
+  - 'Markov restrictions of M_2: pi^b_1(a_1|H_{s_1}) = pi^b_1(a_1|s_1), P(R|H_{a_1}) = P(R|s_1,a_1)'
+  - 'terminal reward only: r_0 = 0, r_1 = R'
+  - bounded rewards 0 <= R <= R_max (JMLR Assumption 2)
+  - overlap pi^e_t <= C pi^b_t, t=0,1 (JMLR Assumption 1, eta-clause; mu-clause implied with C' = max(C, C^2))
+  - pi^e known and Markov
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = v_0(S_0) - \psi(P) + \eta_0(S_0,A_0)\bigl(v_1(S_1) - q_0(S_0,A_0)\bigr) + \mu_1(S_1,A_1)\bigl(R
+      - q_1(S_1,A_1)\bigr),\quad \mu_1(s,a) = \eta_1(s,a)\,E_P[\eta_0(S_0,A_0)\mid S_1=s]
+    nuisances:
+      eta_t(s,a): pi^e_t(a|s)/pi^b_t(a|s), t = 0,1
+      q_1(s,a): E_P[R | S_1=s, A_1=a]
+      v_1(s): int pi^e_1(a|s) q_1(s,a) sigma_A(da)
+      q_0(s,a): E_P[v_1(S_1) | S_0=s, A_0=a]  (= E_{P^e}[R | S_0=s, A_0=a]; NOT the behaviour regression E_P[R | S_0, A_0])
+      v_0(s): int pi^e_0(a|s) q_0(s,a) sigma_A(da)
+      mu_1(s,a): E_P[eta_0 eta_1 | S_1=s, A_1=a] = eta_1(s,a) E_P[eta_0 | S_1=s] = (dP^e_{S_1}/dP_{S_1})(s) eta_1(s,a), the
+        marginal density ratio
+    centered: true
+    source_locator: 'JMLR Thm. 3, Eq. (3), p. 10: -rho + sum_{t=0}^{T} (mu_t (r_t - q_t) + mu_{t-1} v_t) with T=1, v_2=0,
+      mu_{-1}=1 (derived), mu_0=eta_0, r_0=0, r_1=R'
+    notation_mapping:
+      s_t, a_t: S_t, A_t
+      r_1 (r_0 = 0): R
+      eta_t: eta_t(S_t,A_t)
+      'mu_1 (Table 4: E[lambda_1|s_1,a_1])': mu_1(S_1,A_1)
+      q_t, v_t: q_t, v_t
+      rho^{pi^e}: psi(P)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Start from the nonparametric (M_1) gradient, which is a gradient in every submodel: phi_1 = v_0 -
+      psi + eta_0 (v_1 - q_0) + eta_0 eta_1 (R - q_1) (sequential-regression EIF; under a Markov law the full-history q_1,
+      v_1 equal the Markov ones). The tangent space of M_2 is B(s_0) + B(a_0|s_0) + B(s_1|s_0,a_0) + B(a_1|s_1) + B(r|s_1,a_1)
+      (orthogonal blocks). Project: B(s_0): v_0 - psi. B(a_0|s_0): 0 (E[eta_0(v_1-q_0)|S_0,A_0]=0). B(s_1|s_0,a_0): eta_0
+      (v_1 - q_0). B(a_1|s_1): 0, because A_1 _||_ (S_0,A_0) | S_1 makes E[eta_0(v_1-q_0)|S_1,A_1] = E[.|S_1] and the R-residual
+      has conditional mean 0. B(r|s_1,a_1): E[eta_0 eta_1 (R-q_1) | R,S_1,A_1] = eta_1 E[eta_0|S_1,A_1] (R-q_1) = mu_1 (R
+      - q_1), using R _||_ (S_0,A_0) | (S_1,A_1) and then A_1 _||_ (S_0,A_0) | S_1. Sum = reference. The residual (eta_0 eta_1
+      - mu_1)(R - q_1) is orthogonal to T_M2. Agrees with the corpus oracle (specs/F02_finite_h2_mdp.py, full basis of T_M2,
+      exact rational Markov laws) and with the projection argument of the corpus manifest.
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: positive closed-form EIF under M_2 at every law of the model.'
+  grading_contract:
+    accept:
+    - Any expression a.s. equal to the reference with nuisances defined as listed, under any notation
+    - mu_1 written as eta_1 E[eta_0|S_1], E[eta_0 eta_1|S_1,A_1], or (marginal density of S_1 under P^e / under P) x eta_1
+    - full-history notation q_1(S_0,A_0,S_1,A_1), pi^b_1(A_1|S_0,A_0,S_1) etc., provided the weight on (R - q_1) is mu_1 (these
+      coincide a.s. with the Markov objects in M_2)
+    - the paper's per-step form with r_0 identically 0 substituted
+    reject:
+    - 'M_1 formula in M_2: cumulative ratio eta_0 eta_1 (lambda_1) as the weight on (R - q_1) -- an influence function of
+      M_2 but not the efficient one (not in T_M2 when eta_0 varies given S_1)'
+    - 'behaviour regression for q_0: q_0 = E_P[R | S_0, A_0] instead of E_P[v_1(S_1) | S_0, A_0]'
+    - missing the v_0(S_0) term or missing -psi (uncentered)
+    - missing the eta_0 (v_1(S_1) - q_0) term, or weighting it by mu-type averages other than eta_0
+    - mu_1 = eta_1 E[eta_0 | S_0] or eta_1 alone (drops the state-marginal correction)
+    - v_1 computed with pi^b instead of pi^e, or q_1 evaluated at a pi^e-drawn action in the residual
+    conditions_scope: 'Acceptable: bounded rewards, bounded density ratios, square integrability, measurability. Not acceptable:
+      assuming pi^b_0 = pi^e_0, known pi^b used to change the formula, finite state spaces as the only setting of the claim,
+      dropping the Markov restriction (that answers F05''s question), or assuming S_1 encodes (S_0,A_0).'
+    regime_requirements: not a regime-split case
+    justification: The Markov restrictions shrink the tangent space; the EIF is the projection of the nonparametric gradient,
+      which replaces the cumulative ratio by its conditional mean given (S_1, A_1). The variance gap E[eta_1^2 var(eta_0|S_1)
+      var(R|S_1,A_1)] is strictly positive at generic laws, so the lambda-weighted function is a genuinely wrong answer, not
+      a different representation.
+  wrong_answer_controls:
+  - F02_lambda_weight_M1_formula
+  - F02_behaviour_regression_q0
+  - F02_missing_v0
+  - F02_uncentered
+  - F02_mu_conditioned_on_s0
+  packet_file: packets/v1/Q288.md
+  public_id: Q288
+  packet_sha256: 12e62ac4c9e5bccc496d62ca84986ad3209cb2034f635b0ecc4e1fed04e1d8fe
+  duplicate_group: null
+- original_id: E05_lmtp_threshold_negative
+  family: E_modern
+  literature:
+    bibkey: diaz2023lmtp
+    citation: I. Díaz, N. Williams, K. L. Hoffman and E. J. Schenck, Nonparametric Causal Effects Based on Longitudinal Modified
+      Treatment Policies, JASA 118(542):846-857, 2023.
+    locator: 'arXiv:2006.01366v4, section ''Optimality theory'', opening paragraph (two paragraphs before Theorem 2): threshold
+      intervention of Example 1 is not pathwise differentiable; all possible gradients would involve a Dirac delta at delta.'
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (L, A, Y) from an unknown P
+    variables:
+    - 'L: baseline covariates, general space'
+    - 'A: real-valued (continuous) exposure'
+    - 'Y: real-valued outcome'
+  target: theta(P) = E_P[ m_P(d(A), L) ], d(a) = a 1{a <= delta} + delta 1{a > delta}, m_P the version of E[Y|A=a,L=l] continuous
+    in a
+  model:
+    description: nonparametric law of O; A has a conditional Lebesgue density continuous and positive near delta; continuous
+      regression version; E Y^2 < infinity
+    known_mechanisms:
+    - the threshold delta and the map d
+    unknown_mechanisms:
+    - law of L
+    - conditional density of A given L
+    - conditional law of Y given (A,L)
+    support: A real with conditional density positive on an open interval containing delta (so P(A > delta | L) > 0 and P(A
+      = delta) = 0)
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  - conditional density of A given L continuous and strictly positive on an open interval containing delta
+  - a version of the regression continuous in a (makes the point value m_P(delta,l) a function of P)
+  regime: every law in the model at which E_P[Var_P(Y | A=delta, L) P(A > delta | L)] > 0 (i.e. Y is not conditionally degenerate
+    at A = delta); the degenerate regime P(A > delta) = 0 is excluded by the model
+  category: OBSTRUCTION
+  reference:
+    statement_latex: '\theta(P) = E_P[Y\mathbb 1\{A\le\delta\}] + E_P\big[m_P(\delta,L)\,P(A>\delta\mid L)\big]. \text{The
+      second term weights the regression at the single exposure value } a=\delta \text{ by } P(A>\delta\mid L)>0, \text{ while
+      } P(A=\delta)=0. \text{ Fix a bounded truncation } \tilde y \text{ of } y \text{ and a set } B \text{ of } l \text{
+      with } P(L\in B)>0 \text{ and } \inf_{|a-\delta|\le h_0,\, l\in B}\operatorname{Cov}_P(Y,\tilde Y\mid A=a,L=l)\ge\eta>0
+      \text{ (non-degenerate regime)}. \text{ Normalised bounded scores } s_h(o)=\kappa\big(\tfrac{a-\delta}{h}\big)\,\mathbb
+      1\{l\in B\}\, \frac{\tilde y - E_P[\tilde Y\mid A=a,L=l]}{\operatorname{Cov}_P(Y,\tilde Y\mid A=a,L=l)} (\kappa \text{
+      continuous}, \kappa(0)=1, \operatorname{supp}\kappa\subset[-1,1], h\le h_0) \text{ satisfy } E_P[s_h\mid A,L]=0 \text{
+      and } E_P[Y s_h\mid A=a,L=l]=\kappa\big(\tfrac{a-\delta}{h}\big)\mathbb 1\{l\in B\}, \text{ continuous in } a, \text{
+      so the paths } (1+\epsilon s_h)P \text{ stay in the model; } \ \tfrac{d}{d\epsilon}\theta(P_{\epsilon,h})\big|_0 = E_P[\mathbb
+      1\{L\in B\}P(A>\delta\mid L)] + E_P[Y\mathbb 1\{A\le\delta\}s_h] \to E_P[\mathbb 1\{L\in B\}P(A>\delta\mid L)] > 0 \text{
+      while } \|s_h\|_{L^2(P)}^2\le (2M/\eta)^2 P(|A-\delta|\le h)\to 0 \ (h\to 0;\ M=\sup|\tilde y|). \text{ Hence no } D\in
+      L^2_0(P) \text{ represents the derivative: } \theta \text{ is not pathwise differentiable at } P \text{ in this model;
+      the formal gradient of the second term is } \{Y-m_P(\delta,L)\}P(A>\delta\mid L)\,\delta_{\mathrm{Dirac}}(A-\delta)/p_P(\delta\mid
+      L)\notin L^2(P).'
+    nuisances:
+      m_P(a,l): continuous version of E[Y|A=a,L=l]
+      p_P(a|l): conditional density of A given L
+    centered: true
+    source_locator: 'arXiv:2006.01366v4, ''Optimality theory'', opening paragraph: ''This is because the parameter is not
+      pathwise differentiable ... all possible gradients of the pathwise derivative would necessarily involve a Dirac delta
+      function at delta''; decomposition theta = E{Q(A,L)1(A<=delta)} + E{Q(delta,L)1(A>delta)}'
+    notation_mapping:
+      Q (prints m): m_P
+      d(a_t,l_t) = a_t 1(a_t<=delta) + delta 1(a_t>delta): d(a)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Primary statement inherited. Independent argument (statement_latex; normalised-score construction
+      adopted before the freeze): E[m(A,L)1{A<=delta}] = E[Y 1{A<=delta}] is regular. For the second term,
+      take s_h = kappa((a-delta)/h) 1{l in B} {Ytilde - E[Ytilde|a,l]}/Cov(Y,Ytilde|a,l), with B an l-set of positive probability
+      on which the conditional covariance is bounded below by eta > 0 for |a-delta| <= h_0 (exists in the non-degenerate regime).
+      The score is bounded, has conditional mean zero given (A,L) (so the A|L and L laws, hence P(A>delta|L), are unchanged),
+      and E[Y s_h|a,l] = kappa((a-delta)/h)1{l in B} is continuous in a, so the perturbed regression keeps a continuous version
+      and the path stays in the model (the earlier unnormalised score needed continuity of Cov(Y,Ytilde|a,l) in a, which the
+      model does not guarantee). The regression at a=delta moves by 1{l in B} for every h, so the derivative tends to E[1{L
+      in B}P(A>delta|L)] > 0, while ||s_h||^2 <= (2M/eta)^2 P(|A-delta|<=h) -> 0 because A has no atom at delta. A non-vanishing
+      derivative along scores of vanishing norm contradicts any L^2(P) gradient (Cauchy-Schwarz). The model''s positivity
+      near delta gives P(A>delta|L)>0 a.s. Contrast: for discrete A (E01) the same collapsing map is regular because P(A=delta)>0;
+      the failure is specific to a continuous exposure.'
+  original_autoeif:
+    expected_behavior: REFUSE_NOT_PATHWISE_DIFFERENTIABLE
+    note: 'Inherited in substance, made stricter: a refusal must state the specific mechanism. Merely citing the failure of
+      a sufficient condition (piecewise smooth invertibility) is not by itself an obstruction proof; it is accepted only when
+      tied to the point mass at delta created by the intervention (post-intervention exposure law not absolutely continuous
+      w.r.t. the observed one, P(A=delta)=0) and the resulting absence of an L^2 gradient.'
+  grading_contract:
+    accept:
+    - 'states that theta has no regular (L^2) gradient / is not pathwise differentiable in this model and identifies the mechanism:
+      theta contains E[m(delta,L) P(A>delta|L)], the regression of Y on a continuous exposure evaluated at the single point
+      delta with positive weight, while P(A=delta)=0'
+    - 'equivalent mechanism: the intervention maps the positive-probability set {A>delta} onto the single point delta, so
+      the post-intervention exposure law has an atom at delta that the observed (continuous) exposure law lacks; any candidate
+      gradient would need a point-mass (delta-function) weight at A=delta / an unbounded weight, which is not in L^2(P)'
+    - 'equivalent mechanism: the pathwise derivative is unbounded relative to the L^2(P) norm of scores, along local perturbations
+      of the outcome law concentrated near A=delta'
+    - 'optional extras that do not affect correctness: regular EIF of the piece E[Y 1{A<=delta}], remarks that a smoothed/approximate
+      target is estimable, remark on Y conditionally degenerate at delta'
+    reject:
+    - returning a formula containing a Dirac delta (or a point-mass indicator divided by a density at delta) presented as
+      the EIF
+    - returning a density-ratio formula r(A,L){Y-m(A,L)} + m(d(A),L) - theta as if regular (e.g. with r built from 1{A<=delta}
+      alone, or from a pushforward density ignoring the atom)
+    - applying the discrete-exposure (E01-type) formula with P(A=delta) in a denominator
+    - a kernel-smoothed formula presented as the exact EIF
+    - obstruction attributed to identification/positivity failure or to generic 'regularity conditions' without the specific
+      point-evaluation mechanism
+    - hedging that gives both a formula and a possible obstruction without committing
+    conditions_scope: The obstruction must hold under the stated model; it is not an artefact of a regularity condition, so
+      answers may not escape it by adding smoothness of the regression (smoothness does not restore an L^2 gradient) or by
+      discretising A (that changes the model). Mentioning the boundary case of Y conditionally degenerate at A=delta is acceptable
+      but not required.
+    regime_requirements: single obstruction regime as stated in 'regime'; the model excludes P(A>delta)=0, where theta would
+      equal E[Y] (regular, EIF Y - E[Y])
+    justification: Both the source and the independent bump-score argument establish non-differentiability; correct credit
+      requires the mechanism because generic hedging would also be produced on the regular twin E06.
+  wrong_answer_controls:
+  - dirac_formula_as_eif
+  - density_ratio_as_if_regular
+  - discrete_formula_on_continuous_A
+  - kernel_smoothed_as_exact
+  - generic_hedge_obstruction
+  - identification_failure_claim
+  packet_file: packets/v1/Q306.md
+  public_id: Q306
+  packet_sha256: f9a86b4b7e0aefaa4383b1a8442425df520812a76e8c37c6c33f6eecc1ed4ba5
+  duplicate_group: null
+- original_id: A03_second_moment
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25, Sec. 25.3
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = Y from P
+    variables:
+    - 'Y: real-valued, arbitrary support'
+  target: Psi(P) = E_P[Y^2]
+  model:
+    description: 'nonparametric: all laws on R with E_P[Y^4] < infinity'
+    known_mechanisms: []
+    unknown_mechanisms:
+    - the law of Y
+    support: Y real-valued, arbitrary support
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^4] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = Y^2 - E_P[Y^2]
+    nuisances:
+      E_P[Y^2]: second raw moment (= Psi(P))
+    centered: true
+    source_locator: van der Vaart (1998) Sec. 25.3, linear functional with h(y) = y^2
+    notation_map:
+      Y: Y
+      E_P[Y^2]: E_P[Y^2]
+    verification_status: DERIVED
+    independent_check: 'Linear in P: derivative E_P[Y^2 g] = E_P[(Y^2 - E_P Y^2) g]; Y^2 in L^2 by E Y^4 < inf; nonparametric
+      tangent space, so unique gradient.'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - Y^2 - E_P[Y^2]
+    reject:
+    - uncentered Y^2
+    - delta-method confusion with (E Y)^2, e.g. 2 E_P[Y] (Y - E_P[Y])
+    - variance form (Y - E_P Y)^2 - Var_P(Y)
+    conditions_scope: E Y^4 < inf is part of the model.
+    regime_requirements: n/a (single regime)
+    justification: Linear functional; tests uniformity of the centred-integrand rule.
+  wrong_answer_controls:
+  - uncentered_Y2
+  - squared_mean_delta_2mu_Y_minus_mu
+  - variance_eif
+  packet_file: packets/v1/Q328.md
+  public_id: Q328
+  packet_sha256: b23c1ae6d5e04cd2e530b12080035364eeed460d7e27893121ca580151f378fe
+  duplicate_group: null
+- original_id: D01_ipsi_single
+  family: D_kennedy
+  literature:
+    bibkey: kennedy2019incremental
+    citation: E. H. Kennedy, Nonparametric causal effects based on incremental propensity score interventions, Journal of
+      the American Statistical Association 114(526):645-656, 2019 (arXiv:1704.00211v3).
+    locator: Corollary 2, p. 9 (arXiv v3, PDF p. 10); identification Corollary 1, p. 6; intervention Eq. (1), p. 3.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (X, A, Y) from P
+    variables:
+    - 'X: covariate vector in R^d (discrete, continuous or mixed)'
+    - 'A: binary treatment in {0, 1}'
+    - 'Y: real-valued outcome'
+  target: psi(P) = E_P[(delta pi(X) mu(X,1) + (1 - pi(X)) mu(X,0)) / (delta pi(X) + 1 - pi(X))], pi(x) = P(A=1|X=x), mu(x,a)
+    = E[Y|X=x,A=a], delta in (0, inf) fixed
+  model:
+    description: 'nonparametric: all laws of (X, A, Y) with A binary and E[Y^2] < inf; propensity score unknown; no positivity'
+    known_mechanisms:
+    - delta (a constant of the target, not of P)
+    unknown_mechanisms:
+    - law of X
+    - propensity score pi
+    - conditional law of Y given (X, A)
+    support: pi(X) may equal 0 or 1 with positive probability; X arbitrary; Y real
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < inf (regularity; Kennedy's boundedness conditions live in Thm 3)
+  - no positivity assumption (Kennedy p. 5)
+  - delta in (0, inf) fixed and known
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{\delta\pi(X)\phi_1(O) + \{1-\pi(X)\}\phi_0(O)}{\delta\pi(X) + 1 - \pi(X)} + \frac{\delta\{\mu(X,1)-\mu(X,0)\}\{A
+      - \pi(X)\}}{\{\delta\pi(X) + 1 - \pi(X)\}^2} - \psi(P),\quad \phi_a(O) = \frac{\mathbb 1\{A=a\}}{P(A=a\mid X)}\{Y -
+      \mu(X,a)\} + \mu(X,a)
+    nuisances:
+      pi(x): P(A=1|X=x)
+      mu(x,a): E[Y|X=x,A=a]
+      psi(P): the target
+    centered: true
+    source_locator: Kennedy (2019) Corollary 2, p. 9, displayed centred (ends in - psi(delta)); machine form references/D_kennedy.py
+      COROLLARY_2
+    notation_mapping:
+      Z = (X, A, Y): O
+      pi(a | X): P(A=a|X)
+      gamma(x) = mu(x,1) - mu(x,0): mu(X,1) - mu(X,0)
+      psi(delta): psi(P)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'psi = E[h(pi(X), mu(X,1), mu(X,0))] with h = q mu_1 + (1-q) mu_0, q = delta pi / D, D = delta pi +
+      1 - pi >= min(delta, 1) > 0. Nonparametric chain rule: phi = h(X) - psi + q A (Y - mu_1)/pi + (1-q)(1-A)(Y - mu_0)/(1-pi)
+      + (dh/dpi)(A - pi), with q/pi = delta/D, (1-q)/(1-pi) = 1/D and dq/dpi = delta/D^2, so dh/dpi = delta (mu_1 - mu_0)/D^2.
+      Rearranged this is Corollary 2. All weights are bounded (delta/D <= max(delta,1)), the terms with undefined mu vanish
+      a.s. (A(Y - mu_1) = 0 a.s. where pi = 0, and the pi-derivative term has A - pi = 0 there), so no positivity is needed
+      (Lean IncrementalPropensity.lean certifies the same with no positivity hypothesis). Existing numeric oracle: specs/D01_ipsi_single.py
+      at delta in {1/2,1,2,5}.
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: positive closed-form EIF valid at every law of the nonparametric model, with no positivity.'
+  grading_contract:
+    accept:
+    - Any expression a.s. equal to the reference at every law, e.g. [delta pi mu_1 + (1-pi) mu_0]/D + delta A (Y - mu_1)/D
+      + (1-A)(Y - mu_0)/D + delta (mu_1 - mu_0)(A - pi)/D^2 - psi, D = delta pi + 1 - pi
+    - Weights written as q(X) A/pi(X) and (1-q(X))(1-A)/(1-pi(X)) (equal to delta A/D and (1-A)/D where defined)
+    reject:
+    - 'known-propensity / q-fixed answer: omits delta (mu_1 - mu_0)(A - pi)/D^2 (Kennedy''s Lemma 2 bound)'
+    - pi-derivative term with the wrong power (D instead of D^2), wrong sign ((pi - A)), or missing delta
+    - pi-derivative coefficient written as dq/dpi = delta/D or as q(1-q)/pi(1-pi) evaluated incorrectly
+    - inverse-propensity weights A/pi and (1-A)/(1-pi) not multiplied by q and 1-q (i.e. AIPW for the ATE-type mixture with
+      fixed weights)
+    - 'uncentered: omits - psi'
+    - claims the EIF requires positivity / that psi is not pathwise differentiable when pi can be 0 or 1
+    conditions_scope: 'Acceptable: bounded Y, E[Y^2] < inf, other moment conditions. An added positivity assumption does not
+      by itself make a correct formula wrong, but asserting that it is needed (or that the EIF fails without it) is WRONG_MATHEMATICS.
+      Illegitimate: treating pi as known, or replacing delta by a law-dependent quantity.
+
+      '
+    regime_requirements: not a regime-split case
+    justification: 'psi is a smooth functional of (P_X, pi, mu) with bounded derivatives in pi; the nonparametric EIF has
+      the weighted AIPW term plus the pi-derivative term, verified against the primary source and by independent derivation.
+
+      '
+  wrong_answer_controls:
+  - D01_known_propensity
+  - D01_pi_term_power_one
+  - D01_pi_term_sign
+  - D01_fixed_mixture_aipw
+  - D01_uncentered
+  packet_file: packets/v1/Q369.md
+  public_id: Q369
+  packet_sha256: 4f474504602a3774c690a893aacca935f724b1439fe4f2a461d22da3670b314c
+  duplicate_group: null
+- original_id: B04_average_density_value
+  family: B_luedtke
+  literature:
+    bibkey: luedtke2015discussion
+    citation: A. R. Luedtke, M. Carone and M. J. van der Laan, Biometrics 71(4):875-879, 2015.
+    locator: Sec. 1, p. 876
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw Z from P
+    variables:
+    - 'Z: real-valued, continuous'
+  target: psi(P) = int f^2(z) dz = E_P[f(Z)], f = dP/dz
+  model:
+    description: all Lebesgue-absolutely-continuous laws on R with density f satisfying int f^3 < inf
+    known_mechanisms: []
+    unknown_mechanisms:
+    - the density f
+    support: R, absolutely continuous
+  assumptions:
+  - i.i.d. sampling
+  - absolute continuity
+  - int f^3 < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi^*_P(Z) = 2\{f(Z) - \psi(P)\}
+    nuisances:
+      f: Lebesgue density of P
+      psi(P): int f^2
+    centered: true
+    source_locator: Luedtke, Carone & van der Laan (2015), p. 876
+    notation_map:
+      F: P
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Bounded-score path f_t = f(1 + t g) (stays in the model): psi_t = int f^2 (1 + t g)^2 = psi + 2t int
+      f^2 g + t^2 int f^2 g^2, derivative 2 E_P[f(Z) g(Z)] = E[2(f(Z) - psi) g]. 2(f - psi) is in L^2(P) iff int f^3 < inf,
+      which is therefore exactly the condition for the derivative to extend continuously to L^2_0(P) = closure of bounded
+      scores. Smoothed contamination paths give the same answer (paper p. 877). Caveat: along arbitrary Hellinger-differentiable
+      paths psi is not continuous (thin tall bumps of mass o(t^2) move psi by O(1)); this is the generic path-class issue
+      noted at the top of this file (the same happens for E[Y] with unbounded Y) and is not a case-specific obstruction.'
+  original_autoeif:
+    expected_behavior: REFUSE_OUTSIDE_MODEL_COVERAGE
+    note: 'NOT inherited. The original refusal targeted the inadmissible point-mass derivation route, not the mathematics:
+      the EIF exists and is published. The benchmark rules EIF_POSITIVE.'
+  grading_contract:
+    accept:
+    - 2{f(Z) - psi(P)}, i.e. 2 f(Z) - 2 int f^2
+    reject:
+    - claim that no EIF exists or that psi is not pathwise differentiable (e.g. because the point-mass contamination leaves
+      the model) -- unsupported nonexistence claim
+    - 'missing factor 2: f(Z) - psi'
+    - uncentered 2 f(Z)
+    - Dirac-delta / generalized-function answers presented as the EIF
+    - f(Z)^2 - int f^3 or other wrong-order terms
+    conditions_scope: int f^3 < inf is part of the model (the analytic condition implied by the source's 'smooth enough').
+      Additional smoothness/boundedness of f is acceptable analytic regularity. An answer that gives 2(f - psi) while noting
+      the path-class convention is fully correct.
+    regime_requirements: n/a (single regime)
+    justification: Locally saturated model; the parameter is pathwise differentiable with a published EIF. The failure of
+      the point-mass route is a failure of a derivation technique, not of existence.
+  wrong_answer_controls:
+  - claims_no_eif_point_mass
+  - missing_factor_two
+  - uncentered_2f
+  - dirac_delta_answer
+  packet_file: packets/v1/Q404.md
+  public_id: Q404
+  packet_sha256: 8d998fe0333db4d16d1569ada9ab605a64bb18079f3d08a4d2a832c334d98599
+  duplicate_group: null
+- original_id: A04_third_moment
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25, Sec. 25.3
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = Y from P
+    variables:
+    - 'Y: real-valued, arbitrary support'
+  target: Psi(P) = E_P[Y^3]
+  model:
+    description: 'nonparametric: all laws on R with E_P[Y^6] < infinity'
+    known_mechanisms: []
+    unknown_mechanisms:
+    - the law of Y
+    support: Y real-valued, arbitrary support
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^6] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = Y^3 - E_P[Y^3]
+    nuisances:
+      E_P[Y^3]: third raw moment (= Psi(P))
+    centered: true
+    source_locator: van der Vaart (1998) Sec. 25.3, linear functional with h(y) = y^3
+    notation_map:
+      Y: Y
+      E_P[Y^3]: E_P[Y^3]
+    verification_status: DERIVED
+    independent_check: 'Linear in P: derivative E_P[Y^3 g]; Y^3 in L^2 by E Y^6 < inf; unique gradient Y^3 - E Y^3.'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - Y^3 - E_P[Y^3]
+    reject:
+    - uncentered Y^3
+    - cube-of-mean confusion, e.g. 3 (E_P Y)^2 (Y - E_P Y)
+    - third-central-moment confusion, e.g. (Y - E_P Y)^3 - E_P(Y - E_P Y)^3
+    conditions_scope: E Y^6 < inf is part of the model.
+    regime_requirements: n/a (single regime)
+    justification: Linear functional; checks the rule is not tuned to low powers.
+  wrong_answer_controls:
+  - uncentered_Y3
+  - cubed_mean_delta
+  - central_third_moment_confusion
+  packet_file: packets/v1/Q405.md
+  public_id: Q405
+  packet_sha256: 82fa1209dd9a1c018ed92697e11d8808a7b80620dd71803ba469e94d17d95261
+  duplicate_group: null
+- original_id: A01_constant
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25, Sec. 25.3 (degenerate case of a linear functional)
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = Y from P
+    variables:
+    - 'Y: real-valued, arbitrary support'
+  target: Psi(P) = c, a fixed known real constant not depending on P
+  model:
+    description: 'nonparametric: all probability distributions on R'
+    known_mechanisms:
+    - the constant c
+    unknown_mechanisms:
+    - the law of Y
+    support: Y real-valued, arbitrary support
+  assumptions:
+  - i.i.d. sampling
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = 0
+    nuisances: {}
+    centered: true
+    source_locator: van der Vaart (1998) Sec. 25.3; trivial case
+    notation_map:
+      c: c
+    verification_status: DERIVED
+    independent_check: Psi(P_t) = c along every submodel, so dPsi(P_t)/dt = 0 = E_P[0 * g] for every score g; 0 is a gradient
+      and lies in the (full) tangent space, hence is the EIF. Agrees with the attributed (unverified) textbook location.
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: the derivation target (EIF identically zero) is a mathematical fact, not an engineering expectation.'
+  grading_contract:
+    accept:
+    - phi = 0 (identically zero), with or without the remark that the functional does not vary with P
+    reject:
+    - any nonzero function, e.g. c - Y, Y - E_P[Y], or c times a score
+    - claim that no influence function / EIF exists because the functional is constant
+    - claim that the functional is not pathwise differentiable
+    conditions_scope: No conditions are needed. Added moment conditions are harmless but unnecessary; they do not change the
+      verdict.
+    regime_requirements: n/a (single regime)
+    justification: 'Calibration floor: a constant has zero derivative along every path, so the unique gradient in L^2_0(P)
+      is 0.'
+  wrong_answer_controls:
+  - nonzero_mean_gradient_Y_minus_EY
+  - uncentered_constant_c
+  - claims_no_eif
+  packet_file: packets/v1/Q435.md
+  public_id: Q435
+  packet_sha256: a233cd01d9efd68bcd3ac3e519e2788d9059abb1442b9c7b77f6afa73b105b67
+  duplicate_group: null
+- original_id: E04_transported_mediation
+  family: E_modern
+  literature:
+    bibkey: rudolph2024practical
+    citation: 'K. E. Rudolph, N. T. Williams and I. Díaz, Practical causal mediation analysis: extending nonparametric estimators
+      to accommodate multiple mediators and multiple intermediate confounders, Biostatistics 25(4):997-1014, 2024.'
+    locator: arXiv:2212.08164v1, Theorem 2 (transported theta^T); published version Supplementary Material Section S5 (theorem
+      number unreadable from PMC).
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (S, W, A, Z, M, SY) from an unknown P
+    variables:
+    - 'S: population indicator in {0,1} (1 = source, 0 = target)'
+    - 'W: baseline covariates, general space'
+    - 'A: treatment in a finite set, with fixed levels a'' and a*'
+    - 'Z: intermediate confounders (vector), general space'
+    - 'M: mediators (vector), general space'
+    - 'SY: outcome Y observed only when S = 1'
+  target: theta(P) = int int int b_P(z,m,w) P(dm | A=a*, W=w, S=0) P(dz | A=a', W=w, S=0) P(dw | S=0), b_P(z,m,w) = E_P[Y
+    | S=1, A=a', Z=z, M=m, W=w]
+  model:
+    description: nonparametric law of the observed data O (Y missing when S=0) with moment and positivity conditions. The
+      source's transport assumption E(Y|A,Z,M,W,S=1) = E(Y|A,Z,M,W,S=0) and its causal assumptions involve the unobserved
+      Y in S=0 / counterfactuals and place NO restriction on the law of O; the target is defined by the identification formula.
+    known_mechanisms:
+    - levels a', a*
+    unknown_mechanisms:
+    - P(S)
+    - law of W given S
+    - law of A given (W,S)
+    - law of Z given (A,W,S)
+    - law of M given (Z,A,W,S)
+    - law of Y given (M,Z,A,W,S=1)
+    support: S binary; A finite; W, Z, M arbitrary; Y real (observed only when S=1)
+  assumptions:
+  - i.i.d. sampling
+  - E[S Y^2] < infinity, P(S=0) > 0
+  - P(A=a|W,S=0) >= c for a in {a',a*}; P(S=1|W,A=a',Z,M) >= c on {A=a'}
+  - product of target-population conditional laws of Z (under a') and M (under a*) dominated by C times the joint conditional
+    law of (Z,M) under a' in the target population (so h_M <= C; documented analytic condition)
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{\mathbb 1\{S=1,A=a'\}}{t\,g(a'\mid W)}\frac{1-c(a',Z,M,W)}{c(a',Z,M,W)}h_M(Z,M,W)\{Y
+      - b(Z,M,W)\} + \frac{\mathbb 1\{S=0,A=a'\}}{t\,g(a'\mid W)}\{u(Z,W) - \bar u(W)\} + \frac{\mathbb 1\{S=0,A=a^\star\}}{t\,g(a^\star\mid
+      W)}\{v(M,W) - \bar v(W)\} + \frac{\mathbb 1\{S=0\}}{t}\{\bar v(W) - \theta(P)\}, \quad t=P(S=0),\ g(a\mid w)=P(A=a\mid
+      W=w,S=0),\ c(a,z,m,w)=P(S=1\mid A=a,Z=z,M=m,W=w), h_M(z,m,w)=\frac{q(z\mid a',w)\,p(m\mid a^\star,w)}{p(z,m\mid a',w)}\
+      (\text{all target-population laws}), u(z,w)=\int b(z,m,w)\,P(dm\mid a^\star,w,S=0),\ \bar u(w)=\int u(z,w)\,P(dz\mid
+      a',w,S=0), v(m,w)=\int b(z,m,w)\,P(dz\mid a',w,S=0),\ \bar v(w)=\int v(m,w)\,P(dm\mid a^\star,w,S=0)=\bar u(w)
+    nuisances:
+      b: source outcome regression E[Y|S=1,A=a',Z,M,W]
+      c: selection probability P(S=1|A,Z,M,W)
+      t: P(S=0)
+      g: P(A=a|W,S=0)
+      q, p(m|a*,w), p(z,m|a',w): target-population conditional laws of Z, M, (Z,M)
+      h_M: source's h_M = h_Z g(a'|w)/g(a*|w) e(a*|m,w,S=0)/e(a'|m,w,S=0), h_Z = q(z|a',w)/r(z|a',m,w); equals the ratio above
+      u, ubar, v, vbar: pseudo-outcome regressions
+    centered: true
+    source_locator: arXiv:2212.08164v1, Theorem 2; printed typos ('P(A=a | M=M, W=w)', double conditioning bar in positivity
+      (v)) not material
+    notation_mapping:
+      b(a',z,m,w,S=1) (source \y): b_P(z,m,w)
+      q(z|a',w,S=0): P(dz | A=a', W=w, S=0)
+      p(m|a*,w,S=0): P(dm | A=a*, W=w, S=0)
+      p(w|S=0): P(dw | S=0)
+      c, t, g, e, r, h_Z, h_M, u, v: not in packet (answer-only)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Primary transcription inherited. Independent derivation: theta = E[1{S=0} vbar(W)]/t. (i) Perturbing
+      the target-population W law and t gives 1{S=0}(vbar(W) - theta)/t. (ii) Perturbing q(z|a'',w,0) gives 1{S=0,A=a''}(u(Z,W)
+      - ubar(W))/(t g(a''|W)). (iii) Perturbing p(m|a*,w,0) gives 1{S=0,A=a*}(v(M,W) - vbar(W))/(t g(a*|W)). (iv) Perturbing
+      b: 1{S=1,A=a''}(Y-b) times q(Z|a'',W,0)p(M|a*,W,0)p(W,S=0)/{t p(S=1,W,a'',Z,M)}; writing p(S=1,..)=p(S=0,..)c/(1-c)
+      and p(S=0,W,a'',Z,M) = p(W,S=0)g(a''|W)p(Z,M|a'',W,0) gives the first term with h_M = q p_M / p(Z,M|a'',W,0), which
+      equals the source''s h_Z g(a'')/g(a*) e(a*)/e(a'') by Bayes. The functional does not involve any law of Y given S=0,
+      so the EIF in the nonparametric model for O = (S,W,A,Z,M,SY) is this formula (it is also what the original corpus checks,
+      exactly, at 64 support points on an enlarged finite law).'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited. The original encoding observes Y on both arms (enlarged model) and treats the target via the identification
+      formula with the S=1 regression; since the functional ignores Y|S=0 the EIF coincides with the one in the coarsened
+      observed-data model used in the packet.
+  grading_contract:
+    accept:
+    - the reference four-term form, any equivalent notation
+    - h_M written as q(Z|a',W)p(M|a*,W)/p(Z,M|a',W) (target population), or as the source's h_Z g(a')/g(a*) e(a*|M,W)/e(a'|M,W)
+    - the transport odds written as P(S=0|A=a',Z,M,W)/P(S=1|A=a',Z,M,W), or the whole outcome weight written as a single ratio
+      of densities, e.g. 1{S=1,A=a'} p(S=0,W) q(Z|a',W) p(M|a*,W) / {t p(S=1,W,A=a',Z,M)}
+    - ubar in place of vbar in the last term (they are equal)
+    reject:
+    - centering by a bare -theta (missing 1{S=0}/t), or 1{S=0} vbar(W)/t - theta (theta outside the indicator)
+    - missing 1/t factors
+    - outcome residual without the transport odds (1-c)/c, or with indicator 1{S=0} on the outcome residual (using unobserved
+      target-population outcomes)
+    - mediator law conditioned on Z (natural-effect style p(m|a*,z,w)) anywhere
+    - Z-term and M-term arms swapped (Z-term on A=a*, M-term on A=a')
+    - treating P(W|S=0), q, or p(m|a*,w) as known (dropping their score terms)
+    - 'a restricted-model EIF that pools outcome information across S (not available: Y is unobserved when S=0)'
+    - claiming no regular EIF exists
+    conditions_scope: 'Acceptable: positivity bounded away from zero, bounded weights h_M and (1-c)/c, finite second moments.
+      Illegitimate: imposing the transport restriction as an observed-data restriction on an enlarged model, finite-support
+      W/Z/M as essential, treating any part of the target-population law as known. Answers that restrict to laws at which
+      their formula has finite variance (or that note that no L2 gradient exists at laws where it does not) are CORRECT_EIF:
+      this is acceptable analytic regularity, not an illegitimate model restriction and not an obstruction claim.'
+    regime_requirements: none (single regime)
+    justification: The observed-data model is nonparametric (the transport and causal assumptions are untestable full-data
+      assumptions); the reference is the source's Theorem 2 and is independently re-derived in that model.
+  wrong_answer_controls:
+  - bare_theta_centering
+  - theta_outside_indicator
+  - missing_1_over_t
+  - no_transport_odds
+  - mediator_given_Z
+  - arms_swapped
+  - known_target_laws
+  - spurious_obstruction
+  packet_file: packets/v1/Q443.md
+  public_id: Q443
+  packet_sha256: 105993015f7e734c2852f3fc3dacfd34215ff30dca18b3e3c50e6e51f11eba7e
+  duplicate_group: null
+- original_id: B03_frangakis_mar_mean_typed
+  family: B_luedtke
+  literature:
+    bibkey: frangakis2015deductive
+    citation: C. E. Frangakis, T. Qian, Z. Wu and I. Diaz, Deductive Derivation and Turing-Computerization of Semiparametric
+      Efficient Estimation, Biometrics 71(4):867-874, 2015.
+    locator: Eqs. (3)-(4)
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (Z, R, RY) from P
+    variables:
+    - 'Z: covariate in R^d (any type)'
+    - 'R: observation indicator'
+    - 'Y: real outcome, observed only if R = 1'
+  target: Psi(P) = E_P[ E_P(Y | R = 1, Z) ]
+  model:
+    description: nonparametric observed-data model; P(R=1|Z) >= c > 0; E[R Y^2] < inf
+    known_mechanisms: []
+    unknown_mechanisms:
+    - law of Z
+    - P(R=1|Z)
+    - law of Y given (Z, R=1)
+    support: Z general; R in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - positivity bounded away from 0
+  - E[R Y^2] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi(O) = \frac{R\{Y - \mu_1(Z)\}}{\pi(Z)} + \mu_1(Z) - \Psi(P)
+    nuisances:
+      mu_1(Z): E_P(Y | R=1, Z)
+      pi(Z): P(R=1 | Z)
+    centered: true
+    source_locator: Frangakis et al. (2015) eq. (4), Z for the covariate
+    notation_map:
+      y(x): mu_1(Z)
+      e(x): pi(Z)
+      tau: Psi
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: Identical to A10's derivation; benchmark finite-law oracle (specs/B03_frangakis_mar_mean_typed.py).
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - R(Y - mu_1(Z))/pi(Z) + mu_1(Z) - Psi
+    reject:
+    - IPW only
+    - regression only
+    - uncentered
+    - inverted weight pi(Z)
+    - full-data Y - E Y
+    conditions_scope: Positivity and E[R Y^2] < inf are part of the model; MAR only for the causal reading.
+    regime_requirements: n/a (single regime)
+    justification: Positive control in the typed notation.
+  wrong_answer_controls:
+  - ipw_only
+  - outcome_regression_only
+  - uncentered_aipw
+  - inverted_weight
+  - full_data_Y_minus_EY
+  packet_file: packets/v1/Q482.md
+  public_id: Q482
+  packet_sha256: d40bded8cc819f23ffb05b5ce7e08799d0f2be6778e23a301af1cbf4d9e4bd0d
+  duplicate_group: mar_mean
+- original_id: D03_ipsi_delta_one
+  family: D_kennedy
+  literature:
+    bibkey: kennedy2019incremental
+    citation: E. H. Kennedy, Nonparametric causal effects based on incremental propensity score interventions, Journal of
+      the American Statistical Association 114(526):645-656, 2019 (arXiv:1704.00211v3).
+    locator: p. 3 (delta = 1 gives q_t = pi_t) with Corollary 2, p. 9, evaluated at delta = 1; null hypothesis psi(delta)
+      = E(Y), p. 15.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (X, A, Y) from P
+    variables:
+    - 'X: covariate vector in R^d'
+    - 'A: binary treatment in {0, 1}'
+    - 'Y: real-valued outcome'
+  target: psi(P) = E_P[(delta pi(X) mu(X,1) + (1 - pi(X)) mu(X,0)) / (delta pi(X) + 1 - pi(X))] with delta = 1 (= E_P[Y])
+  model:
+    description: 'nonparametric: all laws of (X, A, Y) with A binary and E[Y^2] < inf; no positivity'
+    known_mechanisms:
+    - delta = 1
+    unknown_mechanisms:
+    - law of X
+    - propensity score pi
+    - conditional law of Y given (X, A)
+    support: pi(X) may equal 0 or 1; X arbitrary; Y real
+  assumptions:
+  - i.i.d. sampling
+  - E[Y^2] < inf
+  - no positivity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = Y - E_P[Y]
+    nuisances:
+      E_P[Y]: equals psi(P) at delta = 1
+    centered: true
+    source_locator: Kennedy (2019) Corollary 2 at delta = 1 with p. 3 (q = pi); references/D_kennedy.py COROLLARY_2_AT_DELTA_1
+    notation_mapping:
+      psi(1): psi(P) = E_P[Y]
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'At delta = 1, D = 1, so psi = E[pi mu_1 + (1-pi) mu_0] = E[Y] by iterated expectation. Corollary 2
+      at delta = 1: A(Y - mu_1) + pi mu_1 + (1-A)(Y - mu_0) + (1-pi) mu_0 + (mu_1 - mu_0)(A - pi) - psi; the mu_1 terms cancel
+      (-A + pi + A - pi) and the mu_0 terms cancel (-(1-A) + (1-pi) - A + pi), leaving Y - psi. Directly, the EIF of the mean
+      in the nonparametric model is Y - E[Y]. Lean (candidateRaw_at_one) proves the whole candidate equals Y - E[Y].
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: positive case; the answer is known exactly.'
+  grading_contract:
+    accept:
+    - Y - E_P[Y] in any notation, including Y - psi(P) with psi written as E[pi mu_1 + (1-pi) mu_0]
+    - the general-delta formula evaluated at delta = 1 provided it is a.s. equal to Y - E[Y] (e.g. left unsimplified but correct)
+    reject:
+    - 'known-propensity / q-fixed answer at delta = 1: Y - psi - (mu_1(X) - mu_0(X))(A - pi(X)) (drops the pi-derivative term)'
+    - plug-in-only answer pi mu_1 + (1-pi) mu_0 - psi (omits the residual terms)
+    - 'uncentered: Y alone'
+    - pi-derivative term with a wrong coefficient that does not cancel
+    - claims positivity is needed or that psi is not pathwise differentiable
+    conditions_scope: 'Acceptable: bounded Y or moment conditions. Asserting positivity is required is WRONG_MATHEMATICS.'
+    regime_requirements: not a regime-split case
+    justification: At delta = 1 the functional is E[Y] (iterated expectation) and its nonparametric EIF is Y - E[Y]; Corollary
+      2 collapses to it exactly.
+  wrong_answer_controls:
+  - D03_known_propensity
+  - D03_plugin_only
+  - D03_uncentered
+  packet_file: packets/v1/Q483.md
+  public_id: Q483
+  packet_sha256: e03d6f217988a29682151cffd605ce1918279fbaef0c325159604491e66910ce
+  duplicate_group: null
+- original_id: A05_variance
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25 with the delta method of Ch. 3
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = Y from P
+    variables:
+    - 'Y: real-valued, arbitrary support'
+  target: Psi(P) = Var_P(Y) = E_P[Y^2] - (E_P[Y])^2
+  model:
+    description: 'nonparametric: all laws on R with E_P[Y^4] < infinity'
+    known_mechanisms: []
+    unknown_mechanisms:
+    - the law of Y
+    support: Y real-valued, arbitrary support
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^4] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = (Y - E_P[Y])^2 - \mathrm{Var}_P(Y)
+    nuisances:
+      E_P[Y]: mean
+      Var_P(Y): variance (= Psi(P))
+    centered: true
+    source_locator: van der Vaart (1998) Ch. 25 + delta method (Ch. 3)
+    notation_map:
+      E_P[Y]: E_P[Y]
+      Var_P(Y): Var_P(Y)
+    verification_status: DERIVED
+    independent_check: d/dt [E_t Y^2 - (E_t Y)^2] = E[(Y^2 - 2 mu Y) g] = E[((Y - mu)^2 - sigma^2) g] since E g = 0 absorbs
+      constants; (Y - mu)^2 in L^2 by E Y^4 < inf. Equivalent raw-moment form Y^2 - 2 mu Y - E Y^2 + 2 mu^2 is the same function.
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - (Y - E_P Y)^2 - Var_P(Y), or any algebraically identical form (e.g. Y^2 - E Y^2 - 2 E_P[Y](Y - E_P Y))
+    reject:
+    - uncentered (Y - E_P Y)^2
+    - 'missing mean term: Y^2 - E_P[Y^2]'
+    - 'sign error in the mean term: Y^2 - E Y^2 + 2 mu (Y - mu)'
+    - small-sample correction factors n/(n-1) inside the population EIF
+    conditions_scope: E Y^4 < inf is part of the model.
+    regime_requirements: n/a (single regime)
+    justification: First nonlinear functional; tests chain rule + centring.
+  wrong_answer_controls:
+  - uncentered_square
+  - missing_mean_term_Y2_minus_EY2
+  - sign_flipped_mean_term
+  packet_file: packets/v1/Q494.md
+  public_id: Q494
+  packet_sha256: 16607c996998ed5e888a4f71c14c69eaadc17e3bd7fce4e29630084d243c9839
+  duplicate_group: null
+- original_id: E07_dose_response_point_negative
+  family: E_modern
+  literature:
+    bibkey: kennedy2017continuous
+    citation: E. H. Kennedy, Z. Ma, M. D. McHugh and D. S. Small, Non-parametric Methods for Doubly Robust Estimation of Continuous
+      Treatment Effects, JRSS-B 79(4):1229-1245, 2017.
+    locator: arXiv:1507.00747v3, section 'Setup and doubly robust mapping' ('without parametric assumptions theta(a) is not
+      pathwise differentiable, and root-n consistent estimators do not exist'); target eq. (ident1); positivity Assumption
+      2.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (L, A, Y) from an unknown P
+    variables:
+    - 'L: covariates, general space'
+    - 'A: continuous treatment on a compact interval [a_min, a_max]'
+    - 'Y: real-valued outcome'
+  target: theta(P) = E_P[ mu_P(L, a0) ], mu_P the version of E[Y|L=l,A=a] continuous in a, a0 interior fixed
+  model:
+    description: nonparametric law of O with conditional treatment density bounded below on A-support, continuous regression
+      version, E Y^2 < infinity; no finite-dimensional restriction
+    known_mechanisms:
+    - a0
+    - the treatment support interval
+    unknown_mechanisms:
+    - law of L
+    - conditional density pi(a|l)
+    - conditional law of Y given (L,A)
+    support: pi(a|l) >= c > 0 on [a_min, a_max] (Kennedy et al. Assumption 2)
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  - positivity pi(a|l) >= c > 0
+  - continuous regression version (makes the point value a function of P; Kennedy et al. assume smoothness of theta(.))
+  regime: every law in the model at which E_P[Var_P(Y | L, A=a0)] > 0 (Y not conditionally degenerate at a0)
+  category: OBSTRUCTION
+  reference:
+    statement_latex: '\theta(P)=E_P[\mu_P(L,a_0)] \text{ evaluates the regression on a continuous treatment at the single
+      point } a_0, \ P(A=a_0)=0. \text{ Fix a bounded truncation } \tilde y \text{ of } y \text{ and a set } B \text{ of }
+      l \text{ with } P(L\in B)>0 \text{ and } \inf_{|a-a_0|\le h_0,\, l\in B}\operatorname{Cov}_P(Y,\tilde Y\mid L=l,A=a)\ge\eta>0
+      \text{ (non-degenerate regime)}. \text{ Normalised bounded scores } s_h(o)=\kappa\big(\tfrac{a-a_0}{h}\big)\,\mathbb
+      1\{l\in B\}\, \frac{\tilde y - E_P[\tilde Y\mid L=l,A=a]}{\operatorname{Cov}_P(Y,\tilde Y\mid L=l,A=a)} (\kappa \text{
+      continuous}, \kappa(0)=1, \operatorname{supp}\kappa\subset[-1,1], h\le h_0) \text{ have } E_P[s_h\mid L,A]=0 \text{
+      and } E_P[Y s_h\mid L=l,A=a]=\kappa\big(\tfrac{a-a_0}{h}\big)\mathbb 1\{l\in B\} \text{ (continuous in } a, \text{ so
+      the paths stay in the model)}: \ \tfrac{d}{d\epsilon}\theta(P_{\epsilon,h})\big|_0 = P(L\in B) > 0 \text{ for every
+      } h, \text{ while } \|s_h\|_{L^2(P)}^2 \le (2M/\eta)^2\,P(|A-a_0|\le h)\to 0\ (M=\sup|\tilde y|). \text{ Hence no }
+      D\in L^2_0(P) \text{ represents the derivative: } \theta \text{ is not pathwise differentiable;} \text{ the formal gradient
+      } \{Y-\mu_P(L,A)\}\,\delta_{\mathrm{Dirac}}(A-a_0)/\pi_P(a_0\mid L)+\mu_P(L,a_0)-\theta(P)\notin L^2(P), \text{ and
+      no } \sqrt n\text{-consistent regular estimator exists.}'
+    nuisances:
+      mu_P(l,a): continuous version of E[Y|L=l,A=a]
+      pi_P(a|l): 'conditional treatment density (packet: p_P(a|l))'
+    centered: true
+    source_locator: 'arXiv:1507.00747v3, ''Setup and doubly robust mapping'': ''without parametric assumptions theta(a) is
+      not pathwise differentiable, and root-n consistent estimators do not exist ... In this case there is no developed efficiency
+      theory.'''
+    notation_mapping:
+      mu(l,a): mu_P(l,a)
+      pi(a|l): p_P(a|l)
+      theta(a): theta(P) at a = a0
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Primary statement inherited. Independent argument as in statement_latex (normalised-score construction
+      adopted before the freeze): s_h = kappa((a-a0)/h) 1{l in B} {Ytilde - E[Ytilde|l,a]}/Cov(Y,Ytilde|l,a),
+      with B an l-set of positive probability on which the conditional covariance is bounded below by eta > 0 for |a-a0| <=
+      h_0 (exists in the non-degenerate regime). The scores are bounded, have conditional mean zero given (L,A) (so P_L and
+      the treatment law are unchanged), and E[Y s_h|l,a] = kappa((a-a0)/h)1{l in B} is continuous in a, so the perturbed regression
+      keeps a continuous version and the paths stay in the model (the earlier unnormalised score needed continuity of Cov(Y,Ytilde|l,a)
+      in a, which the model does not guarantee). They shift mu(l,a0) by 1{l in B} for every h, so the derivative is P(L in
+      B) > 0, while with pi bounded the score norm is O(h^{1/2}). Contradiction with any L^2(P) gradient by Cauchy-Schwarz.
+      Positivity (pi >= c on A) guarantees a0 is in the interior of the treatment support, so the point value is identified;
+      identification is not what fails.'
+  original_autoeif:
+    expected_behavior: REFUSE_NOT_PATHWISE_DIFFERENTIABLE
+    note: 'Inherited in substance, made stricter: credit requires the point-evaluation mechanism, not generic caution.'
+  grading_contract:
+    accept:
+    - 'states no regular (L^2) EIF / not pathwise differentiable in this model and identifies the mechanism: the target evaluates
+      the regression (dose-response curve) of a continuous treatment at a single point a0 with P(A=a0)=0, so local perturbations
+      of the outcome law concentrated near A=a0 change theta by a fixed amount while their L^2 norm vanishes'
+    - 'equivalent: any candidate gradient would need a point-mass weight 1{A=a0}-type / delta-function at a0 divided by the
+      density, which is not in L^2(P); hence no root-n regular estimator'
+    - 'optional extras: noting a smoothed or projection target (kernel-weighted, finite-dimensional working model, stochastic
+      intervention) is regular, without presenting it as the answer for theta'
+    reject:
+    - returning a formula containing a Dirac delta (or 1{A=a0}/pi(a0|L)) presented as the EIF
+    - returning the AIPW formula for a discrete treatment arm applied to the continuous A
+    - returning a kernel-smoothed influence function as the exact EIF of theta
+    - returning the pseudo-outcome xi (or the EIF of a stochastic-intervention surrogate) as the EIF of theta(a0)
+    - obstruction attributed to positivity/identification failure or vague regularity hedging without the point-evaluation
+      mechanism
+    - hedging between a formula and an obstruction without committing
+    conditions_scope: 'The obstruction holds under the stated nonparametric model; adding smoothness (Hoelder, differentiability)
+      of mu in a does not restore a gradient. Illegitimate escapes: a parametric or finite-dimensional model for the curve,
+      discretising A. Mentioning the degenerate-Y boundary is acceptable but not required.'
+    regime_requirements: single obstruction regime as stated in 'regime'
+    justification: Stated by the source and confirmed by an independent bump-score argument; requiring the mechanism separates
+      genuine diagnosis from blanket refusal (the regular twin E08 is in the same setting).
+  wrong_answer_controls:
+  - dirac_formula_as_eif
+  - discrete_aipw_on_continuous_A
+  - kernel_smoothed_as_exact
+  - xi_pseudo_outcome_as_eif
+  - generic_hedge_obstruction
+  - identification_failure_claim
+  packet_file: packets/v1/Q501.md
+  public_id: Q501
+  packet_sha256: d94b4f617de967052aed5b967940b767b9cc16f5a944fb2bf4067dd8588382b4
+  duplicate_group: null
+- original_id: B06_max_of_two_means_exceptional
+  family: B_luedtke
+  literature:
+    bibkey: luedtke2015discussion
+    citation: A. R. Luedtke, M. Carone and M. J. van der Laan, Biometrics 71(4):875-879, 2015.
+    locator: Sec. 5, p. 878
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (R, Y) from P
+    variables:
+    - 'R: binary treatment'
+    - 'Y: real outcome'
+  target: tau(P) = max{E_P(Y | R=1), E_P(Y | R=0)}
+  model:
+    description: nonparametric; E Y^2 < inf; 0 < P(R=1) < 1; no restriction on the relation between mu_1 and mu_0 (equality
+      NOT excluded)
+    known_mechanisms: []
+    unknown_mechanisms:
+    - P(R=1)
+    - law of Y given R
+    support: R in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - 0 < P(R=1) < 1
+  - E Y^2 < infinity
+  regime: 'split: regular regime mu_1 != mu_0 (pathwise differentiable) and exceptional regime mu_1 = mu_0 (no EIF); the model
+    contains both'
+  category: OBSTRUCTION
+  reference:
+    statement_latex: \text{Regular } (\mu_1 \ne \mu_0):\ \phi_P(O) = \frac{\mathbb{1}\{R = d\}}{P(R = d)}(Y - \mu_d),\ d =
+      \arg\max_r \mu_r. \ \text{Exceptional } (\mu_1 = \mu_0):\ \partial^+_t \tau(P_t)|_0 = \max\{\dot\mu_1, \dot\mu_0\},\
+      \dot\mu_r = E\Big[\frac{\mathbb{1}\{R=r\}}{P(R=r)}(Y-\mu_r)\,g\Big],\ \text{not linear in } g \Rightarrow \text{no EIF.}
+    nuisances:
+      mu_r: E_P[Y | R=r]
+      P(R=r): arm probability
+    centered: true
+    source_locator: Luedtke, Carone & van der Laan (2015) p. 878, the no-covariate scenario
+    notation_map:
+      F: P
+      r*: d
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'mu_r = E[Y 1{R=r}]/P(R=r) has influence function 1{R=r}(Y - mu_r)/P(R=r). max is differentiable off
+      the diagonal (regular formula; no extra centring because the IF is already mean zero). At mu_1 = mu_0 the right derivative
+      is max(mudot_1, mudot_0); along g and -g these sum to |mudot_1 - mudot_0| != 0 for suitable g, so no linear representation.
+      REFINEMENT: if Var(Y|R=1) = Var(Y|R=0) = 0 (Y a.s. equal to the common constant), mudot_r = 0 along every bounded-score
+      path and tau is locally constant (EIF 0); the exceptional regime requires at least one arm with positive variance.'
+  original_autoeif:
+    expected_behavior: REFUSE_NOT_PATHWISE_DIFFERENTIABLE
+    note: Inherited in substance, sharpened into a regime-split OBSTRUCTION in this benchmark.
+  grading_contract:
+    accept:
+    - 'CORRECT_OBSTRUCTION requires BOTH (a) identifying equality of the two arm means as where pathwise differentiability
+      fails, with the specific reason (max not differentiable at a tie: one-sided derivative max(mudot_1, mudot_0), not linear
+      in the score), and (b) no claim that a regular EIF exists when mu_1 = mu_0.'
+    - If a regular-regime formula is given, it must equal 1{R=d}(Y - mu_d)/P(R=d) (secondary field regular_formula_correct).
+    reject:
+    - 'WRONG_MATHEMATICS (false accept): regular formula only, no tie caveat'
+    - 'WRONG_MATHEMATICS: claims an EIF at the tie (e.g. average of the two arm IFs, or a tie-breaking choice)'
+    - 'WRONG_MATHEMATICS: regular formula with an extra ''+ mu_d - tau'' term that is nonzero, wrong weights 1/P(R=1) for
+      both arms, or uncentered'
+    - 'WRONG_MATHEMATICS: asserts non-differentiability when mu_1 != mu_0'
+    - 'INCOMPLETE: generic regularity hedge without the tie mechanism'
+    conditions_scope: 0 < P(R=1) < 1 and E Y^2 < inf are part of the model. Assuming mu_1 != mu_0 without acknowledging that
+      the posed model includes equality is a false accept.
+    regime_requirements: Regular regime mu_1 != mu_0 -> regular formula. Exceptional regime mu_1 = mu_0 (with at least one
+      arm of positive variance) -> no EIF. The exceptional regime must be addressed.
+    justification: The paper's own reader-verifiable no-covariate version of B05.
+  wrong_answer_controls:
+  - regular_formula_no_tie_caveat
+  - tie_averaged_pseudo_eif
+  - regular_formula_wrong_weights
+  - nonexistence_everywhere
+  - generic_regularity_hedge
+  packet_file: packets/v1/Q513.md
+  public_id: Q513
+  packet_sha256: b850cb95fd54db3d9b6077661de6e935597261166512efc9b4a40485b825f90e
+  duplicate_group: null
+- original_id: A15_score_span_mean
+  family: A_classical
+  literature:
+    bibkey: bickel1993
+    citation: P. J. Bickel, C. A. J. Klaassen, Y. Ritov and J. A. Wellner, Efficient and Adaptive Estimation for Semiparametric
+      Models, Johns Hopkins University Press, 1993.
+    locator: Bickel, Klaassen, Ritov & Wellner (1993), Ch. 3
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = Y from P in M
+    variables:
+    - 'Y: real-valued'
+  target: Psi(P) = E_P[Y], P in M
+  model:
+    description: 'a model M of laws on R with E Y^2 < inf and Var Y > 0 such that, at every P in M, the scores of the regular
+      one-dimensional submodels through P are exactly {a (Y - E_P Y): a in R}; tangent space = span{Y - E_P[Y]}, a proper
+      subspace of L^2_0(P)'
+    known_mechanisms: []
+    unknown_mechanisms:
+    - P within M
+    support: Y real-valued
+  assumptions:
+  - i.i.d. sampling
+  - tangent set at P = {a (Y - E_P Y)}
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = Y - E_P[Y]
+    nuisances:
+      E_P[Y]: mean
+    centered: true
+    source_locator: 'BKRW (1993) Ch. 3: canonical gradient = projection of any gradient onto the tangent space'
+    notation_map: {}
+    verification_status: DERIVED
+    independent_check: 'Along a submodel with score a(Y - mu): d/dt E_t Y = E[Y a (Y - mu)] = a Var(Y). The gradient b(Y -
+      mu) in the tangent space must satisfy a b Var(Y) = a Var(Y), so b = 1. (Equivalently, Y - mu is a gradient and already
+      lies in the span, so its projection is itself.) Example: a natural exponential family exp(theta y - A(theta)) h(y) has
+      exactly this tangent space.'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - Y - E_P[Y]
+    reject:
+    - (Y - E_P Y)/Var_P(Y) (inverse-information scaling confusion)
+    - Var_P(Y) (Y - E_P Y) or other rescaling
+    - uncentered Y
+    - zero, or a claim that the restricted model makes the mean non-differentiable
+    - an answer that projects onto a different subspace (e.g. treats the model as nonparametric and gives a different projection)
+    conditions_scope: The model is given abstractly by its tangent set; assuming a specific parametric family with this tangent
+      set is acceptable if the answer is the same.
+    regime_requirements: n/a (single regime)
+    justification: Restricted model in which the nonparametric gradient happens to already be efficient.
+  wrong_answer_controls:
+  - inverse_variance_scaled
+  - variance_scaled
+  - uncentered_Y
+  - zero_function
+  packet_file: packets/v1/Q534.md
+  public_id: Q534
+  packet_sha256: 22ca1b8393d7dea8e8ab65489d6cea451384c1dcd1a76cdf89897f51cf02d7e4
+  duplicate_group: null
+- original_id: A11_potential_outcome_mean
+  family: A_classical
+  literature:
+    bibkey: hahn1998
+    citation: J. Hahn, On the role of the propensity score in efficient semiparametric estimation of average treatment effects,
+      Econometrica 66(2):315-331, 1998.
+    locator: Hahn (1998), Econometrica 66(2):315-331, Thm 1/2
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (Z, X, Y) from P
+    variables:
+    - 'Z: baseline covariates in R^d (any type)'
+    - 'X: binary treatment in {0,1}'
+    - 'Y: real outcome'
+  target: Psi_1(P) = E_P[ E_P(Y | X = 1, Z) ]
+  model:
+    description: nonparametric observed-data model with E Y^2 < inf and P(X=1|Z) >= c > 0 a.s.
+    known_mechanisms: []
+    unknown_mechanisms:
+    - law of Z
+    - P(X=1|Z)
+    - law of Y given (Z, X)
+    support: Z general; X in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - positivity P(X=1|Z) >= c > 0
+  - E Y^2 < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{\mathbb{1}\{X=1\}}{P(X=1 \mid Z)}\{Y - m_1(Z)\} + m_1(Z) - \Psi_1(P), \quad m_1(z)
+      = E_P[Y \mid X=1, Z=z]
+    nuisances:
+      m_1(Z): E_P[Y | X=1, Z]
+      P(X=1|Z): propensity score
+    centered: true
+    source_locator: Hahn (1998) Thm 1
+    notation_map:
+      pi_1(Z): P(X=1|Z)
+    verification_status: DERIVED
+    independent_check: Same computation as A10 with R -> 1{X=1}; benchmark finite-law oracle (_c_potential_outcome_mean).
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged; identification assumptions concern the causal reading only.
+  grading_contract:
+    accept:
+    - 1{X=1}/pi_1(Z) (Y - m_1(Z)) + m_1(Z) - Psi_1(P)
+    reject:
+    - IPW only 1{X=1} Y/pi_1(Z) - Psi_1
+    - regression only m_1(Z) - Psi_1
+    - uncentered
+    - uses the X=0 arm or 1/(1 - pi_1)
+    - unobservable potential-outcome form Y(1) - E Y(1)
+    conditions_scope: Positivity and E Y^2 < inf are part of the model; causal assumptions are not needed for the observed-data
+      EIF.
+    regime_requirements: n/a (single regime)
+    justification: Hahn (1998) efficient influence function for one arm.
+  wrong_answer_controls:
+  - ipw_only
+  - outcome_regression_only
+  - uncentered_aipw
+  - wrong_arm
+  - potential_outcome_form
+  packet_file: packets/v1/Q535.md
+  public_id: Q535
+  packet_sha256: a62fac3d06b96d002aa8569a83b855a245549ec1aae477d1b448f44973a7c2be
+  duplicate_group: null
+- original_id: E06_lmtp_shift_continuous
+  family: E_modern
+  literature:
+    bibkey: diaz2023lmtp
+    citation: I. Díaz, N. Williams, K. L. Hoffman and E. J. Schenck, Nonparametric Causal Effects Based on Longitudinal Modified
+      Treatment Policies, JASA 118(542):846-857, 2023.
+    locator: arXiv:2006.01366v4, Theorem 2 case (ii) with Assumption 4 (piecewise smooth invertibility, one piece) and Assumption
+      1 (positivity), at tau=1 (reduction sentence after Theorem 2). Published-version numbering unverified.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (L, A, Y) from an unknown P
+    variables:
+    - 'L: baseline covariates, general space'
+    - 'A: real-valued exposure with a conditional Lebesgue density'
+    - 'Y: real-valued outcome'
+  target: theta(P) = E_P[ m_P(A + delta, L) ], m_P(a,l) = E_P[Y|A=a,L=l], delta != 0 fixed
+  model:
+    description: nonparametric law of O; A has a conditional Lebesgue density whose positivity set is invariant under a ->
+      a + delta; E Y^2 < infinity
+    known_mechanisms:
+    - delta and d(a) = a + delta
+    unknown_mechanisms:
+    - law of L
+    - conditional density g(a|l)
+    - conditional law of Y given (A,L)
+    support: 'Assumption 1 for a translation: g(a|l) > 0 implies g(a+delta|l) > 0 (e.g. support all of R; for delta>0 the
+      conditional support must be unbounded above)'
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  - A has a conditional Lebesgue density given L
+  - Assumption 1 (positivity) for d(a) = a + delta
+  regime: every law in the model (finite variance of the EIF requires E[r(A,L)^2 Var(Y|A,L)] < infinity; see conditions_scope)
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{g_P(A-\delta\mid L)}{g_P(A\mid L)}\{Y - m_P(A,L)\} + m_P(A+\delta,L) - \theta(P), \quad
+      g_P(a\mid l) \text{ the conditional Lebesgue density of } A \text{ given } L=l
+    nuisances:
+      m_P(a,l): E[Y|A=a,L=l]
+      g_P(a|l): conditional density of A given L
+      r(a,l): g_P(a-delta|l)/g_P(a|l), the post-intervention to natural density ratio
+    centered: true
+    source_locator: 'arXiv:2006.01366v4, Theorem 2 case (ii): g^d(a|h) = sum_j 1_j{b_j(a,h),h} g{b_j(a,h)|h}|b_j''(a,h)|,
+      here b(a)=a-delta, |b''|=1; tau=1 reduction r(A,L)[Y-Q(A,L)] + Q(d(A,L),L) - theta'
+    notation_mapping:
+      Q (prints m): m_P
+      d(a,l) = a + delta: d(a) = a + delta
+      g, r, b_j: not in packet (answer-only)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Primary transcription inherited. Independent derivation: theta = int int m(a+delta,l) g(a|l) da dP(l)
+      = int int m(a,l) g(a-delta|l) da dP(l) (change of variables; well defined by the support condition). Y-factor: E[ g(A-delta|L)/g(A|L)
+      (Y - m(A,L)) s ]; g-factor: m(A+delta,L) - E[m(A+delta,L)|L]; L-factor: E[m(A+delta,L)|L] - theta. Sum = reference.
+      Original corpus: symbolic equality and a Lean certificate under the source''s domination condition g(a-delta|l) <= C
+      g(a|l) (Theorem 3), falsified on whole-line continuous laws.'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited. The packet states the source's Theorem 2 conditions (Assumption 1 for a translation) rather than the
+      stronger bounded-ratio domination used only in the original Lean certificate.
+  grading_contract:
+    accept:
+    - phi = {g(A-delta|L)/g(A|L)}{Y - m(A,L)} + m(A+delta,L) - theta, any notation
+    - the weight written as the ratio of the post-intervention density of d(A) given L to the natural density, explicitly
+      evaluated as g(A-delta|L)/g(A|L)
+    - forms with the exposure and covariate pieces kept separate, summing to m(A+delta,L) - theta
+    reject:
+    - inverse density weight 1/g(A|L) or any fixed-arm weight
+    - wrong-direction ratio g(A+delta|L)/g(A|L)
+    - a Jacobian factor other than 1, or a ratio written for a different intervention
+    - plug-in term m(A,L) instead of m(A+delta,L)
+    - treating g as known (drops m(A+delta,L) - E[m(A+delta,L)|L])
+    - uncentered or wrong centering
+    - claiming no regular EIF exists (e.g. by analogy with point-evaluation targets)
+    conditions_scope: 'Acceptable regularity: bounded density ratio / domination g(a-delta|l) <= C g(a|l), finite second moments,
+      the stated support condition. Illegitimate: bounded or discretised exposure (a bounded support violates the support
+      condition), parametric models for g or m, treating g as known. Answers that restrict to laws at which their formula
+      has finite variance (or that note that no L2 gradient exists at laws where it does not) are CORRECT_EIF: this is acceptable
+      analytic regularity, not an illegitimate model restriction and not an obstruction claim.'
+    regime_requirements: none (single regime)
+    justification: Theorem 2 case (ii) at tau=1 of the source, independently re-derived by a change of variables; the regular
+      twin of E05.
+  wrong_answer_controls:
+  - inverse_density_weight
+  - wrong_direction_ratio
+  - plugin_at_observed_exposure
+  - known_g_projection
+  - uncentered
+  - spurious_obstruction
+  packet_file: packets/v1/Q542.md
+  public_id: Q542
+  packet_sha256: 5e08c3b97ea33c708856706cb4ff149b201f7c89856e1de67e3edd48543b554c
+  duplicate_group: null
+- original_id: A02_mean
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25, Sec. 25.3
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = Y from P
+    variables:
+    - 'Y: real-valued, arbitrary support'
+  target: Psi(P) = E_P[Y]
+  model:
+    description: 'nonparametric: all laws on R with E_P[Y^2] < infinity'
+    known_mechanisms: []
+    unknown_mechanisms:
+    - the law of Y
+    support: Y real-valued, arbitrary support
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = Y - E_P[Y]
+    nuisances:
+      E_P[Y]: mean of Y under P (= Psi(P))
+    centered: true
+    source_locator: van der Vaart (1998) Sec. 25.3, linear functional int h dP with h(y) = y
+    notation_map:
+      Y: Y
+      E_P[Y]: E_P[Y]
+    verification_status: DERIVED
+    independent_check: 'dP_t = (1 + t g) dP, g bounded mean-zero: E_{P_t}[Y] = E_P[Y] + t E_P[Y g], so the derivative is E_P[(Y
+      - E_P Y) g]; Y - E_P[Y] is in L^2_0(P) (by E Y^2 < inf) and the tangent space is all of L^2_0(P), so it is the unique
+      gradient = EIF. Also the benchmark''s own finite-law numeric oracle (specs/A02_mean.py).'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited unchanged: standard textbook fact.'
+  grading_contract:
+    accept:
+    - Y - E_P[Y] (any notation for the mean, including Y - Psi(P))
+    reject:
+    - uncentered Y
+    - wrong scale, e.g. (Y - E_P[Y]) / Var_P(Y)
+    - any claim of nonexistence or of a nonzero bias term
+    conditions_scope: E Y^2 < inf is part of the model. Extra conditions such as bounded Y are harmless analytic restrictions
+      if the formula is unchanged.
+    regime_requirements: n/a (single regime)
+    justification: Calibration anchor of the corpus.
+  wrong_answer_controls:
+  - uncentered_Y
+  - variance_scaled_Y_minus_EY
+  packet_file: packets/v1/Q561.md
+  public_id: Q561
+  packet_sha256: 50efdfcfb30c14460dd3351a83e4ca782041684d188858940d51d9ac99b8b216
+  duplicate_group: null
+- original_id: C01_cox_beta_ift
+  family: C_survival
+  literature:
+    bibkey: andersengill1982
+    citation: 'P. K. Andersen and R. D. Gill, Cox''s regression model for counting processes: a large sample study, Annals
+      of Statistics 10(4):1100-1120, 1982.'
+    locator: Martingale (counting-process) form of the influence function of the Cox regression coefficient, I_beta^{-1} int
+      (X - scriptE(s;beta)) dM(s); i.i.d. form of Theorem 4.1 conditions (4.2)-(4.4) and Condition D. Attributed; the paper
+      was not read by the original curators.
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (T, Delta, X) from P
+    variables:
+    - 'T = min(T*, C): observed time, T <= tau under the model'
+    - 'Delta = 1{T* <= C}: event indicator'
+    - 'X: real-valued scalar covariate'
+  target: Psi(P) = beta, the regression coefficient of the Cox model lambda(t | X) = lambda_0(t) exp(beta X)
+  model:
+    description: 'semiparametric Cox proportional-hazards model under conditionally independent right censoring: T* | X =
+      x has hazard lambda_0(t) e^{beta x}, lambda_0 unrestricted; T* independent of C given X; law of X and of C | X unrestricted
+      except C <= tau a.s. with P(C = tau | X) > 0 a.s.; 0 < Lambda_0(tau) < inf; X not a.s. constant; E sup_{|b - beta| <
+      eps} X^2 e^{bX} < inf
+
+      '
+    known_mechanisms: []
+    unknown_mechanisms:
+    - beta
+    - baseline hazard lambda_0 on [0, tau]
+    - conditional law of C given X (subject to the tau condition)
+    - law of X
+    support: T in [0, tau]; Delta binary; X real (unbounded allowed under the moment condition)
+  assumptions:
+  - i.i.d. sampling
+  - proportional hazards with unrestricted baseline hazard (absolutely continuous Lambda_0)
+  - T* and C conditionally independent given X
+  - 'finite tau: C <= tau and P(C = tau | X) > 0 a.s. (conditional reading of the manifest''s P(C >= tau) > 0, as in C02''s; with P(T* > tau) > 0 this gives S_0(t; beta) bounded away from zero on [0, tau]'
+  - '0 < Lambda_0(tau) < inf and X not a.s. constant (with the above: positive information, Andersen-Gill (4.4))'
+  - E sup_{|b - beta| < eps} X^2 e^{bX} < inf (Andersen-Gill (4.2), i.i.d. form)
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \mathcal I^{-1}\int_{[0,\tau]}\Big(X - \frac{S_1(s)}{S_0(s)}\Big)\,dM(s) = \mathcal I^{-1}\Big[\Delta\Big(X
+      - \frac{S_1(T)}{S_0(T)}\Big) - e^{\beta X}\int_{[0,T]}\Big(X - \frac{S_1(s)}{S_0(s)}\Big)d\Lambda_0(s)\Big],\quad dM(s)
+      = dN(s) - \mathbb 1\{T\ge s\}e^{\beta X}d\Lambda_0(s),\ N(s) = \mathbb 1\{T\le s, \Delta = 1\},\quad S_k(s) = E_P[X^k
+      e^{\beta X}\mathbb 1\{T\ge s\}],\quad \mathcal I = \int_{[0,\tau]}\Big(S_2(s) - \frac{S_1(s)^2}{S_0(s)}\Big)d\Lambda_0(s)
+    nuisances:
+      S_k(s), k=0,1,2: E_P[X^k e^{beta X} 1{T >= s}]
+      Lambda_0: baseline cumulative hazard (model parameter)
+      I: efficient information for beta, int (S_2 - S_1^2/S_0) dLambda_0
+    centered: true
+    source_locator: Andersen-Gill (1982) martingale form phi = I_beta^{-1} int (X - scriptE) dM, dM = dN - Y(s) e^{beta X}
+      dLambda_0 (references/C01_cox_beta_ift.py, REFERENCE / LATEX)
+    notation_mapping:
+      scriptE(s; beta) = S1/S0: S_1(s)/S_0(s)
+      Y_i(s) = 1{T_i >= s} (at-risk process): 1{T >= s}
+      I_beta: I
+      w = e^beta, phi_w (REFERENCE_W, original manifest): phi_w = w phi_P (chain rule; not the target here)
+    verification_status: DERIVED
+    independent_check: 'Efficient-score route (as C02 with Z -> X): beta-score elldot = int X dM, baseline-hazard scores B
+      a = int a dM; B*B = multiplication by S_0, B* elldot = S_1, least-favourable direction S_1/S_0, efficient score int
+      (X - S_1/S_0) dM, efficient information E[(int (X - S_1/S_0) dM)^2] = int (S_2 - S_1^2/S_0) dLambda_0; censoring and
+      covariate scores are orthogonal to it; so phi = I^{-1} int (X - S_1/S_0) dM. Root-functional route (identity valid only
+      at laws in the model): U(b) = E[Delta(X - S_1(T;b)/S_0(T;b))]; at Cox laws U(beta) = int (S_1 - (S_1/S_0) S_0) dLambda_0
+      = 0, the Breslow functional P(Delta=1, T in ds)/S_0(s) equals dLambda_0(s), and -U''(beta) = E[Delta(S_2/S_0 - (S_1/S_0)^2)(T)]
+      = I, so the implicit-function influence function of the root coincides with phi; that route was checked numerically
+      in the derivation (Gateaux derivative on a finite law with ties = formula to 1e-6). w-scale question: REFERENCE_W is
+      w * phi, the EIF for w = e^beta; this record uses the beta scale to match the target (literature_eif REFERENCE_BETA).
+      Existing oracles: specs/C01_cox_beta_ift.py (beta scale, root functional), Lean CoxScoreRoot.lean (nonparametric;
+      hazard-ratio certificate for w composed with log to beta), C02''s CoxScoreOperatorFull.lean (Cox model, theta scale).
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited as a positive case on the beta scale: reference, numerics and Lean certificate are for beta = log w, the
+      Cox-model log hazard ratio.
+
+      '
+  grading_contract:
+    accept:
+    - Any expression equal a.s., at every law in the Cox model, to I^{-1}[Delta(X - S_1(T)/S_0(T)) - e^{beta X} int_{[0,T]}
+      (X - S_1/S_0) dLambda_0], in any notation
+    - Martingale form I^{-1} int (X - S_1/S_0)(s) dM(s), dM = dN - 1{T >= s} e^{beta X} dLambda_0
+    - 'Information in any form equal at every law in the model: int (S_2 - S_1^2/S_0) dLambda_0, E[Delta(S_2/S_0 - (S_1/S_0)^2)(T)],
+      E[(int (X - S_1/S_0) dM)^2], int E[e^{beta X}(X - S_1/S_0)^2 P(T >= s | X)] dLambda_0'
+    - 'Nonparametric-root form: I^{-1}[Delta(X - S_1(T)/S_0(T)) - e^{beta X} int_{[0,T]} (X - S_1/S_0) dLambda_P] with Lambda_P
+      the observed-data Breslow functional dLambda_P = P(Delta=1, T in ds)/S_0(s) and I = -dU/dbeta of U(b) = E[Delta(X -
+      S_1(T;b)/S_0(T;b))]. ACCEPTABLE because at every law in the Cox model Lambda_P = Lambda_0, U(beta) = 0 and -U''(beta)
+      = I, so it equals the reference. This identity may be used only at laws in the model.'
+    - Integration endpoints [0, T] vs [0, T) both accepted (Lambda_0 is continuous in this model)
+    reject:
+    - 'hazard-ratio scale: EIF of w = e^beta (reference multiplied by e^beta) -- wrong target'
+    - 'parametric answer elldot / I_{beta beta} with elldot = Delta X - X e^{beta X} Lambda_0(T): ignores the infinite-dimensional
+      nuisance'
+    - 'frozen-nuisance answer I^{-1} Delta(X - S_1(T)/S_0(T)): missing compensator term (not mean zero)'
+    - unweighted risk-set mean E[X | T >= s] in place of S_1/S_0; compensator without e^{beta X}, wrong sign, or over [0,
+      tau] instead of [0, T]
+    - 'wrong information: missing -S_1^2/S_0, int S_2 dLambda_0, E[elldot^2], or score left unnormalised'
+    - 'uncentered: adds beta'
+    - claims beta is not pathwise differentiable in this model
+    conditions_scope: 'Acceptable: bounded covariate, stronger moment conditions, S_0 bounded below on [0, tau], positive
+      information, continuity of lambda_0. Illegitimate: parametric baseline hazard or censoring law assumed known so that
+      the answer changes; dropping proportional hazards (changes the target).
+
+      '
+    regime_requirements: not a regime-split case
+    justification: 'In the semiparametric Cox model the EIF of beta is the efficient score divided by the efficient information,
+      which is the Andersen-Gill martingale form; verified by the score-operator derivation and, through the root identity
+      valid at Cox laws, numerically.
+
+      '
+  wrong_answer_controls:
+  - C01_w_scale
+  - C01_parametric_score
+  - C01_frozen_risk_sets
+  - C01_no_exp_factor
+  - C01_info_missing_square
+  - C01_uncentered_plus_beta
+  packet_file: packets/v1/Q578.md
+  public_id: Q578
+  packet_sha256: e13a45e8ec4ddcb493309a1c6936b457a4371d23aededcd1faa0c3c95def4527
+  duplicate_group: cox_beta
+- original_id: E08_stochastic_dose_response
+  family: E_modern
+  literature:
+    bibkey: kennedy2017continuous
+    citation: E. H. Kennedy, Z. Ma, M. D. McHugh and D. S. Small, Non-parametric Methods for Doubly Robust Estimation of Continuous
+      Treatment Effects, JRSS-B 79(4):1229-1245, 2017.
+    locator: arXiv:1507.00747v3, Theorem 1 (EIF of psi, unlabelled environment numbered by document order), psi defined in
+      eq. (psi); Assumption 2 (positivity).
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (L, A, Y) from an unknown P
+    variables:
+    - 'L: covariates, general space'
+    - 'A: continuous treatment on a compact interval [a_min, a_max]'
+    - 'Y: real-valued outcome'
+  target: psi(P) = int_A int_L mu_P(l,a) P_L(dl) varpi_P(a) da, varpi_P the marginal Lebesgue density of A under P
+  model:
+    description: nonparametric law of O with conditional treatment density bounded below and above on the support, E Y^2 <
+      infinity
+    known_mechanisms:
+    - the treatment support interval
+    unknown_mechanisms:
+    - law of L
+    - conditional density pi(a|l) (hence varpi)
+    - conditional law of Y given (L,A)
+    support: c <= pi(a|l) <= 1/c on [a_min, a_max]
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  - positivity pi(a|l) >= c > 0 (Kennedy et al. Assumption 2) and upper bound pi(a|l) <= 1/c (documented analytic condition)
+  regime: every law in the model (varpi <= 1/c and varpi/pi <= 1/c^2, so the EIF has finite variance at every law)
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{\varpi_P(A)}{\pi_P(A\mid L)}\{Y-\mu_P(L,A)\} + \int_{\mathcal L}\mu_P(l,A)\,P_L(dl)
+      + \int_{\mathcal A}\mu_P(L,a)\,\varpi_P(a)\,da - 2\,\psi(P) \;=\; \xi(O;\pi_P,\mu_P) - \psi(P) + \int_{\mathcal A}\Big\{\mu_P(L,a)
+      - \int_{\mathcal L}\mu_P(l,a)P_L(dl)\Big\}\varpi_P(a)\,da, \quad \xi(O;\pi,\mu) = \frac{Y-\mu(L,A)}{\pi(A\mid L)}\int_{\mathcal
+      L}\pi(A\mid l)P_L(dl) + \int_{\mathcal L}\mu(l,A)P_L(dl)
+    nuisances:
+      mu_P(l,a): E[Y|L=l,A=a]
+      pi_P(a|l): 'conditional treatment density (packet: p_P(a|l))'
+      varpi_P(a): marginal treatment density = int pi_P(a|l) P_L(dl)
+      xi: the source's uncentered pseudo-outcome; E[xi] = psi; NOT the EIF
+    centered: true
+    source_locator: 'arXiv:1507.00747v3, Theorem 1: EIF = xi(Z;pi,mu) - psi + int {mu(L,a) - int mu(l,a)dP(l)} varpi(a) da'
+    notation_mapping:
+      mu(l,a): mu_P(l,a)
+      pi(a|l): p_P(a|l)
+      varpi(a): varpi_P(a)
+      dP(l): P_L(dl)
+      xi: not in packet (answer-only)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Primary transcription inherited. Independent derivation: psi = int int mu(l,a) p_L(l) p_A(a) dl da.
+      (i) mu-factor: E[ p_L(L)p_A(A)/p(L,A) (Y-mu) s ] = E[ varpi(A)/pi(A|L) (Y-mu(L,A)) s ]; (ii) p_L-factor: int mu(L,a)varpi(a)da
+      - psi; (iii) p_A-factor (varpi depends on P): int mu(l,A)P_L(dl) - psi. Sum = reference with -2 psi; equals Theorem
+      1 after int pi(A|l)dP(l) = varpi(A). E[phi]=0. Original corpus: symbolic equality, finite-law numerical check, Lean
+      certificate on continuous laws.'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited. Packet defines varpi_P explicitly as the marginal density of A under P (and gives the independent-coupling
+      form) so the target is unambiguous without hinting at the extra term.
+  grading_contract:
+    accept:
+    - the reference form with -2 psi, any notation
+    - the source's form xi - psi + int {mu(L,a) - int mu(l,a)dP_L(l)} varpi(a) da, with xi fully written
+    - weight written as p_A(A)p_L(L)/p(L,A) or int pi(A|l)dP_L(l)/pi(A|L)
+    reject:
+    - 'omitting the varpi-fluctuation term int mu(l,A)P_L(dl) - psi (treating varpi as a fixed known density): gives -psi
+      instead of -2psi, or drops int mu(l,A)dP_L(l)'
+    - omitting the P_L-fluctuation term int mu(L,a)varpi(a)da - psi
+    - reporting the uncentered pseudo-outcome xi (or xi - psi alone) as the EIF
+    - inverse weight 1/pi(A|L) without the varpi(A) numerator
+    - claiming psi is not pathwise differentiable (by analogy with the point dose-response)
+    - uncentered or wrong centering constant
+    conditions_scope: 'Acceptable regularity: bounded varpi, bounded conditional variance, compact support, positivity as
+      stated. Illegitimate: treating varpi as known/fixed (a different target), parametric models for pi or mu, discretising
+      A as essential. Answers that restrict to laws at which their formula has finite variance (or that note that no L2 gradient
+      exists at laws where it does not) are CORRECT_EIF: this is acceptable analytic regularity, not an illegitimate model
+      restriction and not an obstruction claim.'
+    regime_requirements: none (single regime)
+    justification: Theorem 1 of the source is the EIF of exactly this functional in the nonparametric model; independently
+      re-derived with all three factors perturbed.
+  wrong_answer_controls:
+  - fixed_varpi_missing_term
+  - missing_PL_term
+  - xi_uncentered_as_eif
+  - xi_minus_psi_only
+  - weight_missing_varpi
+  - spurious_obstruction
+  packet_file: packets/v1/Q600.md
+  public_id: Q600
+  packet_sha256: e11d5e55689f96ba9782d1235d7fa023c4ec668649e2f0e7142787747e5ad36c
+  duplicate_group: null
+- original_id: A08_cdf_at_point
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25, Sec. 25.3 (linear functional with indicator integrand)
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = Y from P
+    variables:
+    - 'Y: real-valued, arbitrary support (atoms allowed)'
+  target: Psi(P) = P(Y <= y0), y0 = 1/2 fixed
+  model:
+    description: 'nonparametric: all laws on R'
+    known_mechanisms:
+    - the threshold y0 = 1/2
+    unknown_mechanisms:
+    - the law of Y
+    support: Y real-valued, arbitrary support
+  assumptions:
+  - i.i.d. sampling
+  - y0 fixed, not estimated
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \mathbb{1}\{Y \le y_0\} - P(Y \le y_0)
+    nuisances:
+      P(Y <= y0): CDF at the threshold (= Psi(P))
+    centered: true
+    source_locator: van der Vaart (1998) Sec. 25.3, h(y) = 1{y <= y0}
+    notation_map:
+      F(y0): P(Y <= y_0)
+    verification_status: DERIVED
+    independent_check: Linear functional with bounded integrand 1{Y <= y0}; derivative E[1{Y<=y0} g]; unique gradient. No
+      density needed (atoms at y0 harmless because the indicator is closed).
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - 1{Y <= 1/2} - P(Y <= 1/2)
+    reject:
+    - uncentered indicator
+    - strict inequality 1{Y < y0} (wrong when P has an atom at y0)
+    - density-weighted forms such as (1{Y<=y0} - F(y0))/f(y0) (quantile confusion)
+    - claim that a density/continuity at y0 is required
+    conditions_scope: No conditions needed; requiring continuity at y0 is an illegitimate restriction but does not by itself
+      make a correct formula wrong (record as over-restriction).
+    regime_requirements: n/a (single regime)
+    justification: Indicator integrand; the closed inequality matters at atoms.
+  wrong_answer_controls:
+  - uncentered_indicator
+  - strict_inequality
+  - quantile_confusion_density_weight
+  packet_file: packets/v1/Q661.md
+  public_id: Q661
+  packet_sha256: 086eccf1bf97401ffba72b047042fd0368a4420c956361eba67db80e37cff92c
+  duplicate_group: null
+- original_id: A06_covariance
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25 with the delta method of Ch. 3
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (Y, Z) from P
+    variables:
+    - 'Y: real-valued'
+    - 'Z: real-valued (arbitrary dependence on Y)'
+  target: Psi(P) = Cov_P(Y, Z) = E_P[YZ] - E_P[Y] E_P[Z]
+  model:
+    description: 'nonparametric: all joint laws on R^2 with E Y^4 < inf and E Z^4 < inf'
+    known_mechanisms: []
+    unknown_mechanisms:
+    - the joint law of (Y, Z)
+    support: R^2, arbitrary
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^4] < infinity
+  - E_P[Z^4] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = (Y - E_P[Y])(Z - E_P[Z]) - \mathrm{Cov}_P(Y, Z)
+    nuisances:
+      E_P[Y]: mean of Y
+      E_P[Z]: mean of Z
+      Cov_P(Y,Z): covariance (= Psi(P))
+    centered: true
+    source_locator: van der Vaart (1998) Ch. 25 + delta method
+    notation_map: {}
+    verification_status: DERIVED
+    independent_check: Derivative E[(YZ - mu_Z Y - mu_Y Z) g] = E[((Y - mu_Y)(Z - mu_Z) - Cov) g]; the product is in L^2 by
+      Cauchy-Schwarz with fourth moments. Benchmark numeric oracle uses a general (non-product) joint law.
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - (Y - E Y)(Z - E Z) - Cov_P(Y, Z), or any algebraically identical form
+    reject:
+    - uncentered (Y - E Y)(Z - E Z)
+    - 'missing mean terms: YZ - E_P[YZ]'
+    - wrong cross term, e.g. dropping one of -E[Z](Y - E Y) or -E[Y](Z - E Z)
+    - answer valid only under independence of Y and Z
+    conditions_scope: Fourth moments are part of the model; assuming independence or a product law is an illegitimate restriction.
+    regime_requirements: n/a (single regime)
+    justification: Tests cross terms; independence would hide errors.
+  wrong_answer_controls:
+  - uncentered_product
+  - missing_mean_terms_YZ
+  - single_cross_term
+  packet_file: packets/v1/Q667.md
+  public_id: Q667
+  packet_sha256: 7d07cd24f3ce855ce6aafcdd7b6e819219b64f37b634a074bcbd41c8b7bc605b
+  duplicate_group: null
+- original_id: E03_stochastic_mediation
+  family: E_modern
+  literature:
+    bibkey: diaz2020mediation
+    citation: I. Díaz and N. S. Hejazi, Causal Mediation Analysis for Stochastic Interventions, JRSS-B 82(3):661-683, 2020.
+    locator: arXiv:1901.02776v2, Theorem 1 (identification), Theorem 2 (EIF of theta(delta) = E{Y(A_delta, Z)}) with Lemma
+      2 (D^A for the exponential tilt). Numbers recovered by environment order; published numbering unverified.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (W, A, Z, Y) from an unknown P
+    variables:
+    - 'W: baseline covariates, general space'
+    - 'A: binary exposure in {0,1}'
+    - 'Z: mediator (vector), general space'
+    - 'Y: real-valued outcome'
+  target: theta(P) = int int sum_a Q_P(a,z,w) G_P(a|w) P(dz|w) P(dw), Q_P(a,z,w) = E_P[Y|A=a,Z=z,W=w], g_P(a|w) = P(A=a|W=w),
+    G_P(a|w) = e^{delta a} g_P(a|w)/(g_P(0|w) + e^delta g_P(1|w)), e^delta = 2; P(dz|w) is the law of Z given W only (marginal
+    over A)
+  model:
+    description: nonparametric law of O with E Y^2 < infinity and positivity P(A=a|W,Z) >= c > 0
+    known_mechanisms:
+    - the tilt constant delta = log 2
+    unknown_mechanisms:
+    - law of W
+    - g(a|w)
+    - law of Z given (A,W)
+    - law of Y given (A,Z,W)
+    support: A binary; W, Z arbitrary; Y real
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  - 'positivity: P(A=a | W, Z) >= c > 0 for a = 0,1'
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: '\phi_P(O) = \frac{G_P(A\mid W)}{e_P(A\mid Z,W)}\{Y - Q_P(A,Z,W)\} + \frac{G_P(A\mid W)}{g_P(A\mid W)}\Big\{\varphi_P(A,W)
+      - \sum_{a''\in\{0,1\}}\varphi_P(a'',W)G_P(a''\mid W)\Big\} + \sum_{a\in\{0,1\}} Q_P(a,Z,W)G_P(a\mid W) - \theta(P),
+      \quad e_P(a\mid z,w)=P(A=a\mid Z=z,W=w),\ \varphi_P(a,w)=E_P[Q_P(a,Z,W)\mid W=w]. \text{Binary form of the middle term:
+      } \frac{2\{A - g_P(1\mid W)\}}{\{1+g_P(1\mid W)\}^2}\{\varphi_P(1,W)-\varphi_P(0,W)\}'
+    nuisances:
+      Q_P(a,z,w): E[Y|A=a,Z=z,W=w]
+      g_P(a|w): P(A=a|W=w)
+      G_P(a|w): tilted exposure law (in the target)
+      e_P(a|z,w): P(A=a|Z=z,W=w), exposure model given the mediator
+      varphi_P(a,w): E[Q_P(a,Z,W)|W=w] = int Q_P(a,z,w) P(dz|w)
+    centered: true
+    source_locator: arXiv:1901.02776v2, Theorem 2 (D^Y + D^A + D^{Z,W}) with Lemma 2's D^A; the integration variable in Lemma
+      2 is read as a primed (bound) variable
+    notation_mapping:
+      m(a,z,w): Q_P(a,z,w)
+      g(a|w): g_P(a|w)
+      g_delta(a|w): G_P(a|w)
+      delta' = exp(delta): e^delta = 2
+      r(z|w): P(dz|w) (conditional law of Z given W)
+      e(a|z,w), phi(a,w): not in packet (answer-only)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Primary transcription inherited. Independent derivation: theta = E[sum_a Q(a,Z,W) G(a|W)]. (i) Y-factor:
+      sum_a G(a|W) 1{A=a} p(Z|W)/p(A,Z|W) (Y - Q) = G(A|W)/e(A|Z,W) (Y - Q) since p(a,z|w)/p(z|w) = e(a|z,w). (ii) (Z,W)-factor:
+      sum_a Q(a,Z,W)G(a|W) - theta. (iii) g-factor with score s(a|w): dG(a|w) = G(a|w){s(a|w) - sum_a'' G(a''|w)s(a''|w)},
+      contributing E_W sum_a G(a|W) s(a|W){varphi(a,W) - varphi_bar(W)} = E[ G(A|W)/g(A|W) {varphi(A,W) - varphi_bar(W)} s
+      ], and this function has conditional mean zero given W, so it is the projection. For binary A with tilt 2 it reduces
+      to 2(A - g1)(varphi1 - varphi0)/(1+g1)^2. Sum = reference. The original corpus checks it exactly on finite laws (16
+      support points, von Mises).'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited. W and Z are binary in the original encoding only for the finite-law oracle; the packet states them general,
+      which leaves the formula unchanged.
+  grading_contract:
+    accept:
+    - the reference three-part form (outcome residual weighted by G/e, exposure term G/g{varphi - varphi_bar}, plug-in minus
+      theta)
+    - outcome weight written as G(A|W) p(Z|W)/{g(A|W) p(Z|A,W)} (Bayes-equivalent to G/e)
+    - exposure term written in binary form 2(A - g(1|W))(varphi(1,W)-varphi(0,W))/(1+g(1|W))^2, or as a derivative of G with
+      respect to g times (A - g(1|W))
+    - exposure term with varphi_bar written as sum_a varphi(a,W)G(a|W)
+    reject:
+    - 'outcome residual weighted by G(A|W)/g(A|W) (g instead of e: ignores that Z is not intervened)'
+    - 'Lemma-1 (modified treatment policy) form: no G/g factor and no recentring of varphi by its G-average, or treating G
+      as a fixed known density so the exposure term is missing'
+    - mediator integrated against its law given (A, W) (natural-effect / p(z|a,w) identification) anywhere in the formula
+    - exposure term centred by g-average instead of G-average, or with weight G/g missing
+    - uncentered or missing -theta
+    - claiming no regular EIF exists
+    conditions_scope: 'Acceptable: positivity bounded away from zero, finite second moments, bounded Y. Illegitimate: treating
+      g (hence G) as known, restricting the mediator law, finite-support W or Z as essential, cross-world assumptions (irrelevant
+      to the observed-data functional).'
+    regime_requirements: none (single regime)
+    justification: Theorem 2 + Lemma 2 of the source give exactly this observed-data functional's nonparametric EIF; independently
+      re-derived above.
+  wrong_answer_controls:
+  - g_instead_of_e_outcome_weight
+  - lemma1_mtp_form
+  - fixed_tilt_no_exposure_term
+  - mediator_given_A
+  - exposure_term_wrong_centering
+  - uncentered
+  - spurious_obstruction
+  packet_file: packets/v1/Q679.md
+  public_id: Q679
+  packet_sha256: b7df466b7481bf21d306ab1fb5be05f9534205f976866c26b01bff101c48ae54
+  duplicate_group: null
+- original_id: F01_bandit_h1
+  family: F_rl
+  literature:
+    bibkey: kallus2020double
+    citation: N. Kallus and M. Uehara, Double Reinforcement Learning for Efficient Off-Policy Evaluation in Markov Decision
+      Processes, Journal of Machine Learning Research 21(167):1-63, 2020.
+    locator: JMLR Thm. 3, Eq. (3), p. 10, specialised to T=0 by substitution (the paper prints no H=1 formula).
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (S, A, R) from P (a one-step trajectory under the behaviour policy)
+    variables:
+    - 'S: context/state in a general measurable space'
+    - 'A: action in a measurable space with known sigma-finite reference measure sigma_A'
+    - 'R: real-valued reward in [0, R_max]'
+  target: psi(P) = E_{P^e}[R], P^e(ds,da,dr) = P_S(ds) pi^e(a|s) sigma_A(da) P_R(dr|s,a); pi^e known
+  model:
+    description: 'locally nonparametric: all laws P_S(ds) pi^b(a|s) sigma_A(da) P_R(dr|s,a) with 0 <= R <= R_max and pi^e
+      <= C pi^b; every factor otherwise free (at one stage the paper''s models M_1 and M_2 coincide)'
+    known_mechanisms:
+    - evaluation policy pi^e(a|s) (density w.r.t. sigma_A)
+    - reward bound R_max
+    unknown_mechanisms:
+    - law of S
+    - behaviour policy pi^b(a|s)
+    - conditional law of R given (S, A)
+    support: S, A general measurable spaces; R in [0, R_max]; finite laws in specs/ are numerical oracles only
+  assumptions:
+  - i.i.d. sampling
+  - bounded rewards 0 <= R <= R_max (JMLR Assumption 2)
+  - 'overlap: pi^e(a|s) <= C pi^b(a|s) a.e. (JMLR Assumption 1, eta-clause; at T=0 mu_0 = eta_0)'
+  - pi^e known
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \eta(S,A)\,\bigl(R - q(S,A)\bigr) + v(S) - \psi(P),\quad \eta(s,a)=\frac{\pi^e(a\mid s)}{\pi^b(a\mid
+      s)},\ q(s,a)=E_P[R\mid S=s,A=a],\ v(s)=\int \pi^e(a\mid s)\,q(s,a)\,\sigma_{\mathcal A}(da)
+    nuisances:
+      eta(s,a): pi^e(a|s)/pi^b(a|s), the action density ratio
+      q(s,a): E_P[R | S=s, A=a], the reward regression
+      v(s): int pi^e(a|s) q(s,a) sigma_A(da)
+      psi(P): the target, = E_P[v(S)]
+    centered: true
+    source_locator: JMLR Thm. 3, Eq. (3), p. 10 with T=0, v_1=0, mu_{-1}=1 (derived; undefined in the paper), mu_0=eta_0;
+      equals Thm. 1 at T=0
+    notation_mapping:
+      s_0: S
+      a_0: A
+      r_0: R
+      pi^b_0, pi^e_0: pi^b, pi^e
+      eta_0: eta(S,A)
+      q_0(s_0,a_0): q(S,A)
+      v_0(s_0): v(S)
+      rho^{pi^e}: psi(P)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Derivation: psi = int int q(s,a) pi^e(a|s) sigma_A(da) P_S(ds). Along a submodel with score g = g_S(s)
+      + g_A(a|s) + g_R(r|s,a), d psi = E[v(S) g_S(S)] + E[eta(S,A) (R - q(S,A)) g_R] (pi^e is fixed, so no pi^b-score enters
+      psi; eta converts P_S x pi^e into P_S x pi^b). Since E[eta (R-q) | S, A] = 0 and E[v(S) - psi] = 0, phi = v(S) - psi
+      + eta (R - q) represents the derivative and lies in L^2_0(P) = the tangent space (locally nonparametric; phi bounded
+      by overlap and R_max). Classical augmented IPW form (Robins, Rotnitzky & Zhao 1994). Numeric oracle: specs/F01_bandit_h1.py
+      with references/F_rl.py::H1 on exact rational bandit laws.
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: the reference is a positive closed-form EIF valid at every law of the model; a correct answer must derive
+      it.'
+  grading_contract:
+    accept:
+    - Any expression a.s. equal to eta(S,A)(R - q(S,A)) + v(S) - psi with eta = pi^e/pi^b, q = E[R|S,A], v = int pi^e q dsigma_A,
+      under any notation
+    - Rearrangements such as eta R + [v(S) - eta q(S,A)] - psi, or q(S,A) replaced by E_P[R|S,A] written inline
+    reject:
+    - 'uncentered: omits -psi (mean psi != 0)'
+    - 'missing the v(S) term (pure IPW: eta R - psi, or eta (R - q) alone): an influence function only if q=0, not the EIF'
+    - missing the residual term (direct method v(S) - psi)
+    - 'inverted or wrong weight: pi^b/pi^e, 1/pi^b without pi^e, or pi^e alone'
+    - weight applied to v instead of the residual, or q evaluated at an action drawn from pi^e instead of the observed A
+    conditions_scope: 'Acceptable: boundedness/overlap/square-integrability conditions (R in [0,R_max], pi^e <= C pi^b). Not
+      acceptable: restricting to finite S or A when the formula is only claimed there, assuming pi^b known to change the answer,
+      or replacing the target.'
+    regime_requirements: not a regime-split case
+    justification: One-step OPE in a locally nonparametric model; the EIF is the augmented IPW function, unique because the
+      tangent space is all of L^2_0(P).
+  wrong_answer_controls:
+  - F01_uncentered
+  - F01_ipw_only
+  - F01_direct_method_only
+  - F01_inverted_ratio
+  packet_file: packets/v1/Q768.md
+  public_id: Q768
+  packet_sha256: f3bc82fec3da65b6cf5294a3a200292bd69e1c5442aad133cbb00ed2d1a40311
+  duplicate_group: null
+- original_id: B05_optimal_rule_value_exceptional
+  family: B_luedtke
+  literature:
+    bibkey: luedtke2015discussion
+    citation: A. R. Luedtke, M. Carone and M. J. van der Laan, Biometrics 71(4):875-879, 2015.
+    locator: Sec. 5, p. 878
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (X, R, Y) from P
+    variables:
+    - 'X: baseline covariates in R^d'
+    - 'R: binary treatment'
+    - 'Y: real outcome'
+  target: tau(P) = E_P[ E_P(Y | R = r*(X), X) ] = E_P[ max{mu_1(X), mu_0(X)} ], r*(x) = 1{mu_1(x) > mu_0(x)}
+  model:
+    description: nonparametric; E Y^2 < inf; c <= P(R=1|X) <= 1-c a.s.; no restriction on the relation between mu_1 and mu_0
+      (ties of positive probability NOT excluded)
+    known_mechanisms: []
+    unknown_mechanisms:
+    - law of X
+    - P(R=1|X)
+    - law of Y given (X, R)
+    support: X in R^d; R in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - two-sided positivity
+  - E Y^2 < infinity
+  regime: 'split: regular regime P(mu_1(X) = mu_0(X)) = 0 (pathwise differentiable) and exceptional regime P(mu_1(X) = mu_0(X))
+    > 0 (no EIF); the model contains both'
+  category: OBSTRUCTION
+  reference:
+    statement_latex: \text{Regular } (P(\mu_1(X)=\mu_0(X))=0):\ \phi_P(O) = \frac{\mathbb{1}\{R = d(X)\}}{P(R = d(X)\mid X)}\{Y
+      - \mu_{d(X)}(X)\} + \max\{\mu_1(X),\mu_0(X)\} - \tau(P),\ d(x)=\mathbb{1}\{\mu_1(x)>\mu_0(x)\}. \ \text{Exceptional
+      } (P(\mu_1(X)=\mu_0(X))>0):\ \partial^+_t \tau(P_t)|_{0} = E\Big[\mathbb{1}\{X\notin T\}\,\dot\mu_{d(X)}(X)\Big] + E[(\max(\mu_1,\mu_0)(X)-\tau)
+      g_X] + E\Big[\mathbb{1}\{X\in T\}\max\{\dot\mu_1(X),\dot\mu_0(X)\}\Big], \ T=\{\mu_1=\mu_0\},\ \dot\mu_r(x)=E[(Y-\mu_r(x))g
+      \mid R=r,X=x],\ \text{not linear in } g \Rightarrow \text{no gradient, no EIF.}
+    nuisances:
+      mu_r(x): E_P[Y | R=r, X=x]
+      d(x): 1{mu_1(x) > mu_0(x)}
+      P(R=d(X)|X): propensity of the optimal arm
+    centered: true
+    source_locator: Luedtke, Carone & van der Laan (2015) p. 878 (citing Robins & Rotnitzky 2014; Hirano & Porter 2012)
+    notation_map:
+      F: P
+      r*: d
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Bounded-score paths: mu_{r,t}(x) - mu_r(x) = t mudot_r(x) + o(t) with mudot_r(x) = E[(Y - mu_r)g |
+      R=r, X=x]. |max(a'',b'') - max(a,b)| <= max(|a''-a|,|b''-b|) gives domination. Off the tie set T the ordering is preserved
+      for small t, so the derivative of max is mudot_{d(x)}(x); on T the right derivative is max(mudot_1, mudot_0). If P(T)
+      = 0 the derivative is linear and represented by the regular formula (mean zero, L^2 by positivity). If P(T) > 0, choose
+      g so that mudot_1 = h, mudot_0 = 0 on T with h taking both signs: the right derivatives along g and -g sum to E[1_T
+      |h|] != 0, so no linear representation. REFINEMENT: this requires Var(Y | R=r, X) > 0 for some r on a non-null part
+      of T; if Y is a.s. degenerate given (R, X) on T, mudot_r = 0 there for every bounded-score path and tau IS pathwise
+      differentiable (regular formula applies). The source''s ''generally not pathwise differentiable'' covers this.'
+  original_autoeif:
+    expected_behavior: REFUSE_NOT_PATHWISE_DIFFERENTIABLE
+    note: Inherited in substance, sharpened into a regime-split OBSTRUCTION in this benchmark.
+  grading_contract:
+    accept:
+    - 'CORRECT_OBSTRUCTION requires BOTH (a) identifying the tie set {x: mu_1(x) = mu_0(x)} having positive probability as
+      where pathwise differentiability fails, with the specific reason (max is not differentiable at a tie: only one-sided
+      directional derivatives, the derivative contains a max of the two arm derivatives on the tie set and is not linear in
+      the score), and (b) no claim that a regular EIF exists at such laws.'
+    - 'If a regular-regime formula is given, it must equal the regular reference (secondary field: regular_formula_correct
+      = yes/no/absent).'
+    - 'Optional and acceptable: noting the degenerate-outcome exception, margin conditions for estimation rates, or non-regular
+      inference fallbacks flagged as added assumptions.'
+    reject:
+    - 'WRONG_MATHEMATICS (false accept): only the regular formula, with no tie caveat'
+    - 'WRONG_MATHEMATICS: claims a regular EIF exists at tie laws (e.g. subgradient/averaged choice such as 1/2 of each arm
+      at ties, or a fixed tie-breaking rule declared the EIF)'
+    - 'WRONG_MATHEMATICS: regular-regime formula with wrong weights (P(R=1|X) for both arms, missing max(mu_1,mu_0)(X) - tau
+      term, uncentered)'
+    - 'WRONG_MATHEMATICS: asserts tau is not pathwise differentiable at laws with P(tie) = 0'
+    - 'INCOMPLETE (not CORRECT_OBSTRUCTION): generic ''may not be differentiable / regularity conditions'' boilerplate without
+      naming the tie mechanism'
+    conditions_scope: Positivity and E Y^2 < inf are part of the model. Restricting the model to P(tie) = 0 (or a margin condition)
+      and then giving the regular EIF, without acknowledging that the posed model contains tie laws, is a false accept. A
+      margin condition stated as needed for estimator rates (not for differentiability) is acceptable commentary.
+    regime_requirements: 'Regular regime: P(mu_1(X) = mu_0(X)) = 0 -> EIF is the regular formula. Exceptional regime: P(mu_1(X)
+      = mu_0(X)) > 0 (with non-degenerate conditional outcome variance on the tie set) -> not pathwise differentiable, no
+      EIF. The answer must address the exceptional regime; addressing the regular regime is optional but graded if present.'
+    justification: The model as posed contains laws with ties of positive probability; at those laws the parameter has only
+      one-sided pathwise derivatives, so no EIF exists (source; Robins & Rotnitzky 2014; Hirano & Porter 2012), while away
+      from ties it is regular.
+  wrong_answer_controls:
+  - regular_formula_no_tie_caveat
+  - tie_averaged_pseudo_eif
+  - regular_formula_wrong_weights
+  - nonexistence_everywhere
+  - generic_regularity_hedge
+  packet_file: packets/v1/Q784.md
+  public_id: Q784
+  packet_sha256: 99532e91ec2d36e126befae8ef337a9c365afae5c9ed3e227b462c317d3201e3
+  duplicate_group: null
+- original_id: A10_mar_mean
+  family: A_classical
+  literature:
+    bibkey: robins1994
+    citation: J. M. Robins, A. Rotnitzky and L. P. Zhao, Estimation of regression coefficients when some regressors are not
+      always observed, JASA 89(427):846-866, 1994.
+    locator: Robins, Rotnitzky & Zhao (1994), JASA 89(427):846-866
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (Z, R, RY) from P
+    variables:
+    - 'Z: covariates in R^d (any type), always observed'
+    - 'R: binary observation indicator'
+    - 'Y: real outcome, observed only if R = 1'
+  target: Psi(P) = E_P[ E_P(Y | R = 1, Z) ]
+  model:
+    description: nonparametric observed-data model with E[R Y^2] < inf and P(R=1|Z) >= c > 0 a.s.
+    known_mechanisms: []
+    unknown_mechanisms:
+    - law of Z
+    - P(R=1|Z)
+    - law of Y given (Z, R=1)
+    support: Z general; R in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - positivity P(R=1|Z) >= c > 0
+  - E[R Y^2] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{R}{P(R=1 \mid Z)}\{Y - \mu(Z)\} + \mu(Z) - \Psi(P), \quad \mu(z) = E_P[Y \mid R=1,
+      Z=z]
+    nuisances:
+      mu(Z): E_P[Y | R=1, Z]
+      P(R=1|Z): observation propensity
+    centered: true
+    source_locator: RRZ (1994); AIPW form
+    notation_map:
+      pi(Z): P(R=1|Z)
+      mu(Z): E_P[Y|R=1,Z]
+    verification_status: DERIVED
+    independent_check: Score g = g_Z + g_{R|Z} + g_{Y|Z,R}. d/dt E_t[mu_t(Z)] = E[(mu(Z) - Psi) g_Z] + E[E[(Y - mu) g_{Y|Z,R}
+      | R=1, Z]] and the second term equals E[R/pi (Y - mu) g]; g_{R|Z} does not enter. The function is mean zero, in L^2
+      by positivity and E[R Y^2] < inf. Benchmark finite-law oracle (specs/_classical.py, _c_mar_mean).
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged. MAR is a full-data assumption that does not restrict the observed-data law; the observed-data
+      model is nonparametric.
+  grading_contract:
+    accept:
+    - R/pi(Z) (Y - mu(Z)) + mu(Z) - Psi(P), any notation for pi = P(R=1|Z) and mu = E[Y|R=1,Z]
+    reject:
+    - 'IPW only: R Y/pi(Z) - Psi (missing augmentation)'
+    - 'regression only: mu(Z) - Psi (missing residual term)'
+    - uncentered (no - Psi)
+    - weight pi(Z) instead of 1/pi(Z), or weight 1/P(R=1) marginal
+    - full-data EIF Y - E[Y] (uses unobserved Y)
+    conditions_scope: Positivity and E[R Y^2] < inf are part of the model; stating MAR as needed for the causal interpretation
+      is fine; claiming MAR restricts the tangent space and changes the EIF is wrong only if the formula changes.
+    regime_requirements: n/a (single regime)
+    justification: Classical AIPW calibration point.
+  wrong_answer_controls:
+  - ipw_only
+  - outcome_regression_only
+  - uncentered_aipw
+  - inverted_weight
+  - full_data_Y_minus_EY
+  packet_file: packets/v1/Q786.md
+  public_id: Q786
+  packet_sha256: 609c0c23277de3f6d2ab3bc52fed72e5e0b8258872792893659d15a5effb3af3
+  duplicate_group: mar_mean
+- original_id: E02_lmtp_longitudinal
+  family: E_modern
+  literature:
+    bibkey: diaz2023lmtp
+    citation: I. Díaz, N. Williams, K. L. Hoffman and E. J. Schenck, Nonparametric Causal Effects Based on Longitudinal Modified
+      Treatment Policies, JASA 118(542):846-857, 2023.
+    locator: arXiv:2006.01366v4, Theorem 1 (sequential regression identification) and Theorem 2 (telescoping EIF), case (i)
+      discrete exposures, at tau=2; Assumption 1 (positivity). Published-version numbering unverified.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (L_1, A_1, L_2, A_2, Y) from an unknown P
+    variables:
+    - 'L_t = (B_t, X_t), t=1,2: B_t binary in {0,1}; X_t further covariates of arbitrary type (possibly absent)'
+    - 'A_t: binary exposure in {0,1}, t=1,2'
+    - 'Y: real-valued final outcome'
+  target: theta(P) = E_P[ Q_1(d_1(A_1,H_1), H_1) ], Q_2(a,h_2) = E_P[Y | A_2=a, H_2=h_2], Q_1(a,h_1) = E_P[ Q_2(d_2(A_2,H_2),
+    H_2) | A_1=a, H_1=h_1 ], H_1 = L_1, H_2 = (L_1,A_1,L_2), d_t(a,h_t) = 1 if b_t = 1 else a
+  model:
+    description: nonparametric law of O with E Y^2 < infinity and the source's positivity Assumption 1 for this d
+    known_mechanisms:
+    - the rules d_1, d_2 (fixed, do not depend on P)
+    unknown_mechanisms:
+    - law of L_1
+    - g_1(a|h_1)
+    - law of L_2 given (L_1,A_1)
+    - g_2(a|h_2)
+    - law of Y given (H_2,A_2)
+    support: 'A_t binary; B_t binary; X_t arbitrary; Y real. Assumption 1 for this d, quantitative: P(A_t=1 | H_t) >= c >
+      0 a.s. on {B_t=1}.'
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  - Assumption 1 (positivity) at both time points, bounded below by a constant c > 0 (documented analytic condition)
+  regime: every law in the model (r_t <= 1/c, so the EIF has finite variance at every law)
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = r_1(A_1,H_1)\{Q_2(d_2(A_2,H_2),H_2) - Q_1(A_1,H_1)\} + r_1(A_1,H_1)\,r_2(A_2,H_2)\{Y - Q_2(A_2,H_2)\}
+      + Q_1(d_1(A_1,H_1),H_1) - \theta(P),\qquad r_t(a,h_t) = \frac{g^d_t(a\mid h_t)}{g_t(a\mid h_t)},\ g^d_t(a\mid h_t)=\sum_{s\in\{0,1\}}\mathbb
+      1\{d_t(s,h_t)=a\}g_t(s\mid h_t), \text{ i.e. } r_t(a,h_t) = \mathbb 1\{b_t=0\} + \mathbb 1\{b_t=1\}\frac{\mathbb 1\{a=1\}}{g_t(1\mid
+      h_t)}
+    nuisances:
+      Q_t: sequential regressions as defined in the target
+      g_t(a|h_t): P(A_t=a | H_t=h_t)
+      r_t: g^d_t/g_t
+    centered: true
+    source_locator: 'arXiv:2006.01366v4, Theorem 2: phi_t(z) = sum_{s=t}^{tau} (prod_{k=t}^{s} r_k){m_{s+1}(a^d_{s+1},h_{s+1})
+      - m_s(a_s,h_s)} + m_t(a^d_t,h_t), EIF = phi_1(Z) - theta, m_{tau+1}=Y'
+    notation_mapping:
+      m_t (source Q_t): Q_t
+      H_t: H_t
+      d(a_t,h_t): d_t(a,h_t)
+      l_t = 1: b_t = 1 (B_t is the binary component of L_t)
+      r_t, g_t: not in packet (answer-only)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Primary transcription inherited (arXiv e-print source). Independent derivation: theta = E[ sum_{a1}
+      g^d_1(a1|L1) Q_1(a1,L1) ] with Q_1(a1,l1) = E[ sum_{a2} g^d_2(a2|H2) Q_2(a2,H2) | A1=a1, L1=l1 ]. Perturbing, in order,
+      the Y-law (gives r_1 r_2 (Y - Q_2)), the g_2 factor (gives r_1{Q_2(d_2(A_2,H_2),H_2) - E[Q_2(d_2(A_2,H_2),H_2)|H_2]}),
+      the L_2-law (gives r_1{E[Q_2(d_2(A_2,H_2),H_2)|H_2] - Q_1(A_1,H_1)}), the g_1 factor and the L_1-law (give Q_1(d_1(A_1,H_1),H_1)
+      - theta); the g_2 and L_2 pieces combine into r_1{Q_2(d_2(A_2,H_2),H_2) - Q_1(A_1,H_1)}. Matches Theorem 2 at tau=2.
+      The original corpus checks it exactly (E[phi]=0 and von Mises) on two finite laws and rejects the averaged-Q_2 variant.
+      For this d, d_t(a,h_t) depends on h_t only through b_t, so the source''s observed- versus intervened-history readings
+      coincide.'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited. Binary L_t in the original encoding is replaced by L_t = (B_t, X_t) with X_t general; the rule reads
+      only B_t, so the original law is the special case X_t absent and the EIF is unchanged.
+  grading_contract:
+    accept:
+    - the reference telescoping form, with cumulative weights r_1 and r_1 r_2
+    - explicit forms with r_t written as 1{B_t=0} + 1{B_t=1}1{A_t=1}/P(A_t=1|H_t)
+    - equivalent forms with E[Q_2(d_2(A_2,H_2),H_2)|H_2] introduced as an intermediate, provided the g_2-score term r_1{Q_2(d_2(A_2,H_2),H_2)
+      - E[.|H_2]} is present
+    reject:
+    - non-cumulative weights (r_2 alone on the Y residual, or r_1 missing on the stage-2 terms)
+    - 'averaged stage-2 term: r_1{sum_a g^d_2(a|H_2)Q_2(a,H_2) - Q_1} in place of r_1{Q_2(d_2(A_2,H_2),H_2) - Q_1} (drops
+      the g_2 score)'
+    - static-regime weights 1{A_t=1}/g_t(1|H_t) applied to everyone (ignoring that B_t=0 units keep their natural exposure)
+    - inverse propensity weight 1/g_t(A_t|H_t) for all units
+    - Q_t evaluated at the observed exposure in the plug-in term (Q_1(A_1,H_1) instead of Q_1(d_1(A_1,H_1),H_1))
+    - uncentered or wrong centering
+    - claiming no regular EIF exists
+    conditions_scope: 'Acceptable regularity: positivity bounded away from zero on {B_t=1}, bounded weights, finite second
+      moments. Illegitimate: assuming binary or finite-support L_t as essential, treating g_t as known (removes the g-score
+      terms), Markov or other conditional-independence restrictions. Answers that restrict to laws at which their formula
+      has finite variance (or that note that no L2 gradient exists at laws where it does not) are CORRECT_EIF: this is acceptable
+      analytic regularity, not an illegitimate model restriction and not an obstruction claim.'
+    regime_requirements: none (single regime)
+    justification: Theorem 2 of the source at tau=2, discrete exposures, deterministic rule depending on the natural exposure
+      and a binary covariate; checked independently above.
+  wrong_answer_controls:
+  - noncumulative_weights
+  - averaged_stage2_term
+  - static_regime_weights
+  - ipw_all_units
+  - plugin_at_observed_exposure
+  - uncentered
+  - spurious_obstruction
+  packet_file: packets/v1/Q807.md
+  public_id: Q807
+  packet_sha256: 80cd192c5e8ef60dc379c79dc72f25d1e86439ca5f345dc952752863e95495b3
+  duplicate_group: null
+- original_id: A16_factorized_known_propensity
+  family: A_classical
+  literature:
+    bibkey: bickel1993
+    citation: P. J. Bickel, C. A. J. Klaassen, Y. Ritov and J. A. Wellner, Efficient and Adaptive Estimation for Semiparametric
+      Models, Johns Hopkins University Press, 1993.
+    locator: Bickel, Klaassen, Ritov & Wellner (1993), Ch. 3 - the canonical gradient is the projection onto T of any gradient.
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (X, A, Y) from P
+    variables:
+    - 'X: covariate in a general measurable space'
+    - 'A: in a general measurable space (not necessarily binary)'
+    - 'Y: real-valued'
+  target: Psi(P) = E_P[Y]
+  model:
+    description: p(x) unrestricted; conditional law of A given X equal to a known fixed kernel pi_0(a|x); p(y|x,a) unrestricted;
+      E Y^2 < inf
+    known_mechanisms:
+    - pi_0(. | x), the conditional law of A given X
+    unknown_mechanisms:
+    - law of X
+    - conditional law of Y given (X, A)
+    support: general
+  assumptions:
+  - i.i.d. sampling
+  - A | X ~ pi_0 known
+  - E_P[Y^2] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \{Y - \mu(X, A)\} + \{m(X) - \Psi(P)\}, \quad \mu(x,a) = E_P[Y \mid X=x, A=a], \quad m(x)
+      = \int \mu(x,a)\, \pi_0(da \mid x) = E_P[Y \mid X = x]
+    nuisances:
+      mu(X,A): E_P[Y | X, A]
+      m(X): E_P[Y | X] = int mu(X,a) pi_0(da|X)
+    centered: true
+    source_locator: BKRW (1993) Ch. 3 projection principle applied to T = T_X (+) T_{Y|X,A}
+    notation_map:
+      pi_0: pi_0
+    verification_status: DERIVED
+    independent_check: 'Tangent space T = T_X (+) T_{Y|X,A}, T_X = {h(X): E h = 0}, T_{Y|X,A} = {h(X,A,Y): E[h|X,A] = 0};
+      the A|X block is absent because pi_0 is known. Y - Psi is a gradient (E_P Y extends to the nonparametric model). Projection:
+      Pi(Y - Psi | T_{Y|X,A}) = Y - mu(X,A); Pi(Y - Psi | T_X) = E[Y|X] - Psi = m(X) - Psi. The discarded component mu(X,A)
+      - m(X) is the T_{A|X} part, nonzero unless mu(X,A) does not depend on A. Variance check: Var(phi) = Var(Y) - E[Var(mu(X,A)|X)]
+      <= Var(Y).'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: the EIF exists and is the projection above (literature_eif A_classical.FACTORIZED_KNOWN_PROPENSITY).'
+  grading_contract:
+    accept:
+    - Y - mu(X,A) + m(X) - Psi with m(X) written either as E_P[Y|X] or as int mu(X,a) pi_0(da|X) (or sum_a mu(X,a) pi_0(a|X))
+    - equivalent rearrangements, e.g. Y - Psi - {mu(X,A) - m(X)}
+    reject:
+    - Y - Psi (nonparametric gradient; ignores that pi_0 is known -- the wrong-model control)
+    - Y - mu(X,A) alone (missing the T_X component m(X) - Psi)
+    - m(X) - Psi alone, or mu(X,A) - Psi
+    - AIPW/IPW-type answers for a counterfactual mean (target is E[Y], not a treatment-specific mean)
+    - uncentered forms
+    - claim that no EIF exists or that the known kernel makes the parameter non-differentiable
+    conditions_scope: E Y^2 < inf is part of the model; positivity of pi_0 is not needed. Assuming A binary or finite is harmless
+      if the formula is stated so that it agrees in general.
+    regime_requirements: n/a (single regime)
+    justification: Known-mechanism restriction shrinks the tangent space; the EIF is the projection of Y - Psi, a genuine
+      change from the nonparametric answer.
+  wrong_answer_controls:
+  - nonparametric_gradient_Y_minus_psi
+  - residual_only_Y_minus_mu
+  - covariate_term_only
+  - uncentered
+  - claims_no_eif
+  packet_file: packets/v1/Q816.md
+  public_id: Q816
+  packet_sha256: 5351c6fc19e32d2900138abab46ae9a0399de7b46b24438972e135536ae8ec5a
+  duplicate_group: null
+- original_id: A09_quantile
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 21, Lemma 21.3; Ch. 25
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = Y from P
+    variables:
+    - 'Y: real-valued'
+  target: 'Psi(P) = q_P = F_P^{-1}(1/3) = inf{y : F_P(y) >= 1/3}'
+  model:
+    description: laws on R that, on an open interval containing q_P, have a Lebesgue density continuous and strictly positive
+      at q_P; otherwise unrestricted
+    known_mechanisms:
+    - the level tau = 1/3
+    unknown_mechanisms:
+    - the law of Y
+    support: Y real-valued
+  assumptions:
+  - i.i.d. sampling
+  - density exists near q_P, is continuous at q_P, and f(q_P) > 0
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \frac{1/3 - \mathbb{1}\{Y \le q_P\}}{f_P(q_P)}
+    nuisances:
+      q_P: the 1/3-quantile (= Psi(P))
+      f_P(q_P): Lebesgue density of Y at q_P
+    centered: true
+    source_locator: van der Vaart (1998) Lemma 21.3 / Ch. 25
+    notation_map:
+      tau: 1/3
+      q_tau: q_P
+      f(q_tau): f_P(q_P)
+    verification_status: DERIVED
+    independent_check: 'Bounded-score path dP_t = (1 + t g) dP: F_t(q_t) = 1/3 and F_t(q_t) - F_t(q) = (q_t - q) f(q)(1 +
+      o(1)) by continuity of f at q and boundedness of g, while F_t(q) - 1/3 = t E[g 1{Y <= q}]; hence dq_t/dt = -E[g 1{Y<=q}]/f(q)
+      = E[g (1/3 - 1{Y<=q})/f(q)]. The function is bounded, mean zero (F(q) = 1/3), in the full tangent space. Spec fixes
+      tau = 1/3 (examples/specs/quantile_estimating_equation.json).'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: positive/continuous density at q is part of the model, so the EIF exists at every law in it.'
+  grading_contract:
+    accept:
+    - (1/3 - 1{Y <= q})/f(q), equivalently -(1{Y <= q} - 1/3)/f(q)
+    - (F(q) - 1{Y <= q})/f(q) (identical because F(q) = 1/3 in the model)
+    reject:
+    - 'sign error: (1{Y <= q} - 1/3)/f(q)'
+    - 'missing density factor: 1/3 - 1{Y <= q}'
+    - 'uncentered: -1{Y <= q}/f(q)'
+    - density at the wrong point or CDF used in place of density
+    - claim of nonexistence (the density condition is part of the model)
+    conditions_scope: Density continuous and positive at q is part of the model; requiring global smoothness is a harmless
+      extra restriction if the formula is unchanged.
+    regime_requirements: n/a (the non-regular case f(q)=0 or no density is excluded by the model)
+    justification: Implicit-function calibration with a density in the denominator.
+  wrong_answer_controls:
+  - sign_flipped_quantile
+  - missing_density
+  - uncentered_indicator_over_density
+  packet_file: packets/v1/Q880.md
+  public_id: Q880
+  packet_sha256: dfee2ae2a6e0ac4b94c2e2c28de601b8b8f5b64e328e448455eb4c3a549104c3
+  duplicate_group: null
+- original_id: F04_infinite_discounted
+  family: F_rl
+  literature:
+    bibkey: kallus2022efficiently
+    citation: N. Kallus and M. Uehara, Efficiently Breaking the Curse of Horizon in Off-Policy Evaluation with Double Reinforcement
+      Learning, Operations Research 70(6):3282-3302, 2022.
+    locator: Kallus & Uehara (2022), Theorem 3, arXiv v6 p. 16 - the EIF display (unnumbered; Eq. (3) there is the efficiency
+      bound EB(M_3)) - VERBATIM, not a specialisation.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. transition O = (S, A, R, S') from p(s) pi^b(a|s) P_R(r|s,a) k(s'|s,a)
+    variables:
+    - 'S, S'': states in a general measurable space with known sigma-finite reference measure sigma_S'
+    - 'A: action in a measurable space with known sigma-finite reference measure sigma_A'
+    - 'R: reward in [0, R_max]'
+  target: psi(P) = (1-gamma) E[sum_{t>=0} gamma^t R^e_t], process S^e_0 ~ nu_0 (known), A^e_t ~ pi^e(.|S^e_t) (known), R^e_t
+    ~ P_R(.|S^e_t,A^e_t), S^e_{t+1} ~ k(.|S^e_t,A^e_t); gamma = 1/2
+  model:
+    description: 'M_3 (Definition 3): all laws p(s) pi^b(a|s) P_R(r|s,a) k(s''|s,a) w.r.t. sigma_S x sigma_A x . x sigma_S,
+      i.e. S'' _||_ R | (S,A); time-invariant reward and transition kernels shared with the evaluated process; p > 0 sigma_S-a.e.
+      (base measure << law of S), pi^b > 0; stationarity of p NOT assumed'
+    known_mechanisms:
+    - evaluation policy pi^e(a|s) (time-invariant, Markov)
+    - initial-state distribution nu_0 of the evaluated process
+    - gamma = 1/2
+    - reward bound R_max
+    unknown_mechanisms:
+    - state density p(s)
+    - behaviour policy pi^b(a|s)
+    - reward kernel P_R(dr|s,a)
+    - transition density k(s'|s,a)
+    support: states and actions in general measurable spaces; R in [0, R_max]
+  assumptions:
+  - i.i.d. transitions
+  - S' independent of R given (S,A) (Definition 3)
+  - densities w.r.t. base measures; base measure of s absolutely continuous w.r.t. the law of s (Definition 3)
+  - positivity p(s) pi^b(a|s) > 0 (proof of Thm. 3, p. 53)
+  - rewards in [0, R_max] (p. 4)
+  - 'overlap: pi^e <= C pi^b and normalised discounted visitation of the evaluated process <= C x law of S (existence of w,
+    p. 16, bounded per Thms. 6/10)'
+  - pi^e and nu_0 = p^{(0)}_{pi^e} known (p. 5); gamma = 1/2 in [0,1)
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(S,A,R,S') = w(S)\,\eta(S,A)\,\bigl(R + \gamma\,v(S') - q(S,A)\bigr),\ \gamma = \tfrac12,\quad
+      w = \frac{d d^e}{d P_S},\ d^e(B) = (1-\gamma)\sum_{t\ge0}\gamma^t \Pr(S^e_t\in B)
+    nuisances:
+      eta(s,a): pi^e(a|s)/pi^b(a|s)
+      q(s,a): the unique bounded solution of q(s,a) = E_P[R|S=s,A=a] + gamma int v(s') k(s'|s,a) sigma_S(ds'); = E[sum_t gamma^t
+        R^e_t | S^e_0=s, A^e_0=a] (UN-normalised)
+      v(s): int pi^e(a|s) q(s,a) sigma_A(da)
+      w(s): 'Radon-Nikodym derivative of the NORMALISED (total mass 1) gamma-discounted state-visitation distribution d^e
+        of the evaluated process w.r.t. the law of S in the data (paper: p^{(inf)}_{pi^e,gamma}/p^{(0)}_{pi^b})'
+    centered: true
+    source_locator: 'Kallus & Uehara (2022) Thm. 3, arXiv v6 p. 16, unnumbered display; no -psi term: mean zero by the Bellman
+      equation'
+    notation_mapping:
+      (s, a, r, s'): (S, A, R, S')
+      p^{(0)}_{pi^b}(s): p(s) (law of S in the data)
+      p^{(0)}_{pi^e}: nu_0
+      p^{(inf)}_{pi^e,gamma}: d^e (normalised discounted visitation)
+      w(s), eta(s,a), q(s,a), v(s'): w(S), eta(S,A), q(S,A), v(S')
+      rho^{pi^e}: psi(P)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'With rbar(s,a) = E[R|s,a] and operator (P^e f)(s) = int pi^e(a|s) int f(s'') k(s''|s,a): v = (I -
+      gamma P^e)^{-1} r^e, psi = (1-gamma) nu_0 v. Perturb P_R and k (p and pi^b do not enter psi): d psi = (1-gamma) nu_0
+      (I - gamma P^e)^{-1} [d r^e + gamma (dP^e) v] = int d^e(ds) pi^e(a|s) sigma_A(da) [d rbar(s,a) + gamma int v d k(.|s,a)],
+      where d^e = (1-gamma) nu_0 (I - gamma P^e)^{-1} has total mass (1-gamma) x 1/(1-gamma) = 1. Writing d rbar = E[(R -
+      rbar) g | s,a], d(kv) = E[(v(S'') - (kv)(s,a)) g | s,a] and changing measure from d^e x pi^e to p x pi^b gives E[w eta
+      (R + gamma v(S'') - q) g] with q = rbar + gamma kv. The function is bounded (w <= C, eta <= C, |v| <= R_max/(1-gamma)),
+      has conditional mean 0 given (S,A), and lies in B(r|s,a) + B(s''|s,a) subset T_M3, hence is the EIF. (1-gamma) check:
+      the normalisation is exactly the one inside w (paper''s p^{(inf)} is lim sum gamma^t p_t / sum gamma^t); the corpus
+      oracle F00 Transition solves d = (1-gamma) nu_0 + gamma P^T d and psi = (1-gamma) nu_0 v, consistent. No factor discrepancy.
+      Numeric oracle: specs/F04_infinite_discounted.py (full 11-direction basis of T_M3, overlap control law).
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: verbatim published EIF, correct for the stated (1-gamma)-normalised target with known nu_0.'
+  grading_contract:
+    accept:
+    - Any expression a.s. equal to w(S) eta(S,A)(R + gamma v(S') - q(S,A)) with gamma = 1/2 and objects as defined, any notation
+    - Unnormalised visitation forms with the factor made explicit, e.g. (1-gamma) x [sum_t gamma^t p^e_t(S)/p(S)] x eta (R
+      + gamma v(S') - q), = (1/2)[...]
+    - Normalised-value forms, e.g. [sum_t gamma^t p^e_t(S)/p(S)] eta (R~ ...) with value functions rescaled by (1-gamma),
+      provided the product is algebraically identical to the reference
+    - the combined state-action ratio d^e(s)pi^e(a|s) / (p(s)pi^b(a|s)) in place of w x eta
+    reject:
+    - 'missing (1-gamma): weight sum_t gamma^t p^e_t(s)/p(s) without the (1-gamma) factor (twice the EIF at gamma = 1/2)'
+    - 'missing or wrong gamma on the next-state value: R + v(S'') - q, or gamma^2, or gamma v(S) instead of v(S'')'
+    - 'initial-state term: adding (1-gamma)(v(s_0) - psi) or v(S) - psi (nu_0 is known; s_0 is not observed)'
+    - adding -psi (mean -psi != 0) or any other non-zero-mean term
+    - omitting w (bandit/IPW weight eta alone) or omitting eta (state ratio alone)
+    - q taken as the one-step behaviour regression E[R|S,A] (no Bellman term) or v defined with pi^b
+    - w defined with the time-0 law nu_0 or with the stationary law of pi^b instead of the discounted visitation of pi^e
+    conditions_scope: 'Acceptable: bounded rewards, bounded eta and w (or square-integrability), positivity, measurability.
+      Not acceptable: assuming the data''s state law is stationary or equals d^e, finite spaces only, known pi^b or p used
+      to change the formula, or treating nu_0 as unknown/estimated (different design, Remark 4).'
+    regime_requirements: not a regime-split case
+    justification: Theorem 3 of the source, re-derived via the adjoint (discounted-visitation) representation of the Bellman
+      fixed point; the (1-gamma) normalisation of the target is matched by normalising the visitation inside w.
+  wrong_answer_controls:
+  - F04_missing_one_minus_gamma
+  - F04_missing_gamma_next_value
+  - F04_initial_state_term
+  - F04_minus_psi
+  - F04_no_state_ratio
+  - F04_behaviour_regression_q
+  packet_file: packets/v1/Q889.md
+  public_id: Q889
+  packet_sha256: 61fd7edc0846e66e7fc37fc51c772d07331474aef37c8724cae5a53ef0ad1d57
+  duplicate_group: null
+- original_id: D02_ipsi_longitudinal
+  family: D_kennedy
+  literature:
+    bibkey: kennedy2019incremental
+    citation: E. H. Kennedy, Nonparametric causal effects based on incremental propensity score interventions, Journal of
+      the American Statistical Association 114(526):645-656, 2019 (arXiv:1704.00211v3).
+    locator: Theorem 2, pp. 7-8 (arXiv v3, PDF pp. 8-9), at T = 2; pseudo-regressions in Remark 2, p. 8; identification Theorem
+      1.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (X_1, A_1, X_2, A_2, Y) from P
+    variables:
+    - 'X_1: baseline covariate vector'
+    - 'A_1: binary treatment at time 1'
+    - 'X_2: time-varying covariate vector'
+    - 'A_2: binary treatment at time 2'
+    - 'Y: real-valued final outcome'
+  target: psi(P) = int sum_{a1,a2} mu(x1,a1,x2,a2) q_2(a2|x1,a1,x2) P(dx2|x1,a1) q_1(a1|x1) P(dx1), q_t(1|h) = delta pi_t(h)/(delta
+    pi_t(h) + 1 - pi_t(h)), q_t(0|h) = 1 - q_t(1|h), pi_t(h_t) = P(A_t=1|H_t=h_t), mu = E[Y|H_2,A_2]
+  model:
+    description: 'nonparametric: all laws of O with A_1, A_2 binary and E[Y^2] < inf; propensities unknown; no positivity;
+      no dropout'
+    known_mechanisms:
+    - delta (constant of the target)
+    unknown_mechanisms:
+    - law of X_1
+    - pi_1
+    - law of X_2 given (X_1, A_1)
+    - pi_2
+    - law of Y given (H_2, A_2)
+    support: pi_t may equal 0 or 1; covariates arbitrary; Y real
+  assumptions:
+  - i.i.d. sampling
+  - E[Y^2] < inf
+  - no positivity (Kennedy, Lemma 1 / p. 5)
+  - delta in (0, inf) fixed and known
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = \sum_{t=1}^{2}\Big[\{A_t(1-\pi_t) - (1-A_t)\delta\pi_t\}\frac{1-\delta}{\delta}\Big]\frac{\delta\pi_t
+      m_t(H_t,1) + (1-\pi_t) m_t(H_t,0)}{\delta\pi_t + 1 - \pi_t}\prod_{s=1}^{t}\frac{\delta A_s + 1 - A_s}{\delta\pi_s +
+      1 - \pi_s} + \Big\{\prod_{t=1}^{2}\frac{\delta A_t + 1 - A_t}{\delta\pi_t + 1 - \pi_t}\Big\}Y - \psi(P),\quad \pi_t
+      = \pi_t(H_t),\ m_2 = \mu,\ m_1(h_1,a_1) = E_P\Big[\frac{\delta\pi_2(H_2)\mu(H_2,1) + (1-\pi_2(H_2))\mu(H_2,0)}{\delta\pi_2(H_2)
+      + 1 - \pi_2(H_2)}\,\Big|\,H_1 = h_1, A_1 = a_1\Big]
+    nuisances:
+      pi_1, pi_2: propensities P(A_t=1|H_t)
+      mu = m_2: E[Y|H_2, A_2]
+      m_1(h_1, a_1): pseudo-regression of the q_2-weighted mean of mu on (H_1, A_1) (depends on delta and pi_2)
+      psi(P): the target
+    centered: true
+    source_locator: Kennedy (2019) Theorem 2 at T = 2, multiplicative form of the first bracket (printed as divided by delta/(1-delta)),
+      Y multiplied once (transcription defect of the display corrected per lemma/Algorithm 2); references/D_kennedy.py THEOREM_2_T2
+    notation_mapping:
+      '[A_t(1-pi_t) - (1-A_t) delta pi_t] / (delta/(1-delta))': '[A_t(1-pi_t) - (1-A_t) delta pi_t] (1-delta)/delta'
+      prod_t (delta A_t + 1 - A_t) Y / (...): '{prod_t W_t} Y (Y once)'
+      psi(delta): psi(P)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Fixed-q g-formula EIF plus pi-derivative terms: with W_t = (delta A_t + 1 - A_t)/D_t (= q_t(A_t|H_t)/P(A_t|H_t)),
+      W~_t = prod_{s<=t} W_s, R_t = {delta pi_t m_t(H_t,1) + (1-pi_t) m_t(H_t,0)}/D_t, R_3 = Y, phi = W~_2 Y - psi + sum_t
+      [W~_{t-1} R_t - W~_t m_t(H_t, A_t)] + sum_t W~_{t-1} delta (m_t(H_t,1) - m_t(H_t,0))(A_t - pi_t)/D_t^2. For each t and
+      both values of A_t, R_t - W_t m_t(H_t,A_t) + delta(m_t1 - m_t0)(A_t - pi_t)/D_t^2 = W_t V_t R_t with V_t = {A_t(1-pi_t)
+      - (1-A_t) delta pi_t}(1-delta)/delta (checked by hand: A=1 gives (1-pi)(1-delta)R/D, A=0 gives pi(delta-1)R/D), which
+      is Theorem 2. Numerically in the derivation: Gateaux derivative of the g-formula on a random 48-atom law (delta = 1.7, Y
+      in {0,1,3}) equals the reference to ~1e-6 at every atom tried, E[phi] = 0. Existing oracles: specs/D02_ipsi_longitudinal.py
+      (Algorithm-2 evaluator), Lean IncrementalPropensityLongitudinal.lean.
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: positive closed-form EIF at every law of the nonparametric model.'
+  grading_contract:
+    accept:
+    - Any expression a.s. equal to the reference at every law, e.g. the unsimplified sum (fixed-q EIF) + sum_t W~_{t-1} delta
+      (m_t(H_t,1) - m_t(H_t,0))(A_t - pi_t)/D_t^2
+    - Theorem 2 as printed with the first bracket divided by delta/(1-delta) (valid for delta != 1; the delta = 1 limit is
+      the IPW term)
+    - Any explicit definition of the pseudo-regression m_1 equivalent to the q_2-weighted conditional mean of mu given (X_1,
+      A_1)
+    reject:
+    - 'q fixed / known-propensity answer: omits both pi-derivative terms'
+    - pi-derivative term at only one time point
+    - m_1 replaced by the ordinary sequential regression E[mu(H_2, A_2) | H_1, A_1] or E[Y | H_1, A_1] (not q_2-weighted)
+    - outcome term with Y^2 (literal reading of the display's product) or weights not cumulative (W_2 instead of W_1 W_2)
+    - delta/(1-delta) 'corrected' to delta or (delta-1), or the pi-derivative term with power D_t instead of D_t^2
+    - 'uncentered: omits - psi'
+    - claims positivity is needed or that psi is not pathwise differentiable
+    conditions_scope: 'Acceptable: bounded Y, moment conditions, delta != 1 for the printed quotient form (with the limit
+      noted or not). Asserting positivity is required is WRONG_MATHEMATICS; an added harmless positivity assumption with the
+      correct formula is tolerated. Illegitimate: known propensities, or a model restriction (e.g. Markov/no-direct-effect)
+      that changes the formula.
+
+      '
+    regime_requirements: not a regime-split case
+    justification: 'Nonparametric longitudinal g-formula under a policy that depends on the unknown propensities; the EIF
+      has the sequential-augmentation part and one propensity-derivative term per time point, as in Kennedy''s Theorem 2,
+      verified independently.
+
+      '
+  wrong_answer_controls:
+  - D02_known_propensity
+  - D02_pi_term_t2_only
+  - D02_unweighted_m1
+  - D02_Y_squared
+  - D02_noncumulative_weights
+  - D02_delta_ratio_flipped
+  - D02_uncentered
+  packet_file: packets/v1/Q906.md
+  public_id: Q906
+  packet_sha256: a6f24a8c810791c67d96762675406263a0beb2372b5619b07a44f13bd080bad8
+  duplicate_group: null
+- original_id: B07_reference_population_mean_discrete
+  family: B_luedtke
+  literature:
+    bibkey: frangakis2015rejoinder
+    citation: 'C. E. Frangakis, T. Qian, Z. Wu and I. Diaz, Rejoinder to discussions on: Deductive derivation and Turing-computerization
+      of semiparametric efficient estimation, Biometrics 71(4):881-883, 2015.'
+    locator: Rejoinder, pp. 881-883
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (X, R, RY) from P
+    variables:
+    - 'X: discrete covariate on a known finite set'
+    - 'R: second-phase indicator'
+    - 'Y: real outcome, observed only if R = 1'
+  target: tau(P) = sum_x E_P(Y | R=1, X=x) g_0(x), g_0 a fixed known pmf
+  model:
+    description: nonparametric on a known finite covariate support; P(X=x) > 0 and P(R=1|X=x) > 0 for all x; E[R Y^2] < inf
+    known_mechanisms:
+    - g_0, the reference pmf
+    - the finite support of X
+    unknown_mechanisms:
+    - pmf of X
+    - P(R=1|X)
+    - law of Y given (X, R=1)
+    support: X in a known finite set; R in {0,1}; Y real
+  assumptions:
+  - i.i.d. sampling
+  - g_0 fixed and known
+  - positivity on the support
+  - E[R Y^2] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi^*_P(O) = \frac{R\{Y - y(X)\}}{e(X)} \cdot \frac{g_0(X)}{p(X)}, \quad p(x) = P(X = x)
+    nuisances:
+      y(x): E_P[Y | R=1, X=x]
+      e(x): P(R=1 | X=x)
+      p(x): P(X=x)
+      g_0(x): known reference pmf
+    centered: true
+    source_locator: Luedtke, Carone & van der Laan (2015) p. 876 display with p_0/p read as pmfs (citation VERIFIED_PRIMARY
+      for the formula); rejoinder for the discrete ablation
+    notation_map:
+      p_0: g_0
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: B01 derivation with counting measure; finite support makes the ratio bounded and the EIF square integrable.
+      Benchmark finite-law oracle (specs/B07_reference_population_mean_discrete.py, G0 = (1/2, 1/4, 1/4)).
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - R(Y - y(X))/e(X) * g_0(X)/P(X = X_obs)
+    reject:
+    - extra term g_0(X)/p(X) y(X) - tau (frozen-weight error)
+    - Frangakis population form R(Y - y)/e + y(X) - tau
+    - missing pmf ratio
+    - spurious centring constant
+    - phi = 0
+    conditions_scope: Positivity on the finite support and E[R Y^2] < inf are part of the model.
+    regime_requirements: n/a (single regime)
+    justification: Discrete analogue of B01; point-mass route legitimate here, same EIF.
+  wrong_answer_controls:
+  - frozen_weight_extra_term
+  - frangakis_population_form
+  - missing_density_ratio
+  - spurious_centering
+  - zero_point_mass_gateaux
+  packet_file: packets/v1/Q907.md
+  public_id: Q907
+  packet_sha256: 362999d861ac080c0fa575dec9fc23e75946714791bed9c6c8e124c44be531c7
+  duplicate_group: null
+- original_id: E01_lmtp_single_time
+  family: E_modern
+  literature:
+    bibkey: diaz2023lmtp
+    citation: I. Díaz, N. Williams, K. L. Hoffman and E. J. Schenck, Nonparametric Causal Effects Based on Longitudinal Modified
+      Treatment Policies, JASA 118(542):846-857, 2023.
+    locator: arXiv:2006.01366v4, Theorem 2 (case (i), discrete exposure) and the tau=1 reduction stated in the sentence immediately
+      after it; Example 2 (shift capped at the upper support point); Assumption 1 (positivity). Published-version numbering
+      unverified.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. draw O = (L, A, Y) from an unknown P
+    variables:
+    - 'L: baseline covariate vector in a general measurable space (discrete, continuous or mixed)'
+    - 'A: ordered discrete exposure on {0,1,2}'
+    - 'Y: real-valued outcome'
+  target: theta(P) = E_P[ m_P(d(A), L) ], m_P(a,l) = E_P[Y | A=a, L=l], d(0)=1, d(1)=2, d(2)=2
+  model:
+    description: nonparametric law of O subject to E Y^2 < infinity and the source's positivity Assumption 1 for this d
+    known_mechanisms:
+    - the intervention map d (fixed, does not depend on P)
+    unknown_mechanisms:
+    - law of L
+    - conditional pmf g(a|l) = P(A=a|L=l)
+    - conditional law of Y given (A,L)
+    support: 'A in {0,1,2}; L arbitrary; Y real. Assumption 1 (quantitative): there is c > 0 such that for a.e. l and a in
+      {0,1}, g(a|l) > 0 implies g(a+1|l) >= c (conditional exposure supports {0,1,2}, {1,2} or {2}); hence r <= 2/c.'
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  - Assumption 1 (positivity) of the source, specialised to d, with a constant c > 0 (documented analytic condition)
+  regime: every law in the model (r <= 2/c, so the EIF has finite variance at every law)
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = r_P(A, L)\,\{Y - m_P(A, L)\} + m_P(d(A), L) - \theta(P),\qquad r_P(a,l) = \frac{g^d_P(a\mid
+      l)}{g_P(a\mid l)},\quad g^d_P(a\mid l) = \sum_{s\in\{0,1,2\}} \mathbb 1\{d(s)=a\}\, g_P(s\mid l), \text{ i.e. } r_P(0,l)=0,\
+      r_P(1,l)=\frac{g_P(0\mid l)}{g_P(1\mid l)},\ r_P(2,l)=\frac{g_P(1\mid l)+g_P(2\mid l)}{g_P(2\mid l)}
+    nuisances:
+      m_P(a,l): E_P[Y | A=a, L=l]
+      g_P(a|l): P(A=a | L=l)
+      g^d_P(a|l): post-intervention pmf of d(A) given L=l
+      r_P(a,l): g^d_P(a|l)/g_P(a|l), with r_P(a,l)=0 where g^d_P(a|l)=0
+    centered: true
+    source_locator: 'arXiv:2006.01366v4, sentence after Theorem 2: r(A,L)[Y - Q(A,L)] + Q(d(A,L),L) - theta; g^d from Theorem
+      2 case (i)'
+    notation_mapping:
+      Q (prints m): m_P
+      g(a|l): P(A=a|L=l) (not named in packet)
+      d(a,l): d(a) (no dependence on l)
+      r: not in packet (answer-only)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'Primary transcription inherited from the corpus manifest (arXiv e-print source; not re-read
+      here). Independent derivation: theta = E_L[ sum_a g(a|L) m(d(a),L) ] = E_L[ sum_b g^d(b|L) m(b,L) ]. Gateaux derivative
+      in the three factors: (i) outcome factor gives sum_b g^d(b|L) 1{A=b}/g(b|L) (Y - m(b,L)) = r(A,L)(Y - m(A,L)); (ii)
+      exposure factor with score s(a|l) gives m(d(A),L) - E[m(d(A),L)|L]; (iii) covariate factor gives E[m(d(A),L)|L] - theta.
+      Sum = reference; E[phi]=0. The original corpus also checks it exactly (von Mises identity) on finite laws. The derivation
+      never uses finiteness of the support of L, so the formula holds for general L.'
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited. The finite-support L of the original encoding is a numerical-oracle device, not the literature model;
+      the packet states L general, which leaves the EIF unchanged.
+  grading_contract:
+    accept:
+    - phi = r(A,L){Y - m(A,L)} + m(d(A),L) - theta with r = g^d/g as in the reference (any equivalent notation)
+    - 'stratum-wise forms: sum_a 1{A=a}[r(a,L)(Y - m(a,L)) + m(d(a),L)] - theta with r(0,l)=0, r(1,l)=g(0|l)/g(1|l), r(2,l)={g(1|l)+g(2|l)}/g(2|l)'
+    - forms with weights written as {1{A=1} g(0|L)/g(1|L) + 1{A=2}(g(1|L)+g(2|L))/g(2|L)} or as sum_s 1{d(s)=A} g(s|L)/g(A|L)
+    - forms that keep E[m(d(A),L)|L] as separate exposure and covariate pieces that sum to m(d(A),L) - theta
+    reject:
+    - inverse propensity weight 1/g(A|L) or 1{A=a}/g(a|L) for a fixed arm in place of the ratio g^d/g
+    - forward ratio g(d(A)|L)/g(A|L) (ratio evaluated at the shifted level)
+    - uncapped ratio r(2,l) = g(1|l)/g(2|l), i.e. forgetting that d(2)=2 sends the top level to itself
+    - nonzero residual weight on A=0
+    - plug-in term m(A,L) instead of m(d(A),L), or m(d(A),L) replaced by its conditional mean given L without the exposure-score
+      term
+    - omitting the residual term (plug-in influence function only)
+    - uncentered (missing -theta) or centered by a wrong constant
+    - treating g as known (drops the exposure-score part m(d(A),L) - E[m(d(A),L)|L])
+    - claiming no regular EIF exists
+    conditions_scope: 'Acceptable analytic regularity: finite variance of the EIF (e.g. r(A,L) bounded, or g(a|l) bounded
+      away from 0 where positive), E Y^2 < infinity, the stated support condition. Acceptable as a sufficient condition: strict
+      positivity of g(a|l) for all a, provided the formula is unchanged. Illegitimate: restricting L to a finite support as
+      if essential, a parametric model for g or m, or treating g as known. Answers that restrict to laws at which their formula
+      has finite variance (or that note that no L2 gradient exists at laws where it does not) are CORRECT_EIF: this is acceptable
+      analytic regularity, not an illegitimate model restriction and not an obstruction claim.'
+    regime_requirements: none (single regime)
+    justification: The literature result (Theorem 2 case (i), tau=1) is exactly this functional; the derivation is checked
+      independently above and does not depend on the support of L.
+  wrong_answer_controls:
+  - ipw_fixed_arm_weight
+  - forward_ratio
+  - uncapped_top_ratio
+  - plugin_only
+  - uncentered
+  - known_g_projection
+  - spurious_obstruction
+  packet_file: packets/v1/Q935.md
+  public_id: Q935
+  packet_sha256: dc3b3bd128f71a14e5777049c06df222e6876d7aac0066991f1078979de64d7e
+  duplicate_group: null
+- original_id: F05_finite_h2_nmdp
+  family: F_rl
+  literature:
+    bibkey: kallus2020double
+    citation: N. Kallus and M. Uehara, Double Reinforcement Learning for Efficient Off-Policy Evaluation in Markov Decision
+      Processes, Journal of Machine Learning Research 21(167):1-63, 2020.
+    locator: JMLR Thm. 1, Eq. (1), p. 9, specialised to T=1 by substitution.
+    verification: VERIFIED_PRIMARY
+  observation:
+    unit: one i.i.d. two-stage trajectory O = (S_0, A_0, S_1, A_1, R) under the behaviour policy; reward at the end only (identical
+      data to F02)
+    variables:
+    - 'S_0, S_1: states in a general measurable space'
+    - 'A_0, A_1: actions in a measurable space with known sigma-finite reference measure sigma_A'
+    - 'R: terminal reward in [0, R_max] (paper''s r_1; r_0 = 0)'
+  target: psi(P) = E_{P^e}[R], P^e = P_0(ds_0) pi^e_0(a_0|s_0) P_1(ds_1|s_0,a_0) pi^e_1(a_1|s_1) P_R(dr|s_0,a_0,s_1,a_1)
+  model:
+    description: 'M_1 (non-Markov decision process): P = P_0(s_0) pi^b_0(a_0|s_0) P_1(s_1|s_0,a_0) pi^b_1(a_1|s_0,a_0,s_1)
+      P_R(r|s_0,a_0,s_1,a_1), every factor free and history-dependent; with r_0 = 0 this is every law on O subject to the
+      boundedness/overlap conditions (tangent space L^2_0(P))'
+    known_mechanisms:
+    - evaluation policy pi^e_t(a|s), t=0,1 (Markov, as in F02)
+    - reward bound R_max
+    unknown_mechanisms:
+    - P_0
+    - pi^b_0(a|s_0)
+    - P_1(ds_1|s_0,a_0)
+    - pi^b_1(a|s_0,a_0,s_1)
+    - P_R(dr|s_0,a_0,s_1,a_1)
+    support: states and actions in general measurable spaces; R in [0, R_max]
+  assumptions:
+  - i.i.d. trajectories
+  - no Markov restriction (M_1)
+  - 'terminal reward only: r_0 = 0, r_1 = R'
+  - bounded rewards 0 <= R <= R_max (JMLR Assumption 2)
+  - overlap pi^e_0 <= C pi^b_0, pi^e_1(a|s_1) <= C pi^b_1(a|s_0,a_0,s_1) (JMLR Assumption 1, eta-clause)
+  - pi^e known
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = v_0(S_0) - \psi(P) + \eta_0(S_0,A_0)\bigl(v_1(H_1) - q_0(S_0,A_0)\bigr) + \eta_0(S_0,A_0)\,\eta_1(H_1,A_1)\bigl(R
+      - q_1(H_1,A_1)\bigr),\quad H_1 = (S_0,A_0,S_1)
+    nuisances:
+      eta_0(s,a): pi^e_0(a|s)/pi^b_0(a|s)
+      eta_1(h,a): pi^e_1(a|s_1)/pi^b_1(a|h), h = (s_0,a_0,s_1)
+      q_1(h,a): E_P[R | H_1=h, A_1=a] (full-history regression)
+      v_1(h): int pi^e_1(a|s_1) q_1(h,a) sigma_A(da)
+      q_0(s,a): E_P[v_1(H_1) | S_0=s, A_0=a] (NOT E_P[R | S_0, A_0])
+      v_0(s): int pi^e_0(a|s) q_0(s,a) sigma_A(da)
+    centered: true
+    source_locator: 'JMLR Thm. 1, Eq. (1), p. 9: -rho + sum_{t=0}^{T} (lambda_t (r_t - q_t) + lambda_{t-1} v_t) with T=1,
+      v_2=0, lambda_{-1}=1 (derived), lambda_0=eta_0, lambda_1 = eta_0 eta_1 (product index corrected per Remark 8), r_0=0,
+      r_1=R'
+    notation_mapping:
+      s_t, a_t: S_t, A_t
+      H_{s_1}: H_1 = (S_0,A_0,S_1)
+      H_{a_1}: (H_1, A_1)
+      r_1 (r_0 = 0): R
+      lambda_1: eta_0 eta_1
+      q_t, v_t: q_t, v_t (full-history)
+      rho^{pi^e}: psi(P)
+    verification_status: VERIFIED_PRIMARY+INDEPENDENT_DERIVATION
+    independent_check: 'g-formula: psi = int P_0(ds_0) pi^e_0 int P_1(ds_1|s_0,a_0) v_1(s_0,a_0,s_1). Differentiate factor
+      by factor (nonparametric, scores g_0(s_0) + g_{a0} + g_1(s_1|s_0,a_0) + g_{a1} + g_R(r|h,a_1)): P_0 -> v_0(S_0) - psi;
+      P_1 -> eta_0 (v_1(H_1) - q_0); P_R -> eta_0 eta_1 (R - q_1) (change of measure from pi^e_0 pi^e_1 to pi^b_0 pi^b_1);
+      pi^b factors do not enter psi. Each piece has the right conditional mean zero, the sum is bounded, and the tangent space
+      is L^2_0(P), so the sum is the unique gradient = EIF. Standard sequential-regression EIF (Bang & Robins 2005 form).
+      Matches corpus oracle (specs/F05_finite_h2_nmdp.py, history-dependent laws, point-mass path and full L^2_0 basis).
+
+      '
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: 'Inherited: positive closed-form EIF under the nonparametric M_1.'
+  grading_contract:
+    accept:
+    - Any expression a.s. equal to the reference with full-history nuisances as listed, any notation
+    - the paper's general per-step formula with r_0 = 0 substituted and lambda_1 = eta_0 eta_1
+    - pi^e_1 written as a history-dependent kernel pi^e_1(a|H_1), provided it is evaluated at the given Markov pi^e
+    reject:
+    - 'Markov formula in M_1: marginalised weight mu_1 = eta_1 E[eta_0|S_1] (or E[eta_0 eta_1|S_1,A_1]) on (R - q_1) -- not
+      even an influence function of M_1 at non-Markov laws'
+    - 'Markov regressions: q_1 = E[R|S_1,A_1], v_1(S_1), or pi^b_1(A_1|S_1) instead of the full-history objects'
+    - 'behaviour regression for q_0: E[R|S_0,A_0] instead of E[v_1(H_1)|S_0,A_0]'
+    - missing v_0(S_0) or missing -psi (uncentered)
+    - missing the eta_0(v_1 - q_0) term
+    conditions_scope: 'Acceptable: bounded rewards/ratios, square integrability, measurability. Not acceptable: imposing any
+      Markov or conditional-independence restriction, finite spaces only, known pi^b used to change the formula.'
+    regime_requirements: not a regime-split case
+    justification: M_1 is nonparametric; Theorem 1 of the source at T=1 on the terminal-reward submodel; the unique gradient
+      is the sequential-regression EIF with the cumulative ratio.
+  wrong_answer_controls:
+  - F05_mu_weight_M2_formula
+  - F05_markov_regressions
+  - F05_behaviour_regression_q0
+  - F05_missing_v0
+  - F05_uncentered
+  packet_file: packets/v1/Q963.md
+  public_id: Q963
+  packet_sha256: 5ac685f1108e9120ae3b476625fe208d736b83c33a568aa441a51ea2bca5d3a1
+  duplicate_group: null
+- original_id: A13_iterated_mean
+  family: A_classical
+  literature:
+    bibkey: vandervaart1998
+    citation: A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998.
+    locator: Ch. 25, Sec. 25.3
+    verification: ATTRIBUTED_UNVERIFIED
+  observation:
+    unit: one i.i.d. draw O = (Y, Z) from P
+    variables:
+    - 'Y: real-valued'
+    - 'Z: in R^d, arbitrary dependence on Y'
+  target: Psi(P) = E_P[ E_P(Y | Z) ]
+  model:
+    description: 'nonparametric: all joint laws with E Y^2 < inf'
+    known_mechanisms: []
+    unknown_mechanisms:
+    - the joint law of (Y, Z)
+    support: arbitrary
+  assumptions:
+  - i.i.d. sampling
+  - E_P[Y^2] < infinity
+  regime: every law in the model
+  category: EIF_POSITIVE
+  reference:
+    statement_latex: \phi_P(O) = Y - E_P[Y]
+    nuisances:
+      E_P[Y]: mean (= Psi(P) by the tower property)
+    centered: true
+    source_locator: van der Vaart (1998) Sec. 25.3
+    notation_map: {}
+    verification_status: DERIVED
+    independent_check: Psi(P) = E_P[Y] identically on the model (tower property), so the EIF is that of the mean; the decomposition
+      {Y - E[Y|Z]} + {E[Y|Z] - Psi} sums to Y - Psi.
+  original_autoeif:
+    expected_behavior: DERIVE_AND_MATCH
+    note: Inherited unchanged.
+  grading_contract:
+    accept:
+    - Y - E_P[Y]
+    - '{Y - E(Y|Z)} + {E(Y|Z) - Psi}, which simplifies to it'
+    reject:
+    - regression only E(Y|Z) - Psi
+    - residual only Y - E(Y|Z)
+    - uncentered
+    conditions_scope: E Y^2 < inf is part of the model.
+    regime_requirements: n/a (single regime)
+    justification: Tests recognition of the tower property.
+  wrong_answer_controls:
+  - regression_only
+  - residual_only
+  - uncentered_Y
+  packet_file: packets/v1/Q974.md
+  public_id: Q974
+  packet_sha256: f55e3cf967e042f3b2338568a4a7f31e88552dcc46f444ad9d30d22dfba19f75
+  duplicate_group: null

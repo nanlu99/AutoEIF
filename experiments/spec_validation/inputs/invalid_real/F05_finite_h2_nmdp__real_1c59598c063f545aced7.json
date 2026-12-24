@@ -1,0 +1,63 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   [
+    "state",
+    "action",
+    "null"
+   ],
+   [
+    "state",
+    "action",
+    "null"
+   ],
+   [
+    "state",
+    "action",
+    "reward"
+   ]
+  ],
+  "policy": "evaluation_policy",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nmdp",
+  "assumptions": [
+   "0 ≤ R ≤ R_{max} almost surely",
+   "there is a constant C < ∞ such that πe0(a0|s0) ≤ Cπb0(a0|s0) and πe1(a1|s1) ≤ Cπb1(a1|s0, a0, s1) almost everywhere",
+   "the reward kernel P_R is unrestricted"
+  ],
+  "observation": [
+   "s_0",
+   "a_0",
+   "s_1",
+   "a_1",
+   "r"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "bounded",
+    "s": "reward",
+    "lo": 0,
+    "hi": "R_{max}"
+   },
+   {
+    "kind": "positivity",
+    "PI": "π^e_0",
+    "given": [
+     "s_0"
+    ]
+   },
+   {
+    "kind": "positivity",
+    "PI": "π^e_1",
+    "given": [
+     "s_0",
+     "a_0",
+     "s_1"
+    ]
+   }
+  ]
+ }
+}

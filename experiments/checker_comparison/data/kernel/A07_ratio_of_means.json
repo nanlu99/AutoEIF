@@ -1,0 +1,228 @@
+{
+ "case": "A07_ratio_of_means",
+ "correct": {
+  "cand_id": "A07_ratio_of_means#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 141.9291844367981,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "representer_full_tangent",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "5716635950f42aeb231b94d10a145c9dc3a8662a0684bbfb003aa5cf102f0897",
+   "candidate_ir": "(* (+ (* (E (obs Y)) (const -1/1) (obs Z)) (* (E (obs Z)) (obs Y))) (^ (E (obs Z)) -2))",
+   "warnings": [],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.001477027306517204,
+    "max_relative_error": 3.1954917689074124e-05
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "5716635950f42aeb231b94d10a145c9dc3a8662a0684bbfb003aa5cf102f0897"
+ },
+ "wrong": {
+  "A07_ratio_of_means#ctl:missing_denominator_term": {
+   "outcome": "rejected_numerical",
+   "seconds": 41.45368480682373,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "representer_full_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "0fa83c444113140d9be3d4d8d31789528bb9bbd7017d2ac20eb1f2ea07f82bda",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not syntactically `h \u2212 E[h]`: its centring is distributed over several expectation atoms. Generated integral linearity normally bridges that, so if the proof still failed, either some expectation integrand is not a sum of `coefficient \u00d7 kernel` terms (see `integral_linearity.decompose`) or the candidate is genuinely wrong",
+     "continuous numerical verification FAILED: law 'smooth-unimodal', score 'Z', path 'affine': d\u03a8/dt = -0.0044526546 but \u222b\u03c6\u00b7s dP = -3.701534e-19; error 4.453e-03 does not shrink with the step size; law 'smooth-unimodal', score 'Z', path 'exp_tilt': d\u03a8/dt = -0.0044526546 but \u222b\u03c6\u00b7s dP = -3.701534e-19; error 4.453e-03 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "35 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1)): dPsi/dt=-2.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(0, 1)): dPsi/dt=1.000000 vs phi=0.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(2, 1)): dPsi/dt=-1.000000 vs phi=0.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1), Fraction(0, 1)): dPsi/dt=2.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 45.22369924952874,
+     "max_relative_error": 45.22369924952874
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "0fa83c444113140d9be3d4d8d31789528bb9bbd7017d2ac20eb1f2ea07f82bda",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "0fa83c444113140d9be3d4d8d31789528bb9bbd7017d2ac20eb1f2ea07f82bda",
+   "reused_pool_run": false
+  },
+  "A07_ratio_of_means#ctl:sign_flipped_Z_term": {
+   "outcome": "rejected_numerical",
+   "seconds": 41.73788094520569,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "representer_full_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "b3759a6895b6726ac287031a1dba0430a7b563ab253f601dddb2276de772b33d",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not syntactically `h \u2212 E[h]`: its centring is distributed over several expectation atoms. Generated integral linearity normally bridges that, so if the proof still failed, either some expectation integrand is not a sum of `coefficient \u00d7 kernel` terms (see `integral_linearity.decompose`) or the candidate is genuinely wrong",
+     "continuous numerical verification FAILED: law 'smooth-unimodal': E_P[\u03c6] = 1.482e-01 \u2260 0; law 'smooth-unimodal', score 'Z', path 'affine': d\u03a8/dt = -0.0044526546 but \u222b\u03c6\u00b7s dP = 0.0044526546; error 8.905e-03 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "32 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] E_P[phi] = 2.000e+00 != 0",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1)): dPsi/dt=-1.000000 vs phi=1.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1)): dPsi/dt=-2.000000 vs phi=2.000000 (err 4.000e+00, errors ['4.00e+00', '4.00e+00', '4.00e+00', '4.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(1, 1)): dPsi/dt=0.000000 vs phi=2.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(2, 1)): dPsi/dt=-1.000000 vs phi=3.000000 (err 4.000e+00, errors ['4.00e+00', '4.00e+00', '4.00e+00', '4.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 2.4705882352941178,
+     "max_derivative_error": 92.44592147175096,
+     "max_relative_error": 49.00000000006541
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "b3759a6895b6726ac287031a1dba0430a7b563ab253f601dddb2276de772b33d",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "b3759a6895b6726ac287031a1dba0430a7b563ab253f601dddb2276de772b33d",
+   "reused_pool_run": false
+  },
+  "A07_ratio_of_means#ctl:ratio_of_ifs": {
+   "outcome": "rejected_numerical",
+   "seconds": 43.287715911865234,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "representer_full_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "7ddc3200d7cd26604e8733f96b2c6b1992976db867b9b595e2cff2950edb0359",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not syntactically `h \u2212 E[h]`: its centring is distributed over several expectation atoms. Generated integral linearity normally bridges that, so if the proof still failed, either some expectation integrand is not a sum of `coefficient \u00d7 kernel` terms (see `integral_linearity.decompose`) or the candidate is genuinely wrong",
+     "continuous numerical verification FAILED: law 'uniform', score 'Y', path 'affine': d\u03a8/dt = 0.33333333 but \u222b\u03c6\u00b7s dP = -1.6653345e-14; error 3.333e-01 does not shrink with the step size; law 'uniform', score 'Y', path 'exp_tilt': d\u03a8/dt = 0.3333333 but \u222b\u03c6\u00b7s dP = -1.6653345e-14; error 3.333e-01 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_ERROR, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "ERROR",
+    "numerical_detail": {
+     "reason": "evaluating candidate: zero base with negative exponent"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_ERROR",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_ERROR",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "7ddc3200d7cd26604e8733f96b2c6b1992976db867b9b595e2cff2950edb0359",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "7ddc3200d7cd26604e8733f96b2c6b1992976db867b9b595e2cff2950edb0359",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

@@ -1,0 +1,350 @@
+{
+ "case": "D01_ipsi_single",
+ "correct": {
+  "cand_id": "D01_ipsi_single#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 147.3164370059967,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "incremental_propensity_mean",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "01f50185e954e6584753ed5e97d04e4165a6cd7700c530f68a7cdb7d0f189142",
+   "candidate_ir": "(* (+ (* (^ (nuisance pi (obs X)) 2) (^ (param delta) 2) (const -1/1) (param psi_plug)) (* (^ (nuisance pi (obs X)) 2) (^ (param delta) 2) (nuisance mu1 (obs X))) (* (^ (nuisance pi (obs X)) 2) (const -1/1) (nuisance mu0 (obs X)) (param delta)) (* (^ (nuisance pi (obs X)) 2) (const -1/1) (nuisance mu1 (obs X)) (param delta)) (* (^ (nuisance pi (obs X)) 2) (const -1/1) (param psi_plug)) (* (^ (nuisance pi (obs X)) 2) (const 2/1) (param delta) (param psi_plug)) (* (^ (nuisance pi (obs X)) 2) (nuisance mu0 (obs X))) (* (^ (param delta) 2) (const -1/1) (nuisance mu1 (obs X)) (nuisance pi (obs X)) (obs A)) (* (^ (param delta) 2) (nuisance pi (obs X)) (obs A) (obs Y)) (* (const -1/1) (nuisance mu0 (obs X)) (nuisance pi (obs X)) (obs A)) (* (const -1/1) (nuisance mu0 (obs X)) (nuisance pi (obs X))) (* (const -1/1) (nuisance mu0 (obs X)) (obs A) (param delta)) (* (const -1/1) (nuisance pi (obs X)) (obs Y)) (* (const -1/1) (obs A) (obs Y)) (* (const -1/1) (param psi_plug)) (* (const -2/1) (nuisance pi (obs X)) (obs A) (obs Y) (param delta)) (* (const -2/1) (nuisance pi (obs X)) (param delta) (param psi_plug)) (* (const 2/1) (nuisance pi (obs X)) (param psi_plug)) (* (nuisance mu0 (obs X)) (nuisance pi (obs X)) (obs A) (param delta)) (* (nuisance mu0 (obs X)) (nuisance pi (obs X)) (param delta)) (* (nuisance mu0 (obs X)) (obs A)) (* (nuisance mu1 (obs X)) (nuisance pi (obs X)) (obs A) (param delta)) (* (nuisance pi (obs X)) (obs A) (obs Y)) (* (nuisance pi (obs X)) (obs Y) (param delta)) (* (obs A) (obs Y) (param delta)) (obs Y)) (^ (+ (* (^ (nuisance pi (obs X)) 2) (^ (param delta) 2)) (* (^ (nuisance pi (obs X)) 2) (const -2/1) (param delta)) (* (const -2/1) (nuisance pi (obs X))) (* (const 2/1) (nuisance pi (obs X)) (param delta)) (^ (nuisance pi (obs X)) 2) (const 1/1)) -1))",
+   "warnings": [
+    "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'incremental_propensity_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']"
+   ],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "UNSUPPORTED",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 3.722217610458709e-05,
+    "max_relative_error": 4.650862508196271e-05
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "01f50185e954e6584753ed5e97d04e4165a6cd7700c530f68a7cdb7d0f189142"
+ },
+ "wrong": {
+  "D01_ipsi_single#ctl:D01_known_propensity": {
+   "outcome": "rejected_numerical",
+   "seconds": 60.816200256347656,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "incremental_propensity_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "2b1d900d565c15b570260a5813290927c4290d56957390e09ceb610ebab81b19",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not the incremental-propensity representer minus \u03c8 built from the estimand. Usual causes: the propensity (chain) term deleted or with D instead of D\u00b2, the policy frozen (no \u03c0-derivative), an arm weight on the wrong arm, or a wrong centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'incremental_propensity_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "40 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=-2.069640 vs phi=-2.170830 (err 1.012e-01, errors ['1.01e-01', '1.01e-01', '1.01e-01', '1.01e-01'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=-2.033117 vs phi=-2.111306 (err 7.818e-02, errors ['7.82e-02', '7.82e-02', '7.82e-02', '7.82e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=-2.004639 vs phi=-2.066862 (err 6.222e-02, errors ['6.22e-02', '6.22e-02', '6.22e-02', '6.22e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-1.007139 vs phi=-0.936306 (err 7.083e-02, errors ['7.08e-02', '7.08e-02', '7.08e-02', '7.08e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-1.016656 vs phi=-0.959791 (err 5.686e-02, errors ['5.69e-02', '5.69e-02', '5.69e-02', '5.69e-02'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.49254749882220783,
+     "max_relative_error": 9.108312893217244
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "2b1d900d565c15b570260a5813290927c4290d56957390e09ceb610ebab81b19",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "2b1d900d565c15b570260a5813290927c4290d56957390e09ceb610ebab81b19",
+   "reused_pool_run": false
+  },
+  "D01_ipsi_single#ctl:D01_pi_term_power_one": {
+   "outcome": "rejected_numerical",
+   "seconds": 58.68694758415222,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "incremental_propensity_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "8cc7f2df44e17943bd2635929cde390090033af99261e3c380adb7fc99cde11e",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not the incremental-propensity representer minus \u03c8 built from the estimand. Usual causes: the propensity (chain) term deleted or with D instead of D\u00b2, the policy frozen (no \u03c0-derivative), an arm weight on the wrong arm, or a wrong centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'incremental_propensity_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "40 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=-2.069640 vs phi=-2.099401 (err 2.975e-02, errors ['2.98e-02', '2.98e-02', '2.98e-02', '2.98e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=-2.033117 vs phi=-2.055750 (err 2.263e-02, errors ['2.26e-02', '2.26e-02', '2.26e-02', '2.26e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=-2.004639 vs phi=-2.022417 (err 1.777e-02, errors ['1.78e-02', '1.78e-02', '1.78e-02', '1.78e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-1.007139 vs phi=-0.986306 (err 2.083e-02, errors ['2.08e-02', '2.08e-02', '2.08e-02', '2.08e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-1.016656 vs phi=-1.000195 (err 1.646e-02, errors ['1.65e-02', '1.65e-02', '1.65e-02', '1.65e-02'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.05509644439914812,
+     "max_relative_error": 0.311004800351685
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "8cc7f2df44e17943bd2635929cde390090033af99261e3c380adb7fc99cde11e",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "8cc7f2df44e17943bd2635929cde390090033af99261e3c380adb7fc99cde11e",
+   "reused_pool_run": false
+  },
+  "D01_ipsi_single#ctl:D01_pi_term_sign": {
+   "outcome": "rejected_numerical",
+   "seconds": 62.744179487228394,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "incremental_propensity_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "a9a1bc1f055883610636f98df04f06462d7664d985bacc18682cef40c8d503c0",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not the incremental-propensity representer minus \u03c8 built from the estimand. Usual causes: the propensity (chain) term deleted or with D instead of D\u00b2, the policy frozen (no \u03c0-derivative), an arm weight on the wrong arm, or a wrong centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'incremental_propensity_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "40 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=-2.069640 vs phi=-2.272020 (err 2.024e-01, errors ['2.02e-01', '2.02e-01', '2.02e-01', '2.02e-01'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=-2.033117 vs phi=-2.189495 (err 1.564e-01, errors ['1.56e-01', '1.56e-01', '1.56e-01', '1.56e-01'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=-2.004639 vs phi=-2.129084 (err 1.244e-01, errors ['1.24e-01', '1.24e-01', '1.24e-01', '1.24e-01'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-1.007139 vs phi=-0.865473 (err 1.417e-01, errors ['1.42e-01', '1.42e-01', '1.42e-01', '1.42e-01'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-1.016656 vs phi=-0.902926 (err 1.137e-01, errors ['1.14e-01', '1.14e-01', '1.14e-01', '1.14e-01'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.9850949938267053,
+     "max_relative_error": 22.941896481901317
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "a9a1bc1f055883610636f98df04f06462d7664d985bacc18682cef40c8d503c0",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "a9a1bc1f055883610636f98df04f06462d7664d985bacc18682cef40c8d503c0",
+   "reused_pool_run": false
+  },
+  "D01_ipsi_single#ctl:D01_fixed_mixture_aipw": {
+   "outcome": "rejected_numerical",
+   "seconds": 68.80629277229309,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "incremental_propensity_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "195928d9c4cd1f73dbec976d6640e7d65a7c2bdb05d671436a075bb2707403cf",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not the incremental-propensity representer minus \u03c8 built from the estimand. Usual causes: the propensity (chain) term deleted or with D instead of D\u00b2, the policy frozen (no \u03c0-derivative), an arm weight on the wrong arm, or a wrong centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'incremental_propensity_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "60 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=-1.333333 vs phi=-2.000000 (err 6.667e-01, errors ['6.67e-01', '6.67e-01', '6.67e-01', '6.67e-01'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=-1.333333 vs phi=-2.000000 (err 6.667e-01, errors ['6.67e-01', '6.67e-01', '6.67e-01', '6.67e-01'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=-1.333333 vs phi=-2.000000 (err 6.667e-01, errors ['6.67e-01', '6.67e-01', '6.67e-01', '6.67e-01'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-0.666667 vs phi=-2.000000 (err 1.333e+00, errors ['1.33e+00', '1.33e+00', '1.33e+00', '1.33e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-0.666667 vs phi=-2.000000 (err 1.333e+00, errors ['1.33e+00', '1.33e+00', '1.33e+00', '1.33e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 67.82964782691614,
+     "max_relative_error": 1.2890631480278403
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "195928d9c4cd1f73dbec976d6640e7d65a7c2bdb05d671436a075bb2707403cf",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "195928d9c4cd1f73dbec976d6640e7d65a7c2bdb05d671436a075bb2707403cf",
+   "reused_pool_run": false
+  },
+  "D01_ipsi_single#ctl:D01_uncentered": {
+   "outcome": "rejected_numerical",
+   "seconds": 61.65238070487976,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "incremental_propensity_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "8a62a9af2caec15e4bf4baf0c165ab73580d8224cfecf25267631b4000f6634f",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not the incremental-propensity representer minus \u03c8 built from the estimand. Usual causes: the propensity (chain) term deleted or with D instead of D\u00b2, the policy frozen (no \u03c0-derivative), an arm weight on the wrong arm, or a wrong centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'incremental_propensity_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "70 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] E_P[phi] = 1.000e+00 != 0",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=-1.333333 vs phi=-0.333333 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=-1.333333 vs phi=-0.333333 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=-1.333333 vs phi=-0.333333 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-0.666667 vs phi=0.333333 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 1.4446393762183236,
+     "max_derivative_error": 1.4446395501685572,
+     "max_relative_error": 467.435227855688
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "8a62a9af2caec15e4bf4baf0c165ab73580d8224cfecf25267631b4000f6634f",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "8a62a9af2caec15e4bf4baf0c165ab73580d8224cfecf25267631b4000f6634f",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

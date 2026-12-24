@@ -1,0 +1,5 @@
+{
+  "_comment": "C01 on the BETA scale: the Cox partial-likelihood score root with scale 'log' (target beta = log w; candidate phi_w / w, certified by composition with the hazard-ratio certificate).",
+  "estimand": {"kind": "cox_score_root", "time": "T", "event": "Delta", "covariate": "X", "parameter": "w", "scale": "log"},
+  "model": {"kind": "nonparametric", "observation": ["T", "Delta", "X"]}
+}

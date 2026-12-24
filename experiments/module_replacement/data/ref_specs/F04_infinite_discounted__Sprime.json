@@ -1,0 +1,53 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S_prime",
+  "policy": "pi_e",
+  "initial_law": "nu0",
+  "gamma": "1/2",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_prime"
+  ],
+  "conditional_independence": "declared",
+  "factors": [
+   {
+    "of": "S",
+    "given": [],
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "given": [
+     "S"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "R",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "S_prime",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   }
+  ]
+ }
+}

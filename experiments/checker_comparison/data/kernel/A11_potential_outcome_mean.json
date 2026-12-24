@@ -1,0 +1,286 @@
+{
+ "case": "A11_potential_outcome_mean",
+ "correct": {
+  "cand_id": "A11_potential_outcome_mean#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 129.52375960350037,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "mar_mean_library_adapter",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "579e9edcf6df9a5a512d7cdbbbfff1f462b6dcc7dc78fde26f4809b46e2f29f7",
+   "candidate_ir": "(* (+ (* (const -1/1) (indicator (obs X) 1/1) (nuisance m1 (obs Z))) (* (const -1/1) (nuisance pi1 (obs Z)) (param psi_1)) (* (indicator (obs X) 1/1) (obs Y)) (* (nuisance m1 (obs Z)) (nuisance pi1 (obs Z)))) (^ (nuisance pi1 (obs Z)) -1))",
+   "warnings": [
+    "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'potential_outcome_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']"
+   ],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "UNSUPPORTED",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.005979445634002199,
+    "max_relative_error": 8.624200433657018e-05
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "579e9edcf6df9a5a512d7cdbbbfff1f462b6dcc7dc78fde26f4809b46e2f29f7"
+ },
+ "wrong": {
+  "A11_potential_outcome_mean#ctl:ipw_only": {
+   "outcome": "rejected_numerical",
+   "seconds": 31.62100100517273,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "mar_mean_library_adapter",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "1fb41ff5c68c6c6b054c70e9c2ff0a7ab6d715635dd3e1763f6e980eb47213d1",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'potential_outcome_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "64 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=0.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-2.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-2.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 67.33876228117609,
+     "max_relative_error": 67.33876228117609
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "1fb41ff5c68c6c6b054c70e9c2ff0a7ab6d715635dd3e1763f6e980eb47213d1",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "1fb41ff5c68c6c6b054c70e9c2ff0a7ab6d715635dd3e1763f6e980eb47213d1",
+   "reused_pool_run": false
+  },
+  "A11_potential_outcome_mean#ctl:outcome_regression_only": {
+   "outcome": "rejected_numerical",
+   "seconds": 32.90483546257019,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "mar_mean_library_adapter",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "cace00492607ca2c41648590d9161009344919231cfd4c3ddd725dd25a83a94b",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'potential_outcome_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "27 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-2.000000 vs phi=0.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-2.000000 vs phi=0.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(2, 1)): dPsi/dt=-2.000000 vs phi=0.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=2.000000 vs phi=0.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=2.000000 vs phi=0.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 68.33876228117609,
+     "max_relative_error": 7384.091961781843
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "cace00492607ca2c41648590d9161009344919231cfd4c3ddd725dd25a83a94b",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "cace00492607ca2c41648590d9161009344919231cfd4c3ddd725dd25a83a94b",
+   "reused_pool_run": false
+  },
+  "A11_potential_outcome_mean#ctl:uncentered_aipw": {
+   "outcome": "rejected_numerical",
+   "seconds": 34.55394673347473,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "mar_mean_library_adapter",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "2c78067745af696528aeaf7a1ef2c7b5b5646d3d37505dc15be80c3d944fd84d",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'potential_outcome_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "57 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] E_P[phi] = 1.000e+00 != 0",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-2.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 1.363317384370016,
+     "max_derivative_error": 1.3633177945920325,
+     "max_relative_error": 1.8934965299670923
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "2c78067745af696528aeaf7a1ef2c7b5b5646d3d37505dc15be80c3d944fd84d",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "2c78067745af696528aeaf7a1ef2c7b5b5646d3d37505dc15be80c3d944fd84d",
+   "reused_pool_run": false
+  },
+  "A11_potential_outcome_mean#ctl:wrong_arm": {
+   "outcome": "rejected_numerical",
+   "seconds": 32.37118697166443,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "mar_mean_library_adapter",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "4287f1ac2a76bdc68084359cb2955d1fc701085d12c61dc535ba34f2a28d1d2a",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'potential_outcome_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "14 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-2.343318 vs phi=-3.363317 (err 1.020e+00, errors ['1.02e+00', '1.02e+00', '1.02e+00', '1.02e+00'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-2.355053 vs phi=-3.238317 (err 8.832e-01, errors ['8.83e-01', '8.83e-01', '8.83e-01', '8.83e-01'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(2, 1)): dPsi/dt=-2.363318 vs phi=-3.141095 (err 7.778e-01, errors ['7.78e-01', '7.78e-01', '7.78e-01', '7.78e-01'])",
+     "[skewed] point_mass at (Fraction(1, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-0.643318 vs phi=-0.934746 (err 2.914e-01, errors ['2.91e-01', '2.91e-01', '2.91e-01', '2.91e-01'])",
+     "[skewed] point_mass at (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-0.627780 vs phi=-0.863317 (err 2.355e-01, errors ['2.36e-01', '2.36e-01', '2.36e-01', '2.36e-01'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 67.32391079602758,
+     "max_relative_error": 66.33868283315888
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "4287f1ac2a76bdc68084359cb2955d1fc701085d12c61dc535ba34f2a28d1d2a",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "4287f1ac2a76bdc68084359cb2955d1fc701085d12c61dc535ba34f2a28d1d2a",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

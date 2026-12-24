@@ -1,0 +1,86 @@
+{
+  "autoeif_commit": "5f6197415661e830df6e764c3219367f781a082a",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "bundle_layout_version": 1,
+  "candidate_bound": true,
+  "candidate_sha256": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "certificate_sha256": "2f0771decf0738ace878620ad6fa17c72d914d593ef2f499216681cf7a4e7a67",
+  "certificate_type_checked": true,
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "containment_mechanism": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+  "derivative_bound": true,
+  "elaboration_contained": true,
+  "estimand": "Ψ(P) = E_P[1]  (constant functional)",
+  "files": {
+    "AuditDriver.lean": "6e16e5ec2d7f2e6d94933d2769b3fe9f9ffde86d8e81f76da38974b831c85112",
+    "PINNED_BUILD_REQUIRED.txt": "5ae37e3f2b1d2436790c5301b422a06528ccf7ba198eb5e0c05af1c16ec6266b",
+    "axioms.txt": "a18070bf034f5ff6ded76ec66aa3e938bd803c088877dea733786649b1ee984b",
+    "candidate.json": "7d06e3a1e3c43a405a6d81228ef5236f6044da64d57f134c4f4acfd8e89bf5fd",
+    "canonical_ir.txt": "0688b9260397ded9b745960bdf63012e9edfc2bb34a1108f5e1856d1366bef2f",
+    "certificate.lean": "2f0771decf0738ace878620ad6fa17c72d914d593ef2f499216681cf7a4e7a67",
+    "estimator.py": "7ae7a72db1fbc5e7e5b7954adf19f95fd14bb707d3b20d94780570c749ed4d98",
+    "lean/AutoEIFCertificate_c763009b0d0f.lean": "2f0771decf0738ace878620ad6fa17c72d914d593ef2f499216681cf7a4e7a67",
+    "report.json": "d29440d3fc285bf367f850e10d5f3745358519decf2039baa17e9e2a43f8f6eb",
+    "report.md": "f6b4f81a95ef1b873687b4a95e5d29e844b307b8d969f4b1d6169c9ec739b1d0",
+    "report.pdf": "58466b0ac34c366699e7e06507f869abdaa5aa272d4bf4462d954a141709947e",
+    "report.tex": "eebd6b39723b3392b02cf67cbf75049ece1a22b2c90d25e85abaf08bc99ffbe3",
+    "spec.json": "c0ec0fc6d3916776c72880f4d5e1d986c071fcec19db4cdd4a4719e789fca078",
+    "theorem.pdf": "09c493240fe00a4408bbe05145de770446f154713a45ee96c0afb959e31d2f88",
+    "theorem.tex": "b2eca0a48b776f2fde4b0cd64b61335853f9a3487261c5f0b4446370424cdaa3",
+    "verify_bundle.sh": "bca23c2fd57f7a466ff2cd2b0dd48478912c0fc5b378c9923d7b7ec73931a449"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.29.1",
+  "mathlib_rev": "5e932f97dd25",
+  "model": "nonparametric model on observation (Y); T = L²₀(P) (full; locally nonparametric model)",
+  "proof_route": "constant_functional_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_DECLARED_MODEL",
+    "lean_typechecked": true,
+    "notes": [
+      "T = ⊤ because the model was DECLARED locally nonparametric; that is the model's definition, not a theorem derived from a structural factorisation.",
+      "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled (binding: EQUAL). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L²₀(P)); no Lean theorem connects T to the model."
+    ]
+  },
+  "requires_pinned_build": [],
+  "scope_contract_version": 3,
+  "spec_sha256": "c0ec0fc6d3916776c72880f4d5e1d986c071fcec19db4cdd4a4719e789fca078",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "target_derivative_request": {
+    "attempt": {
+      "formal_status": null,
+      "proof_route": "",
+      "verdict": "NUMERICALLY_VERIFIED_ONLY"
+    },
+    "fallback": true,
+    "option": "--prove-target-derivative",
+    "reason": "this route covers only estimands written as an expression program (estimand kind 'constant' is not one)",
+    "reported_functional_derivative_lean": "PROVED_DECLARED_MODEL",
+    "reported_result": "DEFAULT_PIPELINE",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "NOT_OBTAINED"
+  },
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "type_witness_theorem": "AutoEIF.Generated.autoeif_certificate_binds_declared_statement",
+  "verdict": "FORMALLY_VERIFIED",
+  "verification_command": "bash verify_bundle.sh ."
+}

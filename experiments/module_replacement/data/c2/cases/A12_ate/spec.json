@@ -1,0 +1,48 @@
+{
+ "_comment": [
+  "The average treatment effect, as the contrast of two potential-outcome",
+  "means:  Psi = E_Z[E[Y|X=1,Z]] - E_Z[E[Y|X=0,Z]].",
+  "",
+  "The engine has derived each arm since the project's first version (see",
+  "tests/cases/textbook/test_ex5_potential_outcome_mean.py, which checks both",
+  "against the textbook AIPW form). What was missing was a way to ASK for it",
+  "through the typed input layer -- `mar_mean` is in fact the a=1 arm with",
+  "the treatment coordinate renamed 'indicator'.",
+  "",
+  "The derived influence function is verified symbolically to equal",
+  "    1{X=1}/pi1(Z) (Y - m1(Z)) - 1{X=0}/pi0(Z) (Y - m0(Z))",
+  "        + m1(Z) - m0(Z) - (psi_1 - psi_0),",
+  "the textbook AIPW ATE influence function. Note it carries TWO centring",
+  "scalars, one per arm: they are different numbers and collapsing them onto",
+  "a single plug-in Psi would be wrong.",
+  "",
+  "Identification is an ASSUMPTION, not something AutoEIF establishes. The",
+  "EIF is a property of the observed-data functional E_Z[E[Y|X=a,Z]]; that",
+  "this equals E[Y(a)] requires no unmeasured confounding and positivity,",
+  "both declared below."
+ ],
+ "estimand": {
+  "kind": "ate",
+  "outcome": "Y",
+  "treatment": "X",
+  "covariate": "Z",
+  "levels": [
+   1,
+   0
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "X",
+   "Z"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "No unmeasured confounding: Y(a) is independent of X given Z.",
+   "Positivity: 0 < P(X = a | Z) for both a = 1 and a = 0.",
+   "Consistency: the observed Y equals Y(X)."
+  ]
+ }
+}

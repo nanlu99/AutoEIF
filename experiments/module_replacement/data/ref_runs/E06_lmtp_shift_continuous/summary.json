@@ -1,0 +1,74 @@
+{
+ "spec_file": "ref_specs/E06_lmtp_shift_continuous.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "shifted_policy_mean",
+   "outcome": "Y",
+   "treatment": "A",
+   "covariate": "L",
+   "delta": "delta"
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "Y",
+    "A",
+    "L"
+   ]
+  }
+ },
+ "seconds": 281.4395570755005,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "shifted_policy_mean",
+ "candidate_sha": "cf313746ecedfa0ba8eec4c7cb0ea08771099fcfb5d523ac50dbc8accbece46f",
+ "derivative_sha": "cf313746ecedfa0ba8eec4c7cb0ea08771099fcfb5d523ac50dbc8accbece46f",
+ "candidate_sympy": "(Y_star*f_A_L(A_star - delta, L_star) - f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Expectation(Y, Eq(A, A_star + delta), Eq(L, L_star)) - f_A_L(A_star - delta, L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)))/f_A_L(A_star, L_star)",
+ "candidate_latex": "\\frac{Y_{star} f_{A L}{\\left(A_{star} - \\delta,L_{star} \\right)} - f_{A L}{\\left(A_{star},L_{star} \\right)} \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A L}{\\left(A - \\delta,L \\right)}\\, dA\\, dL + f_{A L}{\\left(A_{star},L_{star} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A_{star} + \\delta,\\,L = L_{star}\\right] - f_{A L}{\\left(A_{star} - \\delta,L_{star} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A_{star},\\,L = L_{star}\\right]}{f_{A L}{\\left(A_{star},L_{star} \\right)}}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand The continuous layer is therefore the only independent falsification of the compiled derivative."
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose representer is built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The candidate is bound almost surely (Lean's x/0 = 0 differs on the null set {f(A, L) = 0}); CandidateIF.toL2ZeroMean_eq_of_aeEq makes that exactly enough.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant, which defines the same functional on mean-zero scores (binding: EQUAL_MOD_CONSTANT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms f_A_L identified BY NAME within the typed kind's builder vocabulary (no definition check for this route)."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

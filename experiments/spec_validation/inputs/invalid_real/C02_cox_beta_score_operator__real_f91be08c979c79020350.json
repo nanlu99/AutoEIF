@@ -1,0 +1,68 @@
+{
+ "estimand": {
+  "kind": "cox_ph_score_operator",
+  "time": "Y",
+  "event": "Delta",
+  "covariate": "Z",
+  "parameter": "theta"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "Y",
+   "Delta",
+   "Z"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "Y = min(T*, C) and Delta = 1{T* <= C}; T* and C are not observed separately.",
+   "Z is a scalar covariate, bounded: |Z| <= K almost surely for some finite K; its law is otherwise unrestricted.",
+   "Given Z, T* and C are independent.",
+   "Given Z = z, T* has a continuous Lebesgue density and hazard exp(theta z) lambda(t), t >= 0, with theta unknown and the baseline hazard lambda unknown and otherwise unrestricted; Lambda(t) = integral of lambda over [0, t].",
+   "The conditional law of C given Z is otherwise unrestricted, except that there is a finite tau > 0 with P(C >= tau | Z) = P(C = tau | Z) > 0 almost surely.",
+   "P(T* > tau) > 0 and Lambda(tau) > 0.",
+   "For every measurable function h, P(Z != h(Y)) > 0."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "Z is bounded: |Z| <= K almost surely for some finite K."
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "Y"
+    ],
+    "right": [
+     "Z"
+    ],
+    "given": [
+     "Z"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "Given Z, T* and C are independent."
+   },
+   {
+    "kind": "other",
+    "text": "Given Z = z, T* has a continuous Lebesgue density and hazard exp(theta z) lambda(t), with lambda an unknown, otherwise unrestricted baseline hazard."
+   },
+   {
+    "kind": "other",
+    "text": "There is a finite tau > 0 with P(C >= tau | Z) = P(C = tau | Z) > 0 almost surely; the conditional law of C given Z is otherwise unrestricted."
+   },
+   {
+    "kind": "other",
+    "text": "P(T* > tau) > 0 and Lambda(tau) > 0."
+   },
+   {
+    "kind": "other",
+    "text": "For every measurable function h, P(Z != h(Y)) > 0."
+   }
+  ]
+ }
+}

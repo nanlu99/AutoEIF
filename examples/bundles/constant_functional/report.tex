@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyvrb}
+\usepackage{array,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{parskip}
+
+\definecolor{verifiedgreen}{RGB}{22,120,62}
+\definecolor{cautionorange}{RGB}{190,110,20}
+\definecolor{failred}{RGB}{160,30,30}
+
+% Fonts: the first available of each list; see autoeif.report_pdf.
+\IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{\IfFontExistsTF{DejaVuSerif.ttf}{\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]}{\IfFontExistsTF{FreeSerif.otf}{\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]}{}}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.82]}{\IfFontExistsTF{DejaVuSansMono.ttf}{\setmonofont{DejaVuSansMono.ttf}[BoldFont=DejaVuSansMono-Bold.ttf,Scale=0.82]}{\IfFontExistsTF{FreeMono.otf}{\setmonofont{FreeMono.otf}[BoldFont=FreeMonoBold.otf,Scale=0.82]}{}}}
+\IfFontExistsTF{DejaVu Sans}{\newfontfamily\AEIFfbA{DejaVu Sans}}{\let\AEIFfbA\relax}
+\IfFontExistsTF{DejaVuSans.ttf}{\newfontfamily\AEIFfbB{DejaVuSans.ttf}}{\let\AEIFfbB\relax}
+\IfFontExistsTF{DejaVu Sans Mono}{\newfontfamily\AEIFfbC{DejaVu Sans Mono}}{\let\AEIFfbC\relax}
+\IfFontExistsTF{FreeSerif.otf}{\newfontfamily\AEIFfbD{FreeSerif.otf}}{\let\AEIFfbD\relax}
+\IfFontExistsTF{latinmodern-math.otf}{\newfontfamily\AEIFfbE{latinmodern-math.otf}}{\let\AEIFfbE\relax}
+\tracinglostchars=1
+\newif\ifAEIFdone
+\newif\ifAEIFneed
+\protected\def\AEIFviafont#1#2{\ifAEIFdone\else\begingroup#1%
+  \iffontchar\font#2\relax\symbol{#2}\global\AEIFdonetrue\fi\endgroup\fi}
+\protected\def\AEIFglyph#1#2{\global\AEIFdonefalse
+  \iffontchar\font#1\relax\symbol{#1}\global\AEIFdonetrue\fi
+  \ifAEIFdone\else\if\relax\detokenize{#2}\relax\else#2\global\AEIFdonetrue\fi\fi
+  \AEIFviafont\AEIFfbA{#1}\AEIFviafont\AEIFfbB{#1}\AEIFviafont\AEIFfbC{#1}\AEIFviafont\AEIFfbD{#1}\AEIFviafont\AEIFfbE{#1}%
+  \ifAEIFdone\else\symbol{#1}\fi}
+\protected\def\AEIFdeclare#1#2{\begingroup\global\AEIFneedfalse
+  {\normalfont\iffontchar\font#1\relax\else\global\AEIFneedtrue\fi}%
+  {\ttfamily\iffontchar\font#1\relax\else\global\AEIFneedtrue\fi}%
+  \ifAEIFneed\global\catcode#1=\active\lccode`\~=#1\relax
+    \lowercase{\endgroup\protected\gdef~}{\AEIFglyph{#1}{#2}}%
+  \else\endgroup\fi}
+
+\setcounter{secnumdepth}{1}
+
+\AtBeginDocument{%
+\AEIFdeclare{178}{\textsuperscript{2}}%
+\AEIFdeclare{936}{\ensuremath{\Psi}}%
+\AEIFdeclare{937}{\ensuremath{\Omega}}%
+\AEIFdeclare{947}{\ensuremath{\gamma}}%
+\AEIFdeclare{968}{\ensuremath{\psi}}%
+\AEIFdeclare{8212}{}%
+\AEIFdeclare{8320}{\textsubscript{0}}%
+\AEIFdeclare{8477}{\ensuremath{\mathbb{R}}}%
+\AEIFdeclare{8594}{\ensuremath{\to}}%
+\AEIFdeclare{8613}{}%
+\AEIFdeclare{8629}{}%
+\AEIFdeclare{8704}{\ensuremath{\forall}}%
+\AEIFdeclare{8868}{\ensuremath{\top}}%
+}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries AutoEIF verification certificate}\\[4pt]
+{\large Ψ(P) = E\_P[1]  (constant functional)}\\[10pt]
+\colorbox{verifiedgreen}{\parbox{0.92\textwidth}{\centering\vspace{3pt}{\bfseries\color{white}\Large FORMALLY\_VERIFIED}\vspace{3pt}}}
+\end{center}
+\vspace{4pt}
+\noindent\emph{The generated certificate was accepted by the Lean kernel against StatLean; no \texttt{sorry}, no \texttt{sorryAx}. Kernel acceptance is not by itself a claim that the candidate is the EIF of the declared estimand, and — where the route bound no statement — not even a claim about \emph{which} proposition was proved. What this certificate establishes is stated link by link under \textbf{Proof scope} below.}
+\par\vspace{6pt}
+\noindent\textbf{What this certificate establishes:} AutoEIF symbolically compiled the functional derivative (a formal symbolic calculation, checked numerically). Lean/StatLean formally certified the emitted candidate as the efficient influence function relative to that compiled derivative and the tangent space the model declaration defines. In addition, Lean proved that the compiled derivative is the pathwise derivative of the declared $\Psi$ along every path the declared model admits, so the chain from the input estimand is closed formally: $\Psi$ → D$\Psi$ is proved in Lean on this run. The link-by-link breakdown, including what it does \emph{not} establish, is in \S`Proof scope'.
+\par\vspace{6pt}
+\par\noindent Target-derivative proof (-{}-prove-target-derivative, on by default in the CLI): not needed. The default certificate already proves $\Psi$ → D$\Psi$ in Lean along every path the declared model admits (functional\_derivative\_lean = PROVED\_DECLARED\_MODEL). The joined theorem itself was not produced (this route covers only estimands written as an expression program (estimand kind 'constant' is not one)).
+\par\vspace{8pt}
+\noindent\textbf{AutoEIF proposes; it does not certify itself.} The symbolic engine derives the candidate below, an independent numerical verifier tries to falsify it, and only the Lean kernel, checking against StatLean, may issue \texttt{FORMALLY\_VERIFIED}.
+\section{Problem}
+\begin{description}
+\item[Estimand] Ψ(P) = E\_P[1]  (constant functional)
+\item[Model] nonparametric model on observation (Y); T = L²₀(P) (full; locally nonparametric model)
+\end{description}
+\subsection*{Assumptions carried by the certificate}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Observations are i.i.d. draws from P.
+\item P is a probability measure on the observation space.
+\item The model is locally nonparametric: the tangent space is all of $L^2_0(P)$.
+\end{itemize}
+\noindent These are model and regularity conditions. None of them asserts that the candidate is correct --- that is what is proved.
+\section{Identification adjudication}
+\noindent Decided from the target and the declared model before any candidate was derived.
+\begin{description}\setlength\itemsep{1pt}
+\item[Adjudication] \texttt{REGULAR\_CANDIDATE\_PROCEEDS}; identification \texttt{OBSERVED\_DATA\_TARGET}; search complete \texttt{True}
+\item[Reason] no full-data model is declared: the target is a functional of the observed-data law
+\end{description}
+\subsection*{Open conditions (recorded, not discharged)}
+\noindent No quotient denominator, positivity or identification condition was found in the target, the derivation or the checked candidate.
+\section{Derived efficient influence function}
+\begin{equation*}
+\varphi(O) \;=\; 0
+\end{equation*}
+\subsection*{Canonical form and provenance}
+\noindent The candidate is canonicalised into a closed typed IR. The expression displayed here, the one stress-tested numerically, and the one appearing in the Lean theorem are all rendered from this single node in one run, and the hash below names it.
+\noindent\textbf{The hash is provenance; a structural binding ties the term.} The hash is emitted into the certificate as a \emph{comment}, so the kernel never reads it. On this run the audit also elaborated, outside the artifact, the equation tying the certificate's \texttt{candidate} to the IR below and proved it by \texttt{rfl} (\texttt{candidate\_bound}), so a code-generation fault that emitted a different definition under the same comment would have failed that elaboration.
+\begin{Verbatim}[fontsize=\footnotesize]
+(const 0/1)
+\end{Verbatim}
+\noindent\textbf{Candidate SHA-256:} \texttt{c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff}
+\section{What was proved}
+\noindent Writing $T$ for the model's tangent space and $\dot\Psi_P$ for the pathwise derivative of the estimand --- which Lean proved the compiled derivative to be, over the declared model --- the machine-checked statement is
+\begin{equation*}
+\varphi \in L^2_0(P), \qquad \dot\Psi_P(g) = \langle \varphi, g\rangle_{L^2(P)} \;\; \forall g \in T, \qquad \varphi \in T,
+\end{equation*}
+\noindent which is exactly StatLean's \texttt{IsEfficientInfluenceFunction}, instantiated at the declared estimand and model. The Lean theorem is
+\begin{Verbatim}[fontsize=\footnotesize]
+AutoEIF.Generated.autoeif_certificate
+\end{Verbatim}
+\subsection*{Proof argument}
+A constant functional has zero pathwise derivative. The artifact \emph{proves} this rather than assuming it: along every QMD path the difference quotient $(c-c)/t$ vanishes identically, giving \texttt{PathwiseDifferentiableAt} with \texttt{derivative = 0}. The candidate $\varphi \equiv 0$ lifts to $0$ in $L^2_0(P)$, so $\langle \varphi, g\rangle = 0 = \dot\Psi_P(g)$ for every $g$, and StatLean's \texttt{candidate\_isEIF\_of\_full\_tangent} concludes. Here $\dot\Psi_P$ is the zero functional, defined without reference to $\varphi$.
+\section{Proof scope: what this certificate does and does not establish}
+\noindent\textbf{AutoEIF symbolically compiled the functional derivative (a formal symbolic calculation, checked numerically). Lean/StatLean formally certified the emitted candidate as the efficient influence function relative to that compiled derivative and the tangent space the model declaration defines. In addition, Lean proved that the compiled derivative is the pathwise derivative of the declared $\Psi$ along every path the declared model admits, so the chain from the input estimand is closed formally: $\Psi$ → D$\Psi$ is proved in Lean on this run.}
+\vspace{4pt}\noindent Proof-scope contract version \texttt{3}. Certified EIF relative to the compiled derivative: \textbf{yes}. Lean evidence for $\Psi \to D\Psi$ (\texttt{functional\_derivative\_lean}; the target-derivative proof is requested by default in the CLI and not required for the verdict): \texttt{PROVED\_DECLARED\_MODEL}. A target-derivative certificate was obtained on this run.
+\vspace{4pt}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\textbf{Dimension} & \textbf{State} & \textbf{What that means} \\ \hline \endhead
+\texttt{symbolic\_\allowbreak{}derivative} & \texttt{TRUSTED\_\allowbreak{}COMPILER} & $\Psi$ → D$\Psi$ is compiled by AutoEIF's symbolic layer by a formal calculation. This certificate starts from the compiled derivative and does not prove that step in Lean; the target-derivative certificate proves it where it is obtained (functional\_derivative\_lean row; docs/trust-model.md). It is checked by AutoEIF's regression and mutation test suites, the canonical IR, hash provenance, and the independent numerical check recorded on the next line. \\[3pt]
+\texttt{symbolic\_\allowbreak{}derivative\_\allowbreak{}numeric\_\allowbreak{}check} & \texttt{PASS} & An independent falsifier — written against the typed spec, sharing no code with the derivation — failed to refute the compiled derivative or the candidate along model-valid paths. Evidence, never a proof. \\[3pt]
+\texttt{candidate\_\allowbreak{}representation} & \texttt{PROVED} & Lean proved that the candidate represents the compiled derivative on T: D$\Psi$\_P(s) = $\langle$$\varphi$,s$\rangle$ for every s $\in$ T. \\[3pt]
+\texttt{tangent\_\allowbreak{}connection} & \texttt{STRUCTURAL} & T follows from the model declaration by a definitional argument — a locally nonparametric model HAS T = $L^2_0(P)$. The compiler concludes it; no theorem is needed and none is claimed. \\[3pt]
+\texttt{candidate\_\allowbreak{}membership} & \texttt{PROVED} & Lean proved $\varphi \in T$ — or, for a projection route, the theorem that characterises the projection onto T. \\[3pt]
+\texttt{axiom\_\allowbreak{}audit} & \texttt{PASS} & Every audited declaration in the artifact depends only on propext, Classical.choice and Quot.sound. \\[3pt]
+\texttt{functional\_\allowbreak{}derivative\_\allowbreak{}lean} & \texttt{PROVED\_\allowbreak{}DECLARED\_\allowbreak{}MODEL} & TARGET-DERIVATIVE CERTIFICATE OBTAINED. Lean also proved that the compiled derivative is the pathwise derivative of the declared $\Psi$ over every path the declared model admits. This is the only state in which 'Lean verified the derivation from the input estimand' is accurate. \\[3pt]
+\texttt{lean\_\allowbreak{}typechecked} & \texttt{True} & A typed witness ties the headline theorem to the statement the route declared. The one that counts is elaborated OUTSIDE the artifact: the audit replays every declaration through the kernel and then states \texttt{\_\allowbreak{}\_\allowbreak{}autoeif\_\allowbreak{}expected\_\allowbreak{}check : <declared type> := @<thm>} in that replayed environment, so the file cannot supply its own verdict. The artifact carries a witness too, but it is generated by the same code as the theorem and is evidence of provenance, not of type. This row is what makes the Lean rows above claims about THIS candidate rather than about some proposition the file happens to contain. \\[3pt]
+\end{longtable}
+}
+\subsection*{Not proved by this certificate}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Tangent space: concluded from the model declaration (a locally nonparametric model has T = $L^2_0(P)$); no Lean theorem connects T to the model.
+\end{itemize}
+\noindent A gap in the \emph{formal} argument is not a gap in the numerical evidence: an item listed here may still be supported by the numerical layers, which can refute but never prove. A target-derivative certificate that was not obtained is not a gap in the core certificate --- see \texttt{docs/trust-model.md}.
+\subsection*{Route notes}
+\begin{itemize}\setlength\itemsep{1pt}
+\item T = ⊤ because the model was DECLARED locally nonparametric; that is the model's definition, not a theorem derived from a structural factorisation.
+\item The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled (binding: EQUAL). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2\_0(P)), so a P-constant difference does not change D\_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them.
+\end{itemize}
+\noindent Notes are explanatory only; nothing reads them to decide anything, so no wording here can upgrade a claim.
+\vspace{4pt}\noindent The dimensions are independent --- a membership proof says nothing about the representation, and a declared tangent space is an input rather than a theorem --- so they are never collapsed into a single score. Two of them are not links in the argument at all: \texttt{symbolic\_derivative} states how $D\Psi$ was produced ($\Psi \to D\Psi$ is compiled, not proved in the core certificate; \texttt{functional\_derivative\_lean} records an end-to-end proof where one was obtained; see \texttt{docs/trust-model.md}), and \texttt{lean\_typechecked} is the precondition for every Lean row, since without a kernel-checked typed witness the artifact merely compiled and nothing says which proposition it proved.
+\section{The proof (generated Lean source)}
+\noindent This is the text the Lean kernel checked. It was generated from the canonical candidate above rather than written by hand --- which says how the file was produced, not that the definitions inside it are that candidate. Where this run elaborated a structural binding outside the artifact, the formal section above records it as \texttt{candidate\_bound}; where it did not, the candidate rows of the scope table are not claimed. Line breaks marked \texttt{↵} were inserted only to fit the page; the authoritative source is the \texttt{.lean} artifact named under `Reproducing this certificate'.
+\begin{Verbatim}[fontsize=\footnotesize]
+/-
+  AUTOMATICALLY GENERATED BY AutoEIF — DO NOT EDIT BY HAND.
+
+  Estimand      : Ψ(P) = E_P[1]  (constant functional)
+  Model         : nonparametric model on observation (Y); T = L²₀(P) (full; locally nonparametric model)
+  Proof route   : constant_functional_full_tangent
+  StatLean rev  : 0e16c01ad98bfc76110491598c334ce8aec273ee
+
+  Canonical candidate (IR S-expression):
+    (const 0/1)
+
+  Candidate hash (SHA-256): c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff
+
+  The Lean term below is RENDERED from the canonical IR above rather
+  than transcribed, so the two were produced together by one generator
+  in one run. This records how the file was made; it is a comment and
+  the kernel never reads it.
+
+  What ties the definition to the term above is the structural binding
+  the audit elaborates OUTSIDE this artifact, where the route supplies
+  one. The report records whether that happened, as `candidate_bound`.
+-/
+import StatLean.AsymptoticStatistics.Core.EIF
+
+open MeasureTheory
+open AsymptoticStatistics.Core
+open AsymptoticStatistics.Core.Hilbert
+open scoped ENNReal
+
+namespace AutoEIF.Generated
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- The AutoEIF candidate, rendered from the canonical IR. -/
+noncomputable def candidate (P : Measure Ω) [IsProbabilityMeasure P] :
+    CandidateIF P where
+  raw := fun _ => (0 : ℝ)
+  memLp2 := by simp
+  mean_zero := by simp
+
+/-- The candidate lifts to `0` in `L²₀(P)`. -/
+theorem candidate_toL2ZeroMean_eq_zero
+    (P : Measure Ω) [IsProbabilityMeasure P] :
+    (candidate P).toL2ZeroMean = 0 := by
+  apply Subtype.ext
+  simp [CandidateIF.toL2ZeroMean, candidate]
+
+/-- The estimand's pathwise derivative is **proved** to be the zero functional:
+along every QMD path the difference quotient `(c - c)/t` vanishes identically.
+This is what keeps the certificate non-circular — `dψ = 0` is established from
+the estimand, not assumed to match the candidate. -/
+noncomputable def derivative_is_zero
+    (P : Measure Ω) [IsProbabilityMeasure P]
+    (T : Submodule ℝ ↥(L2ZeroMean P)) :
+    Pathwise.PathwiseDifferentiableAt P T (fun _ => (1 : ℝ)) where
+  derivative := 0
+  derivative_spec := by
+    intro γ h
+    simp
+
+/-- **AutoEIF certificate.** The candidate above is the efficient influence
+function of the constant functional at the zero derivative, on the full
+nonparametric tangent space. -/
+theorem autoeif_certificate
+    (P : Measure Ω) [IsProbabilityMeasure P] :
+    Pathwise.IsEfficientInfluenceFunction
+      P (⊤ : Submodule ℝ ↥(L2ZeroMean P))
+      (derivative_is_zero P (⊤ : Submodule ℝ ↥(L2ZeroMean P))).derivative
+      (candidate P).toL2ZeroMean := by
+  refine EIF.candidate_isEIF_of_full_tangent rfl ?_
+  intro g
+  rw [candidate_toL2ZeroMean_eq_zero]
+  simp [derivative_is_zero]
+
+#print axioms autoeif_certificate
+
+end AutoEIF.Generated
+
+
+/-! ## Type witness
+
+Compilation and a clean axiom print establish that *something* was proved. They
+do not establish *which* proposition. This declaration elaborates only if
+`AutoEIF.Generated.autoeif_certificate` has exactly the type the proof route declared it would prove: th ↵
+    e
+declared functional, tangent space, derivative and candidate.
+
+This copy lets anyone re-checking this file with `lean` re-check the binding. It
+is generated together with the theorem, so it is not the check the verdict rests
+on: AutoEIF's audit re-elaborates the same declared type outside this file, in
+an environment rebuilt from the pinned imports where this file's own syntax and
+elaborator extensions are not active, and accepts the certificate only if that
+elaboration succeeds. -/
+theorem AutoEIF.Generated.autoeif_certificate_binds_declared_statement :
+    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P],
+  Pathwise.IsEfficientInfluenceFunction
+    P (⊤ : Submodule ℝ ↥(L2ZeroMean P))
+    (derivative_is_zero P (⊤ : Submodule ℝ ↥(L2ZeroMean P))).derivative
+    (candidate P).toL2ZeroMean :=
+  @AutoEIF.Generated.autoeif_certificate
+
+#print axioms AutoEIF.Generated.autoeif_certificate_binds_declared_statement
+
+\end{Verbatim}
+\section{Axiom audit}
+\noindent The kernel attributes these axioms to the headline theorem: \texttt{propext, Classical.choice, Quot.sound}
+\vspace{4pt}\noindent\textbf{Contains \texttt{sorryAx}: no}
+\vspace{4pt}\noindent \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} are the standard foundational axioms of Lean and Mathlib, and are listed above whenever the theorem uses them. Any occurrence of \texttt{sorryAx} would mean the theorem is not proved.
+\vspace{4pt}\noindent\textbf{Scope of the collection.} The kernel reports axioms for every declaration the module introduces and the allow-list is applied to all of them; every declaration is also replayed through \texttt{addDeclCore} with \texttt{doCheck := true} in an environment built only from the module's imports. The headline theorem and its typed witness are the two whose reports are \emph{required} --- an audit missing either is a rejection --- and a failure to compute an axiom set for any other declaration is an error and a non-zero exit, never a silent omission. Every \verb|#print axioms| line the certificate printed is held to the same allow-list, but those lines are the artifact's own output; what makes them usable is that a disagreement with the kernel on the headline is a rejection.
+\section{Independent numerical falsification}
+\subsection*{Discrete layer (exact)}
+\begin{description}\setlength\itemsep{1pt}
+\item[Status] \texttt{PASS}
+\item[Perturbation paths] point\_mass, model\_scores
+\item[Laws] uniform, skewed, near-degenerate
+\item[Step sizes] 1/1000, 1/2000, 1/4000, 1/8000
+\item[Directions checked] 15
+\item[Exact rational arithmetic] True
+\item[{$\max |E_P[\varphi]|$}] 0.000e+00
+\item[$\max |d\Psi/dt - \varphi|$] 0.000e+00
+\item[Max relative error] 0.000e+00
+\item[Convergence] ok
+\end{description}
+\noindent This layer can only refute, never prove. It is written directly against the typed specification and shares no code with the symbolic derivation, so a derivation bug shows up as disagreement rather than being reproduced on both sides.
+\subsection*{Continuous layer (floating-point)}
+\begin{description}\setlength\itemsep{1pt}
+\item[Status] \texttt{PASS}
+\item[Perturbation paths] affine, exp\_tilt
+\item[Reference laws] uniform, smooth-unimodal, tilted
+\item[Step sizes] 0.01, 0.005, 0.0025, 0.00125
+\item[Score directions $\times$ paths checked] 24
+\item[Quadrature] tensor Gauss--Legendre, 24 / 40 nodes per axis
+\item[{$\max |\mathrm{mass} - 1|$}] 0.000e+00
+\item[{$\max$ $\Psi$ drift between node counts}] 0.000e+00
+\item[{$\max |E_P[\varphi]|$}] 0.000e+00
+\item[{$\max |d\Psi/dt - \int\varphi\,s\,dP|$}] 0.000e+00
+\item[Max relative error] 0.000e+00
+\item[Inadmissible (off-model) perturbations skipped] 0
+\item[Exact arithmetic] False
+\item[Convergence] ok
+\end{description}
+\noindent On a model dominated by Lebesgue measure the point-mass path of the discrete layer leaves the model, so this layer perturbs along model-valid density paths, $dP_t/dP = 1 + t s$ and $dP_t/dP = e^{ts}/E[e^{ts}]$, and tests $d\Psi/dt|_0 = \int \varphi\, s\, dP$. It is floating-point, so it reports diagnostics rather than exact zeros, and it does not report PASS when the quadrature cannot be shown to have converged.
+\section{Reproducing this certificate}
+\begin{description}\setlength\itemsep{1pt}
+\item[StatLean revision (recorded)] \texttt{0e16c01ad98bfc76110491598c334ce8aec273ee}
+\item[Lean toolchain (compared against \texttt{lean -{}-version})] \texttt{leanprover/lean4:v4.29.1}
+\item[Artifact] \texttt{examples/bundles/constant\_functional/lean/AutoEIFCertificate\_c763009b0d0f.lean}
+\item[Certificate SHA-256] \texttt{2f0771decf0738ace878620ad6fa17c72d914d593ef2f499216681cf7a4e7a67}
+\end{description}
+\noindent\textbf{Recorded is not authenticated.} AutoEIF asks the compiler its version and refuses to certify when it disagrees with the toolchain above, so that line is a checked fact. The StatLean and Mathlib revisions are not: nothing in this run authenticates the \texttt{.olean} bytes on the search path. The auditor admits a certificate's imports by module-name prefix (\texttt{StatLean}, \texttt{Mathlib}, \texttt{Init}), which constrains \emph{which modules} may be loaded, not \emph{which bytes} answered to those names. Read the revisions as provenance --- what this run was configured against. \texttt{verify\_bundle.sh} compares a StatLean \emph{source} checkout against the recorded revision when \texttt{AUTOEIF\_STATLEAN\_SRC} points at one, and says so when it does not; it does not check the Mathlib revision at all.
+\begin{Verbatim}[fontsize=\footnotesize]
+# from inside the proof bundle (self-contained, no checkout needed):
+bash verify_bundle.sh .
+# or, from an AutoEIF checkout, against the artifact above:
+bash lean/scripts/run_lean.sh <artifact>.lean lean/build/lib
+\end{Verbatim}
+\end{document}

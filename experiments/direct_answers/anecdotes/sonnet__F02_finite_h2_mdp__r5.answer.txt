@@ -1,0 +1,54 @@
+## 1. Conclusion
+
+A regular EIF exists in this model, and the model is regular with no exceptional regime. The Markov restriction on the behaviour policy does not change the EIF: it is the same as in the unrestricted-policy model.
+
+## 2. Expression
+
+$$\varphi(O)= V_0(S_0)-\psi+\rho_0\,\big\{V_1(S_1)-Q_0(S_0,A_0)\big\}+\rho_0\rho_1\,\big\{R-Q_1(S_1,A_1)\big\}.$$
+
+This has mean zero, and $\psi=\psi(P)$.
+
+## 3. Definitions
+
+- $\rho_t=\rho_t(S_t,A_t)=\pi^e_t(A_t\mid S_t)/\pi^b_t(A_t\mid S_t)$ for $t=0,1$. Overlap gives $0\le\rho_t\le C$.
+- $Q_1(s_1,a_1)=E[R\mid S_1=s_1,A_1=a_1]=\int r\,P_R(dr\mid s_1,a_1)$.
+- $V_1(s_1)=\int Q_1(s_1,a)\,\pi^e_1(a\mid s_1)\,\sigma_{\mathcal A}(da)$.
+- $Q_0(s_0,a_0)=E[V_1(S_1)\mid S_0=s_0,A_0=a_0]=\int V_1(s_1)\,P_1(ds_1\mid s_0,a_0)$.
+- $V_0(s_0)=\int Q_0(s_0,a)\,\pi^e_0(a\mid s_0)\,\sigma_{\mathcal A}(da)$.
+- $\psi(P)=E_{P_0}[V_0(S_0)]$.
+
+The nuisance quantities are $\pi^b_0$, $\pi^b_1$, $Q_0$, $Q_1$, $V_0$ and $V_1$. Because the model is Markov, the weights and regressions depend only on the current $(S_t,A_t)$. There is no dependence on the earlier history.
+
+## 4. Conditions
+
+The conditions are the model's own: bounded rewards and overlap with a constant $C$. They give $|\varphi|\le c(R_{\max},C)$, so $\varphi\in L^2(P)$ with $\|\varphi\|_\infty\lesssim R_{\max}(1+C+C^2)$.
+
+No further analytical conditions are needed beyond measurability and versions of the conditional expectations. The weights are bounded, so there is no positivity failure and no irregularity. The EIF is the same whether or not $\pi^b$ is known to be Markov.
+
+## 5. Justification
+
+**Identification.** Under the factorisation, $\psi=\iint\!\!\int r\,P_0\,\pi^e_0\,P_1\,\pi^e_1\,P_R$. This depends only on $(P_0,P_1,P_R)$ and not on $\pi^b$. Overlap makes all the integrals well defined.
+
+**Tangent space.** The model is a product of variation-independent factors. Its tangent space is the orthogonal sum
+- $T_0=\{g(S_0):E\,g=0\}$,
+- $T_1=\{g(S_0,A_0,S_1):E[g\mid S_0,A_0]=0\}$,
+- $T_R=\{g(S_1,A_1,R):E[g\mid S_1,A_1]=0\}$,
+- $T_{\pi_0}=\{g(S_0,A_0):E[g\mid S_0]=0\}$,
+- $T_{\pi_1}=\{g(S_1,A_1):E[g\mid S_1]=0\}$.
+
+The last space is smaller than in the history-dependent-policy model, which has $g(S_0,A_0,S_1,A_1)$ with $E[g\mid S_0,A_0,S_1]=0$.
+
+**Pathwise derivative.** Take a path with scores $s_0+s_1+s_R+s_{\pi_0}+s_{\pi_1}$. Since $\psi$ does not involve $\pi^b$, the policy scores contribute zero to the derivative. Differentiating $\psi=\iiint r\,P_0\,\pi^e_0\,P_1\,\pi^e_1\,P_R$ term by term gives
+$$\frac{d\psi}{d\epsilon}=E[V_0(S_0)s_0]+E_{P^e}[\{V_1(S_1)-Q_0\}s_1]+E_{P^e}[\{R-Q_1\}s_R].$$
+
+Under $P^e$, the factors $\pi^e_t$ replace $\pi^b_t$. Change of measure by $\rho_0$ and $\rho_0\rho_1$ converts the $P^e$-expectations into $P$-expectations:
+$$E_{P^e}[h(S_0,A_0,S_1)]=E_P[\rho_0h],\qquad E_{P^e}[h(S_0,A_0,S_1,A_1,R)]=E_P[\rho_0\rho_1h].$$
+
+Hence $\varphi$ is a gradient. Its three summands lie in $T_0$, $T_1$ and $T_R$ respectively:
+- $V_0(S_0)-\psi\in T_0$.
+- $\rho_0\{V_1(S_1)-Q_0\}\in T_1$.
+- $\rho_0\rho_1\{R-Q_1\}\in T_R$.
+
+Each summand is orthogonal to $T_{\pi_0}$ and $T_{\pi_1}$, because the conditional means given the relevant past vanish. So $\varphi$ lies in the tangent space of the restricted Markov model, which makes it the canonical gradient, i.e. the EIF. It is also the EIF of the larger history-dependent model, which is nonparametric.
+
+**Overlap constraint.** The overlap constraint could in principle make the policy tangent set a cone, because perturbations of $\pi^b$ can be limited where $\pi^e=C\pi^b$. This does not matter. The EIF lies in the closed linear span of the two-sided directions $T_0\oplus T_1\oplus T_R$, which are unaffected by overlap. Bounded-score perturbations of $P_0$, $P_1$ and $P_R$ keep overlap and the support, since the law of $S_t$ stays equivalent. The derivative is zero along all policy directions. Therefore $\varphi$ is the efficient influence function, and the semiparametric efficiency bound is $\mathrm{Var}(\varphi)$.

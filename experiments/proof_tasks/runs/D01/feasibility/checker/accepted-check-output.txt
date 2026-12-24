@@ -1,0 +1,13 @@
+TEXT ok (proof region: 21213 bytes, 357 lines)
+== compile (timeout 2400s)
+lean exit code 0; 0 error(s), 39 warning(s)
+== #print axioms (from the frozen suffix)
+'AutoEIF.Generated.autoeif_certificate_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Generated.autoeif_certificate_joined_binds_declared_statement' depends on axioms: [propext,  Classical.choice,  Quot.sound]
+== kernel replay and axiom audit (tools/AuditDriver.lean)
+REPLAY ok
+AXIOMS AutoEIF.Generated.autoeif_certificate_joined propext,Quot.sound,Classical.choice
+AXIOMS AutoEIF.Generated.target_derivative propext,Quot.sound,Classical.choice
+AXIOMS AutoEIF.Generated.autoeif_certificate propext,Quot.sound,Classical.choice
+audited 227 declarations; all axioms within {propext Classical.choice Quot.sound}
+PASS

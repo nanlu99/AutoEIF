@@ -1,0 +1,29 @@
+{
+ "estimand": {
+  "kind": "iterated_mean",
+  "of": "Y",
+  "given": "Z"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "Z"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "known_component",
+    "of": "Y^2",
+    "given": []
+   }
+  ],
+  "assumptions": [
+   "No unmeasured confounding given Z.",
+   "Positivity: 0 < P(Z = z) for all z.",
+   "Moment condition: E_P[Y^2] < ∞."
+  ]
+ }
+}

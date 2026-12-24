@@ -1,0 +1,158 @@
+<path>:67:0: warning: automatically included section variable(s) unused in theorem `AutoEIF.PsiDeriv.forall_t_pos_forces_zero`:
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<path>:83:0: warning: automatically included section variable(s) unused in theorem `AutoEIF.PsiDeriv.affine_density_pos`:
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AutoEIF.PsiDeriv.affinePath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.psiMean_affinePath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.forall_t_pos_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.affine_density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.affinePath_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.psiMean_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.psiMean_hasDerivAt_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.inner_toLp_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+<path>:281:20: warning: '(field_simp; done)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:281:41: warning: '(field_simp; ring1)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:285:18: warning: '(field_simp; done)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:285:39: warning: '(field_simp; ring1)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:281:20: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<path>:281:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<path>:285:18: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<path>:285:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<path>:297:59: warning: unused variable `hA0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:302:20: warning: 'simp only [hd]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:303:54: warning: '(field_simp; ring1)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:302:20: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<path>:303:54: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'AutoEIF.Generated.autoeif_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Generated.integral_scoreU_eq_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Generated.psiFun_eq_sInf_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Generated.deriv_apply_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+<path>:485:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<path>:576:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<path>:464:7: warning: unused variable `hrep`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:464:78: warning: unused variable `hcMpos`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:465:7: warning: unused variable `hcbdd`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:465:33: warning: unused variable `hcmeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:466:7: warning: unused variable `hcsint`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:466:33: warning: unused variable `hcszero`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:502:25: warning: 'nlinarith' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:568:25: warning: 'nlinarith' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:570:25: warning: 'nlinarith' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<path>:502:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<path>:568:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<path>:570:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'AutoEIF.Generated.target_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+<path>:746:7: warning: unused variable `hrep`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:746:78: warning: unused variable `hcMpos`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:747:7: warning: unused variable `hcbdd`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:747:33: warning: unused variable `hcmeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:748:7: warning: unused variable `hcsint`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:748:33: warning: unused variable `hcszero`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AutoEIF.Generated.joined_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Generated.autoeif_certificate_binds_declared_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+<path>:803:5: warning: unused variable `hrep`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:804:14: warning: unused variable `hpositive`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:804:35: warning: unused variable `hbound`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:805:5: warning: unused variable `hmeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:805:28: warning: unused variable `hintegrable`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:806:5: warning: unused variable `hzero`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AutoEIF.Generated.joined_certificate_binds_declared_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LEAN_EXIT=0

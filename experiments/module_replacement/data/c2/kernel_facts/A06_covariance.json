@@ -1,0 +1,23 @@
+{
+ "case": "A06_covariance",
+ "kind": "covariance",
+ "model": "nonparametric",
+ "observation": [
+  "Y",
+  "Z"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.32711076736450195,
+ "raw": "Y_star*Z_star - Y_star*Expectation(Z) - Z_star*Expectation(Y) + 2*Expectation(Y)*Expectation(Z) - Expectation(Y*Z)",
+ "raw_srepr": "Add(Mul(Symbol('Y_star', real=True), Symbol('Z_star', real=True)), Mul(Integer(-1), Symbol('Y_star', real=True), Expectation(Symbol('Z', real=True))), Mul(Integer(-1), Symbol('Z_star', real=True), Expectation(Symbol('Y', real=True))), Mul(Integer(2), Expectation(Symbol('Y', real=True)), Expectation(Symbol('Z', real=True))), Mul(Integer(-1), Expectation(Mul(Symbol('Y', real=True), Symbol('Z', real=True)))))",
+ "compiled": "Y_star*Z_star - Y_star*Expectation(Z) - Z_star*Expectation(Y) + 2*Expectation(Y)*Expectation(Z) - Expectation(Y*Z)",
+ "compiled_srepr": "Add(Mul(Symbol('Y_star', real=True), Symbol('Z_star', real=True)), Mul(Integer(-1), Symbol('Y_star', real=True), Expectation(Symbol('Z', real=True))), Mul(Integer(-1), Symbol('Z_star', real=True), Expectation(Symbol('Y', real=True))), Mul(Integer(2), Expectation(Symbol('Y', real=True)), Expectation(Symbol('Z', real=True))), Mul(Integer(-1), Expectation(Mul(Symbol('Y', real=True), Symbol('Z', real=True)))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

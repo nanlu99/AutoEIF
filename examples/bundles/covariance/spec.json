@@ -1,0 +1,17 @@
+{
+  "estimand": {
+    "kind": "covariance",
+    "of": "Y",
+    "other": "Z"
+  },
+  "model": {
+    "assumptions": [
+      "Observations are i.i.d. draws from P."
+    ],
+    "kind": "nonparametric",
+    "observation": [
+      "Y",
+      "Z"
+    ]
+  }
+}

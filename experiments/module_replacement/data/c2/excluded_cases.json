@@ -1,0 +1,4 @@
+{
+ "C02_cox_beta_score_operator": "own: not available (the case has no retained compiled derivative to inject: route has a template-defined derivative); owntext: not available (the case has no retained compiled derivative to inject: route has a template-defined derivative)",
+ "F04_infinite_discounted": "own default differs from arm E in verdict, candidate sha256, certificate sha256 (got FORMAL_PROOF_FAILED); owntext default differs from arm E in verdict, candidate sha256, certificate sha256 (got FORMAL_PROOF_FAILED); own end-to-end differs from the unchanged kernel's end-to-end run (FORMAL_PROOF_FAILED/NOT_OBTAINED vs FORMALLY_VERIFIED/NOT_OBTAINED); owntext end-to-end differs from the unchanged kernel's end-to-end run (FORMAL_PROOF_FAILED/NOT_OBTAINED vs FORMALLY_VERIFIED/NOT_OBTAINED)"
+}

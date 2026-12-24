@@ -1,0 +1,17 @@
+{
+ "estimand": {
+  "kind": "median",
+  "time": "Y",
+  "event": "Delta",
+  "covariate": "Z",
+  "parameter": "theta"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "Y",
+   "Delta",
+   "Z"
+  ]
+ }
+}

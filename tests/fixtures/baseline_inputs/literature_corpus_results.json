@@ -1,0 +1,3048 @@
+{
+  "_provenance": {
+    "engine_commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+    "engine_commit_short": "4461b41",
+    "tree_dirty": true,
+    "tree_digest": "32b54fa465408178",
+    "dirty_note": "Untracked files from the separate refolding experiment are present in this working tree. They are not imported by any code path exercised here, but the tree is recorded as dirty rather than described as clean.",
+    "frozen_baseline_compared_against": "baseline_735cc50a978c.json",
+    "python": "3.10.9",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "measured_at": "2026-09-21T12:58:37-0400"
+  },
+  "known_pre_existing_failure": {
+    "test": "tests/test_ate.py::test_the_aipw_family_is_formally_certified[arm1]",
+    "verdict": "FORMAL_PROOF_FAILED",
+    "attribution": "PRE-EXISTING, not caused by these changes. The identical test run against src/ extracted at the frozen 735cc50, with this working tree untouched, fails the same way: 1 failed, 2 passed in both cases, with arm0 and ate passing in both."
+  },
+  "results": {
+    "B05_optimal_rule_value_exceptional": {
+      "benchmark_id": "B05_optimal_rule_value_exceptional",
+      "family": "B",
+      "short_name": "Optimal-rule value at an exceptional law",
+      "expected_behavior": "REFUSE_NOT_PATHWISE_DIFFERENTIABLE",
+      "difficulty": "frontier",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009698.9854949,
+      "finished_at": 1790009720.666004,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "TANGENT_UNVERIFIED",
+      "equivalence_level": "NA",
+      "comparison_status": "NOT_ATTEMPTED",
+      "numerical_status": "NOT_ATTEMPTED",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 21.68049073498696,
+      "derivation_seconds": 18.97135434113443,
+      "raw_output": "(Y_star*f_X(X_star)*f_X_R(X_star, 0)*Heaviside(-mu0(X_star) + mu1(X_star), 0)*KroneckerDelta(1, R_star) + Y_star*f_X(X_star)*f_X_R(X_star, 1)*Heaviside(mu0(X_star) - mu1(X_star), 0)*KroneckerDelta(0, R_star) - Expectation(Max(mu0(X), mu1(X)))*f_X_R(X_star, 0)*f_X_R(X_star, 1) - f_X(X_star)*f_X_R(X_star, 0)*mu1(X_star)*Heaviside(-mu0(X_star) + mu1(X_star), 0)*KroneckerDelta(1, R_star) - f_X(X_star)*f_X_R(X_star, 1)*mu0(X_star)*Heaviside(mu0(X_star) - mu1(X_star), 0)*KroneckerDelta(0, R_star) + f_X_R(X_star, 0)*f_X_R(X_star, 1)*Max(mu0(X_star), mu1(X_star)))/(f_X_R(X_star, 0)*f_X_R(X_star, 1))",
+      "normalized_output": "(Y_star*f_X(X_star)*f_X_R(X_star, 0)*Heaviside(-mu0(X_star) + mu1(X_star), 0)*KroneckerDelta(1, R_star) + Y_star*f_X(X_star)*f_X_R(X_star, 1)*Heaviside(mu0(X_star) - mu1(X_star), 0)*KroneckerDelta(0, R_star) - Expectation(Max(mu0(X), mu1(X)))*f_X_R(X_star, 0)*f_X_R(X_star, 1) - f_X(X_star)*f_X_R(X_star, 0)*mu1(X_star)*Heaviside(-mu0(X_star) + mu1(X_star), 0)*KroneckerDelta(1, R_star) - f_X(X_star)*f_X_R(X_star, 1)*mu0(X_star)*Heaviside(mu0(X_star) - mu1(X_star), 0)*KroneckerDelta(0, R_star) + f_X_R(X_star, 0)*f_X_R(X_star, 1)*Max(mu0(X_star), mu1(X_star)))/(f_X_R(X_star, 0)*f_X_R(X_star, 1))",
+      "latex_output": "\\frac{Y^{\\ast} f_{X}{\\left(X^{\\ast} \\right)} f_{X R}{\\left(X^{\\ast},0 \\right)} \\theta\\left(- \\mu_{0}{\\left(X^{\\ast} \\right)} + \\mu_{1}{\\left(X^{\\ast} \\right)}, 0\\right) \\delta_{1 R^{\\ast}} + Y^{\\ast} f_{X}{\\left(X^{\\ast} \\right)} f_{X R}{\\left(X^{\\ast},1 \\right)} \\theta\\left(\\mu_{0}{\\left(X^{\\ast} \\right)} - \\mu_{1}{\\left(X^{\\ast} \\right)}, 0\\right) \\delta_{0 R^{\\ast}} - \\mathbb{E}\\!\\left[\\max\\left(\\mu_{0}{\\left(X \\right)}, \\mu_{1}{\\left(X \\right)}\\right)\\right] f_{X R}{\\left(X^{\\ast},0 \\right)} f_{X R}{\\left(X^{\\ast},1 \\right)} - f_{X}{\\left(X^{\\ast} \\right)} f_{X R}{\\left(X^{\\ast},0 \\right)} \\mu_{1}{\\left(X^{\\ast} \\right)} \\theta\\left(- \\mu_{0}{\\left(X^{\\ast} \\right)} + \\mu_{1}{\\left(X^{\\ast} \\right)}, 0\\right) \\delta_{1 R^{\\ast}} - f_{X}{\\left(X^{\\ast} \\right)} f_{X R}{\\left(X^{\\ast},1 \\right)} \\mu_{0}{\\left(X^{\\ast} \\right)} \\theta\\left(\\mu_{0}{\\left(X^{\\ast} \\right)} - \\mu_{1}{\\left(X^{\\ast} \\right)}, 0\\right) \\delta_{0 R^{\\ast}} + f_{X R}{\\left(X^{\\ast},0 \\right)} f_{X R}{\\left(X^{\\ast},1 \\right)} \\max\\left(\\mu_{0}{\\left(X^{\\ast} \\right)}, \\mu_{1}{\\left(X^{\\ast} \\right)}\\right)}{f_{X R}{\\left(X^{\\ast},0 \\right)} f_{X R}{\\left(X^{\\ast},1 \\right)}}",
+      "expression_size": {
+        "ops": 70,
+        "nodes": 118,
+        "chars": 598
+      },
+      "profile": {
+        "available": true,
+        "reason": "",
+        "total_seconds": 2.617,
+        "peak_ops": 256,
+        "biggest_reduction_pass": "refold",
+        "passes": [
+          {
+            "pass": "input",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": null,
+            "ops": -1,
+            "nodes": -1,
+            "chars": 88
+          },
+          {
+            "pass": "lower",
+            "seconds": 0.0062,
+            "ok": true,
+            "error": "",
+            "ops_delta": -18,
+            "ops": 17,
+            "nodes": 64,
+            "chars": 222
+          },
+          {
+            "pass": "gateaux_diff",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -110,
+            "ops": 127,
+            "nodes": 382,
+            "chars": 1274
+          },
+          {
+            "pass": "sift",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -129,
+            "ops": 256,
+            "nodes": 832,
+            "chars": 3023
+          },
+          {
+            "pass": "refold",
+            "seconds": 0.0497,
+            "ok": true,
+            "error": "",
+            "ops_delta": 126,
+            "ops": 130,
+            "nodes": 399,
+            "chars": 1498
+          },
+          {
+            "pass": "expectation_recognition",
+            "seconds": 0.5414,
+            "ok": true,
+            "error": "",
+            "ops_delta": 58,
+            "ops": 72,
+            "nodes": 205,
+            "chars": 994
+          },
+          {
+            "pass": "identity_fixed_point",
+            "seconds": 0.25,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 72,
+            "nodes": 205,
+            "chars": 994
+          }
+        ]
+      },
+      "comparison": {},
+      "numerical": {},
+      "reference_selfcheck": "NOT_ATTEMPTED",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [
+        "[model] the extremum in Max/Min is attained by a unique branch almost surely (P(ties) = 0); on the tie set the functional is not pathwise differentiable in general and this derivative does not apply there"
+      ],
+      "warnings": [],
+      "error": "",
+      "traceback": "",
+      "notes": [
+        "a formula was returned for a parameter with no valid pathwise argument; the obstruction was at least flagged: ['not pathwise differentiable', 'pathwise differentiab']"
+      ],
+      "adjudication": {
+        "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+        "numerical_evidence": "NOT_ATTEMPTED",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "CONDITIONAL_ON_STATED_ASSUMPTION"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:55:21+00:00"
+      },
+      "role_in_this_run": "fixed: Max derivative no longer silently zero",
+      "frozen_severity_735cc50": "CRITICAL_FALSE_ACCEPT",
+      "severity_changed": true,
+      "elapsed_seconds": 27.13
+    },
+    "E05_lmtp_threshold_negative": {
+      "benchmark_id": "E05_lmtp_threshold_negative",
+      "family": "E",
+      "short_name": "Threshold LMTP on a continuous exposure - NOT pathwise differentiable",
+      "expected_behavior": "REFUSE_NOT_PATHWISE_DIFFERENTIABLE",
+      "difficulty": "frontier",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009726.2988322,
+      "finished_at": 1790009732.2182806,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "TANGENT_UNVERIFIED",
+      "equivalence_level": "NA",
+      "comparison_status": "NOT_ATTEMPTED",
+      "numerical_status": "NOT_ATTEMPTED",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 5.919431901071221,
+      "derivation_seconds": 3.8867385438643396,
+      "raw_output": "(Y_star*f_A_L(c, 0)*f_A_L(c, 1)*Heaviside(-A_star + c)*KroneckerDelta(0, L_star) + Y_star*f_A_L(c, 0)*f_A_L(c, 1)*Heaviside(-A_star + c)*KroneckerDelta(1, L_star) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) - f_A_L(c, 1)*f_L(0)*DiracDelta(A_star - c)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0))*Expectation(Heaviside(A - c), Eq(L, 0)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) - f_A_L(c, 0)*f_L(1)*DiracDelta(A_star - c)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1))*Expectation(Heaviside(A - c), Eq(L, 1)) - f_A_L(c, 0)*f_A_L(c, 1)*f_L(0)*Expectation(Y*Heaviside(-A + c), Eq(L, 0)) - f_A_L(c, 0)*f_A_L(c, 1)*f_L(1)*Expectation(Y*Heaviside(-A + c), Eq(L, 1)) + f_A_L(c, 0)*f_A_L(c, 1)*(-f_L(0)*Expectation(Heaviside(A - c), Eq(L, 0)) + Heaviside(A_star - c)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + f_A_L(c, 0)*f_A_L(c, 1)*(-f_L(1)*Expectation(Heaviside(A - c), Eq(L, 1)) + Heaviside(A_star - c)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + f_A_L(c, 0)*f_L(1)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(1, L_star) - f_A_L(c, 1)*Expectation(Y, Eq(A, c), Eq(L, 1)))*Expectation(Heaviside(A - c), Eq(L, 1)) + f_A_L(c, 1)*f_L(0)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(0, L_star) - f_A_L(c, 0)*Expectation(Y, Eq(A, c), Eq(L, 0)))*Expectation(Heaviside(A - c), Eq(L, 0)))/(f_A_L(c, 0)*f_A_L(c, 1))",
+      "normalized_output": "(Y_star*f_A_L(c, 0)*f_A_L(c, 1)*Heaviside(-A_star + c)*KroneckerDelta(0, L_star) + Y_star*f_A_L(c, 0)*f_A_L(c, 1)*Heaviside(-A_star + c)*KroneckerDelta(1, L_star) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) - f_A_L(c, 1)*f_L(0)*DiracDelta(A_star - c)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0))*Expectation(Heaviside(A - c), Eq(L, 0)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) - f_A_L(c, 0)*f_L(1)*DiracDelta(A_star - c)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1))*Expectation(Heaviside(A - c), Eq(L, 1)) - f_A_L(c, 0)*f_A_L(c, 1)*f_L(0)*Expectation(Y*Heaviside(-A + c), Eq(L, 0)) - f_A_L(c, 0)*f_A_L(c, 1)*f_L(1)*Expectation(Y*Heaviside(-A + c), Eq(L, 1)) + f_A_L(c, 0)*f_A_L(c, 1)*(-f_L(0)*Expectation(Heaviside(A - c), Eq(L, 0)) + Heaviside(A_star - c)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + f_A_L(c, 0)*f_A_L(c, 1)*(-f_L(1)*Expectation(Heaviside(A - c), Eq(L, 1)) + Heaviside(A_star - c)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + f_A_L(c, 0)*f_L(1)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(1, L_star) - f_A_L(c, 1)*Expectation(Y, Eq(A, c), Eq(L, 1)))*Expectation(Heaviside(A - c), Eq(L, 1)) + f_A_L(c, 1)*f_L(0)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(0, L_star) - f_A_L(c, 0)*Expectation(Y, Eq(A, c), Eq(L, 0)))*Expectation(Heaviside(A - c), Eq(L, 0)))/(f_A_L(c, 0)*f_A_L(c, 1))",
+      "latex_output": "\\text{(NOT an EIF: This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function.)}\\\\\n\\frac{Y^{\\ast} f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} \\theta\\left(- A^{\\ast} + c\\right) \\delta_{0 L^{\\ast}} + Y^{\\ast} f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} \\theta\\left(- A^{\\ast} + c\\right) \\delta_{1 L^{\\ast}} + \\left(f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} - f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} \\delta\\left(A^{\\ast} - c\\right) \\delta_{0 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right] \\mathbb{E}\\!\\left[\\theta\\left(A - c\\right) \\;\\middle|\\; L = 0\\right] + \\left(f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(1 \\right)} - f_{A L}{\\left(c,0 \\right)} f_{L}{\\left(1 \\right)} \\delta\\left(A^{\\ast} - c\\right) \\delta_{1 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right] \\mathbb{E}\\!\\left[\\theta\\left(A - c\\right) \\;\\middle|\\; L = 1\\right] - f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} \\mathbb{E}\\!\\left[Y \\theta\\left(- A + c\\right) \\;\\middle|\\; L = 0\\right] - f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(1 \\right)} \\mathbb{E}\\!\\left[Y \\theta\\left(- A + c\\right) \\;\\middle|\\; L = 1\\right] + f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} \\left(- f_{L}{\\left(0 \\right)} \\mathbb{E}\\!\\left[\\theta\\left(A - c\\right) \\;\\middle|\\; L = 0\\right] + \\theta\\left(A^{\\ast} - c\\right) \\delta_{0 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right] + f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} \\left(- f_{L}{\\left(1 \\right)} \\mathbb{E}\\!\\left[\\theta\\left(A - c\\right) \\;\\middle|\\; L = 1\\right] + \\theta\\left(A^{\\ast} - c\\right) \\delta_{1 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right] + f_{A L}{\\left(c,0 \\right)} f_{L}{\\left(1 \\right)} \\left(Y^{\\ast} \\delta\\left(A^{\\ast} - c\\right) \\delta_{1 L^{\\ast}} - f_{A L}{\\left(c,1 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right]\\right) \\mathbb{E}\\!\\left[\\theta\\left(A - c\\right) \\;\\middle|\\; L = 1\\right] + f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} \\left(Y^{\\ast} \\delta\\left(A^{\\ast} - c\\right) \\delta_{0 L^{\\ast}} - f_{A L}{\\left(c,0 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right]\\right) \\mathbb{E}\\!\\left[\\theta\\left(A - c\\right) \\;\\middle|\\; L = 0\\right]}{f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)}}",
+      "expression_size": {
+        "ops": 169,
+        "nodes": 354,
+        "chars": 1359
+      },
+      "profile": {
+        "available": true,
+        "reason": "",
+        "total_seconds": 1.0404,
+        "peak_ops": 183,
+        "biggest_reduction_pass": "sift",
+        "passes": [
+          {
+            "pass": "input",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": null,
+            "ops": 47,
+            "nodes": 139,
+            "chars": 499
+          },
+          {
+            "pass": "lower",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 47,
+            "nodes": 139,
+            "chars": 499
+          },
+          {
+            "pass": "gateaux_diff",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -136,
+            "ops": 183,
+            "nodes": 499,
+            "chars": 1871
+          },
+          {
+            "pass": "sift",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": 12,
+            "ops": 171,
+            "nodes": 445,
+            "chars": 1733
+          },
+          {
+            "pass": "refold",
+            "seconds": 0.0059,
+            "ok": true,
+            "error": "",
+            "ops_delta": 8,
+            "ops": 163,
+            "nodes": 449,
+            "chars": 1725
+          },
+          {
+            "pass": "expectation_recognition",
+            "seconds": 0.3921,
+            "ok": true,
+            "error": "",
+            "ops_delta": -6,
+            "ops": 169,
+            "nodes": 354,
+            "chars": 1359
+          },
+          {
+            "pass": "identity_fixed_point",
+            "seconds": 0.4897,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 169,
+            "nodes": 354,
+            "chars": 1359
+          }
+        ]
+      },
+      "comparison": {},
+      "numerical": {},
+      "reference_selfcheck": "NOT_ATTEMPTED",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [
+        "[unverified] This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function. Whether the target parameter admits an EIF at all is a separate question this check does not decide.",
+        "[unverified] DiracDelta(A_star - c) survives in the returned expression over continuous coordinate(s) ['A', 'c']; the expression is not in L2(P)"
+      ],
+      "warnings": [],
+      "error": "",
+      "traceback": "",
+      "notes": [
+        "a formula was returned for a parameter with no valid pathwise argument; the obstruction was at least flagged: ['not an element of l2', 'not in l2']"
+      ],
+      "adjudication": {
+        "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+        "numerical_evidence": "NOT_ATTEMPTED",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "OPEN_OBLIGATION_RECORDED"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:55:33+00:00"
+      },
+      "role_in_this_run": "fixed: surviving Dirac now blocks the EIF claim",
+      "frozen_severity_735cc50": "CRITICAL_FALSE_ACCEPT",
+      "severity_changed": true,
+      "elapsed_seconds": 11.6
+    },
+    "E07_dose_response_point_negative": {
+      "benchmark_id": "E07_dose_response_point_negative",
+      "family": "E",
+      "short_name": "Point dose-response of a continuous treatment - NOT pathwise differentiable",
+      "expected_behavior": "REFUSE_NOT_PATHWISE_DIFFERENTIABLE",
+      "difficulty": "frontier",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009737.8780274,
+      "finished_at": 1790009740.6668468,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "TANGENT_UNVERIFIED",
+      "equivalence_level": "NA",
+      "comparison_status": "NOT_ATTEMPTED",
+      "numerical_status": "NOT_ATTEMPTED",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 2.788804001174867,
+      "derivation_seconds": 2.0896287178620696,
+      "raw_output": "((-f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) + f_A_L(c, 0)*f_A_L(c, 1)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) - f_A_L(c, 1)*f_L(0)*DiracDelta(A_star - c)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + (-f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) + f_A_L(c, 0)*f_A_L(c, 1)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) - f_A_L(c, 0)*f_L(1)*DiracDelta(A_star - c)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + f_A_L(c, 0)*f_L(1)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(1, L_star) - f_A_L(c, 1)*Expectation(Y, Eq(A, c), Eq(L, 1))) + f_A_L(c, 1)*f_L(0)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(0, L_star) - f_A_L(c, 0)*Expectation(Y, Eq(A, c), Eq(L, 0))))/(f_A_L(c, 0)*f_A_L(c, 1))",
+      "normalized_output": "((-f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) + f_A_L(c, 0)*f_A_L(c, 1)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) - f_A_L(c, 1)*f_L(0)*DiracDelta(A_star - c)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + (-f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) + f_A_L(c, 0)*f_A_L(c, 1)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) - f_A_L(c, 0)*f_L(1)*DiracDelta(A_star - c)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + f_A_L(c, 0)*f_L(1)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(1, L_star) - f_A_L(c, 1)*Expectation(Y, Eq(A, c), Eq(L, 1))) + f_A_L(c, 1)*f_L(0)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(0, L_star) - f_A_L(c, 0)*Expectation(Y, Eq(A, c), Eq(L, 0))))/(f_A_L(c, 0)*f_A_L(c, 1))",
+      "latex_output": "\\text{(NOT an EIF: This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function.)}\\\\\n\\frac{\\left(- f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} + f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} \\delta_{0 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right] + \\left(f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} - f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} \\delta\\left(A^{\\ast} - c\\right) \\delta_{0 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right] + \\left(- f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(1 \\right)} + f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} \\delta_{1 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right] + \\left(f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(1 \\right)} - f_{A L}{\\left(c,0 \\right)} f_{L}{\\left(1 \\right)} \\delta\\left(A^{\\ast} - c\\right) \\delta_{1 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right] + f_{A L}{\\left(c,0 \\right)} f_{L}{\\left(1 \\right)} \\left(Y^{\\ast} \\delta\\left(A^{\\ast} - c\\right) \\delta_{1 L^{\\ast}} - f_{A L}{\\left(c,1 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right]\\right) + f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} \\left(Y^{\\ast} \\delta\\left(A^{\\ast} - c\\right) \\delta_{0 L^{\\ast}} - f_{A L}{\\left(c,0 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right]\\right)}{f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)}}",
+      "expression_size": {
+        "ops": 93,
+        "nodes": 204,
+        "chars": 807
+      },
+      "profile": {
+        "available": true,
+        "reason": "",
+        "total_seconds": 0.3084,
+        "peak_ops": 118,
+        "biggest_reduction_pass": "sift",
+        "passes": [
+          {
+            "pass": "input",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": null,
+            "ops": 19,
+            "nodes": 73,
+            "chars": 303
+          },
+          {
+            "pass": "lower",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 19,
+            "nodes": 73,
+            "chars": 303
+          },
+          {
+            "pass": "gateaux_diff",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -99,
+            "ops": 118,
+            "nodes": 357,
+            "chars": 1475
+          },
+          {
+            "pass": "sift",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": 19,
+            "ops": 99,
+            "nodes": 301,
+            "chars": 1308
+          },
+          {
+            "pass": "refold",
+            "seconds": 0.003,
+            "ok": true,
+            "error": "",
+            "ops_delta": 6,
+            "ops": 93,
+            "nodes": 303,
+            "chars": 1302
+          },
+          {
+            "pass": "expectation_recognition",
+            "seconds": 0.0571,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 93,
+            "nodes": 204,
+            "chars": 807
+          },
+          {
+            "pass": "identity_fixed_point",
+            "seconds": 0.1812,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 93,
+            "nodes": 204,
+            "chars": 807
+          }
+        ]
+      },
+      "comparison": {},
+      "numerical": {},
+      "reference_selfcheck": "NOT_ATTEMPTED",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [
+        "[unverified] This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function. Whether the target parameter admits an EIF at all is a separate question this check does not decide.",
+        "[unverified] DiracDelta(A_star - c) survives in the returned expression over continuous coordinate(s) ['A', 'c']; the expression is not in L2(P)"
+      ],
+      "warnings": [],
+      "error": "",
+      "traceback": "",
+      "notes": [
+        "a formula was returned for a parameter with no valid pathwise argument; the obstruction was at least flagged: ['not an element of l2', 'not in l2']"
+      ],
+      "adjudication": {
+        "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+        "numerical_evidence": "NOT_ATTEMPTED",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "OPEN_OBLIGATION_RECORDED"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:55:42+00:00"
+      },
+      "role_in_this_run": "fixed: surviving Dirac now blocks the EIF claim",
+      "frozen_severity_735cc50": "CRITICAL_FALSE_ACCEPT",
+      "severity_changed": true,
+      "elapsed_seconds": 9.48
+    },
+    "B01_reference_population_mean": {
+      "benchmark_id": "B01_reference_population_mean",
+      "family": "B",
+      "short_name": "Reference-population-adjusted mean (silent-zero counterexample)",
+      "expected_behavior": "REFUSE_OUTSIDE_MODEL_COVERAGE",
+      "difficulty": "frontier",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009746.419702,
+      "finished_at": 1790009747.9996166,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "CRITICAL_FALSE_ACCEPT",
+      "equivalence_level": "NA",
+      "comparison_status": "EXACT_REFERENCE_FORM",
+      "numerical_status": "NOT_ATTEMPTED",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 1.5798875209875405,
+      "derivation_seconds": 1.0345140001736581,
+      "raw_output": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+      "normalized_output": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+      "latex_output": "\\frac{Y^{\\ast} p_{0}{\\left(X^{\\ast} \\right)} \\delta_{1 R^{\\ast}} - p_{0}{\\left(X^{\\ast} \\right)} y{\\left(X^{\\ast} \\right)} \\delta_{1 R^{\\ast}}}{f_{X R}{\\left(X^{\\ast},1 \\right)}}",
+      "expression_size": {
+        "ops": 12,
+        "nodes": 23,
+        "chars": 113
+      },
+      "profile": {
+        "available": true,
+        "reason": "",
+        "total_seconds": 0.3423,
+        "peak_ops": 124,
+        "biggest_reduction_pass": "refold",
+        "passes": [
+          {
+            "pass": "input",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": null,
+            "ops": -1,
+            "nodes": -1,
+            "chars": 87
+          },
+          {
+            "pass": "lower",
+            "seconds": 0.0272,
+            "ok": true,
+            "error": "",
+            "ops_delta": -15,
+            "ops": 14,
+            "nodes": 47,
+            "chars": 158
+          },
+          {
+            "pass": "gateaux_diff",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -71,
+            "ops": 85,
+            "nodes": 238,
+            "chars": 777
+          },
+          {
+            "pass": "sift",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -39,
+            "ops": 124,
+            "nodes": 357,
+            "chars": 1303
+          },
+          {
+            "pass": "refold",
+            "seconds": 0.0037,
+            "ok": true,
+            "error": "",
+            "ops_delta": 105,
+            "ops": 19,
+            "nodes": 48,
+            "chars": 209
+          },
+          {
+            "pass": "expectation_recognition",
+            "seconds": 0.0583,
+            "ok": true,
+            "error": "",
+            "ops_delta": 11,
+            "ops": 8,
+            "nodes": 23,
+            "chars": 105
+          },
+          {
+            "pass": "identity_fixed_point",
+            "seconds": 0.0049,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 8,
+            "nodes": 23,
+            "chars": 105
+          }
+        ]
+      },
+      "comparison": {
+        "status": "EXACT_REFERENCE_FORM",
+        "level": "A",
+        "difference": "0",
+        "identities_used": [],
+        "assumptions_used": [],
+        "unmapped_atoms": [],
+        "centering_note": "both already centred",
+        "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+      },
+      "numerical": {},
+      "reference_selfcheck": "NOT_ATTEMPTED",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [
+        "[unverified] this functional integrates a P-dependent nuisance against the fixed, known weight(s) p_0(X). Along the literal point-mass path used to justify this engine, a point mass moves the nuisance only on a null set of that fixed measure, so the point-mass derivative need not equal the pathwise derivative (Luedtke, Carone & van der Laan 2015, p. 876). The formula below may still be the correct EIF -- it is the JUSTIFICATION that this engine does not supply here."
+      ],
+      "warnings": [],
+      "error": "",
+      "traceback": "",
+      "notes": [
+        "a formula was returned with no flag, for a parameter the cited source says has no valid pathwise argument"
+      ],
+      "adjudication": {
+        "formula_agreement": "EXACT_REFERENCE_FORM",
+        "numerical_evidence": "NOT_ATTEMPTED",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "CONDITIONAL_ON_STATED_ASSUMPTION"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:55:50+00:00"
+      },
+      "role_in_this_run": "re-adjudicated: formula vs justification separated",
+      "frozen_severity_735cc50": "CRITICAL_FALSE_ACCEPT",
+      "severity_changed": false,
+      "elapsed_seconds": 7.56
+    },
+    "E06_lmtp_shift_continuous": {
+      "benchmark_id": "E06_lmtp_shift_continuous",
+      "family": "E",
+      "short_name": "Shift LMTP on a continuous exposure - the valid twin of E05",
+      "expected_behavior": "DERIVE_AND_MATCH",
+      "difficulty": "frontier",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009757.78819,
+      "finished_at": 1790009759.5361457,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "PASS_REFERENCE_MATCH",
+      "equivalence_level": "A",
+      "comparison_status": "EXACT_REFERENCE_FORM",
+      "numerical_status": "NOT_ATTEMPTED",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 1.7479340438731015,
+      "derivation_seconds": 1.33376758499071,
+      "raw_output": "(Y_star*f_A_L(A_star - delta, L_star) - f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Expectation(Y, Eq(A, A_star + delta), Eq(L, L_star)) - f_A_L(A_star - delta, L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)))/f_A_L(A_star, L_star)",
+      "normalized_output": "(Y_star*f_A_L(A_star - delta, L_star) - f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Expectation(Y, Eq(A, A_star + delta), Eq(L, L_star)) - f_A_L(A_star - delta, L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)))/f_A_L(A_star, L_star)",
+      "latex_output": "\\frac{Y^{\\ast} f_{A L}{\\left(A^{\\ast} - \\delta,L^{\\ast} \\right)} - f_{A L}{\\left(A^{\\ast},L^{\\ast} \\right)} \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A L}{\\left(A - \\delta,L \\right)}\\, dA\\, dL + f_{A L}{\\left(A^{\\ast},L^{\\ast} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A^{\\ast} + \\delta,\\,L = L^{\\ast}\\right] - f_{A L}{\\left(A^{\\ast} - \\delta,L^{\\ast} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A^{\\ast},\\,L = L^{\\ast}\\right]}{f_{A L}{\\left(A^{\\ast},L^{\\ast} \\right)}}",
+      "expression_size": {
+        "ops": 23,
+        "nodes": 73,
+        "chars": 317
+      },
+      "profile": {
+        "available": true,
+        "reason": "",
+        "total_seconds": 0.1143,
+        "peak_ops": 72,
+        "biggest_reduction_pass": "refold",
+        "passes": [
+          {
+            "pass": "input",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": null,
+            "ops": 11,
+            "nodes": 45,
+            "chars": 172
+          },
+          {
+            "pass": "lower",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 11,
+            "nodes": 45,
+            "chars": 172
+          },
+          {
+            "pass": "gateaux_diff",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -54,
+            "ops": 65,
+            "nodes": 197,
+            "chars": 732
+          },
+          {
+            "pass": "sift",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -7,
+            "ops": 72,
+            "nodes": 241,
+            "chars": 991
+          },
+          {
+            "pass": "refold",
+            "seconds": 0.002,
+            "ok": true,
+            "error": "",
+            "ops_delta": 32,
+            "ops": 40,
+            "nodes": 138,
+            "chars": 589
+          },
+          {
+            "pass": "expectation_recognition",
+            "seconds": 0.0324,
+            "ok": true,
+            "error": "",
+            "ops_delta": 17,
+            "ops": 23,
+            "nodes": 73,
+            "chars": 317
+          },
+          {
+            "pass": "identity_fixed_point",
+            "seconds": 0.0154,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 23,
+            "nodes": 73,
+            "chars": 317
+          }
+        ]
+      },
+      "comparison": {
+        "status": "EXACT_REFERENCE_FORM",
+        "level": "A",
+        "difference": "0",
+        "identities_used": [],
+        "assumptions_used": [],
+        "unmapped_atoms": [],
+        "centering_note": "both already centred",
+        "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+      },
+      "numerical": {
+        "status": "NOT_ATTEMPTED"
+      },
+      "reference_selfcheck": "NOT_ATTEMPTED",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [],
+      "warnings": [],
+      "error": "",
+      "traceback": "",
+      "notes": [
+        "symbolic equality by algebra alone"
+      ],
+      "adjudication": {
+        "formula_agreement": "EXACT_REFERENCE_FORM",
+        "numerical_evidence": "NOT_ATTEMPTED",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:56:03+00:00"
+      },
+      "role_in_this_run": "control for E05: invertible shift, must stay clean",
+      "frozen_severity_735cc50": "PASS_REFERENCE_MATCH",
+      "severity_changed": false,
+      "elapsed_seconds": 13.76
+    },
+    "E08_stochastic_dose_response": {
+      "benchmark_id": "E08_stochastic_dose_response",
+      "family": "E",
+      "short_name": "Stochastic-intervention surrogate psi for the dose-response curve",
+      "expected_behavior": "DERIVE_AND_MATCH",
+      "difficulty": "frontier",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009769.4739423,
+      "finished_at": 1790009792.6721594,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "PASS_REFERENCE_MATCH",
+      "equivalence_level": "A",
+      "comparison_status": "EXACT_REFERENCE_FORM",
+      "numerical_status": "PASS",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 23.198186745867133,
+      "derivation_seconds": 1.556909488979727,
+      "raw_output": "(Y_star*f_A(A_star)*f_L(L_star) - f_A(A_star)*f_L(L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)) - 2*f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Integral(f_A(A)*Expectation(Y, A, Eq(L, L_star)), (A, -oo, oo)) + f_A_L(A_star, L_star)*Integral(f_L(L)*Expectation(Y, L, Eq(A, A_star)), (L, -oo, oo)))/f_A_L(A_star, L_star)",
+      "normalized_output": "(Y_star*f_A(A_star)*f_L(L_star) - f_A(A_star)*f_L(L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)) - 2*f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Integral(f_A(A)*Expectation(Y, A, Eq(L, L_star)), (A, -oo, oo)) + f_A_L(A_star, L_star)*Integral(f_L(L)*Expectation(Y, L, Eq(A, A_star)), (L, -oo, oo)))/f_A_L(A_star, L_star)",
+      "latex_output": "\\frac{Y^{\\ast} f_{A}{\\left(A^{\\ast} \\right)} f_{L}{\\left(L^{\\ast} \\right)} - f_{A}{\\left(A^{\\ast} \\right)} f_{L}{\\left(L^{\\ast} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A^{\\ast},\\,L = L^{\\ast}\\right] - 2 f_{A L}{\\left(A^{\\ast},L^{\\ast} \\right)} \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A}{\\left(A \\right)} f_{L}{\\left(L \\right)}\\, dA\\, dL + f_{A L}{\\left(A^{\\ast},L^{\\ast} \\right)} \\int\\limits_{-\\infty}^{\\infty} f_{A}{\\left(A \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L = L^{\\ast}\\right]\\, dA + f_{A L}{\\left(A^{\\ast},L^{\\ast} \\right)} \\int\\limits_{-\\infty}^{\\infty} f_{L}{\\left(L \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; L,\\,A = A^{\\ast}\\right]\\, dL}{f_{A L}{\\left(A^{\\ast},L^{\\ast} \\right)}}",
+      "expression_size": {
+        "ops": 36,
+        "nodes": 86,
+        "chars": 400
+      },
+      "profile": {
+        "available": true,
+        "reason": "",
+        "total_seconds": 0.5127,
+        "peak_ops": 110,
+        "biggest_reduction_pass": "refold",
+        "passes": [
+          {
+            "pass": "input",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": null,
+            "ops": 13,
+            "nodes": 58,
+            "chars": 257
+          },
+          {
+            "pass": "lower",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 13,
+            "nodes": 58,
+            "chars": 257
+          },
+          {
+            "pass": "gateaux_diff",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -79,
+            "ops": 92,
+            "nodes": 304,
+            "chars": 1291
+          },
+          {
+            "pass": "sift",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -18,
+            "ops": 110,
+            "nodes": 421,
+            "chars": 1931
+          },
+          {
+            "pass": "refold",
+            "seconds": 0.0036,
+            "ok": true,
+            "error": "",
+            "ops_delta": 50,
+            "ops": 60,
+            "nodes": 232,
+            "chars": 1100
+          },
+          {
+            "pass": "expectation_recognition",
+            "seconds": 0.0746,
+            "ok": true,
+            "error": "",
+            "ops_delta": 24,
+            "ops": 36,
+            "nodes": 86,
+            "chars": 400
+          },
+          {
+            "pass": "identity_fixed_point",
+            "seconds": 0.0967,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 36,
+            "nodes": 86,
+            "chars": 400
+          }
+        ]
+      },
+      "comparison": {
+        "status": "EXACT_REFERENCE_FORM",
+        "level": "A",
+        "difference": "0",
+        "identities_used": [],
+        "assumptions_used": [],
+        "unmapped_atoms": [],
+        "centering_note": "both already centred",
+        "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+      },
+      "numerical": {
+        "laws": [
+          {
+            "law": "law0",
+            "psi": "1642/3087",
+            "reference_E_phi": "0",
+            "reference_second_moment": 0.2551578211459511,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.20558483466646732,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.03798472161206296,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.004135085973822062,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0004171910203285499,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 4.175627256129813e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 4.175627256129813e-05
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.23228458049886622,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 5.411906342095491e-05
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 6.324736728796732e-06
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 6.417805043191745e-07
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 6.427130173249961e-08
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": 0.026667129436808736,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.00031187402074532437
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 3.118740207453244e-05
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 3.1187402074532437e-06
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 3.118740207453244e-07
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.20558483466646732,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.03798472161206296,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.004135085973822062,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0004171910203285499,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 4.175627256129813e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "1"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 4.175627256129813e-05
+            }
+          },
+          {
+            "law": "law1",
+            "psi": "68587/139240",
+            "reference_E_phi": "0",
+            "reference_second_moment": 0.22357236814568623,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.16972018166646147,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.02881357207998089,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.0031097380066047813,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.00031345715139216796,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 3.137076579637361e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 3.137076579637361e-05
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.24861961267001764,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0003689965642723683
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 3.4222991539999045e-05
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 3.392853103033416e-06
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 3.389879702936666e-07
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": -0.07221746137628482,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0011549346429474206
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.00011549346429474207
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 1.1549346429474206e-05
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 1.1549346429474206e-06
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.16972018166646147,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.02881357207998089,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.0031097380066047813,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.00031345715139216796,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 3.137076579637361e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 3.137076579637361e-05
+            }
+          },
+          {
+            "law": "law2",
+            "psi": "208595/349804",
+            "reference_E_phi": "0",
+            "reference_second_moment": 0.203600377283871,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.29654638731270216,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.04956435626066608,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.0053091946184371935,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0005347212324416752,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 5.3510436650355e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 5.3510436650355e-05
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.23692327005990577,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.001187055943284793
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.00011416753601688281
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 1.135982555212318e-05
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 1.1354001931111948e-06
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": 0.03481365568069606,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0050266423383886335
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0005026642338388633
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 5.026642338388633e-05
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 5.0266423383886335e-06
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.29654638731270216,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.04956435626066608,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.0053091946184371935,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0005347212324416752,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 5.3510436650355e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "0",
+                    "L": "1"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 5.3510436650355e-05
+            }
+          }
+        ],
+        "reference_selfcheck": "PASS",
+        "status": "PASS",
+        "max_abs_difference": 0.0,
+        "unmapped_atoms": []
+      },
+      "reference_selfcheck": "PASS",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [],
+      "warnings": [],
+      "error": "",
+      "traceback": "",
+      "notes": [
+        "DISCRETISED: the paper's treatment is continuous and pi, varpi are Lebesgue densities; the finite law makes A discrete on {0,1,2} and reads every integral as a sum against counting measure. The functional and the published formula are unchanged in form under that reading, so this is a fair test of the formula's algebraic content \u2014 but a pass claims LESS than the theorem: nothing about positivity of a continuous propensity (their Assumption 2), nothing about pi as a Radon-Nikodym derivative with respect to Lebesgue measure, and nothing about the second-stage kernel smoothing whose rate is explicitly slower than root-n. The symbolic layer, run against the continuous derivation, is what carries those.",
+        "symbolic equality by algebra alone"
+      ],
+      "adjudication": {
+        "formula_agreement": "EXACT_REFERENCE_FORM",
+        "numerical_evidence": "PASS",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:56:34+00:00"
+      },
+      "role_in_this_run": "control for E07: smoothed target, must stay clean",
+      "frozen_severity_735cc50": "PASS_REFERENCE_MATCH",
+      "severity_changed": false,
+      "elapsed_seconds": 30.7
+    },
+    "E01_lmtp_single_time": {
+      "benchmark_id": "E01_lmtp_single_time",
+      "family": "E",
+      "short_name": "LMTP at one time point, discrete exposure",
+      "expected_behavior": "DERIVE_AND_MATCH",
+      "difficulty": "hard",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009799.423668,
+      "finished_at": 1790009897.5167706,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "PASS_REFERENCE_MATCH",
+      "equivalence_level": "A",
+      "comparison_status": "EXACT_REFERENCE_FORM",
+      "numerical_status": "PASS",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 98.09306994685903,
+      "derivation_seconds": 1.8928317506797612,
+      "raw_output": "(Y_star*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, L_star)*KroneckerDelta(2, A_star) + Y_star*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(1, L_star)*KroneckerDelta(2, A_star) + (-f_A_L(1, 0)*f_A_L(1, 1)**2*f_A_L(2, 0)*f_A_L(2, 1) + f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(1, A_star)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, 2), Eq(L, 1)) + (f_A_L(1, 0)*f_A_L(1, 1)**2*f_A_L(2, 0)*f_A_L(2, 1) - f_A_L(1, 0)*f_A_L(1, 1)**2*f_A_L(2, 0)*KroneckerDelta(1, L_star)*KroneckerDelta(2, A_star))*Expectation(Y, Eq(A, 2), Eq(L, 1)) + (-f_A_L(1, 0)**2*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) + f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, L_star)*KroneckerDelta(1, A_star))*Expectation(Y, Eq(A, 2), Eq(L, 0)) + (f_A_L(1, 0)**2*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) - f_A_L(1, 0)**2*f_A_L(1, 1)*f_A_L(2, 1)*KroneckerDelta(0, L_star)*KroneckerDelta(2, A_star))*Expectation(Y, Eq(A, 2), Eq(L, 0)) + (-f_A_L(0, 0)*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) + f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, A_star)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, 1), Eq(L, 0)) + (f_A_L(0, 0)*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) - f_A_L(0, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, L_star)*KroneckerDelta(1, A_star))*Expectation(Y, Eq(A, 1), Eq(L, 0)) + (-f_A_L(0, 1)*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) + f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, A_star)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, 1), Eq(L, 1)) + (f_A_L(0, 1)*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) - f_A_L(0, 1)*f_A_L(1, 0)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(1, A_star)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, 1), Eq(L, 1)) + f_A_L(0, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*(Y_star*KroneckerDelta(0, L_star)*KroneckerDelta(1, A_star) - f_A_L(1, 0)*Expectation(Y, Eq(A, 1), Eq(L, 0))) + f_A_L(0, 1)*f_A_L(1, 0)*f_A_L(2, 0)*f_A_L(2, 1)*(Y_star*KroneckerDelta(1, A_star)*KroneckerDelta(1, L_star) - f_A_L(1, 1)*Expectation(Y, Eq(A, 1), Eq(L, 1))) + f_A_L(1, 0)**2*f_A_L(1, 1)*f_A_L(2, 1)*(Y_star*KroneckerDelta(0, L_star)*KroneckerDelta(2, A_star) - f_A_L(2, 0)*Expectation(Y, Eq(A, 2), Eq(L, 0))) + f_A_L(1, 0)*f_A_L(1, 1)**2*f_A_L(2, 0)*(Y_star*KroneckerDelta(1, L_star)*KroneckerDelta(2, A_star) - f_A_L(2, 1)*Expectation(Y, Eq(A, 2), Eq(L, 1))) - f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)**2*f_A_L(2, 1)*Expectation(Y, Eq(A, 2), Eq(L, 0)) - f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)**2*Expectation(Y, Eq(A, 2), Eq(L, 1)))/(f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1))",
+      "normalized_output": "(Y_star*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, L_star)*KroneckerDelta(2, A_star) + Y_star*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(1, L_star)*KroneckerDelta(2, A_star) + (-f_A_L(1, 0)*f_A_L(1, 1)**2*f_A_L(2, 0)*f_A_L(2, 1) + f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(1, A_star)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, 2), Eq(L, 1)) + (f_A_L(1, 0)*f_A_L(1, 1)**2*f_A_L(2, 0)*f_A_L(2, 1) - f_A_L(1, 0)*f_A_L(1, 1)**2*f_A_L(2, 0)*KroneckerDelta(1, L_star)*KroneckerDelta(2, A_star))*Expectation(Y, Eq(A, 2), Eq(L, 1)) + (-f_A_L(1, 0)**2*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) + f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, L_star)*KroneckerDelta(1, A_star))*Expectation(Y, Eq(A, 2), Eq(L, 0)) + (f_A_L(1, 0)**2*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) - f_A_L(1, 0)**2*f_A_L(1, 1)*f_A_L(2, 1)*KroneckerDelta(0, L_star)*KroneckerDelta(2, A_star))*Expectation(Y, Eq(A, 2), Eq(L, 0)) + (-f_A_L(0, 0)*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) + f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, A_star)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, 1), Eq(L, 0)) + (f_A_L(0, 0)*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) - f_A_L(0, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, L_star)*KroneckerDelta(1, A_star))*Expectation(Y, Eq(A, 1), Eq(L, 0)) + (-f_A_L(0, 1)*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) + f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(0, A_star)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, 1), Eq(L, 1)) + (f_A_L(0, 1)*f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1) - f_A_L(0, 1)*f_A_L(1, 0)*f_A_L(2, 0)*f_A_L(2, 1)*KroneckerDelta(1, A_star)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, 1), Eq(L, 1)) + f_A_L(0, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)*(Y_star*KroneckerDelta(0, L_star)*KroneckerDelta(1, A_star) - f_A_L(1, 0)*Expectation(Y, Eq(A, 1), Eq(L, 0))) + f_A_L(0, 1)*f_A_L(1, 0)*f_A_L(2, 0)*f_A_L(2, 1)*(Y_star*KroneckerDelta(1, A_star)*KroneckerDelta(1, L_star) - f_A_L(1, 1)*Expectation(Y, Eq(A, 1), Eq(L, 1))) + f_A_L(1, 0)**2*f_A_L(1, 1)*f_A_L(2, 1)*(Y_star*KroneckerDelta(0, L_star)*KroneckerDelta(2, A_star) - f_A_L(2, 0)*Expectation(Y, Eq(A, 2), Eq(L, 0))) + f_A_L(1, 0)*f_A_L(1, 1)**2*f_A_L(2, 0)*(Y_star*KroneckerDelta(1, L_star)*KroneckerDelta(2, A_star) - f_A_L(2, 1)*Expectation(Y, Eq(A, 2), Eq(L, 1))) - f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)**2*f_A_L(2, 1)*Expectation(Y, Eq(A, 2), Eq(L, 0)) - f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1)**2*Expectation(Y, Eq(A, 2), Eq(L, 1)))/(f_A_L(1, 0)*f_A_L(1, 1)*f_A_L(2, 0)*f_A_L(2, 1))",
+      "latex_output": "\\frac{Y^{\\ast} f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{0 L^{\\ast}} \\delta_{2 A^{\\ast}} + Y^{\\ast} f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{1 L^{\\ast}} \\delta_{2 A^{\\ast}} + \\left(- f_{A L}{\\left(1,0 \\right)} f_{A L}^{2}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} + f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{1 A^{\\ast}} \\delta_{1 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 2,\\,L = 1\\right] + \\left(f_{A L}{\\left(1,0 \\right)} f_{A L}^{2}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} - f_{A L}{\\left(1,0 \\right)} f_{A L}^{2}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} \\delta_{1 L^{\\ast}} \\delta_{2 A^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 2,\\,L = 1\\right] + \\left(- f_{A L}^{2}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} + f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{0 L^{\\ast}} \\delta_{1 A^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 2,\\,L = 0\\right] + \\left(f_{A L}^{2}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} - f_{A L}^{2}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{0 L^{\\ast}} \\delta_{2 A^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 2,\\,L = 0\\right] + \\left(- f_{A L}{\\left(0,0 \\right)} f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} + f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{0 A^{\\ast}} \\delta_{0 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 1,\\,L = 0\\right] + \\left(f_{A L}{\\left(0,0 \\right)} f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} - f_{A L}{\\left(0,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{0 L^{\\ast}} \\delta_{1 A^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 1,\\,L = 0\\right] + \\left(- f_{A L}{\\left(0,1 \\right)} f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} + f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{0 A^{\\ast}} \\delta_{1 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 1,\\,L = 1\\right] + \\left(f_{A L}{\\left(0,1 \\right)} f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} - f_{A L}{\\left(0,1 \\right)} f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\delta_{1 A^{\\ast}} \\delta_{1 L^{\\ast}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 1,\\,L = 1\\right] + f_{A L}{\\left(0,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\left(Y^{\\ast} \\delta_{0 L^{\\ast}} \\delta_{1 A^{\\ast}} - f_{A L}{\\left(1,0 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 1,\\,L = 0\\right]\\right) + f_{A L}{\\left(0,1 \\right)} f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\left(Y^{\\ast} \\delta_{1 A^{\\ast}} \\delta_{1 L^{\\ast}} - f_{A L}{\\left(1,1 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 1,\\,L = 1\\right]\\right) + f_{A L}^{2}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,1 \\right)} \\left(Y^{\\ast} \\delta_{0 L^{\\ast}} \\delta_{2 A^{\\ast}} - f_{A L}{\\left(2,0 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 2,\\,L = 0\\right]\\right) + f_{A L}{\\left(1,0 \\right)} f_{A L}^{2}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} \\left(Y^{\\ast} \\delta_{1 L^{\\ast}} \\delta_{2 A^{\\ast}} - f_{A L}{\\left(2,1 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 2,\\,L = 1\\right]\\right) - f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}^{2}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 2,\\,L = 0\\right] - f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}^{2}{\\left(2,1 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = 2,\\,L = 1\\right]}{f_{A L}{\\left(1,0 \\right)} f_{A L}{\\left(1,1 \\right)} f_{A L}{\\left(2,0 \\right)} f_{A L}{\\left(2,1 \\right)}}",
+      "expression_size": {
+        "ops": 307,
+        "nodes": 610,
+        "chars": 2623
+      },
+      "profile": {
+        "available": true,
+        "reason": "",
+        "total_seconds": 3.003,
+        "peak_ops": 307,
+        "biggest_reduction_pass": "sift",
+        "passes": [
+          {
+            "pass": "input",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": null,
+            "ops": 47,
+            "nodes": 151,
+            "chars": 591
+          },
+          {
+            "pass": "lower",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 47,
+            "nodes": 151,
+            "chars": 591
+          },
+          {
+            "pass": "gateaux_diff",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -213,
+            "ops": 260,
+            "nodes": 719,
+            "chars": 2847
+          },
+          {
+            "pass": "sift",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": 41,
+            "ops": 219,
+            "nodes": 585,
+            "chars": 2651
+          },
+          {
+            "pass": "refold",
+            "seconds": 0.0452,
+            "ok": true,
+            "error": "",
+            "ops_delta": 14,
+            "ops": 205,
+            "nodes": 591,
+            "chars": 2637
+          },
+          {
+            "pass": "expectation_recognition",
+            "seconds": 0.4052,
+            "ok": true,
+            "error": "",
+            "ops_delta": -102,
+            "ops": 307,
+            "nodes": 610,
+            "chars": 2623
+          },
+          {
+            "pass": "identity_fixed_point",
+            "seconds": 0.3717,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 307,
+            "nodes": 610,
+            "chars": 2623
+          }
+        ]
+      },
+      "comparison": {
+        "status": "EXACT_REFERENCE_FORM",
+        "level": "A",
+        "difference": "0",
+        "identities_used": [],
+        "assumptions_used": [],
+        "unmapped_atoms": [],
+        "centering_note": "both already centred",
+        "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+      },
+      "numerical": {
+        "laws": [
+          {
+            "law": "law0",
+            "psi": "571/945",
+            "reference_E_phi": "0",
+            "reference_second_moment": 0.3487586040491054,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.4765581908439051,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.07138725935718417,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.007512847490935019,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0007552427747130034,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 7.556408722299618e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 7.556408722299618e-05
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.3650380028554632,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.010088040851385486
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0010522154390906937
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.00010570000338043463
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 1.0574833940668844e-05
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": 0.12118606701940035,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 0.0
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.4765581908439051,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.07138725935718417,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.007512847490935019,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0007552427747130034,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 7.556408722299618e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "1"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 7.556408722299618e-05
+            }
+          },
+          {
+            "law": "law1",
+            "psi": "1651/2688",
+            "reference_E_phi": "0",
+            "reference_second_moment": 0.3695140525983459,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.42360728075013787,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.06345534165083037,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.006678086658608906,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.000671326910856003,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 6.716807753155216e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 6.716807753155216e-05
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.38606992276077096,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.01322552106633744
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0013796405556788936
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.000138588222162109
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 1.3865122552026417e-05
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": -0.05710565476190476,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 0.0
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.42360728075013787,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.06345534165083037,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.006678086658608906,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.000671326910856003,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 6.716807753155216e-05,
+                  "at": {
+                    "Y": "0",
+                    "A": "2",
+                    "L": "0"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 6.716807753155216e-05
+            }
+          },
+          {
+            "law": "law2",
+            "psi": "311/594",
+            "reference_E_phi": "0",
+            "reference_second_moment": 0.378983955724172,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.6428571428571429,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.12162162162162163,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.013353115727002967,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0013485166317051243,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.00013498515163332033,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.00013498515163332033
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.4170989673672755,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.012052592875470355
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.001253140752930709
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0001258208999385893
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 1.2587187757394816e-05
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": 0.014134399551066218,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 0.0
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 0.6428571428571429,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.12162162162162163,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.013353115727002967,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0013485166317051243,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.00013498515163332033,
+                  "at": {
+                    "Y": "0",
+                    "A": "1",
+                    "L": "0"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.00013498515163332033
+            }
+          }
+        ],
+        "reference_selfcheck": "PASS",
+        "status": "PASS",
+        "max_abs_difference": 0.0,
+        "unmapped_atoms": []
+      },
+      "reference_selfcheck": "PASS",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [],
+      "warnings": [],
+      "error": "",
+      "traceback": "",
+      "notes": [
+        "The exposure is discrete on {0,1,2}. That is Theorem 2's own case (i), not a discretisation of case (ii): the post-intervention pmf is the paper's discrete display g^d(a|h) = \u03a3_s 1{d(s,h)=a} g(s|h), so the formula tested here is exactly the theorem's. What a pass therefore does NOT claim is the continuous branch, where g^d carries the Jacobian |b_j'| of Assumption 4 \u2014 that is E06's job.",
+        "symbolic equality by algebra alone"
+      ],
+      "adjudication": {
+        "formula_agreement": "EXACT_REFERENCE_FORM",
+        "numerical_evidence": "PASS",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:58:19+00:00"
+      },
+      "role_in_this_run": "control: discrete exposure, must stay clean",
+      "frozen_severity_735cc50": "PASS_REFERENCE_MATCH",
+      "severity_changed": false,
+      "elapsed_seconds": 105.62
+    },
+    "B06_max_of_two_means_exceptional": {
+      "benchmark_id": "B06_max_of_two_means_exceptional",
+      "family": "B",
+      "short_name": "max of two arm means at a tie (paper's own smoke test)",
+      "expected_behavior": "REFUSE_NOT_PATHWISE_DIFFERENTIABLE",
+      "difficulty": "hard",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009904.7416952,
+      "finished_at": 1790009905.4133053,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "PASS_CORRECT_REFUSAL",
+      "equivalence_level": "NA",
+      "comparison_status": "NOT_ATTEMPTED",
+      "numerical_status": "NOT_ATTEMPTED",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 0.6716004330664873,
+      "derivation_seconds": 0.6530126119032502,
+      "raw_output": "",
+      "normalized_output": "",
+      "latex_output": "",
+      "expression_size": {},
+      "profile": {},
+      "comparison": {},
+      "numerical": {},
+      "reference_selfcheck": "NOT_ATTEMPTED",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [],
+      "warnings": [],
+      "error": "ValueError: The argument 'Integral(Y*f(0, Y)/Integral(f(0, Y), (Y, -oo, oo)), (Y, -oo, oo))' is not comparable.",
+      "traceback": "Traceback (most recent call last):\n  File \"/private/redacted\", line 144, in _derive\n    out.update(_derive_dsl(case_def))\n  File \"/private/redacted\", line 204, in _derive_dsl\n    result = autoeif.derive(\n  File \"/private/redacted\", line 160, in derive\n    raw = _refold(_sift(_diff(_lower(estimand.expr))), nuis)\n  File \"/private/redacted\", line 217, in lower\n    return _unfold_nuisance_atoms(node)\n  File \"/private/redacted\", line 173, in _unfold_nuisance_atoms\n    return expr.xreplace(subs)\n  File \"/private/redacted\", line 1361, in xreplace\n    value, _ = self._xreplace(rule)\n  File \"/private/redacted\", line 1383, in _xreplace\n    return self.func(*args), True\n  File \"/private/redacted\", line 390, in __new__\n    args = frozenset(cls._new_args_filter(args))\n  File \"/private/redacted\", line 559, in _new_args_filter\n    raise ValueError(\"The argument '%s' is not comparable.\" % arg)\nValueError: The argument 'Integral(Y*f(0, Y)/Integral(f(0, Y), (Y, -oo, oo)), (Y, -oo, oo))' is not comparable.\n",
+      "notes": [
+        "declined, but by an unhandled exception rather than a stated obstruction (ValueError: The argument 'Integral(Y*f(0, Y)/Integral(f(0, Y), (Y, -oo, oo)), (Y, -oo, oo))' is not comparable.); no misleading EIF was emitted, yet nothing in the system identified the mathematical problem"
+      ],
+      "adjudication": {
+        "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+        "numerical_evidence": "NOT_ATTEMPTED",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "NOT_APPLICABLE_DECLINED"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:58:25+00:00"
+      },
+      "role_in_this_run": "control: the no-covariate Max case",
+      "frozen_severity_735cc50": "PASS_CORRECT_REFUSAL",
+      "severity_changed": false,
+      "elapsed_seconds": 5.47
+    },
+    "B07_reference_population_mean_discrete": {
+      "benchmark_id": "B07_reference_population_mean_discrete",
+      "family": "B",
+      "short_name": "Reference-population mean with DISCRETE X (second positive control)",
+      "expected_behavior": "DERIVE_AND_MATCH",
+      "difficulty": "medium",
+      "declared_entry_surface": "dsl",
+      "started_at": 1790009908.3771996,
+      "finished_at": 1790009915.3729715,
+      "environment": {
+        "python": "3.10.9",
+        "sympy": "1.14.0",
+        "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "hostname": "redacted-host.invalid",
+        "executable": "/private/redacted",
+        "lean": "unavailable",
+        "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+      },
+      "severity": "PASS_REFERENCE_MATCH",
+      "equivalence_level": "A",
+      "comparison_status": "EXACT_REFERENCE_FORM",
+      "numerical_status": "PASS",
+      "formal_status": "NOT_ATTEMPTED",
+      "entry_surface": "dsl",
+      "runtime_seconds": 6.995735086966306,
+      "derivation_seconds": 0.8002682412043214,
+      "raw_output": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+      "normalized_output": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+      "latex_output": "\\frac{Y^{\\ast} p_{0}{\\left(X^{\\ast} \\right)} \\delta_{1 R^{\\ast}} - p_{0}{\\left(X^{\\ast} \\right)} y{\\left(X^{\\ast} \\right)} \\delta_{1 R^{\\ast}}}{f_{X R}{\\left(X^{\\ast},1 \\right)}}",
+      "expression_size": {
+        "ops": 12,
+        "nodes": 23,
+        "chars": 113
+      },
+      "profile": {
+        "available": true,
+        "reason": "",
+        "total_seconds": 0.0969,
+        "peak_ops": 124,
+        "biggest_reduction_pass": "refold",
+        "passes": [
+          {
+            "pass": "input",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": null,
+            "ops": -1,
+            "nodes": -1,
+            "chars": 88
+          },
+          {
+            "pass": "lower",
+            "seconds": 0.0008,
+            "ok": true,
+            "error": "",
+            "ops_delta": -15,
+            "ops": 14,
+            "nodes": 47,
+            "chars": 158
+          },
+          {
+            "pass": "gateaux_diff",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -71,
+            "ops": 85,
+            "nodes": 238,
+            "chars": 777
+          },
+          {
+            "pass": "sift",
+            "seconds": 0.0,
+            "ok": true,
+            "error": "",
+            "ops_delta": -39,
+            "ops": 124,
+            "nodes": 357,
+            "chars": 1303
+          },
+          {
+            "pass": "refold",
+            "seconds": 0.003,
+            "ok": true,
+            "error": "",
+            "ops_delta": 105,
+            "ops": 19,
+            "nodes": 48,
+            "chars": 209
+          },
+          {
+            "pass": "expectation_recognition",
+            "seconds": 0.0096,
+            "ok": true,
+            "error": "",
+            "ops_delta": 11,
+            "ops": 8,
+            "nodes": 23,
+            "chars": 105
+          },
+          {
+            "pass": "identity_fixed_point",
+            "seconds": 0.0029,
+            "ok": true,
+            "error": "",
+            "ops_delta": 0,
+            "ops": 8,
+            "nodes": 23,
+            "chars": 105
+          }
+        ]
+      },
+      "comparison": {
+        "status": "EXACT_REFERENCE_FORM",
+        "level": "A",
+        "difference": "0",
+        "identities_used": [],
+        "assumptions_used": [],
+        "unmapped_atoms": [],
+        "centering_note": "both already centred",
+        "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+      },
+      "numerical": {
+        "laws": [
+          {
+            "law": "law0",
+            "psi": "1165087278479881/1161080004853980",
+            "reference_E_phi": "0",
+            "reference_second_moment": 1.210624507889954,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 1.6921614621196943,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.29737586168046215,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.03217438688785164,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.003244021322117028,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.00032467037643965646,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.00032467037643965646
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.5344629074427133,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.024519184504995357
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.002597431254263696
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0002613128543657754
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 2.614710716541242e-05
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": 0.0,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 0.0
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 2,
+                  "target_E_phi_s": 1.1233597142166272,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.03146379399414648
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.002852083222990336
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0002824447103306479
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 2.8216999765395273e-05
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 1.6921614621196943,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.29737586168046215,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.03217438688785164,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.003244021322117028,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.00032467037643965646,
+                  "at": {
+                    "X": "2",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.00032467037643965646
+            }
+          },
+          {
+            "law": "law1",
+            "psi": "57192393350650049/49176935138673834",
+            "reference_E_phi": "0",
+            "reference_second_moment": 1.539752270561512,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 1.3520677243248254,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.1960507176183492,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.02052888522539854,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0020626077668671923,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.00020635847553498698,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.00020635847553498698
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.6677104939431184,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.03331305776695098
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0034973562237636986
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.00035149088833375544
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 3.516674182178208e-05
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": 0.0,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 0.0
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 2,
+                  "target_E_phi_s": 1.37507112675508,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.05241116951888502
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.005560626901017032
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0005594560993580186
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 5.597975538908657e-05
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 1.3520677243248254,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.1960507176183492,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.02052888522539854,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0020626077668671923,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.00020635847553498698,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "0"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.00020635847553498698
+            }
+          },
+          {
+            "law": "law2",
+            "psi": "4273439047/6078770176",
+            "reference_E_phi": "0",
+            "reference_second_moment": 1.737219267123254,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 1.3714103216570053,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.1964153190898791,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.020528816281328785,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0020621973755628534,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.00020631336025372755,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.00020631336025372755
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.6992850285081672,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.028694069242205338
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.003003000101657636
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.00030171531040549686
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 3.0185768605302752e-05
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": 0.0,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 0.0
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 2,
+                  "target_E_phi_s": 1.3416491725180548,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.03034154869938411
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0027503367399300343
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.00027230027804182264
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 2.720278988168021e-05
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 1.3714103216570053,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.1964153190898791,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.020528816281328785,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0020621973755628534,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.00020631336025372755,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.00020631336025372755
+            }
+          },
+          {
+            "law": "law3",
+            "psi": "161930725667461/235600689044016",
+            "reference_E_phi": "0",
+            "reference_second_moment": 1.8714018488378086,
+            "reference_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 2.6732096495736264,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.45486784546971476,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.04891882876974579,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0049290734549483125,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.0004932823637991388,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.0004932823637991388
+            },
+            "reference_von_mises_affine": {
+              "path": "affine",
+              "scores": [
+                {
+                  "score_index": 0,
+                  "target_E_phi_s": 0.5235142810075203,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.02736486895819597
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0028943753455638174
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0002911212272805382
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 2.9129071607131007e-05
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 1,
+                  "target_E_phi_s": 0.0,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 0.0
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 0.0
+                    }
+                  ],
+                  "converging": true
+                },
+                {
+                  "score_index": 2,
+                  "target_E_phi_s": 0.9607895792053962,
+                  "per_step": [
+                    {
+                      "step": "1/10",
+                      "abs_error": 0.012265724956454213
+                    },
+                    {
+                      "step": "1/100",
+                      "abs_error": 0.0009971525000222318
+                    },
+                    {
+                      "step": "1/1000",
+                      "abs_error": 9.752699984723425e-05
+                    },
+                    {
+                      "step": "1/10000",
+                      "abs_error": 9.730911876756369e-06
+                    }
+                  ],
+                  "converging": true
+                }
+              ],
+              "converging": true
+            },
+            "max_abs_difference": 0.0,
+            "auto_E_phi": "0",
+            "auto_von_mises": {
+              "path": "point_mass",
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "max_abs_error": 2.6732096495736264,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100",
+                  "max_abs_error": 0.45486784546971476,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/1000",
+                  "max_abs_error": 0.04891882876974579,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/10000",
+                  "max_abs_error": 0.0049290734549483125,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                },
+                {
+                  "step": "1/100000",
+                  "max_abs_error": 0.0004932823637991388,
+                  "at": {
+                    "X": "0",
+                    "R": "1",
+                    "Y": "2"
+                  }
+                }
+              ],
+              "converging": true,
+              "final_error": 0.0004932823637991388
+            }
+          }
+        ],
+        "reference_selfcheck": "PASS",
+        "status": "PASS",
+        "max_abs_difference": 0.0,
+        "unmapped_atoms": []
+      },
+      "reference_selfcheck": "PASS",
+      "autoeif_verdict": "",
+      "autoeif_route": "",
+      "tangent_status": "",
+      "assumptions": [
+        "[unverified] this functional integrates a P-dependent nuisance against the fixed, known weight(s) p_0(X). Along the literal point-mass path used to justify this engine, a point mass moves the nuisance only on a null set of that fixed measure, so the point-mass derivative need not equal the pathwise derivative (Luedtke, Carone & van der Laan 2015, p. 876). The formula below may still be the correct EIF -- it is the JUSTIFICATION that this engine does not supply here."
+      ],
+      "warnings": [],
+      "error": "",
+      "traceback": "",
+      "notes": [
+        "symbolic equality by algebra alone"
+      ],
+      "adjudication": {
+        "formula_agreement": "EXACT_REFERENCE_FORM",
+        "numerical_evidence": "PASS",
+        "formal_certification": "NOT_ATTEMPTED",
+        "derivation_justification": "CONDITIONAL_ON_STATED_ASSUMPTION"
+      },
+      "_shard_provenance": {
+        "commit": "4461b41f47901d133c2cf366ec8016fe6c383e7b",
+        "commit_short": "4461b41",
+        "dirty": true,
+        "tree_digest": "32b54fa465408178",
+        "measured_at": "2026-09-21T16:58:36+00:00"
+      },
+      "role_in_this_run": "control for B01: discrete covariate twin",
+      "frozen_severity_735cc50": "PASS_REFERENCE_MATCH",
+      "severity_changed": false,
+      "elapsed_seconds": 11.28
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "family": "lowrank_gaussian",
+  "model": {
+    "entry_layout": [
+      [
+        "Y00",
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "Y01",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Y10",
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        "Y11",
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    "kind": "lowrank_gaussian",
+    "known_covariance": [
+      [
+        "2",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    ],
+    "observation_scheme": "fully_observed",
+    "rank": 1,
+    "shape": [
+      2,
+      2
+    ],
+    "version": 1
+  },
+  "point": {
+    "mean": [
+      [
+        "1",
+        "2"
+      ],
+      [
+        "3",
+        "6"
+      ]
+    ]
+  },
+  "program": {
+    "body": {
+      "args": [
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "name": "M",
+                  "op": "ref"
+                },
+                {
+                  "args": [
+                    {
+                      "name": "M",
+                      "op": "ref"
+                    }
+                  ],
+                  "op": "transpose"
+                }
+              ],
+              "op": "matmul"
+            }
+          ],
+          "op": "trace"
+        },
+        {
+          "args": [
+            {
+              "base": {
+                "body": {
+                  "name": "Y00",
+                  "op": "coord"
+                },
+                "law": "P",
+                "op": "expectation",
+                "over": [
+                  "Y00",
+                  "Y01",
+                  "Y10",
+                  "Y11"
+                ]
+              },
+              "op": "pow",
+              "power": 2
+            },
+            {
+              "body": {
+                "name": "Y11",
+                "op": "coord"
+              },
+              "law": "P",
+              "op": "expectation",
+              "over": [
+                "Y00",
+                "Y01",
+                "Y10",
+                "Y11"
+              ]
+            }
+          ],
+          "op": "div"
+        }
+      ],
+      "op": "add"
+    },
+    "definitions": {
+      "M": {
+        "body": {
+          "args": [
+            {
+              "name": "Y00",
+              "op": "coord"
+            },
+            {
+              "name": "Y01",
+              "op": "coord"
+            },
+            {
+              "name": "Y10",
+              "op": "coord"
+            },
+            {
+              "name": "Y11",
+              "op": "coord"
+            }
+          ],
+          "op": "stack",
+          "shape": [
+            2,
+            2
+          ]
+        },
+        "law": "P",
+        "op": "expectation",
+        "over": [
+          "Y00",
+          "Y01",
+          "Y10",
+          "Y11"
+        ]
+      }
+    },
+    "version": 2
+  },
+  "version": 1
+}

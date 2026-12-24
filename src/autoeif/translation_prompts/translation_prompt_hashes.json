@@ -1,0 +1,44 @@
+{
+ "_comment": [
+  "SHA-256 of the exact UTF-8 text autoeif.nl.translation_prompt sends (nl.prompt_sha256). 'template' is the prompt for an empty description, saved verbatim as translation_prompt_<version>.txt; 'descriptions' are the SHA-256 of the prompt for each of the two test descriptions in tests/fixtures/baseline_inputs/walkthrough_cache/llm_translation.json. v1 has no STRUCTURED ASSUMPTIONS section; v2 adds it; v6 adds the expression grammar and the sections generated from the parser's tables; v7, the default, has the sections of v6 and is generated from the parser's tables; v6 keeps the wording of its own record. nl.translation_prompt sends the saved text of v1, v2 and v6 after checking it against template_sha256 and generates v7 from the tables; tests/test_nl_prompt_versions.py pins every hash."
+ ],
+ "default_version": "v7",
+ "versions": {
+  "v1": {
+   "template_sha256": "488d7e575da15dec91a7901cb83465f9c72a2bf17634eb7b14207687d782cbe0",
+   "template_chars": 39352,
+   "template_file": "src/autoeif/translation_prompts/translation_prompt_v1.txt",
+   "descriptions": {
+    "A09_verbatim": "d0cb42f93db0b86910133f47982ef666ed252cb1019f3cf81e2b9da6832565ea",
+    "full_statement": "f9ae75908a43b3a927c38dc2f4afbdeb59a531d646342d7c6ff28b363d132c5b"
+   }
+  },
+  "v2": {
+   "template_sha256": "849b2c71ae8f53d8b5a05a77e35e08af907733a4634ff4692b4ff983c94d6e3a",
+   "template_chars": 42204,
+   "template_file": "src/autoeif/translation_prompts/translation_prompt_v2.txt",
+   "descriptions": {
+    "A09_verbatim": "e800455ffa295658ee83ae727e607429631f3b22ce5252d5743f38ffb41f25c4",
+    "full_statement": "d68a28e51b5415b251451c2b444a181c0057392bcaa280e515c87e2a847a72e5"
+   }
+  },
+  "v6": {
+   "template_sha256": "3507bdea002028919e7c1a46dd09a2c9042a8fd46182246e6eb2cae18518f473",
+   "template_chars": 59506,
+   "template_file": "src/autoeif/translation_prompts/translation_prompt_v6.txt",
+   "descriptions": {
+    "A09_verbatim": "fcd915abc60edbd4ce234e98e5efdc39652cbe6f378af9b40a09b8d3f25c3164",
+    "full_statement": "3da8db14d602c0949c0fb9b82da8504e070396612078a0538f3edb62da7faae7"
+   }
+  },
+  "v7": {
+   "template_sha256": "621d7ec84f26a5060c9ddcb25c776dcb9cd78e4fd3e227977120def4b62845df",
+   "template_chars": 61368,
+   "template_file": "src/autoeif/translation_prompts/translation_prompt_v7.txt",
+   "descriptions": {
+    "A09_verbatim": "be13fc2ee901b4d4ca4e51a36b733660ebf068ede1ed0f6a1d9edd1b6227ebf1",
+    "full_statement": "a39d500782f32c82eded64ac063e7445efe204ea4a3de706f96bac23cb28f4a3"
+   }
+  }
+ }
+}

@@ -1,0 +1,7495 @@
+{
+ "meta": {
+  "kernel": "rc-final-kernel 5d60321 (src/autoeif/spec.py)",
+  "built_by": "scripts/v2_build_table.py from scripts/v2_table_src.py",
+  "probe_keys": "estimand/model/top = shallow-merge patches into the base spec; del = paths to delete; base = estimand kind of the base spec; model_base/base_model = start from the (estimand, model) base pair of that MODEL kind; replace_estimand = replace the estimand object; expect = accept|reject"
+ },
+ "top_fields": [
+  {
+   "name": "estimand",
+   "type": "object",
+   "required": true,
+   "desc": "the estimand section"
+  },
+  {
+   "name": "model",
+   "type": "object",
+   "required": true,
+   "desc": "the model section"
+  },
+  {
+   "name": "spec_version",
+   "type": "the integer 1",
+   "required": false,
+   "written": "absent",
+   "desc": "schema version; omitting it means 1; never written to normalized"
+  },
+  {
+   "name": "sampling_design",
+   "type": "object (see SAMPLING DESIGN)",
+   "required": false,
+   "written": "absent",
+   "desc": "declared sampling design; kept in normalized only when declared"
+  },
+  {
+   "name": "inference_request",
+   "type": "object (see INFERENCE REQUEST)",
+   "required": false,
+   "written": "absent",
+   "desc": "declared inference request; kept in normalized only when declared"
+  }
+ ],
+ "general": [
+  {
+   "id": "top_level",
+   "text": "The specification is one JSON object. Its keys are: 'estimand' (required object), 'model' (required object), and the optional keys 'spec_version', 'sampling_design', 'inference_request', '_comment'. Any other top-level key is rejected. A duplicate key anywhere in the JSON text, and a non-finite number (NaN, Infinity), is rejected. The text may be at most 1 MiB.",
+   "src": [
+    70,
+    76,
+    81,
+    2634,
+    2638,
+    2645,
+    2648
+   ],
+   "probes": [
+    {
+     "top": {
+      "extra": 1
+     },
+     "expect": "reject"
+    },
+    {
+     "del": [
+      "top.model"
+     ],
+     "expect": "reject"
+    },
+    {
+     "del": [
+      "top.estimand"
+     ],
+     "expect": "reject"
+    },
+    {
+     "top": {
+      "_comment": [
+       "a",
+       "b"
+      ]
+     },
+     "expect": "accept"
+    },
+    {
+     "top": {
+      "estimand": 3
+     },
+     "expect": "reject"
+    }
+   ]
+  },
+  {
+   "id": "objects_and_kinds",
+   "text": "'estimand' and 'model' must be JSON objects. 'estimand.kind' (required) must be one of the supported estimand kinds listed below (a missing, null or unknown kind is rejected); 'model.kind' (default 'nonparametric') must be one of the supported model kinds.",
+   "src": [
+    785,
+    788,
+    2419,
+    2422
+   ],
+   "probes": [
+    {
+     "top": {
+      "estimand": [
+       1
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "top": {
+      "model": [
+       1
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "del": [
+      "estimand.kind"
+     ],
+     "expect": "reject"
+    },
+    {
+     "estimand": {
+      "kind": "foo"
+     },
+     "expect": "reject"
+    },
+    {
+     "estimand": {
+      "kind": null
+     },
+     "expect": "reject"
+    }
+   ]
+  },
+  {
+   "id": "spec_version",
+   "text": "'spec_version', when present, must be the JSON integer 1 (omitting it means 1; 1.0, true, \"1\" and every other value are rejected). It is read and checked only: it is never written to 'normalized'.",
+   "src": [
+    2639,
+    2641
+   ],
+   "probes": [
+    {
+     "top": {
+      "spec_version": 1
+     },
+     "expect": "accept"
+    },
+    {
+     "top": {
+      "spec_version": 2
+     },
+     "expect": "reject"
+    },
+    {
+     "top": {
+      "spec_version": true
+     },
+     "expect": "reject"
+    },
+    {
+     "top": {
+      "spec_version": "1"
+     },
+     "expect": "reject"
+    },
+    {
+     "top": {
+      "spec_version": 1.0
+     },
+     "expect": "reject"
+    }
+   ]
+  },
+  {
+   "id": "identifiers",
+   "text": "Every name (coordinates, parameters, policy, density and law names, symbolic-scalar names) is a non-empty string of ASCII letters, digits and underscores that does not start with a digit (a leading underscore is allowed; there is no length limit; reserved words of programming languages are fine). A hyphen, space, dot, non-ASCII letter or leading digit is rejected.",
+   "src": [
+    480,
+    483
+   ],
+   "probes": [
+    {
+     "estimand": {
+      "of": "Y-1"
+     },
+     "model": {
+      "observation": [
+       "Y-1"
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "estimand": {
+      "of": "1Y"
+     },
+     "model": {
+      "observation": [
+       "1Y"
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "estimand": {
+      "of": "_y1"
+     },
+     "model": {
+      "observation": [
+       "_y1"
+      ]
+     },
+     "expect": "accept"
+    },
+    {
+     "estimand": {
+      "of": "Yé"
+     },
+     "model": {
+      "observation": [
+       "Yé"
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "estimand": {
+      "of": ""
+     },
+     "model": {
+      "observation": [
+       ""
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "estimand": {
+      "of": 3
+     },
+     "expect": "reject"
+    }
+   ]
+  },
+  {
+   "id": "rationals",
+   "text": "An 'exact rational' is a JSON integer (not a boolean), or a string that Python's fractions.Fraction accepts: 'p/q' (q nonzero, e.g. '1/2', '-3/4'), or a decimal or integer string (e.g. '0.25', '3', '1e2'). A JSON number with a fractional part or exponent (a float), a boolean, null, a list, an object and any other string are rejected. In 'normalized' every rational is written as a JSON integer when it is a whole number, otherwise as the string 'n/d' in lowest terms (the input \"0.25\" becomes \"1/4\", \"2/4\" becomes \"1/2\", \"4/2\" becomes 2, \"-0\" becomes 0).",
+   "src": [
+    490,
+    493,
+    495,
+    496,
+    500,
+    505
+   ],
+   "probes": [
+    {
+     "base": "constant",
+     "estimand": {
+      "value": "0.25"
+     },
+     "expect": "accept"
+    },
+    {
+     "base": "constant",
+     "estimand": {
+      "value": "2/4"
+     },
+     "expect": "accept"
+    },
+    {
+     "base": "constant",
+     "estimand": {
+      "value": 0.25
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "constant",
+     "estimand": {
+      "value": true
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "constant",
+     "estimand": {
+      "value": "1/0"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "constant",
+     "estimand": {
+      "value": "abc"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "constant",
+     "estimand": {
+      "value": null
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "constant",
+     "estimand": {
+      "value": "1e2"
+     },
+     "expect": "accept"
+    },
+    {
+     "base": "constant",
+     "estimand": {
+      "value": "1 / 2"
+     },
+     "expect": "reject"
+    }
+   ]
+  },
+  {
+   "id": "comment",
+   "text": "An optional '_comment' (any JSON value) is accepted and ignored ONLY in these objects: the top-level object, the estimand object (including an 'expression' estimand), the model object, a score term of an estimating equation, the 'numerator'/'denominator' block of ratio_of_polynomials, a factor of model.factors, a structured-assumption entry, the reference_law object, and the model.generator object. It is NOT accepted (it is an unknown field and the specification is rejected) inside an expression program, a program node, a fixed law, a polynomial term, an indicator, sampling_design, or inference_request. It is never written to 'normalized'.",
+   "src": [
+    93,
+    795,
+    1304,
+    1407,
+    2000,
+    2182,
+    2497,
+    674
+   ],
+   "probes": [
+    {
+     "estimand": {
+      "_comment": "x"
+     },
+     "expect": "accept"
+    },
+    {
+     "model": {
+      "_comment": "x"
+     },
+     "expect": "accept"
+    },
+    {
+     "base": "expression",
+     "estimand": {
+      "program": {
+       "version": 1,
+       "definitions": {},
+       "_comment": "x",
+       "body": {
+        "op": "const",
+        "value": 1
+       }
+      }
+     },
+     "expect": "reject"
+    },
+    {
+     "top": {
+      "sampling_design": {
+       "kind": "iid",
+       "_comment": "x"
+      }
+     },
+     "expect": "reject"
+    },
+    {
+     "model": {
+      "generator": null
+     },
+     "expect": "accept"
+    }
+   ]
+  },
+  {
+   "id": "foreign_fields",
+   "text": "Estimand fields: besides 'kind' and the fields listed for its kind, an estimand object may carry any field that belongs to the estimand grammar of ANOTHER kind (the union of all kinds' field names): such a foreign field is accepted, ignored, and not written to 'normalized'. A field name that belongs to no kind is rejected. The exceptions, which are REJECTED when carried by a kind that does not use them: 'scale' (only cox_score_root), 'treatment_levels' (only potential_outcome_mean and ate), 'indicator_levels' (only mar_mean), 'intervention_density' (only stochastic_dose_response), 'state_measure' (only trajectory_policy_value and discounted_policy_value), and 'state', 'action', 'reward', 'next_state', 'initial_law', 'gamma', 'normalisation' (only discounted_policy_value). The 'expression' kind accepts no foreign field at all.",
+   "src": [
+    1425,
+    1440,
+    1441,
+    1447,
+    1452,
+    1456,
+    1461,
+    1467,
+    1469
+   ],
+   "probes": [
+    {
+     "base": "mean",
+     "estimand": {
+      "power": 3
+     },
+     "expect": "accept"
+    },
+    {
+     "base": "mean",
+     "estimand": {
+      "delta": 3,
+      "terms": 7
+     },
+     "expect": "accept"
+    },
+    {
+     "base": "mean",
+     "estimand": {
+      "bogus": 3
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "estimand": {
+      "scale": "log"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "estimand": {
+      "gamma": "1/2"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "estimand": {
+      "program": {
+       "version": 1
+      }
+     },
+     "expect": "reject"
+    }
+   ]
+  },
+  {
+   "id": "observation_cover",
+   "text": "model.observation must list every coordinate that the estimand names; it may list additional coordinates, except that the kinds cox_score_root, cox_ph_score_operator, shifted_policy_mean, stochastic_dose_response, trajectory_policy_value and discounted_policy_value require model.observation to be exactly their role coordinates. For estimating_equation the coordinates mentioned by the score, and for polynomial_moment / ratio_of_polynomials those mentioned by the terms, count as named. 'constant' names no coordinate.",
+   "src": [
+    2879,
+    2939,
+    2945
+   ],
+   "probes": [
+    {
+     "base": "mean",
+     "model": {
+      "observation": [
+       "Y",
+       "Z"
+      ]
+     },
+     "expect": "accept"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "observation": [
+       "Z"
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "polynomial_moment",
+     "model": {
+      "observation": [
+       "Z"
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "constant",
+     "model": {
+      "observation": [
+       "Z"
+      ]
+     },
+     "expect": "accept"
+    }
+   ]
+  }
+ ],
+ "estimand_field_union": [
+  "kind",
+  "value",
+  "of",
+  "power",
+  "other",
+  "numerator",
+  "denominator",
+  "outcome",
+  "indicator",
+  "covariate",
+  "given",
+  "terms",
+  "at",
+  "treatment",
+  "level",
+  "levels",
+  "parameter",
+  "score",
+  "bracket",
+  "reference_density",
+  "selected_density",
+  "regression",
+  "reference_measure",
+  "density_table_sha256",
+  "reference_law",
+  "hypotheses",
+  "delta",
+  "covariate_levels",
+  "policy",
+  "stages",
+  "mediator",
+  "epsilon",
+  "population",
+  "intermediate",
+  "active",
+  "control",
+  "time",
+  "event",
+  "intervention_density",
+  "state_measure",
+  "state",
+  "action",
+  "reward",
+  "next_state",
+  "initial_law",
+  "gamma",
+  "normalisation",
+  "treatment_levels",
+  "indicator_levels",
+  "scale",
+  "_comment"
+ ],
+ "restricted_fields": {
+  "scale": [
+   "cox_score_root"
+  ],
+  "treatment_levels": [
+   "potential_outcome_mean",
+   "ate"
+  ],
+  "indicator_levels": [
+   "mar_mean"
+  ],
+  "intervention_density": [
+   "stochastic_dose_response"
+  ],
+  "state_measure": [
+   "trajectory_policy_value",
+   "discounted_policy_value"
+  ],
+  "state": [
+   "discounted_policy_value"
+  ],
+  "action": [
+   "discounted_policy_value"
+  ],
+  "reward": [
+   "discounted_policy_value"
+  ],
+  "next_state": [
+   "discounted_policy_value"
+  ],
+  "initial_law": [
+   "discounted_policy_value"
+  ],
+  "gamma": [
+   "discounted_policy_value"
+  ],
+  "normalisation": [
+   "discounted_policy_value"
+  ]
+ },
+ "estimands": {
+  "ate": {
+   "description": "Ψ(P) = Ψ_treated − Ψ_control, the average treatment effect as the contrast of two potential-outcome means. Same identification assumptions, needed at BOTH levels.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the treatment coordinate"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the adjustment coordinate"
+    },
+    {
+     "name": "levels",
+     "type": "list of two distinct exact rationals",
+     "required": false,
+     "default": [
+      1,
+      0
+     ],
+     "written": "always",
+     "desc": "two-element list [treated, control]"
+    },
+    {
+     "name": "treatment_levels",
+     "type": "non-empty list of distinct exact rationals",
+     "required": false,
+     "written": "absent",
+     "desc": "the treatment's declared support, [0, 1] for a binary treatment; must contain both levels"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'levels' must be a list of exactly two exact rationals, and they must differ.",
+     "src": [
+      881,
+      882,
+      890
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "levels": [
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "levels": [
+         1,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "levels": [
+         1,
+         "1"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "levels": [
+         "1/2",
+         0
+        ]
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "'treatment_levels', when present, is a non-empty list of distinct exact rationals containing both 'levels'. Omitted: absent from normalized.",
+     "src": [
+      896,
+      513,
+      524,
+      529,
+      532
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "treatment_levels": [
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "treatment_levels": [
+         0,
+         0,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "treatment_levels": [
+         0,
+         1,
+         2
+        ]
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "cdf": {
+   "description": "Ψ(P) = P(<of> ≤ <at>), the CDF at a fixed point. The threshold is closed on the left, so the value is unambiguous even at an atom.",
+   "fields": [
+    {
+     "name": "of",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the coordinate"
+    },
+    {
+     "name": "at",
+     "type": "exact rational",
+     "required": false,
+     "default": 0,
+     "written": "always",
+     "desc": "the threshold, exact: an integer or a fraction string like '1/2'. The event is {of <= at}, closed on the left"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'at' must be an exact rational (a float is rejected).",
+     "src": [
+      1293
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "at": 0.5
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "at": "1/2"
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "constant": {
+   "description": "Ψ(P) = c, a constant functional",
+   "fields": [
+    {
+     "name": "value",
+     "type": "exact rational",
+     "required": false,
+     "default": 1,
+     "written": "always",
+     "desc": "the constant, as an integer or an exact fraction string"
+    }
+   ],
+   "rules": []
+  },
+  "covariance": {
+   "description": "Ψ(P) = Cov_P(<of>, <other>)",
+   "fields": [
+    {
+     "name": "of",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the first coordinate"
+    },
+    {
+     "name": "other",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the second coordinate; must differ from 'of'"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'of' and 'other' must be different coordinates.",
+     "src": [
+      815
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "other": "Y"
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "cox_ph_score_operator": {
+   "description": "θ(P), the regression coefficient of van der Vaart's (1998, §25.12.1) Cox proportional-hazards model under right censoring, derived through the model's score operator: the observation is (<time>, <event>, <covariate>) with <time> = min(T, C), a binary <event> = 1{T ≤ C} and a bounded <covariate>; given the covariate, T has hazard e^{θ<covariate>} dΛ and C is independent of T. The efficient score ℓ̃ = ℓ̇ − B(B*B)⁻¹B*ℓ̇ is composed from the θ-score ℓ̇ and the score operator B a = Δ a(Y) − e^{θZ} ∫_{[0,Y]} a dΛ, and the candidate is ℓ̃/Ĩ, with the closed risk-set moments L_k(s, θ) = E[1{<time> ≥ s} <covariate>^k e^{θ<covariate>}]. <parameter> names θ (default 'theta'). Only the 'cox_proportional_hazards' model is accepted.",
+   "fields": [
+    {
+     "name": "time",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the observed time coordinate Y = min(T, C) (continuous)"
+    },
+    {
+     "name": "event",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the binary event indicator Δ = 1{T ≤ C}"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the bounded covariate coordinate"
+    },
+    {
+     "name": "parameter",
+     "type": "name",
+     "required": false,
+     "default": "theta",
+     "written": "always",
+     "desc": "the name of the Cox regression coefficient θ (the log hazard ratio) of van der Vaart's model"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'time', 'event' and 'covariate' are three distinct coordinates, and 'parameter' must not be one of them.",
+     "src": [
+      1114,
+      1118
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "event": "T"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "parameter": "X"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "The names 's', 'Lambda', 'dLambda', 'L0', 'L1', 'L2' are reserved: none of 'time', 'event', 'covariate', 'parameter' may be one of them.",
+     "src": [
+      1121,
+      1122
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "parameter": "L1"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "parameter": "s"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "model.observation must be exactly the three coordinates time, event, covariate (order free). The model kind must be 'cox_proportional_hazards', and that model kind is accepted only with this estimand kind.",
+     "src": [
+      2945,
+      2949,
+      3000
+     ],
+     "probes": [
+      {
+       "model": {
+        "observation": [
+         "T",
+         "D",
+         "X",
+         "Z"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "kind": "nonparametric"
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "cox_score_root": {
+   "description": "w(P) is the root of the Cox partial-likelihood score on the hazard-ratio scale: E_P[<event> (<covariate> − S1(<time>; w)/S0(<time>; w))] = 0 with the risk-set averages S_k(t; w) = E_P[<covariate>^k w^<covariate> 1{<time> ≥ t}] (the CLOSED risk set), w = exp(β) > 0. <time> and <covariate> are discrete, <event> is binary. The candidate is reported on the w scale (φ_w = w·φ_β). A unique root and a nonsingular information are required.",
+   "fields": [
+    {
+     "name": "time",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete observed time coordinate T = min(T*, C)"
+    },
+    {
+     "name": "event",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the binary event indicator Δ = 1{T* ≤ C}"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete covariate coordinate (integer levels)"
+    },
+    {
+     "name": "parameter",
+     "type": "name",
+     "required": false,
+     "default": "w",
+     "written": "always",
+     "desc": "the name of the hazard ratio w = exp(β) > 0, the root of the Cox partial-likelihood score"
+    },
+    {
+     "name": "scale",
+     "type": "'hazard_ratio' or 'log'",
+     "required": false,
+     "default": "hazard_ratio",
+     "written": "nondefault",
+     "desc": "the scale of the reported target: 'hazard_ratio' (w = exp(β)) or 'log' (the Cox coefficient β = log w)",
+     "note": "normalized carries 'scale' only when it is 'log'; for the default 'hazard_ratio' the field is left out of normalized"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'time', 'event' and 'covariate' are three distinct coordinates, and 'parameter' must not be one of them.",
+     "src": [
+      1084,
+      1085,
+      1089
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "event": "T"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "parameter": "T"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'scale' must be 'hazard_ratio' or 'log'. 'scale' is read by this kind only: any other estimand kind that carries a 'scale' field is rejected.",
+     "src": [
+      1096,
+      1097,
+      1441
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "scale": "linear"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "scale": "log"
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "scale": "hazard_ratio"
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "The names 't', 't_lvl' and 'x_lvl' are reserved: none of 'time', 'event', 'covariate', 'parameter' may be one of them.",
+     "src": [
+      1106,
+      1107
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "parameter": "t"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "parameter": "x_lvl"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "model.observation must be exactly the three coordinates time, event, covariate (no more, no fewer; order free).",
+     "src": [
+      2945,
+      2949
+     ],
+     "probes": [
+      {
+       "model": {
+        "observation": [
+         "T",
+         "D",
+         "X",
+         "Z"
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "discounted_policy_value": {
+   "description": "ρ(P) = (1 − γ) ∫ ν0(s) Σ_a π_e(a | s) q_P(s, a) dν(s), the normalised discounted value of a FIXED, KNOWN evaluation policy <policy> (called <policy>(action, state)) from a FIXED, KNOWN initial law <initial_law> = p^(0)_{π_e} (Kallus & Uehara, Operations Research 2022, p. 5), observed through i.i.d. transitions (<state>, <action>, <reward>, <next_state>): q_P is the unique bounded solution of the Bellman equation q(s, a) = E_P[<reward> + γ v(<next_state>) | <state> = s, <action> = a], v(s) = Σ_a π_e(a | s) q(s, a). γ (<gamma>) is an exact rational in [0, 1) or the name of a symbolic discount declared in [0, 1); γ = 1 (average reward) is a separate scope and refused. The action is discrete; the states' reference measure is <state_measure> ('lebesgue', the default, or 'counting'). The model is Kallus and Uehara's M_3 (Definition 3), declared as model 'factorized' with the factors p(<state>), p(<action> | <state>), p(<reward> | <state>, <action>) and p(<next_state> | <state>, <action>) (the next state independent of the reward given the state and action), every factor unrestricted -- or M_3b, the first two known. The certificate assumes the paper's clauses (rewards in [0, R_max], positivity p(s) p(a | s) > 0, densities) and, as an added assumption, w ≤ C_w and η ≤ C_η.",
+   "fields": [
+    {
+     "name": "gamma",
+     "type": "exact rational in [0, 1), or a name (symbolic discount)",
+     "required": true,
+     "desc": "the discount factor: an exact rational in [0, 1) or the name of a symbolic discount declared in [0, 1); 1 (average reward) is refused"
+    },
+    {
+     "name": "state",
+     "type": "coordinate name",
+     "required": false,
+     "default": "S",
+     "written": "always",
+     "desc": "the transition's current-state coordinate"
+    },
+    {
+     "name": "action",
+     "type": "coordinate name",
+     "required": false,
+     "default": "A",
+     "written": "always",
+     "desc": "the discrete action coordinate"
+    },
+    {
+     "name": "reward",
+     "type": "coordinate name",
+     "required": false,
+     "default": "R",
+     "written": "always",
+     "desc": "the observed reward coordinate (in [0, R_max])"
+    },
+    {
+     "name": "next_state",
+     "type": "coordinate name",
+     "required": false,
+     "default": "S_next",
+     "written": "always",
+     "desc": "the next-state coordinate (same state space)"
+    },
+    {
+     "name": "policy",
+     "type": "name",
+     "required": false,
+     "default": "pi_e",
+     "written": "always",
+     "desc": "the name of the FIXED, KNOWN evaluation policy, called policy(action, state)"
+    },
+    {
+     "name": "initial_law",
+     "type": "name",
+     "required": false,
+     "default": "nu0",
+     "written": "always",
+     "desc": "the name of the FIXED, KNOWN initial-state law of the evaluation policy (a density of the state)"
+    },
+    {
+     "name": "normalisation",
+     "type": "the string 'one_minus_gamma'",
+     "required": false,
+     "default": "one_minus_gamma",
+     "written": "always",
+     "desc": "the normalisation of the discounted value (British spelling); 'one_minus_gamma' (1 − γ) is the only value"
+    },
+    {
+     "name": "state_measure",
+     "type": "'lebesgue' or 'counting'",
+     "required": false,
+     "default": "lebesgue",
+     "written": "always",
+     "desc": "the states' reference measure: 'lebesgue' (the default) or 'counting'"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'gamma' is required. A string that starts with a letter or an underscore is a symbolic discount NAME (a plain identifier; accepted, written back unchanged as the same string in 'gamma'). Otherwise it must be an exact rational with 0 <= gamma < 1 (gamma = 1 and any value outside [0, 1) are rejected).",
+     "src": [
+      1243,
+      1244,
+      1248,
+      1253,
+      1254,
+      1256
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "gamma": 1
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "gamma": 2
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "gamma": -1
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "gamma": 0
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "gamma": "g"
+       },
+       "expect": "accept"
+      },
+      {
+       "del": [
+        "estimand.gamma"
+       ],
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "The four coordinates 'state', 'action', 'reward', 'next_state' are distinct plain identifiers (defaults S, A, R, S_next).",
+     "src": [
+      1237,
+      1238
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "reward": "S"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'normalisation' must be 'one_minus_gamma'.",
+     "src": [
+      1259,
+      1260
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "normalisation": "other"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "normalisation": "one_minus_gamma"
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "'state_measure' must be 'lebesgue' or 'counting'.",
+     "src": [
+      1266,
+      1267
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "state_measure": "x"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "The coordinates, 'policy', 'initial_law' and the symbolic gamma name (if any) are pairwise distinct, and none of them is one of the names the derivation introduces: q, v, d_e, d_S, w, eta, f, f_<state>_<action>, f_<c> for any coordinate c.",
+     "src": [
+      1272,
+      1276,
+      1277
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "policy": "q"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "initial_law": "pi_e"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "gamma": "w"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": "f_S"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "These field names ('state', 'action', 'reward', 'next_state', 'initial_law', 'gamma', 'normalisation') are read by this kind only: any other estimand kind that carries one is rejected.",
+     "src": [
+      1467,
+      1469
+     ],
+     "probes": []
+    },
+    {
+     "text": "Model: kind 'factorized' with model.conditional_independence = \"declared\"; model.observation exactly [state, action, reward, next_state] in this order; exactly four factors p(state), p(action | state), p(reward | state, action), p(next_state | state, action), with no generators; 'reward' and 'next_state' factors 'unrestricted'; the 'state' and 'action' factors both 'unrestricted' or both 'known'. Anything else is rejected. model.observation is also exactly these four coordinates.",
+     "src": [
+      2979,
+      2738,
+      2741,
+      2746,
+      2751,
+      2755
+     ],
+     "probes": [
+      {
+       "model": {
+        "kind": "nonparametric"
+       },
+       "expect": "reject"
+      },
+      {
+       "del": [
+        "model.conditional_independence"
+       ],
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "observation": [
+         "S",
+         "A",
+         "S_next",
+         "R"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "S",
+          "given": [],
+          "status": "known"
+         },
+         {
+          "of": "A",
+          "given": [
+           "S"
+          ],
+          "status": "unrestricted"
+         },
+         {
+          "of": "R",
+          "given": [
+           "S",
+           "A"
+          ],
+          "status": "unrestricted"
+         },
+         {
+          "of": "S_next",
+          "given": [
+           "S",
+           "A"
+          ],
+          "status": "unrestricted"
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "S",
+          "given": [],
+          "status": "known"
+         },
+         {
+          "of": "A",
+          "given": [
+           "S"
+          ],
+          "status": "known"
+         },
+         {
+          "of": "R",
+          "given": [
+           "S",
+           "A"
+          ],
+          "status": "unrestricted"
+         },
+         {
+          "of": "S_next",
+          "given": [
+           "S",
+           "A"
+          ],
+          "status": "unrestricted"
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "S",
+          "given": [],
+          "status": "unrestricted"
+         },
+         {
+          "of": "A",
+          "given": [
+           "S"
+          ],
+          "status": "unrestricted"
+         },
+         {
+          "of": "R",
+          "given": [
+           "S",
+           "A"
+          ],
+          "status": "known"
+         },
+         {
+          "of": "S_next",
+          "given": [
+           "S",
+           "A"
+          ],
+          "status": "unrestricted"
+         }
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "estimating_equation": {
+   "description": "θ(P) is the root of E_P[U(O, θ)] = 0 in a declared bracket, for a score U that is a polynomial in the observation coordinates and θ, optionally multiplied by threshold indicators 1{coord ≤ a·θ + b} (any of <=, <, >=, >). This is the Z-estimator / M-estimator family: the mean (U = Y − θ), a quantile (U = 1{Y ≤ θ} − τ), an expectile, a Huber location, a regression slope through the origin (U = (Y − θX)X) and nonlinear method-of-moments parameters are all instances. The influence function is −U(O, θ)/∂_θ E_P[U(O, θ)] by the implicit-function theorem; a θ-dependent threshold makes ∂_θ E_P[U] contain the marginal density at the threshold, which must then be positive. Requires 'estimand.parameter', 'estimand.score' and 'estimand.bracket'.",
+   "fields": [
+    {
+     "name": "parameter",
+     "type": "name",
+     "required": true,
+     "desc": "the name of the scalar parameter θ that solves the estimating equation E_P[U(O, θ)] = 0; must not be a coordinate name"
+    },
+    {
+     "name": "score",
+     "type": "non-empty list of at most 8 score terms (see SCORE TERMS)",
+     "required": true,
+     "desc": "U(O, θ) as a list of terms"
+    },
+    {
+     "name": "bracket",
+     "type": "list [lo, hi] of two exact rationals with lo < hi",
+     "required": true,
+     "desc": "the interval in which the root is sought. A Z-estimand is defined together with its identification region, so this is required"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'parameter' is a plain identifier and must not be one of the model.observation coordinates.",
+     "src": [
+      1320,
+      2927
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "parameter": "Y"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'bracket' is a list of exactly two exact rationals lo, hi with lo < hi.",
+     "src": [
+      1329,
+      1336,
+      1338
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "bracket": [
+         1,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "bracket": [
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "bracket": [
+         2,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "bracket": [
+         -1.5,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "del": [
+        "estimand.bracket"
+       ],
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "The score must depend on the parameter: at least one term has parameter_power >= 1 or an indicator threshold that moves with the parameter (threshold 'parameter', or {'parameter_coeff': a, ...} with a != 0).",
+     "src": [
+      1322
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 1
+          }
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "op": "<=",
+            "at": "parameter"
+           }
+          ]
+         },
+         {
+          "coeff": "-1/2"
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 1
+          }
+         },
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "at": {
+             "parameter_coeff": 0,
+             "constant": 1
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "The score must mention at least one observation coordinate (in a monomial or an indicator) and every coordinate it mentions must be in model.observation.",
+     "src": [
+      2925,
+      2933,
+      2939
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "score": [
+         {
+          "coeff": 1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Q": 1
+          }
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "expected_conditional_variance": {
+   "description": "Ψ(P) = E_P[(<of> − E_P[<of> | <given>])²], the expected conditional variance. Distinct from 'variance': it centres by the CONDITIONAL mean, so the two agree only when <of> is mean-independent of <given>.",
+   "fields": [
+    {
+     "name": "of",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the coordinate whose conditional variance is averaged"
+    },
+    {
+     "name": "given",
+     "type": "coordinate name or non-empty list of distinct coordinate names",
+     "required": true,
+     "desc": "the conditioning coordinate(s); a name or a list. normalized always writes a list"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'given' must name at least one coordinate, with no repeated name, and 'of' must not occur in 'given'.",
+     "src": [
+      836,
+      843,
+      844,
+      855,
+      862,
+      863
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "given": []
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "given": [
+         "Z",
+         "Z"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "given": [
+         "Y"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "given": "Z"
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "expression": {
+   "description": "A scalar functional composed from a versioned mathematical target program",
+   "fields": [
+    {
+     "name": "program",
+     "type": "program object (see EXPRESSION TARGET PROGRAM)",
+     "required": true,
+     "desc": "a version 1 or 2 target object with definitions, body and optional laws; exact arithmetic, current-law conditional functions, explicit marginal averaging under P or a declared fixed finite law, and selected scalar polynomial roots with lexical parameters; all coordinates bound in the scalar target"
+    }
+   ],
+   "rules": [
+    {
+     "text": "The estimand object has exactly the fields 'kind', 'program' (and '_comment'); any other field is rejected (this kind does not use the shared ignore-foreign-fields rule).",
+     "src": [
+      795,
+      797
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "of": "Y"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "The program must parse under EXPRESSION TARGET PROGRAM and be a scalar closed target over the model's observation coordinates (every coordinate named in the program is in model.observation). A '_comment' key is NOT accepted inside the program, a node or a law (only top-level, estimand and model objects accept it).",
+     "src": [
+      801,
+      2835,
+      2840
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "program": {
+         "version": 1,
+         "definitions": {},
+         "body": {
+          "op": "coord",
+          "name": "Y"
+         }
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "program": {
+         "version": 1,
+         "definitions": {},
+         "body": {
+          "op": "expectation",
+          "body": {
+           "op": "coord",
+           "name": "Y"
+          },
+          "over": [
+           "Y"
+          ],
+          "law": "P"
+         },
+         "_comment": "x"
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "program": {
+         "version": 1,
+         "definitions": {},
+         "body": {
+          "op": "expectation",
+          "body": {
+           "op": "coord",
+           "name": "Q"
+          },
+          "over": [
+           "Q"
+          ],
+          "law": "P"
+         }
+        }
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "Model support for 'expression': model kind 'nonparametric'; or 'factorized' with every factor 'known' or 'unrestricted' and no 'root' node in the program; or 'gaussian_fixed_rank' (then the program must be a version 2 target of shape 2x2 built with 'stack'). Every other model kind is rejected.",
+     "src": [
+      2841,
+      2857,
+      2866,
+      2873,
+      2804
+     ],
+     "probes": [
+      {
+       "model": {
+        "kind": "score_span",
+        "generator": {
+         "of": "Y"
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "kind": "cox_proportional_hazards"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "Only for 'expression' may model.structured_assumptions contain a 'discrete' entry (see STRUCTURED ASSUMPTIONS).",
+     "src": [
+      2829
+     ],
+     "probes": []
+    }
+   ]
+  },
+  "fixed_reference_selected_mean": {
+   "description": "Ψ(P) = ∫ E_P[<outcome> | <indicator>=1, <covariate>] dG_0(<covariate>), the mean of the selected outcome regression averaged over a FIXED, KNOWN reference population G_0 with density <reference_density>. Distinct from 'mar_mean', which averages over the CURRENT covariate law: the two have different influence functions, and substituting one for the other is the adversarial control this kind exists to survive. The fixedness of G_0 is what individuates the parameter.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the selected outcome coordinate"
+    },
+    {
+     "name": "indicator",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the selection indicator; the selected level is 1"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the reference-population coordinate"
+    },
+    {
+     "name": "reference_density",
+     "type": "name",
+     "required": false,
+     "default": "p_0",
+     "written": "always",
+     "desc": "the name of the FIXED, known reference density, independent of P"
+    },
+    {
+     "name": "selected_density",
+     "type": "name",
+     "required": false,
+     "default": "f_X_R",
+     "written": "always",
+     "desc": "the registered joint density of (covariate, indicator), in that order, without renormalising the selection mass"
+    },
+    {
+     "name": "regression",
+     "type": "name",
+     "required": false,
+     "default": "y",
+     "written": "always",
+     "desc": "the selected outcome-regression name"
+    },
+    {
+     "name": "reference_measure",
+     "type": "'lebesgue' or 'counting'",
+     "required": false,
+     "default": "lebesgue",
+     "written": "always",
+     "desc": "'lebesgue' for a continuous covariate or 'counting' for a discrete one"
+    },
+    {
+     "name": "density_table_sha256",
+     "type": "64 lowercase hex characters",
+     "required": false,
+     "written": "absent",
+     "desc": "provenance digest of the sealed density-binding table"
+    },
+    {
+     "name": "reference_law",
+     "type": "object {'points': [...], 'weights': [...]}",
+     "required": false,
+     "written": "absent",
+     "desc": "the fixed, known reference law G_0 as a table {'points': [...], 'weights': [...]}: one exact weight per distinct covariate value, summing to 1; needs reference_measure 'counting'"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'reference_density', 'selected_density' and 'regression' are three distinct plain identifiers, and none of them equals 'outcome', 'indicator' or 'covariate'.",
+     "src": [
+      1350,
+      1356,
+      1358,
+      1363,
+      1365
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "regression": "p_0"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "regression": "Y"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "regression": "m"
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "'reference_measure' must be 'lebesgue' or 'counting'.",
+     "src": [
+      1375,
+      1376
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "reference_measure": "x"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'density_table_sha256', when present and not null, must be a string of exactly 64 characters from 0-9a-f (lowercase). null means omitted.",
+     "src": [
+      1385,
+      1386,
+      1387
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "density_table_sha256": "abc"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "density_table_sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "density_table_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "density_table_sha256": null
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "'reference_law', when present and not null, requires reference_measure 'counting'; it is an object whose only fields are 'points' and 'weights' (and '_comment'), two non-empty lists of the same length; the points are distinct exact rationals; the weights are exact rationals >= 0 that sum to exactly 1. normalized writes it as {'points': [...], 'weights': [...]} with exact numbers.",
+     "src": [
+      1400,
+      1401,
+      1402,
+      1407,
+      1414,
+      1418,
+      1420
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "reference_law": {
+         "points": [
+          0,
+          1
+         ],
+         "weights": [
+          "1/2",
+          "1/2"
+         ]
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "reference_measure": "counting",
+        "reference_law": {
+         "points": [
+          0,
+          1
+         ],
+         "weights": [
+          "1/2",
+          "1/2"
+         ]
+        }
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "reference_measure": "counting",
+        "reference_law": {
+         "points": [
+          0,
+          1
+         ],
+         "weights": [
+          "1/2",
+          "1/3"
+         ]
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "reference_measure": "counting",
+        "reference_law": {
+         "points": [
+          0,
+          0
+         ],
+         "weights": [
+          "1/2",
+          "1/2"
+         ]
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "reference_measure": "counting",
+        "reference_law": {
+         "points": [
+          0,
+          1
+         ],
+         "weights": [
+          "3/2",
+          "-1/2"
+         ]
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "reference_measure": "counting",
+        "reference_law": {
+         "points": [
+          0,
+          1
+         ],
+         "weights": [
+          "1/2"
+         ]
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "reference_law": null
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "incremental_propensity_longitudinal": {
+   "description": "ψ_δ(P) = E[R₁], the mean outcome under Kennedy's (2019) incremental propensity score intervention applied at TWO time points: <stages> = [[X₁, A₁], [X₂, A₂]] (covariate, binary treatment) with histories H₁ = X₁, H₂ = (X₁, A₁, X₂); R_t = (δπ_t m_t(H_t,1) + (1−π_t) m_t(H_t,0))/(δπ_t + 1 − π_t), π_t = E[A_t | H_t], m₂ = E[<outcome> | H₂, A₂] and m₁(H₁, a) = E[R₂ | H₁, A₁ = a] (Remark 2). δ is a positive rational or the name of a symbolic positive scalar. No positivity is required.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "stages",
+     "type": "list of exactly two [covariate, treatment] pairs (names)",
+     "required": true,
+     "desc": "exactly two [covariate, BINARY treatment] pairs in time order; the histories are H1 = X1 and H2 = (X1, A1, X2)"
+    },
+    {
+     "name": "delta",
+     "type": "positive exact rational, or a name (a string that is a valid identifier = symbolic positive scalar)",
+     "required": true,
+     "desc": "the odds-ratio shift δ > 0 applied at BOTH stages: a positive rational, or the name of a symbolic positive scalar"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'stages' is a list of exactly two pairs of identifiers; the outcome and the four stage coordinates must be five distinct names.",
+     "src": [
+      943,
+      944,
+      948,
+      952,
+      955
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "stages": [
+         [
+          "X1",
+          "A1"
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "stages": [
+         [
+          "X1",
+          "A1"
+         ],
+         [
+          "X1",
+          "A2"
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "stages": [
+         [
+          "X1",
+          "A1",
+          "Q"
+         ],
+         [
+          "X2",
+          "A2"
+         ]
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'delta': as for incremental_propensity_mean (symbolic name, or a strictly positive exact rational).",
+     "src": [
+      959,
+      960,
+      964,
+      965
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "delta": 0
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "delta": "d"
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "incremental_propensity_mean": {
+   "description": "Ψ_δ(P) = E_X[(δ π(X) μ₁(X) + (1 − π(X)) μ₀(X)) / (δ π(X) + 1 − π(X))], the mean outcome under Kennedy's (2019) incremental propensity score intervention: the odds of the binary <treatment> are multiplied by δ > 0, with π(X) = P(<treatment>=1 | <covariate>) = E[<treatment> | <covariate>] and μ_a = E[<outcome> | <treatment>=a, <covariate>]. δ is a positive rational or the name of a symbolic positive scalar. No positivity of π is required.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the BINARY treatment coordinate"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the coordinate the propensity is conditional on"
+    },
+    {
+     "name": "delta",
+     "type": "positive exact rational, or a name (a string that is a valid identifier = symbolic positive scalar)",
+     "required": true,
+     "desc": "the odds-ratio shift δ > 0: a positive rational, or the name of a symbolic positive scalar"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'delta': a string that is a valid identifier (for example \"delta\") is a symbolic name and is accepted; any other value must be an exact rational that is strictly positive (0 and negatives are rejected, floats are rejected). A symbolic name is written back unchanged.",
+     "src": [
+      929,
+      930,
+      934,
+      935
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "delta": 0
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "delta": -1
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "delta": 1.5
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "delta": "delta"
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "delta": "1/2"
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "iterated_mean": {
+   "description": "Ψ(P) = E_P[E_P[<of> | <given>]], the iterated-expectation form. Equal to E_P[<of>] under a nonparametric model, and stated separately because a user may specify it that way and is entitled to the same certificate.",
+   "fields": [
+    {
+     "name": "of",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the inner coordinate"
+    },
+    {
+     "name": "given",
+     "type": "coordinate name or non-empty list of distinct coordinate names",
+     "required": true,
+     "desc": "the conditioning coordinate(s); a name or a list"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'given' must name at least one coordinate, with no repeated name, and 'of' must not occur in 'given'.",
+     "src": [
+      836,
+      843,
+      844,
+      855,
+      862,
+      863
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "given": []
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "given": [
+         "Z",
+         "Z"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "given": [
+         "Y"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "given": "Z"
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "mar_mean": {
+   "description": "Ψ(P) = E_P[E_P[<outcome> | <indicator>=1, <covariate>]] (MAR / AIPW)",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate, observed only when the indicator is 1"
+    },
+    {
+     "name": "indicator",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the observation/response indicator coordinate"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the coordinate the missingness depends on"
+    },
+    {
+     "name": "indicator_levels",
+     "type": "non-empty list of distinct exact rationals",
+     "required": false,
+     "written": "absent",
+     "desc": "the indicator's declared support, [0, 1] for a binary response indicator; must contain 1"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'indicator_levels', when present, must be a non-empty list of distinct exact rationals that contains 1; normalized writes it as a list of exact numbers in the given order. Omitted: absent from normalized.",
+     "src": [
+      828,
+      513,
+      524,
+      529,
+      532
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "indicator_levels": [
+         0
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "indicator_levels": []
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "indicator_levels": [
+         1,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "indicator_levels": [
+         0,
+         1
+        ]
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "mean": {
+   "description": "Ψ(P) = E_P[<of>], an unconditional mean",
+   "fields": [
+    {
+     "name": "of",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the coordinate whose mean this is"
+    }
+   ],
+   "rules": []
+  },
+  "modified_treatment_policy_longitudinal": {
+   "description": "θ(P) = E[m_1(A_1^d, L_1)], the mean outcome under a longitudinal modified treatment policy at TWO time points (Díaz et al. 2023, Theorem 1): <stages> = [[L₁, A₁], [L₂, A₂]] (binary covariate, binary treatment), histories H₁ = L₁, H₂ = (L₁, A₁, L₂); m₂(a, h₂) = E[<outcome> | A₂ = a, H₂], m₁(a, l₁) = E[m₂(A₂^d, H₂) | A₁ = a, L₁ = l₁], A_t^d = d_t(A_t, L_t). <policy> is one TABLE per stage, [[a, l, d(a, l)], ...] over {0,1}², images in {0,1}. Positivity of each treatment mechanism is assumed.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "stages",
+     "type": "list of exactly two [covariate, treatment] pairs (names)",
+     "required": true,
+     "desc": "exactly two [covariate, treatment] pairs in time order, every coordinate BINARY; the histories are H1 = L1 and H2 = (L1, A1, L2)"
+    },
+    {
+     "name": "policy",
+     "type": "list of exactly two tables, one per stage, each a list of exactly four [a, l, image] rows",
+     "required": true,
+     "desc": "two policy TABLES, one per stage, each [[a, l, image], ...] over every cell of {0,1}²: d_t(a, l) = image (non-injective allowed)"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'stages': exactly two pairs of identifiers; the outcome and the four stage coordinates are five distinct names.",
+     "src": [
+      973,
+      974,
+      978,
+      982,
+      985
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "stages": [
+         [
+          "X1",
+          "A1"
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "stages": [
+         [
+          "X1",
+          "A1"
+         ],
+         [
+          "A1",
+          "A2"
+         ]
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'policy' is a list of exactly two tables; each table has rows [a, l, image] of exact rationals, covers each of the four cells (a, l) in {0,1}x{0,1} exactly once (no repeated cell, no missing cell), and every image is 0 or 1. normalized writes each table's rows in increasing (a, l) order with integer entries.",
+     "src": [
+      988,
+      989,
+      993,
+      997,
+      1000,
+      1003,
+      1006,
+      1008
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "policy": [
+         [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1
+          ]
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": [
+         [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           0,
+           1
+          ]
+         ],
+         [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1
+          ]
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": [
+         [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           2
+          ]
+         ],
+         [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1
+          ]
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": [
+         [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           0,
+           1
+          ],
+          [
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1
+          ]
+         ],
+         [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0,
+           1,
+           0
+          ],
+          [
+           1,
+           0,
+           1
+          ],
+          [
+           1,
+           1,
+           1
+          ]
+         ]
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "modified_treatment_policy_mean": {
+   "description": "θ(P) = E_P[m(d(<treatment>), <covariate>)] = Σ_{a,l} m(d(a), l) f(a, l), the single-time modified-treatment-policy mean: a finite discrete <treatment> on the declared <levels>, a finite discrete <covariate> on <covariate_levels>, and a policy TABLE <policy> = [[a, d(a)], ...] mapping the support into itself (non-injective allowed); m(a, l) = E[<outcome> | <treatment>=a, <covariate>=l]. Cell positivity f(a, l) > 0 is required.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the finite discrete treatment coordinate"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the finite discrete covariate coordinate"
+    },
+    {
+     "name": "levels",
+     "type": "non-empty list of distinct exact rationals",
+     "required": true,
+     "desc": "the treatment's declared support"
+    },
+    {
+     "name": "covariate_levels",
+     "type": "non-empty list of distinct exact rationals",
+     "required": true,
+     "desc": "the covariate's declared support"
+    },
+    {
+     "name": "policy",
+     "type": "list of [level, image] pairs",
+     "required": true,
+     "desc": "the policy TABLE as [level, image] pairs, one per level; images inside the support (non-injective allowed)"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'levels' and 'covariate_levels' are non-empty lists of distinct exact rationals; normalized keeps their order.",
+     "src": [
+      1054,
+      1055,
+      1058,
+      1061,
+      1062
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "levels": []
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "covariate_levels": [
+         0,
+         0
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'policy' is a list of [level, image] pairs of exact rationals: every level of 'levels' appears exactly once as a first entry (none missing, none extra, none repeated) and every image is itself one of the levels. normalized writes the pairs sorted by increasing level.",
+     "src": [
+      1063,
+      1068,
+      1070,
+      1073,
+      1075
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "policy": [
+         [
+          0,
+          1
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": [
+         [
+          0,
+          5
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": [
+         [
+          0,
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": [
+         [
+          1,
+          0
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "moment": {
+   "description": "Ψ(P) = E_P[<of>^<power>], a raw moment",
+   "fields": [
+    {
+     "name": "of",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the coordinate"
+    },
+    {
+     "name": "power",
+     "type": "integer 1..8",
+     "required": false,
+     "default": 2,
+     "written": "always",
+     "desc": "the integer power (a JSON integer, not a string)"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'power' must be a JSON integer from 1 through 8 (a string such as \"2\", a float or a boolean is rejected).",
+     "src": [
+      808,
+      809
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "power": "2"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "power": 9
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "power": 0
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "power": 8
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "optimal_rule_value": {
+   "description": "Ψ(P) = E_Z[max{E_P[<outcome> | <treatment>=<levels[0]>, <covariate>], E_P[<outcome> | <treatment>=<levels[1]>, <covariate>]}], the value of the optimal rule between two treatment levels. Pathwise differentiable where the arm regressions tie with probability zero; a certificate needs the declared hypothesis 'unique_argmax_almost_surely', and without it AutoEIF states the exceptional-law obstruction instead.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the treatment coordinate"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the covariate both arm regressions condition on"
+    },
+    {
+     "name": "levels",
+     "type": "list of two distinct exact rationals",
+     "required": false,
+     "default": [
+      1,
+      0
+     ],
+     "written": "always",
+     "desc": "two-element list of the treatment levels the rule chooses between"
+    },
+    {
+     "name": "hypotheses",
+     "type": "list of names from the closed set {unique_argmax_almost_surely}",
+     "required": false,
+     "default": [],
+     "written": "always",
+     "desc": "declared hypotheses from a CLOSED set; the only name is unique_argmax_almost_surely (P(arm regressions tie) = 0). Without it the target has no gradient at tied laws and no certificate is issued"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'levels' must be a list of exactly two exact rationals, and they must differ.",
+     "src": [
+      903,
+      904,
+      910
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "levels": [
+         0
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "levels": [
+         2,
+         2
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'hypotheses' must be a list of strings, each one of the closed set {unique_argmax_almost_surely} (a bare string instead of a list is rejected); repeated names are allowed; normalized writes the sorted list of distinct names.",
+     "src": [
+      915,
+      916,
+      918,
+      924
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "hypotheses": "unique_argmax_almost_surely"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "hypotheses": [
+         "other"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "hypotheses": [
+         "unique_argmax_almost_surely",
+         "unique_argmax_almost_surely"
+        ]
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "polynomial_moment": {
+   "description": "Ψ(P) = Σ_t coeff_t · Π_j E_P[monomial_j], a polynomial in moments. The general linear-combination-of-moments family: subsumes mean, raw moment, variance and covariance, and reaches algebraically equivalent respecifications of them. Requires 'estimand.terms'.",
+   "fields": [
+    {
+     "name": "terms",
+     "type": "list of 1 to 8 terms",
+     "required": true,
+     "desc": "list of {'coeff': <rational>, 'moments': [<monomial>, ...]}; a monomial maps coordinate -> integer exponent, and the term is coeff times the product of E[monomial] over the list"
+    }
+   ],
+   "rules": [
+    {
+     "text": "POLYNOMIAL TERMS: see the shared rules for 'terms' lists (also used by ratio_of_polynomials).",
+     "src": [
+      559,
+      561,
+      566,
+      573,
+      576,
+      577,
+      580
+     ],
+     "probes": []
+    }
+   ]
+  },
+  "potential_outcome_mean": {
+   "description": "Ψ_a(P) = E_Z[E_P[<outcome> | <treatment>=<level>, <covariate>]], the mean outcome under a fixed treatment level. Identified under no-unmeasured-confounding and positivity, which must be declared.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the treatment coordinate"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the adjustment coordinate"
+    },
+    {
+     "name": "level",
+     "type": "exact rational",
+     "required": false,
+     "default": 1,
+     "written": "always",
+     "desc": "the treatment level this arm fixes"
+    },
+    {
+     "name": "treatment_levels",
+     "type": "non-empty list of distinct exact rationals",
+     "required": false,
+     "written": "absent",
+     "desc": "the treatment's declared support, [0, 1] for a binary treatment; must contain the level"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'treatment_levels', when present, is a non-empty list of distinct exact rationals that contains 'level'; normalized writes it as a list of exact numbers in the given order. Omitted: absent from normalized.",
+     "src": [
+      873,
+      874,
+      513,
+      524,
+      529,
+      532
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "treatment_levels": [
+         0
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "treatment_levels": [
+         1,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "treatment_levels": [
+         0,
+         1
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "level": 2,
+        "treatment_levels": [
+         0,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "level": "3",
+        "treatment_levels": [
+         3
+        ]
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "ratio_of_means": {
+   "description": "Ψ(P) = E_P[<numerator>] / E_P[<denominator>] (nonlinear; needs E[denominator] ≠ 0)",
+   "fields": [
+    {
+     "name": "numerator",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "coordinate whose mean is the numerator"
+    },
+    {
+     "name": "denominator",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "coordinate whose mean is the denominator; its mean must be non-zero at P"
+    }
+   ],
+   "rules": []
+  },
+  "ratio_of_polynomials": {
+   "description": "Ψ(P) = A(P) / B(P), where A and B are each a polynomial in moments in the sense of 'polynomial_moment'. Nonlinear; needs B(P) ≠ 0. This is the smooth-function-of-moments family, and it is how several named estimands from the literature are reached without new IR primitives: the least-squares projection slope Cov(X,Y)/Var(X) (Buja et al. 2019), the Wald/LATE ratio Cov(Y,W)/Cov(X,W) (Imbens & Angrist 1994), the squared correlation, and the squared coefficient of variation. Requires 'estimand.numerator' and 'estimand.denominator', each a mapping with a 'terms' list.",
+   "fields": [
+    {
+     "name": "numerator",
+     "type": "object {'terms': [...]} in the form of 'polynomial_moment'",
+     "required": true,
+     "desc": "{'terms': [...]} in the form of 'polynomial_moment'"
+    },
+    {
+     "name": "denominator",
+     "type": "object {'terms': [...]} in the form of 'polynomial_moment'",
+     "required": true,
+     "desc": "{'terms': [...]}; must be non-zero at P"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'numerator' and 'denominator' are each an object whose only fields are 'terms' (and '_comment'); each 'terms' list follows the shared rules for polynomial terms and is non-empty.",
+     "src": [
+      1298,
+      1299,
+      1304,
+      1309,
+      1315
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "numerator": {
+         "terms": [
+          {
+           "coeff": 1,
+           "moments": [
+            {
+             "Y": 1
+            }
+           ]
+          }
+         ],
+         "x": 1
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "denominator": {
+         "terms": []
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "numerator": [
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "numerator": {
+         "terms": [
+          {
+           "coeff": 1,
+           "moments": [
+            {
+             "Y": 1
+            }
+           ]
+          }
+         ],
+         "_comment": "c"
+        }
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "shifted_policy_mean": {
+   "description": "θ(P) = E_P[m(<treatment> + δ, <covariate>)] = ∫∫ m(a, l) f(a − δ, l) da dν(l), the continuous shifted-policy mean (Díaz et al. 2023, Theorem 2 case (ii) at τ = 1): a CONTINUOUS <treatment> on the whole real line, a discrete <covariate>, f(a, l) the joint density of (<treatment>, <covariate>) and the TRANSLATION d(a, l) = a + δ (Jacobian one); m(a, l) = E[<outcome> | <treatment>=a, <covariate>=l]. δ is a rational of either sign (or zero) or the name of a symbolic positive scalar. Domination, f(a − δ, l) ≤ M f(a, l) for some M, is assumed: a quantitative positivity that is stronger than the qualitative one of the paper's Assumption 1. Only the 'nonparametric' model is accepted.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the CONTINUOUS treatment coordinate (whole real line)"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete covariate coordinate"
+    },
+    {
+     "name": "delta",
+     "type": "exact rational of either sign (0 allowed), or a name",
+     "required": true,
+     "desc": "the shift δ of the translation d(a, l) = a + δ: a rational of either sign (or zero), or the name of a symbolic positive scalar"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'outcome', 'treatment' and 'covariate' are three distinct coordinates.",
+     "src": [
+      1129,
+      1130
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "covariate": "Y"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'delta': a string that is a valid identifier is a symbolic name (it must not equal 'outcome', 'treatment' or 'covariate'); any other value is an exact rational of any sign, zero included.",
+     "src": [
+      1134,
+      1135,
+      1143
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "delta": 0
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "delta": "-1/2"
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "delta": "d"
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "delta": "Y"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "delta": 0.5
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "model.observation is exactly {outcome, treatment, covariate} (order free), and model kind 'nonparametric' only.",
+     "src": [
+      2945,
+      2949,
+      2987,
+      2988
+     ],
+     "probes": [
+      {
+       "model": {
+        "observation": [
+         "Y",
+         "A",
+         "L",
+         "Z"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "kind": "score_span",
+        "generator": {
+         "of": "Y"
+        }
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "stochastic_dose_response": {
+   "description": "ψ(P) = ∫∫ μ(a, l) ϖ(a) p(l) da dν(l), the stochastic-intervention surrogate for the dose-response curve (Kennedy, Ma, McHugh & Small 2017, Theorem 1): a CONTINUOUS <treatment>, a discrete <covariate>, μ(a, l) = E[<outcome> | <treatment>=a, <covariate>=l], ϖ the MARGINAL density of <treatment> and p the pmf of <covariate> under the SAME law P. The intervention density ϖ varies with P (<intervention_density> = 'marginal', the only value: a fixed, known intervention density is a different estimand and is refused). Kennedy et al.'s positivity π(a | l) ≥ π_min > 0 on the treatment support (their Assumption 2) and a bounded ϖ (their Theorem 2: a compact treatment support and a continuous ϖ) are assumed. Only the 'nonparametric' model is accepted.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the CONTINUOUS treatment coordinate (compact support)"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete covariate coordinate"
+    },
+    {
+     "name": "intervention_density",
+     "type": "the string 'marginal'",
+     "required": false,
+     "default": "marginal",
+     "written": "always",
+     "desc": "'marginal' (the only value): the treatment is redrawn from its own marginal density under the same law; a fixed, known intervention density is a different estimand and is refused"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'outcome', 'treatment' and 'covariate' are three distinct coordinates, none of them named 'Yprime', 'Aprime' or 'Lprime', and none spelled '<treatment>_<covariate>' or '<covariate>_<treatment>' (for example treatment 'A' and covariate 'L' forbid a coordinate named 'A_L' or 'L_A').",
+     "src": [
+      1148,
+      1149,
+      1152,
+      1153,
+      1160,
+      1161
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "outcome": "Yprime"
+       },
+       "model": {
+        "observation": [
+         "Yprime",
+         "A",
+         "L"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "covariate": "Y"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'intervention_density' must be 'marginal'. 'intervention_density' is read by this kind only: any other estimand kind that carries it is rejected.",
+     "src": [
+      1165,
+      1166,
+      1456
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "intervention_density": "fixed"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "intervention_density": "marginal"
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "model.observation is exactly {outcome, treatment, covariate} (order free), and model kind 'nonparametric' only.",
+     "src": [
+      2945,
+      2949,
+      2987,
+      2988
+     ],
+     "probes": [
+      {
+       "model": {
+        "observation": [
+         "Y",
+         "A",
+         "L",
+         "Z"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "kind": "score_span",
+        "generator": {
+         "of": "Y"
+        }
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "stochastic_mediation_tilt": {
+   "description": "θ(δ) = E[Σ_a m(a, <mediator>, <covariate>) g_δ(a | <covariate>)], the stochastic interventional mediation parameter (Díaz & Hejazi 2020, Theorem 1) under the exponential tilt of a BINARY <treatment>: g_δ(1 | w) = ε g(1 | w)/(ε g(1 | w) + g(0 | w)), ε = exp δ, with g(a | w) = P(<treatment>=a | <covariate>=w) and m(a, z, w) = E[<outcome> | <treatment>=a, <mediator>=z, <covariate>=w]. <epsilon> is a positive rational or the name of a symbolic positive scalar. Positivity of P(<treatment>=a | <covariate>) and of P(<treatment>=a | <mediator>, <covariate>) is assumed.",
+   "fields": [
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the BINARY exposure coordinate"
+    },
+    {
+     "name": "mediator",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete mediator coordinate"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete covariate coordinate"
+    },
+    {
+     "name": "epsilon",
+     "type": "positive exact rational, or a name (a string that is a valid identifier = symbolic positive scalar)",
+     "required": true,
+     "desc": "the tilt's odds multiplier ε = exp(δ) > 0: a positive rational, or the name of a symbolic positive scalar"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'outcome', 'treatment', 'mediator' and 'covariate' name four distinct coordinates.",
+     "src": [
+      1014,
+      1015
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "mediator": "Y"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'epsilon': a string that is a valid identifier is a symbolic name (accepted, written back unchanged); any other value must be a strictly positive exact rational.",
+     "src": [
+      1019,
+      1023,
+      1024
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "epsilon": 0
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "epsilon": "-1"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "epsilon": "eps"
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "trajectory_policy_value": {
+   "description": "ρ(P) = E_{π^e}[<reward>], the value of a FIXED, KNOWN evaluation policy <policy> over a trajectory observed under a behaviour policy (Kallus & Uehara 2020): <stages> = [[state, action, reward], ...] in time order (only the last stage names a reward, earlier stages write null: one terminal reward), written in importance-weighted form E_P[<reward> · Π_t π^e(A_t | S_t)/π^b_t(A_t | H_t)] with each behaviour policy π^b_t a functional of P reading the whole history and the initial-state law part of P. <policy> is called <policy>(action, state). The actions are discrete; the states' reference measure is <state_measure> ('lebesgue', the default, or 'counting'). ONE stage (a contextual bandit; model 'nonparametric' or 'nmdp') or TWO or THREE stages, either in Kallus and Uehara's non-Markov model M1 (model 'nmdp', the observation in time order; milestones M16b, M18b) or in their Markov model M2 (model 'mdp', milestones M17, M18b), where the efficient influence function is the projection of the derived one onto M2's tangent space; four or more stages are refused here (the MDP add-on derives them). Kallus and Uehara's Assumption 1 (the density ratios bounded, 0 ≤ η_t ≤ C) and Assumption 2 (bounded rewards) are assumed.",
+   "fields": [
+    {
+     "name": "stages",
+     "type": "list of 1 to 3 [state, action, reward] triples (names; reward null except in the last)",
+     "required": true,
+     "desc": "the trajectory as [state, action, reward] triples in time order; ONE stage (a contextual bandit, model 'nonparametric') or TWO or THREE stages (model 'nmdp', Kallus and Uehara's non-Markov model, or model 'mdp', their Markov model; the observation listed in time order); only the last stage names a reward, earlier stages write null; the actions are discrete"
+    },
+    {
+     "name": "policy",
+     "type": "name",
+     "required": false,
+     "default": "pi_e",
+     "written": "always",
+     "desc": "the name of the FIXED, KNOWN evaluation policy, called policy(action, state)"
+    },
+    {
+     "name": "state_measure",
+     "type": "'lebesgue' or 'counting'",
+     "required": false,
+     "default": "lebesgue",
+     "written": "always",
+     "desc": "the states' reference measure: 'lebesgue' (continuous states) or 'counting' (discrete states)"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'stages' is a non-empty list of at most three triples [state, action, reward]; every earlier stage has reward null and the LAST stage has a reward name (a null in the last stage, or a name in an earlier stage, is rejected). normalized writes null for the null rewards.",
+     "src": [
+      1177,
+      1178,
+      1181,
+      1184,
+      1187,
+      1189
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "stages": []
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "stages": [
+         [
+          "S",
+          "A",
+          null
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "stages": [
+         [
+          "S0",
+          "A0",
+          "R0"
+         ],
+         [
+          "S1",
+          "A1",
+          "R"
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "stages": [
+         [
+          "S0",
+          "A0",
+          null
+         ],
+         [
+          "S1",
+          "A1",
+          null
+         ],
+         [
+          "S2",
+          "A2",
+          null
+         ],
+         [
+          "S3",
+          "A3",
+          "R"
+         ]
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "The state, action and reward names across all stages are distinct, and no name is spelled '<other name>prime' (for example 'Sprime' is forbidden when 'S' is a coordinate).",
+     "src": [
+      1193,
+      1194,
+      1200,
+      1201
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "stages": [
+         [
+          "S",
+          "S",
+          "R"
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "stages": [
+         [
+          "S",
+          "A",
+          "Sprime"
+         ]
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'policy' is a plain identifier that is not a coordinate name and not one of the density-head names 'f', 'f_<c>' (for any coordinate c) or 'f_<c1>_..._<ck>' (a prefix of the time-ordered state/action coordinates). A coordinate may not be spelled like a joint head 'S0_A0' (a prefix of two or more coordinates joined by underscores) or '<action>_<state>' of the first stage.",
+     "src": [
+      1204,
+      1208,
+      1211,
+      1219,
+      1221
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "policy": "S"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": "f"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": "f_S"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "policy": "f_S_A"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "stages": [
+         [
+          "S",
+          "A",
+          "S_A"
+         ]
+        ]
+       },
+       "model": {
+        "observation": [
+         "S",
+         "A",
+         "S_A"
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'state_measure' must be 'lebesgue' or 'counting'. It is read by 'trajectory_policy_value' and 'discounted_policy_value' only: any other kind that carries it is rejected.",
+     "src": [
+      1225,
+      1226,
+      1461
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "state_measure": "other"
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "state_measure": "counting"
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "model.observation is exactly the set of all stage names (states, actions, the reward). Model kind: with ONE stage 'nonparametric' or 'nmdp'; with TWO or THREE stages 'nmdp' or 'mdp'; any other model kind is rejected. For 'nmdp' and 'mdp' model.observation must LIST the coordinates in time order: state0, action0, state1, action1, ..., reward.",
+     "src": [
+      2945,
+      2949,
+      2954,
+      2956,
+      2957,
+      2973,
+      2974
+     ],
+     "probes": [
+      {
+       "model": {
+        "observation": [
+         "S",
+         "A",
+         "R",
+         "Z"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "kind": "score_span",
+        "generator": {
+         "of": "S"
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "base": "trajectory_policy_value",
+       "model": {
+        "kind": "mdp"
+       },
+       "expect": "reject"
+      },
+      {
+       "model_base": "mdp",
+       "model": {
+        "observation": [
+         "A0",
+         "S0",
+         "S1",
+         "A1",
+         "R"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model_base": "nmdp",
+       "expect": "accept"
+      },
+      {
+       "model_base": "mdp",
+       "model": {
+        "kind": "nonparametric"
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "transported_mediation": {
+   "description": "θ^T = E[Σ_{z,m} b(a', z, m, W) q(z | a', W) p(m | a*, W) | <population>=0], the transported interventional mediation parameter (Rudolph, Williams & Díaz 2024, Theorem 2): the outcome regression b(a, z, m, w) = E[<outcome> | <population>=1, <treatment>=a, <intermediate>=z, <mediator>=m, <covariate>=w] from the SOURCE population, and the intermediate-confounder law q(z | a, w) = P(<intermediate>=z | <treatment>=a, <covariate>=w, <population>=0), the mediator law p(m | a, w) and the covariate law from the TARGET population <population>=0. a' = <active> and a* = <control> are the two levels of the BINARY <treatment>; <population> is BINARY. Positivity of the selection model P(<population>=1 | <treatment>, <intermediate>, <mediator>, <covariate>) and of the target population's treatment and intermediate-confounder laws is assumed.",
+   "fields": [
+    {
+     "name": "population",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the BINARY population indicator: 1 = source (where the outcome is modelled), 0 = target"
+    },
+    {
+     "name": "covariate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete baseline covariate coordinate"
+    },
+    {
+     "name": "treatment",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the BINARY treatment coordinate"
+    },
+    {
+     "name": "intermediate",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete intermediate confounder (affected by the treatment, confounding mediator and outcome)"
+    },
+    {
+     "name": "mediator",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the discrete mediator coordinate"
+    },
+    {
+     "name": "outcome",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the outcome coordinate"
+    },
+    {
+     "name": "active",
+     "type": "0 or 1",
+     "required": true,
+     "desc": "a', the treatment level of the outcome regression and the intermediate-confounder law: 0 or 1"
+    },
+    {
+     "name": "control",
+     "type": "0 or 1",
+     "required": true,
+     "desc": "a*, the treatment level of the mediator law: the other level"
+    }
+   ],
+   "rules": [
+    {
+     "text": "The six coordinate roles are six distinct names.",
+     "src": [
+      1034
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "outcome": "S"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'active' and 'control' must each be an exact rational equal to 0 or 1 (written as an integer), and they must differ.",
+     "src": [
+      1039,
+      1040,
+      1041,
+      1045
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "active": 2
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "control": 1
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "active": "0",
+        "control": "1"
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  },
+  "variance": {
+   "description": "Ψ(P) = Var_P(<of>) = E_P[(<of> − E_P[<of>])²] (nonlinear in P)",
+   "fields": [
+    {
+     "name": "of",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the coordinate whose variance this is"
+    }
+   ],
+   "rules": []
+  }
+ },
+ "model_common_fields": [
+  {
+   "name": "kind",
+   "type": "model kind",
+   "required": false,
+   "default": "nonparametric",
+   "written": "always",
+   "desc": "the model kind (one of the kinds below)"
+  },
+  {
+   "name": "observation",
+   "type": "non-empty list of distinct coordinate names",
+   "required": true,
+   "desc": "list of every observed coordinate"
+  },
+  {
+   "name": "assumptions",
+   "type": "list of strings",
+   "required": false,
+   "default": [],
+   "written": "always",
+   "desc": "free-text assumptions, reproduced verbatim in the report"
+  },
+  {
+   "name": "structured_assumptions",
+   "type": "list of typed entries (see STRUCTURED ASSUMPTIONS)",
+   "required": false,
+   "written": "absent",
+   "desc": "typed assumptions"
+  }
+ ],
+ "model_general": [
+  {
+   "id": "model_basic",
+   "text": "'model.kind' defaults to 'nonparametric' when omitted (normalized always writes it). 'model.observation' is required: a non-empty list of distinct plain identifiers. 'model.assumptions' defaults to [] and must be a list of strings (null, a bare string, or a non-string entry is rejected); normalized always writes it. An unknown model field is rejected. Fields that belong to one model kind (factors, conditional_independence, generator, and the gaussian_fixed_rank fields) are rejected on every other kind.",
+   "src": [
+    2420,
+    2425,
+    2428,
+    2430,
+    2487,
+    2488,
+    2490,
+    2495,
+    2515,
+    2434,
+    2442,
+    2482,
+    2435
+   ],
+   "probes": [
+    {
+     "base": "mean",
+     "del": [
+      "model.kind"
+     ],
+     "expect": "accept"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "observation": []
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "observation": [
+       "Y",
+       "Y"
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "assumptions": "x"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "assumptions": [
+       1
+      ]
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "assumptions": null
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "foo": 1
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "kind": "foo"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "observation": "Y"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "kind": null
+     },
+     "expect": "reject"
+    }
+   ]
+  },
+  {
+   "id": "model_estimand_pairs",
+   "text": "Model/estimand pairing: the model kinds 'mdp' and 'nmdp' go only with the estimand 'trajectory_policy_value'; 'cox_proportional_hazards' goes only with 'cox_ph_score_operator' (and 'cox_ph_score_operator' needs it); 'shifted_policy_mean' and 'stochastic_dose_response' need 'nonparametric'; 'trajectory_policy_value' needs 'nonparametric' (one stage) or 'nmdp'/'mdp' as stated for it; 'discounted_policy_value' needs the factorized model stated for it; the 'expression' estimand follows its own model rule. All other estimand kinds go with any of 'nonparametric', 'factorized', 'score_span' (when the model's own rules are met).",
+   "src": [
+    2954,
+    2981,
+    2987,
+    3000
+   ],
+   "probes": [
+    {
+     "base": "mean",
+     "model": {
+      "kind": "mdp"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "kind": "nmdp"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "mean",
+     "model": {
+      "kind": "cox_proportional_hazards"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "cox_ph_score_operator",
+     "model": {
+      "kind": "nonparametric"
+     },
+     "expect": "reject"
+    },
+    {
+     "base": "ate",
+     "model": {
+      "kind": "score_span",
+      "generator": {
+       "of": "Y"
+      }
+     },
+     "expect": "accept"
+    }
+   ]
+  }
+ ],
+ "model_field_union": [
+  "kind",
+  "observation",
+  "assumptions",
+  "generator",
+  "factors",
+  "conditional_independence",
+  "structured_assumptions",
+  "full_data",
+  "_comment",
+  "version",
+  "shape",
+  "rank",
+  "entry_layout",
+  "known_covariance",
+  "row_permutation",
+  "column_permutation"
+ ],
+ "models": {
+  "cox_proportional_hazards": {
+   "description": "Van der Vaart's (1998, §25.12.1) Cox proportional-hazards model under right censoring, for the 'cox_ph_score_operator' estimand: θ, the baseline hazard Λ, the censoring law given the covariate and the covariate law are all unrestricted. The tangent space is DERIVED from the model, not declared: the closed linear span of the scores of its four one-dimensional submodel families (the θ-shift, dΛ_t = (1 + t a) dΛ, the covariate law, the censoring law), each proved in Lean to be the score of a submodel differentiable in quadratic mean. 'model.observation' lists exactly the estimand's time, event and covariate.",
+   "fields": [],
+   "rules": []
+  },
+  "factorized": {
+   "description": "Chain factorisation p(v₁…v_n) = ∏_j p(v_j | v₁…v_{j−1}), with each factor marked 'unrestricted', 'known' or 'parametric'. The tangent space is DERIVED from those statuses rather than declared: a known factor drops its score block, shrinking T. Requires 'model.factors'.",
+   "fields": [
+    {
+     "name": "factors",
+     "type": "non-empty list of factor objects (see FACTORS)",
+     "required": true,
+     "desc": "chain factorisation; each factor names its coordinate and a status of 'unrestricted', 'known' or 'parametric'"
+    },
+    {
+     "name": "conditional_independence",
+     "type": "the string \"declared\"",
+     "required": false,
+     "written": "absent",
+     "desc": "states that a factor conditions on a strict subset of the coordinates before it, a conditional independence of the model (a DAG or a Markov chain); without it such a factor is refused"
+    }
+   ],
+   "rules": [
+    {
+     "text": "model.factors is required for kind 'factorized' (and refused for every other model kind). model.conditional_independence must be the string \"declared\" when present and is refused for every other model kind. normalized writes 'factors' (and 'conditional_independence' only when declared).",
+     "src": [
+      2431,
+      2432,
+      2434,
+      2439,
+      2441,
+      2445
+     ],
+     "probes": [
+      {
+       "del": [
+        "model.factors"
+       ],
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "conditional_independence": "yes"
+       },
+       "expect": "reject"
+      },
+      {
+       "base_model": "nonparametric",
+       "model": {
+        "factors": []
+       },
+       "expect": "reject"
+      },
+      {
+       "base_model": "nonparametric",
+       "model": {
+        "conditional_independence": "declared"
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "Each entry of model.factors is an object whose only fields are 'of', 'given', 'status', 'generators' (and '_comment'): 'of' is required and must be a coordinate listed in model.observation; 'given' (name or list) has no repeated name and does not contain 'of'; 'status' is 'unrestricted', 'known' or 'parametric'; 'generators' is a list of {'name': identifier, 'monomial': non-empty object coordinate -> positive integer exponent (total degree at most 8)} and it is required to be non-empty exactly when status is 'parametric' (a 'known' or 'unrestricted' factor with generators is rejected; every coordinate of a generator monomial must be in model.observation).",
+     "src": [
+      1990,
+      1996,
+      1999,
+      2000,
+      2002,
+      2005,
+      2010,
+      2013,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2026,
+      2027,
+      2029,
+      2031,
+      2032,
+      "mc:859",
+      "mc:864",
+      "mc:869",
+      "mc:876"
+     ],
+     "probes": [
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         3,
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X",
+          "foo": 1
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ]
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "A"
+          ]
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "foo"
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "parametric"
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "parametric",
+          "generators": [
+           {
+            "name": "g",
+            "monomial": {
+             "X": 1
+            }
+           }
+          ]
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "known",
+          "generators": [
+           {
+            "name": "g",
+            "monomial": {
+             "X": 1
+            }
+           }
+          ]
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "parametric",
+          "generators": [
+           {
+            "name": "g",
+            "monomial": {
+             "Q": 1
+            }
+           }
+          ]
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "parametric",
+          "generators": {
+           "name": "g"
+          }
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X",
+           "X"
+          ]
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ]
+         },
+         {
+          "of": "Q",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X"
+         },
+         {
+          "of": "A",
+          "given": "X",
+          "_comment": "c"
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ]
+         }
+        ]
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "Factorisation legality (checked for every estimand kind): there is exactly one factor per observation coordinate (none missing, none repeated); the factor order is the model's order and each factor may condition only on coordinates listed BEFORE it; a factor must condition on ALL the coordinates before it, unless model.conditional_independence is \"declared\", in which case it may condition on any subset of them.",
+     "src": [
+      "mc:828",
+      "mc:835",
+      "mc:844",
+      3009,
+      3024
+     ],
+     "probes": [
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X",
+          "given": [],
+          "status": "unrestricted"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "known"
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "X",
+          "given": [],
+          "status": "unrestricted"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "known"
+         },
+         {
+          "of": "Y",
+          "given": [
+           "A"
+          ],
+          "status": "unrestricted"
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "conditional_independence": "declared",
+        "factors": [
+         {
+          "of": "X",
+          "given": [],
+          "status": "unrestricted"
+         },
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "known"
+         },
+         {
+          "of": "Y",
+          "given": [
+           "A"
+          ],
+          "status": "unrestricted"
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "model": {
+        "factors": [
+         {
+          "of": "A",
+          "given": [
+           "X"
+          ],
+          "status": "known"
+         },
+         {
+          "of": "X",
+          "given": [],
+          "status": "unrestricted"
+         },
+         {
+          "of": "Y",
+          "given": [
+           "X",
+           "A"
+          ],
+          "status": "unrestricted"
+         }
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "gaussian_fixed_rank": {
+   "description": "Fully observed 2x2 rank-one Gaussian matrix mean with known SPD noise; requires explicit layout and a separate unknown mean evaluation point. Exact Gaussian moment checks only; no Lean/QMD/CI claim.",
+   "fields": [
+    {
+     "name": "version",
+     "type": "the integer 1",
+     "required": true,
+     "desc": "integer schema version, exactly 1 (a JSON integer; a boolean or string is refused)"
+    },
+    {
+     "name": "shape",
+     "type": "the list [2, 2]",
+     "required": true,
+     "desc": "first Gaussian slice is exactly 2x2"
+    },
+    {
+     "name": "rank",
+     "type": "the integer 1",
+     "required": true,
+     "desc": "declared exact rank, currently one"
+    },
+    {
+     "name": "entry_layout",
+     "type": "list of four [name, [row, col]] pairs",
+     "required": true,
+     "desc": "explicit row-major coordinate/index pairs: [[n00, [0, 0]], [n01, [0, 1]], [n10, [1, 0]], [n11, [1, 1]]]; observation order must agree; names are distinct; only an expression matrix mean is supported"
+    },
+    {
+     "name": "known_covariance",
+     "type": "4x4 matrix of exact rationals, symmetric positive definite",
+     "required": true,
+     "desc": "user-supplied known SPD Gaussian noise in row-major order; never infer identity noise or include the unknown mean here; normalized writes every entry as a string"
+    },
+    {
+     "name": "row_permutation",
+     "type": "a permutation of [0, 1]",
+     "required": false,
+     "default": [
+      0,
+      1
+     ],
+     "written": "always",
+     "desc": "explicit pivot chart rows"
+    },
+    {
+     "name": "column_permutation",
+     "type": "a permutation of [0, 1]",
+     "required": false,
+     "default": [
+      0,
+      1
+     ],
+     "written": "always",
+     "desc": "explicit pivot chart columns"
+    }
+   ],
+   "rules": [
+    {
+     "text": "All of 'version', 'shape', 'rank', 'entry_layout', 'known_covariance' are required (refused for every other model kind). model.observation must equal the four entry_layout names in row-major order. The estimand must be an 'expression' whose program has version 2 and shape 2x2; no 'discrete' structured assumption is allowed.",
+     "src": [
+      2493,
+      2503,
+      2506,
+      2513,
+      2804,
+      2805,
+      2807
+     ],
+     "probes": [
+      {
+       "del": [
+        "model.known_covariance"
+       ],
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "version": 2
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "rank": 2
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "shape": [
+         2,
+         3
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "observation": [
+         "Y01",
+         "Y00",
+         "Y10",
+         "Y11"
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "mean": [
+         [
+          "1",
+          "2"
+         ],
+         [
+          "3",
+          "6"
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "known_covariance": [
+         [
+          "1",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "1",
+          "0",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "-1"
+         ]
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "row_permutation": [
+         1,
+         0
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "model": {
+        "row_permutation": [
+         1,
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "model_base": "gaussian_fixed_rank",
+       "replace_estimand": {
+        "kind": "mean",
+        "of": "Y00"
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "mdp": {
+   "description": "Kallus and Uehara's (2020) Markov decision-process model M2 over a trajectory listed in time order in 'model.observation' (s_0, a_0, s_1, a_1, ..., reward): the factorisation p(s_0) Π_t π^b_t(a_t | s_t) Π_t p(s_(t+1) | s_t, a_t) · p(reward | s_T, a_T) -- transitions, the emission and the behaviour policy read the current state (and action) only (JMLR p. 3), every factor otherwise unknown and free. The tangent space is DERIVED from that factorisation by the factorisation compiler (the blocks B(v | pa(v)) of its declared conditional independences, a proper subspace of L²₀(P)), not declared; the efficient influence function is the projection of the derived one onto it (milestones M17, M18b). Two or three stages; goes with the 'trajectory_policy_value' estimand.",
+   "fields": [],
+   "rules": []
+  },
+  "nmdp": {
+   "description": "Kallus and Uehara's (2020) non-Markov decision-process model M1 over a trajectory listed in time order in 'model.observation' (s_0, a_0, s_1, a_1, ..., reward): the chain p(s_0) π^b_0(a_0 | s_0) p(s_1 | s_0, a_0) π^b_1(a_1 | H_s1) ... p(reward | H_a(T)), every factor unknown and free, each reading the whole history (the behaviour policy unknown). The tangent space is DERIVED from that factorisation (all of L²₀(P), the telescoping chain blocks), not declared. Goes with the 'trajectory_policy_value' estimand.",
+   "fields": [],
+   "rules": []
+  },
+  "nonparametric": {
+   "description": "Locally nonparametric model; tangent space is all of L²₀(P).",
+   "fields": [],
+   "rules": []
+  },
+  "score_span": {
+   "description": "Restricted submodel whose tangent space is the closed span of declared centred coordinates: T = span{<generator> − E[<generator>]} ⊊ L²₀(P). Requires 'model.generator'.",
+   "fields": [
+    {
+     "name": "generator",
+     "type": "object {'of': <coordinate or non-empty list of distinct coordinates>}",
+     "required": true,
+     "desc": "{'of': <coordinate>}; the tangent space is the closed span of that coordinate centred (a list of distinct coordinates is also accepted)"
+    }
+   ],
+   "rules": [
+    {
+     "text": "model.generator is required for kind 'score_span' (and refused for every other kind): an object with an 'of' entry that is one coordinate name or a non-empty list of distinct names, all in model.observation. Other keys inside the generator object are ignored. normalized writes {'of': name} for one name and {'of': [..]} for several.",
+     "src": [
+      2450,
+      2451,
+      2452,
+      2459,
+      2461,
+      2464,
+      2475,
+      2481,
+      2482
+     ],
+     "probes": [
+      {
+       "del": [
+        "model.generator"
+       ],
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "generator": {
+         "of": "Q"
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "generator": {
+         "of": [
+          "Y",
+          "Y"
+         ]
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "generator": {
+         "of": []
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "base_model": "nonparametric",
+       "model": {
+        "generator": {
+         "of": "Y"
+        }
+       },
+       "expect": "reject"
+      },
+      {
+       "model": {
+        "generator": {
+         "of": [
+          "Y"
+         ]
+        }
+       },
+       "expect": "accept"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "shared": {
+  "polynomial_terms": {
+   "base": "polynomial_moment",
+   "fields": [
+    {
+     "name": "coeff",
+     "type": "exact rational",
+     "required": false,
+     "default": 1,
+     "written": "always",
+     "desc": "the coefficient"
+    },
+    {
+     "name": "moments",
+     "type": "list of at most 4 monomials",
+     "required": false,
+     "default": [],
+     "written": "always",
+     "desc": "the monomials whose expectations are multiplied; the empty list is the constant term 'coeff'"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'terms' is a non-empty list of at most 8 term objects; a term object has only the fields 'coeff' and 'moments' (no '_comment').",
+     "src": [
+      561,
+      566,
+      571,
+      573,
+      574
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "terms": []
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         },
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           }
+          ],
+          "x": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": [
+         1
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": {
+         "coeff": 1
+        }
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'moments' is a list of at most 4 monomials; each monomial is a NON-EMPTY object mapping coordinate names to positive JSON-integer exponents with total degree (sum of exponents) at most 8. A term without 'moments' (or with []) is the constant 'coeff'. normalized writes the 'moments' list always.",
+     "src": [
+      537,
+      539,
+      548,
+      552,
+      577,
+      578,
+      580
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           },
+           {
+            "Y": 1
+           },
+           {
+            "Y": 1
+           },
+           {
+            "Y": 1
+           },
+           {
+            "Y": 1
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 1
+           },
+           {
+            "Y": 1
+           },
+           {
+            "Y": 1
+           },
+           {
+            "Y": 1
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {}
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 0
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 9
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": 8
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": [
+           {
+            "Y": "1"
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "moments": [
+           {
+            "Y": 1
+           }
+          ]
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": "3"
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "terms": [
+         {
+          "coeff": 1,
+          "moments": {
+           "Y": 1
+          }
+         }
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  },
+  "score_terms": {
+   "base": "estimating_equation",
+   "fields": [
+    {
+     "name": "coeff",
+     "type": "exact rational",
+     "required": false,
+     "default": 1,
+     "written": "always",
+     "desc": "the coefficient"
+    },
+    {
+     "name": "parameter_power",
+     "type": "integer 0..8",
+     "required": false,
+     "default": 0,
+     "written": "always",
+     "desc": "the power of the parameter θ multiplying the term"
+    },
+    {
+     "name": "monomial",
+     "type": "mapping coordinate -> positive integer exponent (may be empty)",
+     "required": false,
+     "default": {},
+     "written": "always",
+     "desc": "the monomial in the observation coordinates"
+    },
+    {
+     "name": "indicators",
+     "type": "list of at most 4 indicators",
+     "required": false,
+     "default": [],
+     "written": "always",
+     "desc": "threshold indicators multiplying the term"
+    }
+   ],
+   "indicator_fields": [
+    {
+     "name": "of",
+     "type": "coordinate name",
+     "required": true,
+     "desc": "the coordinate compared with the threshold"
+    },
+    {
+     "name": "op",
+     "type": "one of '<=', '<', '>=', '>'",
+     "required": false,
+     "default": "<=",
+     "written": "always",
+     "desc": "the comparison"
+    },
+    {
+     "name": "at",
+     "type": "exact rational, or the string 'parameter', or {'parameter_coeff': a, 'constant': b}",
+     "required": true,
+     "desc": "the threshold: an exact rational (fixed), the string 'parameter' (θ itself), or the object {'parameter_coeff': a, 'constant': b} for a·θ + b; 'parameter_coeff' is required in the object and 'constant' defaults to 0"
+    }
+   ],
+   "rules": [
+    {
+     "text": "'score' is a non-empty list of at most 8 term objects. A term object has only the fields 'coeff', 'parameter_power', 'monomial', 'indicators' (and '_comment'). The term is coeff * theta^parameter_power * (product of the monomial) * (product of the indicators).",
+     "src": [
+      661,
+      666,
+      667,
+      671,
+      674
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "score": []
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 1
+          }
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 1
+          },
+          "foo": 1
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 1
+          },
+          "_comment": "ok"
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "accept"
+      }
+     ]
+    },
+    {
+     "text": "'parameter_power' is a JSON integer from 0 through 8; 'monomial' is an object coordinate -> positive integer exponent with total degree at most 8 (it may be empty, meaning 1).",
+     "src": [
+      679,
+      680,
+      685,
+      686,
+      689
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 1
+          }
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 9
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 1
+          }
+         },
+         {
+          "coeff": -1,
+          "parameter_power": -1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 1
+          }
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 8
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 9
+          }
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": {
+           "Y": 0
+          }
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "monomial": [
+           1
+          ]
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    },
+    {
+     "text": "'indicators' is a list of at most 4 objects with the fields 'of' (a plain identifier), 'op' (one of '<=', '<', '>=', '>'; default '<=') and 'at' (required; no other fields, no '_comment'). 'at' is an exact rational (fixed threshold), the string 'parameter' (the threshold is theta itself), or an object {'parameter_coeff': a, 'constant': b} meaning a*theta + b ('parameter_coeff' is required inside the object, 'constant' defaults to 0; any other key is refused). normalized writes the threshold as an exact rational when a = 0 (the value b), as the string 'parameter' when a = 1 and b = 0, and as {'parameter_coeff': a, 'constant': b} otherwise.",
+     "src": [
+      627,
+      629,
+      636,
+      639,
+      640,
+      641,
+      643,
+      598,
+      605,
+      607,
+      611,
+      621,
+      624
+     ],
+     "probes": [
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "op": "=",
+            "at": 1
+           }
+          ]
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "op": "<="
+           }
+          ]
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "at": {
+             "constant": 1
+            }
+           }
+          ]
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "at": {
+             "parameter_coeff": 1,
+             "x": 1
+            }
+           }
+          ]
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "op": ">",
+            "at": {
+             "parameter_coeff": 2,
+             "constant": "1/2"
+            }
+           }
+          ]
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "accept"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "at": 1
+           },
+           {
+            "of": "Y",
+            "at": 1
+           },
+           {
+            "of": "Y",
+            "at": 1
+           },
+           {
+            "of": "Y",
+            "at": 1
+           },
+           {
+            "of": "Y",
+            "at": 1
+           }
+          ]
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": {
+           "of": "Y",
+           "at": 1
+          }
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      },
+      {
+       "estimand": {
+        "score": [
+         {
+          "indicators": [
+           {
+            "of": "Y",
+            "at": 1,
+            "_comment": "c"
+           }
+          ]
+         },
+         {
+          "coeff": -1,
+          "parameter_power": 1
+         }
+        ]
+       },
+       "expect": "reject"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "structured_assumptions": {
+  "kinds": [
+   {
+    "kind": "iid",
+    "fields": []
+   },
+   {
+    "kind": "discrete",
+    "fields": [
+     {
+      "name": "of",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     }
+    ]
+   },
+   {
+    "kind": "positivity",
+    "fields": [
+     {
+      "name": "treatment",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     },
+     {
+      "name": "given",
+      "type": "a coordinate name or a list of distinct coordinates of model.observation (normalized: always a list)",
+      "required": false,
+      "ftype": "coords"
+     },
+     {
+      "name": "levels",
+      "type": "non-empty list of distinct exact numbers",
+      "required": false,
+      "ftype": "levels"
+     }
+    ]
+   },
+   {
+    "kind": "unconfoundedness",
+    "fields": [
+     {
+      "name": "treatment",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     },
+     {
+      "name": "outcome",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     },
+     {
+      "name": "given",
+      "type": "a coordinate name or a list of distinct coordinates of model.observation (normalized: always a list)",
+      "required": false,
+      "ftype": "coords"
+     }
+    ]
+   },
+   {
+    "kind": "consistency",
+    "fields": [
+     {
+      "name": "treatment",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     },
+     {
+      "name": "outcome",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     }
+    ]
+   },
+   {
+    "kind": "known_component",
+    "fields": [
+     {
+      "name": "of",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     },
+     {
+      "name": "given",
+      "type": "a coordinate name or a list of distinct coordinates of model.observation (normalized: always a list)",
+      "required": false,
+      "ftype": "coords"
+     }
+    ]
+   },
+   {
+    "kind": "conditional_independence",
+    "fields": [
+     {
+      "name": "left",
+      "type": "a coordinate name or a list of distinct coordinates of model.observation (normalized: always a list)",
+      "required": true,
+      "ftype": "coords"
+     },
+     {
+      "name": "right",
+      "type": "a coordinate name or a list of distinct coordinates of model.observation (normalized: always a list)",
+      "required": true,
+      "ftype": "coords"
+     },
+     {
+      "name": "given",
+      "type": "a coordinate name or a list of distinct coordinates of model.observation (normalized: always a list)",
+      "required": false,
+      "ftype": "coords"
+     }
+    ]
+   },
+   {
+    "kind": "missing_at_random",
+    "fields": [
+     {
+      "name": "indicator",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     },
+     {
+      "name": "outcome",
+      "type": "a coordinate of model.observation",
+      "required": true,
+      "ftype": "coord"
+     },
+     {
+      "name": "given",
+      "type": "a coordinate name or a list of distinct coordinates of model.observation (normalized: always a list)",
+      "required": false,
+      "ftype": "coords"
+     }
+    ]
+   },
+   {
+    "kind": "other",
+    "fields": [
+     {
+      "name": "text",
+      "type": "non-empty string",
+      "required": true,
+      "ftype": "text"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "text": "model.structured_assumptions is an optional list of entry objects. Each entry has a 'kind' from the closed list and ONLY that kind's fields (an unknown kind, a missing required field, or an extra field is rejected). An empty list is accepted and normalized then leaves 'structured_assumptions' out.",
+    "src": [
+     2169,
+     2177,
+     2178,
+     2182,
+     2188,
+     2190
+    ],
+    "probes": [
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "foo"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "consistency",
+         "treatment": "A"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "consistency",
+         "treatment": "A",
+         "outcome": "Y",
+         "given": [
+          "W"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": []
+      },
+      "expect": "accept"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": {
+        "kind": "iid"
+       }
+      },
+      "expect": "reject"
+     }
+    ]
+   },
+   {
+    "text": "Every <coordinate> must be a name listed in model.observation; a 'coords' field accepts one name or a list of distinct names (normalized always writes a list; an empty list is allowed where the field is optional ('given') but 'left' and 'right' of conditional_independence need at least one name); 'levels' is a non-empty list of distinct exact rationals (normalized: exact numbers in the given order); 'text' (kind 'other') must be a non-blank string (written with surrounding whitespace removed).",
+    "src": [
+     2194,
+     2197,
+     2199,
+     2203,
+     2204,
+     2206,
+     2208,
+     2212,
+     2214,
+     2216,
+     2219,
+     2221
+    ],
+    "probes": [
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "consistency",
+         "treatment": "A",
+         "outcome": "Q"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "unconfoundedness",
+         "treatment": "A",
+         "outcome": "Y",
+         "given": [
+          "W",
+          "W"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "unconfoundedness",
+         "treatment": "A",
+         "outcome": "Y",
+         "given": "W"
+        }
+       ]
+      },
+      "expect": "accept"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "positivity",
+         "treatment": "A",
+         "levels": [
+          1,
+          1
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "positivity",
+         "treatment": "A",
+         "levels": []
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "positivity",
+         "treatment": "A",
+         "levels": [
+          0.5
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "positivity",
+         "treatment": "A",
+         "levels": [
+          "1/2",
+          3
+         ]
+        }
+       ]
+      },
+      "expect": "accept"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "other",
+         "text": "  "
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "other",
+         "text": 3
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "conditional_independence",
+         "left": [],
+         "right": [
+          "A"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     }
+    ]
+   },
+   {
+    "text": "Within one entry a coordinate may play only one role (for example 'treatment' and 'outcome' of 'consistency' must differ; 'left', 'right' and 'given' of conditional_independence must be pairwise disjoint). An entry may not repeat an earlier entry exactly.",
+    "src": [
+     2234,
+     2236,
+     2243,
+     2228
+    ],
+    "probes": [
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "consistency",
+         "treatment": "A",
+         "outcome": "A"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "iid"
+        },
+        {
+         "kind": "iid"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "conditional_independence",
+         "left": [
+          "Y"
+         ],
+         "right": [
+          "Y"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     }
+    ]
+   },
+   {
+    "text": "An 'other' entry whose text asserts the certificate's own conclusion is rejected: a text containing the words IsEfficientInfluenceFunction or IsInfluenceFunction, or matching 'candidate is (an|the) (efficient) influence function', 'the (pathwise) derivative identity (already) holds', 'phi ... represents ... derivative', or 'candidate is correct' (case-insensitive for the phrases).",
+    "src": [
+     2246,
+     2250
+    ],
+    "probes": [
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "other",
+         "text": "the candidate is the efficient influence function"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "other",
+         "text": "candidate is correct"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "other",
+         "text": "P is a probability measure"
+        }
+       ]
+      },
+      "expect": "accept"
+     }
+    ]
+   },
+   {
+    "text": "'known_component' needs model kind 'factorized', and model.factors must contain a factor for 'of' whose 'given' set equals the entry's 'given' set (an omitted 'given' means the empty set) and whose status is 'known'.",
+    "src": [
+     2358,
+     2360,
+     2365,
+     2366,
+     2370
+    ],
+    "probes": [
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "known_component",
+         "of": "A",
+         "given": [
+          "W"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base_model": "factorized",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "known_component",
+         "of": "A",
+         "given": [
+          "X"
+         ]
+        }
+       ]
+      },
+      "expect": "accept"
+     },
+     {
+      "base_model": "factorized",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "known_component",
+         "of": "Y",
+         "given": [
+          "X",
+          "A"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base_model": "factorized",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "known_component",
+         "of": "A"
+        }
+       ]
+      },
+      "expect": "reject"
+     }
+    ]
+   },
+   {
+    "text": "'conditional_independence' is refused for model kind 'nonparametric'; for every model kind that declares no factor parent sets ('score_span', 'cox_proportional_hazards', 'gaussian_fixed_rank'); and for 'factorized', 'mdp' and 'nmdp' unless the independence left ⟂ right | given is implied (d-separation in the DAG whose parents are each factor's 'given' set) by the declared factorisation; for 'factorized' it additionally needs model.conditional_independence \"declared\".",
+    "src": [
+     2373,
+     2327,
+     2335,
+     2345
+    ],
+    "probes": [
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "conditional_independence",
+         "left": [
+          "Y"
+         ],
+         "right": [
+          "A"
+         ],
+         "given": [
+          "W"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base_model": "factorized",
+      "model": {
+       "conditional_independence": "declared",
+       "factors": [
+        {
+         "of": "X",
+         "given": [],
+         "status": "unrestricted"
+        },
+        {
+         "of": "A",
+         "given": [
+          "X"
+         ],
+         "status": "known"
+        },
+        {
+         "of": "Y",
+         "given": [
+          "A"
+         ],
+         "status": "unrestricted"
+        }
+       ],
+       "structured_assumptions": [
+        {
+         "kind": "conditional_independence",
+         "left": [
+          "Y"
+         ],
+         "right": [
+          "X"
+         ],
+         "given": [
+          "A"
+         ]
+        }
+       ]
+      },
+      "expect": "accept"
+     },
+     {
+      "base_model": "factorized",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "conditional_independence",
+         "left": [
+          "Y"
+         ],
+         "right": [
+          "X"
+         ],
+         "given": [
+          "A"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base_model": "factorized",
+      "model": {
+       "conditional_independence": "declared",
+       "structured_assumptions": [
+        {
+         "kind": "conditional_independence",
+         "left": [
+          "Y"
+         ],
+         "right": [
+          "X"
+         ],
+         "given": [
+          "A"
+         ]
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base_model": "score_span",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "conditional_independence",
+         "left": [
+          "Y"
+         ],
+         "right": [
+          "Z"
+         ]
+        }
+       ],
+       "observation": [
+        "Y",
+        "Z"
+       ]
+      },
+      "expect": "reject"
+     }
+    ]
+   },
+   {
+    "text": "DISCRETE (the relaxed rule): a 'discrete' entry is meaningful only with an 'expression' estimand. With the estimand kinds mar_mean, ate, potential_outcome_mean, incremental_propensity_mean, incremental_propensity_longitudinal, modified_treatment_policy_longitudinal, stochastic_mediation_tilt, transported_mediation and cox_ph_score_operator the 'discrete' entries are accepted but DROPPED: normalized does not contain them (the other entries are kept; if none remain, 'structured_assumptions' is left out). The one exception: for cox_ph_score_operator a 'discrete' entry for the TIME coordinate is rejected. With every other estimand kind (including cox_score_root, constant, mean, variance, moment, cdf, ...) any 'discrete' entry is rejected. With the 'gaussian_fixed_rank' model it is rejected.",
+    "src": [
+     2663,
+     2664,
+     2675,
+     2679,
+     2829,
+     2807
+    ],
+    "probes": [
+     {
+      "base": "ate",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "discrete",
+         "of": "A"
+        }
+       ]
+      },
+      "expect": "accept"
+     },
+     {
+      "base": "mean",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "discrete",
+         "of": "Y"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "cox_score_root",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "discrete",
+         "of": "T"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "cox_ph_score_operator",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "discrete",
+         "of": "T"
+        }
+       ]
+      },
+      "expect": "reject"
+     },
+     {
+      "base": "cox_ph_score_operator",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "discrete",
+         "of": "X"
+        }
+       ]
+      },
+      "expect": "accept"
+     },
+     {
+      "base": "expression",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "discrete",
+         "of": "Y"
+        }
+       ]
+      },
+      "expect": "accept"
+     },
+     {
+      "base": "shifted_policy_mean",
+      "model": {
+       "structured_assumptions": [
+        {
+         "kind": "discrete",
+         "of": "L"
+        }
+       ]
+      },
+      "expect": "reject"
+     }
+    ]
+   }
+  ]
+ },
+ "sampling_design": {
+  "fields": [
+   {
+    "name": "kind",
+    "type": "one of 'not_declared', 'iid', 'adaptive', 'unsupported'",
+    "required": true,
+    "desc": "the design kind"
+   },
+   {
+    "name": "observation_unit",
+    "type": "non-blank string",
+    "required": false,
+    "written": "absent",
+    "desc": "the observation unit"
+   },
+   {
+    "name": "history",
+    "type": "list of non-blank strings",
+    "required": false,
+    "default": [],
+    "written": "absent",
+    "desc": "ordered history names"
+   },
+   {
+    "name": "filtration",
+    "type": "list of non-blank strings",
+    "required": false,
+    "default": [],
+    "written": "absent",
+    "desc": "ordered filtration names"
+   },
+   {
+    "name": "reveal_order",
+    "type": "list of non-blank strings",
+    "required": false,
+    "default": [],
+    "written": "absent",
+    "desc": "ordered reveal order"
+   },
+   {
+    "name": "policy",
+    "type": "object {'kind': 'not_declared'|'fixed'|'adaptive'|'unsupported' (default 'not_declared'), 'predictable': boolean or null, 'definition': JSON object or null}",
+    "required": false,
+    "written": "absent",
+    "desc": "policy declaration"
+   },
+   {
+    "name": "propensity",
+    "type": "object {'knowledge': 'not_declared'|'known'|'unknown' (default 'not_declared'), 'recorded': boolean or null}",
+    "required": false,
+    "written": "absent",
+    "desc": "propensity declaration"
+   },
+   {
+    "name": "positivity",
+    "type": "object {'declared': boolean or null, 'lower_bound': exact rational with 0 < lower_bound <= 1, only together with declared true}",
+    "required": false,
+    "written": "absent",
+    "desc": "positivity declaration"
+   },
+   {
+    "name": "stationarity",
+    "type": "one of 'not_declared', 'stationary', 'nonstationary'",
+    "required": false,
+    "default": "not_declared",
+    "written": "absent",
+    "desc": "stationarity"
+   },
+   {
+    "name": "horizon",
+    "type": "object {'kind': 'not_declared'|'fixed'|'random' (default 'not_declared'), 'value': positive integer, required exactly when kind is 'fixed'}",
+    "required": false,
+    "written": "absent",
+    "desc": "horizon declaration"
+   },
+   {
+    "name": "stopping",
+    "type": "object {'kind': 'not_declared'|'fixed_horizon'|'optional'|'unsupported' (default 'not_declared'), 'definition': JSON object or null}; kind 'fixed_horizon' needs horizon.kind 'fixed'",
+    "required": false,
+    "written": "absent",
+    "desc": "stopping declaration"
+   },
+   {
+    "name": "provenance",
+    "type": "JSON object",
+    "required": false,
+    "written": "absent",
+    "desc": "opaque provenance data"
+   }
+  ],
+  "text": "Only the listed fields are accepted at each level (an unknown field is rejected). 'definition' and 'provenance' are opaque JSON objects (nesting depth at most 32; floats must be finite; keys strings); they are kept unchanged and not interpreted. normalized writes the section as follows: 'kind' always; 'observation_unit' only if given; 'history', 'filtration', 'reveal_order' only if non-empty; each of 'policy', 'propensity', 'positivity', 'horizon', 'stopping' only if it differs from its all-default value, and inside them only the fields that are set (kind/knowledge always; 'predictable', 'recorded', 'declared', 'value', 'definition' only when not null; 'lower_bound' as a string 'p/q' or integer string such as \"1\"); 'stationarity' only if not 'not_declared'; 'provenance' only if given.",
+  "src": [
+   2653,
+   2655,
+   2659,
+   "sd:232"
+  ],
+  "probes": [
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "top": {
+     "sampling_design": {}
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "bogus"
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "foo": 1
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "positivity": {
+       "lower_bound": "1/2"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "positivity": {
+       "declared": true,
+       "lower_bound": "1/2"
+      }
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "positivity": {
+       "declared": true,
+       "lower_bound": "3/2"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "horizon": {
+       "kind": "fixed"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "horizon": {
+       "kind": "fixed",
+       "value": 3
+      },
+      "stopping": {
+       "kind": "fixed_horizon"
+      }
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "stopping": {
+       "kind": "fixed_horizon"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": null
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "history": "Y"
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "sampling_design": {
+      "kind": "iid",
+      "observation_unit": " "
+     }
+    },
+    "expect": "reject"
+   }
+  ]
+ },
+ "inference_request": {
+  "fields": [
+   {
+    "name": "mode",
+    "type": "one of 'not_declared', 'population_derivative', 'conditional_centering', 'sequential_efficiency', 'fixed_time', 'anytime', 'unsupported'",
+    "required": true,
+    "desc": "the inference mode; required"
+   },
+   {
+    "name": "provenance",
+    "type": "JSON object",
+    "required": false,
+    "written": "absent",
+    "desc": "opaque provenance data"
+   }
+  ],
+  "text": "Only 'mode' and 'provenance' are accepted. normalized writes 'mode' always and 'provenance' only if given.",
+  "src": [
+   2653,
+   2655,
+   2659,
+   "sd:355"
+  ],
+  "probes": [
+   {
+    "top": {
+     "inference_request": {
+      "mode": "anytime"
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "top": {
+     "inference_request": {}
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "inference_request": {
+      "mode": "x"
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "top": {
+     "inference_request": {
+      "mode": "anytime",
+      "foo": 1
+     }
+    },
+    "expect": "reject"
+   }
+  ]
+ },
+ "full_data": {
+  "text": "model.full_data is an advanced optional section. It requires model kind 'nonparametric' and an 'expression' estimand. Its object has the fields 'coordinates' (non-empty list of distinct names), 'support' (object: one non-empty list of distinct exact rationals per coordinate, exactly the listed coordinates), 'observation' (object, required) and 'restrictions' (optional list, default []; no repeated restriction). Restriction kinds: {'kind':'independence','left':[..],'right':[..],'given':[..]?} (disjoint lists of declared coordinates); {'kind':'missing_at_random','indicator':c,'outcome':c,'given':[..]?}; {'kind':'known_marginal','of':[..],'table':[{'cell':{c:level},'prob':p}, ...]}; {'kind':'known_conditional','of':[..],'given':[..],'table':[{'given':{c:level},'cell':{c:level},'prob':p}, ...]} (probabilities in [0,1], sums consistent); {'kind':'linear','terms':[{'cell':{c:level},'coefficient':q}, ...],'relation':'=='|'<='|'>=','rhs':q}. Observation mechanism: {'kind':'coarsening','support':{observed coordinate: levels},'map':{observed coordinate: expression node} or 'table':[{'full':{...all coordinates},'observed':{...}}]} or {'kind':'kernel','support':{...},'table':[{'full':{...},'observed':[{'cell':{...},'prob':p}, ...]}]} with every full-data cell covered exactly once and each kernel row a probability vector. The declared model must admit at least one law (an exact linear-programming check), and an identification check ('NOT_IDENTIFIED' refusal) is run on it: a specification with model.full_data can be refused for reasons that need that computation; do not guess them. Fields inside this section may carry '_comment'.",
+  "src": [
+   2524,
+   2525,
+   2776,
+   2786,
+   2790,
+   "fd:620",
+   "fd:627",
+   "fd:632",
+   "fd:326",
+   "fd:506"
+  ],
+  "probes": [
+   {
+    "base": "mean",
+    "model": {
+     "full_data": {
+      "coordinates": [
+       "Y"
+      ],
+      "support": {
+       "Y": [
+        0,
+        1
+       ]
+      },
+      "observation": {
+       "kind": "coarsening",
+       "support": {
+        "Y": [
+         0,
+         1
+        ]
+       },
+       "map": {
+        "Y": {
+         "op": "coord",
+         "name": "Y"
+        }
+       }
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "model": {
+     "full_data": {
+      "coordinates": [
+       "Y"
+      ],
+      "support": {
+       "Y": [
+        0,
+        1
+       ]
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "model": {
+     "full_data": {
+      "coordinates": [
+       "Y"
+      ],
+      "support": {
+       "Y": [
+        0,
+        1
+       ]
+      },
+      "observation": {
+       "kind": "x"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "model": {
+     "full_data": {
+      "coordinates": [
+       "Y"
+      ],
+      "support": {
+       "Y": [
+        0,
+        1
+       ]
+      },
+      "observation": {
+       "kind": "coarsening",
+       "support": {
+        "Y": [
+         0,
+         1
+        ]
+       },
+       "map": {
+        "Y": {
+         "op": "coord",
+         "name": "Y"
+        }
+       }
+      }
+     }
+    },
+    "expect": "accept"
+   }
+  ]
+ },
+ "expression": {
+  "program_fields": [
+   {
+    "name": "version",
+    "type": "the integer 1 or 2",
+    "required": true,
+    "desc": "1: scalar targets; 2: also the matrix operators below"
+   },
+   {
+    "name": "definitions",
+    "type": "object name -> node",
+    "required": true,
+    "desc": "named reusable nodes (may be empty {})"
+   },
+   {
+    "name": "body",
+    "type": "node",
+    "required": true,
+    "desc": "the target node"
+   },
+   {
+    "name": "laws",
+    "type": "object name -> fixed law",
+    "required": false,
+    "default": {},
+    "written": "absent",
+    "desc": "declared fixed finite averaging laws; omitted or {} is the same, and a program written back by normalized leaves 'laws' out when there are none"
+   }
+  ],
+  "nodes": [
+   [
+    "const",
+    [
+     "value"
+    ],
+    "value: an integer or an exact rational string"
+   ],
+   [
+    "coord",
+    [
+     "name"
+    ],
+    "name: a coordinate"
+   ],
+   [
+    "ref",
+    [
+     "name"
+    ],
+    "name: a definition"
+   ],
+   [
+    "parameter",
+    [
+     "name"
+    ],
+    "name: a root binder"
+   ],
+   [
+    "add",
+    [
+     "args"
+    ],
+    "args: list of at least 2 nodes"
+   ],
+   [
+    "mul",
+    [
+     "args"
+    ],
+    "args: list of at least 2 nodes"
+   ],
+   [
+    "sub",
+    [
+     "args"
+    ],
+    "args: list of exactly 2 nodes"
+   ],
+   [
+    "div",
+    [
+     "args"
+    ],
+    "args: list of exactly 2 nodes"
+   ],
+   [
+    "pow",
+    [
+     "base",
+     "power"
+    ],
+    "power: an integer from -8 through 8"
+   ],
+   [
+    "expectation",
+    [
+     "body",
+     "over",
+     "law"
+    ],
+    "over: non-empty list of distinct names; law: 'P' or a declared fixed law"
+   ],
+   [
+    "conditional_expectation",
+    [
+     "body",
+     "given",
+     "law"
+    ],
+    "given: non-empty list of distinct names; law must be 'P'"
+   ],
+   [
+    "root",
+    [
+     "parameter",
+     "equation",
+     "bracket",
+     "law"
+    ],
+    "bracket: [lo, hi] exact rationals with lo < hi; law must be 'P'"
+   ],
+   [
+    "stack",
+    [
+     "args",
+     "shape"
+    ],
+    "version 2 only: shape [rows, cols], each an integer 1..4, args = rows*cols scalar nodes in row-major order"
+   ],
+   [
+    "transpose",
+    [
+     "args"
+    ],
+    "version 2 only"
+   ],
+   [
+    "outer",
+    [
+     "args"
+    ],
+    "version 2 only"
+   ],
+   [
+    "matmul",
+    [
+     "args"
+    ],
+    "version 2 only"
+   ],
+   [
+    "trace",
+    [
+     "args"
+    ],
+    "version 2 only"
+   ],
+   [
+    "linear_solve",
+    [
+     "args"
+    ],
+    "version 2 only"
+   ]
+  ],
+  "law_fields": [
+   [
+    "kind",
+    "the string 'fixed_finite'"
+   ],
+   [
+    "coordinates",
+    "list of distinct names"
+   ],
+   [
+    "support",
+    "list of rows, each a list of exact rationals of the length of 'coordinates', distinct rows"
+   ],
+   [
+    "weights",
+    "list of non-negative exact rationals, one per row, summing to exactly 1"
+   ]
+  ],
+  "probes": [
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 3,
+      "definitions": {},
+      "body": {
+       "op": "const",
+       "value": 1
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "const",
+       "value": "1/2"
+      }
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "const",
+       "value": 0.5
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "body": {
+       "op": "const",
+       "value": 1
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "const",
+       "value": 1,
+       "x": 2
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "pow",
+       "base": {
+        "op": "const",
+        "value": 1
+       },
+       "power": 9
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "pow",
+       "base": {
+        "op": "const",
+        "value": 2
+       },
+       "power": -8
+      }
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "add",
+       "args": [
+        {
+         "op": "const",
+         "value": 1
+        }
+       ]
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "sub",
+       "args": [
+        {
+         "op": "const",
+         "value": 1
+        },
+        {
+         "op": "const",
+         "value": 1
+        },
+        {
+         "op": "const",
+         "value": 1
+        }
+       ]
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "ref",
+       "name": "nope"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "expectation",
+       "body": {
+        "op": "coord",
+        "name": "Y"
+       },
+       "over": [],
+       "law": "P"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "expectation",
+       "body": {
+        "op": "coord",
+        "name": "Y"
+       },
+       "over": [
+        "Y"
+       ],
+       "law": "Q"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+       "op": "stack",
+       "shape": [
+        1,
+        1
+       ],
+       "args": [
+        {
+         "op": "const",
+         "value": 1
+        }
+       ]
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 2,
+      "definitions": {},
+      "body": {
+       "op": "stack",
+       "shape": [
+        1,
+        1
+       ],
+       "args": [
+        {
+         "op": "const",
+         "value": 1
+        }
+       ]
+      }
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "laws": {},
+      "body": {
+       "op": "const",
+       "value": 1
+      }
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {
+       "m": {
+        "op": "expectation",
+        "body": {
+         "op": "coord",
+         "name": "Y"
+        },
+        "over": [
+         "Y"
+        ],
+        "law": "P"
+       }
+      },
+      "body": {
+       "op": "ref",
+       "name": "m"
+      }
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {
+       "Y": {
+        "op": "const",
+        "value": 1
+       }
+      },
+      "body": {
+       "op": "ref",
+       "name": "Y"
+      }
+     }
+    },
+    "expect": "reject"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "laws": {
+       "Q": {
+        "kind": "fixed_finite",
+        "coordinates": [
+         "Y"
+        ],
+        "support": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ],
+        "weights": [
+         "1/4",
+         "3/4"
+        ]
+       }
+      },
+      "body": {
+       "op": "expectation",
+       "body": {
+        "op": "coord",
+        "name": "Y"
+       },
+       "over": [
+        "Y"
+       ],
+       "law": "Q"
+      }
+     }
+    },
+    "expect": "accept"
+   },
+   {
+    "base": "expression",
+    "estimand": {
+     "program": {
+      "version": 1,
+      "definitions": {},
+      "laws": {
+       "Q": {
+        "kind": "fixed_finite",
+        "coordinates": [
+         "Y"
+        ],
+        "support": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ],
+        "weights": [
+         "1/4",
+         "1/2"
+        ]
+       }
+      },
+      "body": {
+       "op": "expectation",
+       "body": {
+        "op": "coord",
+        "name": "Y"
+       },
+       "over": [
+        "Y"
+       ],
+       "law": "Q"
+      }
+     }
+    },
+    "expect": "reject"
+   }
+  ]
+ },
+ "canonical_extra": [
+  "The normalized top-level object has 'estimand' and 'model', plus 'sampling_design' and 'inference_request' only when the input declares them. 'spec_version' and '_comment' are never written."
+ ]
+}

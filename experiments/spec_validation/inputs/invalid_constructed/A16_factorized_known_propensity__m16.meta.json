@@ -1,0 +1,6 @@
+{
+ "case": "A16_factorized_known_propensity",
+ "violated_check": "from_dict|_ must be a non-empty list of coordinate names",
+ "intended": "wrong_type",
+ "desc": "model.observation as a string"
+}

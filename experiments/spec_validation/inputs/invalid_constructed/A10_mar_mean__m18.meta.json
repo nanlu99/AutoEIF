@@ -1,0 +1,6 @@
+{
+ "case": "A10_mar_mean",
+ "violated_check": "from_dict|_ contains duplicate coordinate names",
+ "intended": "wrong_role",
+ "desc": "observation repeats Y"
+}

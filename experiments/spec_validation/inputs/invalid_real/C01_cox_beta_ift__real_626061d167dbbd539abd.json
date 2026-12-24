@@ -1,0 +1,63 @@
+{
+ "estimand": {
+  "kind": "cox_ph_score_operator",
+  "time": "T",
+  "event": "Delta",
+  "covariate": "X",
+  "parameter": "beta"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "T",
+   "Delta",
+   "X"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "T = min(T*, C) and Delta = 1{T* <= C}; T* and C are not observed separately.",
+   "Given X = x, T* has hazard lambda_0(t) exp(beta x), with beta unknown and lambda_0 an unknown, otherwise unrestricted baseline hazard.",
+   "Given X, T* and C are independent.",
+   "The law of X and the conditional law of C given X are unrestricted, except that there is a finite tau > 0 with P(C <= tau) = 1 and P(C = tau | X) > 0 almost surely.",
+   "0 < Lambda_0(tau) < infinity, equivalently P(T* > tau) > 0 and events can occur before tau, and X is not almost surely constant.",
+   "For some epsilon > 0, E[sup_{|b - beta| < epsilon} X^2 exp(bX)] < infinity."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "T"
+    ],
+    "right": [
+     "Delta"
+    ],
+    "given": [
+     "X"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "Given X = x, T* has hazard lambda_0(t) exp(beta x) with unrestricted baseline hazard lambda_0."
+   },
+   {
+    "kind": "other",
+    "text": "T* and C are independent given X."
+   },
+   {
+    "kind": "other",
+    "text": "There is a finite tau > 0 with P(C <= tau) = 1 and P(C = tau | X) > 0 almost surely."
+   },
+   {
+    "kind": "other",
+    "text": "0 < Lambda_0(tau) < infinity and X is not almost surely constant."
+   },
+   {
+    "kind": "other",
+    "text": "For some epsilon > 0, E[sup_{|b - beta| < epsilon} X^2 exp(bX)] < infinity."
+   }
+  ]
+ }
+}

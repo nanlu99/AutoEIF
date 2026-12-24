@@ -1,0 +1,94 @@
+{
+  "estimand": {
+    "kind": "expression",
+    "program": {
+      "version": 1,
+      "definitions": {
+        "m": {
+          "op": "conditional_expectation",
+          "body": {
+            "op": "coord",
+            "name": "Y"
+          },
+          "given": [
+            "G"
+          ],
+          "law": "P"
+        }
+      },
+      "body": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "expectation",
+            "body": {
+              "op": "ref",
+              "name": "m"
+            },
+            "over": [
+              "G"
+            ],
+            "law": "Q1"
+          },
+          {
+            "op": "expectation",
+            "body": {
+              "op": "ref",
+              "name": "m"
+            },
+            "over": [
+              "G"
+            ],
+            "law": "Q0"
+          }
+        ]
+      },
+      "laws": {
+        "Q1": {
+          "kind": "fixed_finite",
+          "coordinates": [
+            "G"
+          ],
+          "support": [
+            [
+              "1"
+            ]
+          ],
+          "weights": [
+            "1"
+          ]
+        },
+        "Q0": {
+          "kind": "fixed_finite",
+          "coordinates": [
+            "G"
+          ],
+          "support": [
+            [
+              "0"
+            ]
+          ],
+          "weights": [
+            "1"
+          ]
+        }
+      }
+    }
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": [
+      "Y",
+      "G"
+    ],
+    "assumptions": [
+      "Positivity: 0 < P(G = 1) < 1."
+    ],
+    "structured_assumptions": [
+      {
+        "kind": "discrete",
+        "of": "G"
+      }
+    ]
+  }
+}

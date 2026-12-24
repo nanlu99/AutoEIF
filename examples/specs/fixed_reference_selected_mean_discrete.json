@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "The selected outcome mean over a FIXED, KNOWN reference population G_0",
+    "(the estimand of benchmark case B07_reference_population_mean_discrete):",
+    "Psi(P) = sum_x G_0(x) E_P[Y | R = 1, X = x], with a",
+    "discrete covariate, so G_0 is a probability table on X's support and the",
+    "reference measure is counting measure. The table is declared so the",
+    "independent numerical layer can evaluate Psi; nothing in it is estimated",
+    "and the observation model is unchanged (one sample of (X, R, Y) from P).",
+    "The influence function is R (Y - y(X)) G_0(X) / f_{X,R}(X, 1), with NO",
+    "y(X) - Psi augmentation: G_0 does not move with P."
+  ],
+  "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_measure": "counting",
+    "reference_law": {"points": [0, 1, 2], "weights": ["1/2", "1/4", "1/4"]}
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["X", "R", "Y"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "G_0 is fixed and known, and dominated by the law of X.",
+      "Every covariate value with G_0 mass has selected (R = 1) units."
+    ]
+  }
+}

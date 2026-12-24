@@ -1,0 +1,187 @@
+{
+ "_about": "Candidates on which the kernel raised instead of returning a verdict, one per case and exception family; `candidate_ir` is autoeif.ir.serialize(node). Used by tests/test_kernel_exceptions_to_verdicts.py.",
+ "cases": [
+  {
+   "id": "A08_cdf_at_point",
+   "family": "F1a",
+   "source": "examples/specs/cdf_at_point.json",
+   "exception": "LeanRenderError: marginal density at a point",
+   "expected_code": "LEAN_RENDER_UNSUPPORTED_MARGINAL_DENSITY_AT_POINT",
+   "slow": false,
+   "spec": {
+    "estimand": {
+     "kind": "cdf",
+     "of": "Y",
+     "at": "1/2"
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "Y"
+     ],
+     "assumptions": [
+      "Observations are i.i.d. draws from P."
+     ]
+    }
+   },
+   "candidate_ir": "(* (+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (^ (density Y (const 1/2)) -1))"
+  },
+  {
+   "id": "B07_reference_population_mean_discrete",
+   "family": "F1a",
+   "source": "spec of B07 (fixed_reference_selected_mean, counting)",
+   "exception": "LeanRenderError: marginal density at a point",
+   "expected_code": "LEAN_RENDER_UNSUPPORTED_MARGINAL_DENSITY_AT_POINT",
+   "slow": false,
+   "spec": {
+    "estimand": {
+     "kind": "fixed_reference_selected_mean",
+     "outcome": "Y",
+     "indicator": "R",
+     "covariate": "X",
+     "reference_density": "p_0",
+     "regression": "y",
+     "reference_measure": "counting",
+     "density_table_sha256": "5585319174852ace46ed5e641cb9a3b83b3ccc1f3c9801e11e7472313185d90b",
+     "reference_law": {
+      "points": [
+       "0",
+       "1",
+       "2"
+      ],
+      "weights": [
+       "1/2",
+       "1/4",
+       "1/4"
+      ]
+     }
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "X",
+      "R",
+      "Y"
+     ]
+    }
+   },
+   "candidate_ir": "(* (+ (* (const -1/1) (density X (obs X)) (indicator (obs R) 1/1) (nuisance y (obs X))) (* (density X (obs X)) (indicator (obs R) 1/1) (obs Y))) (^ (nuisance f_X_R (obs X) (const 1/1)) -1))"
+  },
+  {
+   "id": "E03_stochastic_mediation",
+   "family": "F1b",
+   "source": "spec of E03 with epsilon = 2 (stochastic_mediation_tilt)",
+   "exception": "LeanRenderError: EventCondExp",
+   "expected_code": "LEAN_RENDER_UNSUPPORTED_EVENTCONDEXP",
+   "slow": false,
+   "spec": {
+    "estimand": {
+     "kind": "stochastic_mediation_tilt",
+     "outcome": "Y",
+     "treatment": "A",
+     "mediator": "Z",
+     "covariate": "W",
+     "epsilon": 2
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "Y",
+      "A",
+      "Z",
+      "W"
+     ]
+    }
+   },
+   "candidate_ir": "(+ (* (+ (* (+ (* (+ (* (const -1/1) (nuisance g (const 1/1) (obs W))) (const 1/1)) (E|event ((A (const 0/1))) (W) (nuisance m (const 0/1) (obs Z) (obs W))) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1) (const -1/1)) (* (E|event ((A (const 1/1))) (W) (nuisance m (const 1/1) (obs Z) (obs W))) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1) (const -2/1) (nuisance g (const 1/1) (obs W))) (E|event ((A (const 0/1))) (W) (nuisance m (const 0/1) (obs Z) (obs W)))) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1)) (* (+ (* (const -1/1) (nuisance g (const 1/1) (obs W))) (const 1/1)) (+ (* (const -1/1) (nuisance m (const 0/1) (obs Z) (obs W))) (obs Y)) (^ (+ (* (const -1/1) (nuisance e (const 1/1) (obs Z) (obs W))) (const 1/1)) -1) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1))) (+ (* (const -1/1) (obs A)) (const 1/1))) (* (+ (* (+ (* (+ (* (const -1/1) (nuisance g (const 1/1) (obs W))) (const 1/1)) (E|event ((A (const 0/1))) (W) (nuisance m (const 0/1) (obs Z) (obs W))) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1) (const -1/1)) (* (E|event ((A (const 1/1))) (W) (nuisance m (const 1/1) (obs Z) (obs W))) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1) (const -2/1) (nuisance g (const 1/1) (obs W))) (E|event ((A (const 1/1))) (W) (nuisance m (const 1/1) (obs Z) (obs W)))) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1) (const 2/1)) (* (+ (* (const -1/1) (nuisance m (const 1/1) (obs Z) (obs W))) (obs Y)) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1) (^ (nuisance e (const 1/1) (obs Z) (obs W)) -1) (const 2/1) (nuisance g (const 1/1) (obs W)))) (obs A)) (* (+ (* (const -1/1) (nuisance g (const 1/1) (obs W))) (const 1/1)) (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1) (nuisance m (const 0/1) (obs Z) (obs W))) (* (^ (+ (const 1/1) (nuisance g (const 1/1) (obs W))) -1) (const 2/1) (nuisance g (const 1/1) (obs W)) (nuisance m (const 1/1) (obs Z) (obs W))) (* (const -1/1) (param psi_plug)))"
+  },
+  {
+   "id": "D01_ipsi_single",
+   "family": "F1c",
+   "source": "spec of D01 (incremental_propensity_mean, symbolic delta)",
+   "exception": "ValueError: denominator not a constant multiple of D or D^2",
+   "expected_code": "IPSI_DENOMINATOR_NOT_D_POWER",
+   "slow": false,
+   "spec": {
+    "estimand": {
+     "kind": "incremental_propensity_mean",
+     "outcome": "Y",
+     "treatment": "A",
+     "covariate": "X",
+     "delta": "delta"
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "Y",
+      "A",
+      "X"
+     ]
+    }
+   },
+   "candidate_ir": "(+ (* (+ (* (+ (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (obs Y)) (+ (* (const -1/1) (obs A)) (const 1/1)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) -1)) (nuisance mu0 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1))) (* (+ (* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (obs A)) (nuisance mu1 (obs X))) (nuisance pi (obs X)) (param delta))) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -1)) (* (const -1/1) (param psi_plug)))"
+  },
+  {
+   "id": "D03_ipsi_delta_one",
+   "family": "F1c",
+   "source": "spec of D03 (incremental_propensity_mean, delta = 1)",
+   "exception": "ValueError: denominator not a constant multiple of D or D^2",
+   "expected_code": "IPSI_DENOMINATOR_NOT_D_POWER",
+   "slow": false,
+   "spec": {
+    "estimand": {
+     "kind": "incremental_propensity_mean",
+     "outcome": "Y",
+     "treatment": "A",
+     "covariate": "X",
+     "delta": "1"
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "Y",
+      "A",
+      "X"
+     ]
+    }
+   },
+   "candidate_ir": "(* (+ (* (^ (nuisance pi (obs X)) 2) (const -1/1) (param psi_plug)) (* (^ (nuisance pi (obs X)) 2) (const -2/1) (nuisance mu1 (obs X))) (* (^ (nuisance pi (obs X)) 2) (const 3/1) (nuisance mu0 (obs X))) (* (^ (nuisance pi (obs X)) 3) (const -2/1) (nuisance mu0 (obs X))) (* (^ (nuisance pi (obs X)) 3) (const 2/1) (nuisance mu1 (obs X))) (* (^ (obs A) 2) (const -1/1) (nuisance mu0 (obs X))) (* (^ (obs A) 2) (nuisance mu1 (obs X))) (* (const -1/1) (nuisance mu1 (obs X)) (nuisance pi (obs X)) (obs A)) (* (const -1/1) (obs A) (obs Y)) (* (const -2/1) (nuisance mu0 (obs X)) (nuisance pi (obs X))) (* (nuisance mu0 (obs X)) (nuisance pi (obs X)) (obs A)) (* (nuisance mu0 (obs X)) (obs A)) (* (nuisance pi (obs X)) (obs Y)) (* (nuisance pi (obs X)) (param psi_plug))) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (^ (nuisance pi (obs X)) 2)) -1))"
+  },
+  {
+   "id": "D02_ipsi_longitudinal",
+   "family": "F1d",
+   "source": "spec of D02 (incremental_propensity_longitudinal, symbolic delta)",
+   "exception": "ValueError: denominator not c*D1^k*D2^k on the A1 = 0 branch",
+   "expected_code": "IPSI_LONGITUDINAL_DENOMINATOR_NOT_D_PRODUCT",
+   "slow": true,
+   "spec": {
+    "estimand": {
+     "kind": "incremental_propensity_longitudinal",
+     "outcome": "Y",
+     "stages": [
+      [
+       "X1",
+       "A1"
+      ],
+      [
+       "X2",
+       "A2"
+      ]
+     ],
+     "delta": "delta"
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "X1",
+      "A1",
+      "X2",
+      "A2",
+      "Y"
+     ]
+    }
+   },
+   "candidate_ir": "(* (+ (* (^ (param delta) 2) (const -1/1) (nuisance m10 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (^ (param delta) 2) (const -1/1) (nuisance m11 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 2) (const -1/1) (nuisance m11 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 2) (const -1/1) (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 2) (const -1/1) (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A2)) (* (^ (param delta) 2) (const -1/1) (nuisance mu (const 1/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 2) (const -1/1) (nuisance mu (const 1/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 2) (const -1/1) (nuisance mu (const 1/1) (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2)) (* (^ (param delta) 2) (const -1/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param psi_plug)) (* (^ (param delta) 2) (const -1/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param psi_plug)) (* (^ (param delta) 2) (const -1/1) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param psi_plug)) (* (^ (param delta) 2) (const -1/1) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2) (obs Y)) (* (^ (param delta) 2) (const -2/1) (nuisance m11 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (^ (param delta) 2) (const -2/1) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2) (obs Y)) (* (^ (param delta) 2) (const 2/1) (nuisance m11 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 2) (const 3/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param psi_plug)) (* (^ (param delta) 2) (nuisance m10 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 2) (nuisance m11 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2))) (* (^ (param delta) 2) (nuisance m11 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (^ (param delta) 2) (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (^ (param delta) 2) (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2)) (* (^ (param delta) 2) (nuisance mu (const 1/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2)) (* (^ (param delta) 2) (nuisance mu (const 1/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2)) (* (^ (param delta) 2) (nuisance mu (const 1/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 2) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs Y)) (* (^ (param delta) 2) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A2) (obs Y)) (* (^ (param delta) 2) (obs A1) (obs A2) (obs Y)) (* (^ (param delta) 3) (const -1/1) (nuisance m11 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 3) (const -1/1) (nuisance mu (const 1/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2)) (* (^ (param delta) 3) (const -1/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param psi_plug)) (* (^ (param delta) 3) (nuisance m11 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (^ (param delta) 3) (nuisance mu (const 1/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (^ (param delta) 3) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2) (obs Y)) (* (const -1/1) (nuisance m10 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (const -1/1) (nuisance m10 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param delta)) (* (const -1/1) (nuisance m10 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (const -1/1) (nuisance m10 (obs X1)) (nuisance pi1 (obs X1))) (* (const -1/1) (nuisance m10 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1)) (* (const -1/1) (nuisance m10 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (const -1/1) (nuisance m11 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param delta)) (* (const -1/1) (nuisance m11 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (const -1/1) (nuisance m11 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (const -1/1) (nuisance m11 (obs X1)) (obs A1) (param delta)) (* (const -1/1) (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (const -1/1) (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (const -1/1) (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2))) (* (const -1/1) (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2) (param delta)) (* (const -1/1) (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A2)) (* (const -1/1) (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2)) (* (const -1/1) (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (const -1/1) (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (const -1/1) (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2) (param delta)) (* (const -1/1) (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (obs A2) (param delta)) (* (const -1/1) (nuisance mu (const 1/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2) (param delta)) (* (const -1/1) (nuisance mu (const 1/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (const -1/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param psi_plug)) (* (const -1/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param psi_plug)) (* (const -1/1) (nuisance pi1 (obs X1)) (param delta) (param psi_plug)) (* (const -1/1) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param psi_plug)) (* (const -1/1) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs Y) (param delta)) (* (const -1/1) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param delta) (param psi_plug)) (* (const -1/1) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2) (obs Y)) (* (const -1/1) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs Y) (param delta)) (* (const -1/1) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs Y)) (* (const -1/1) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta) (param psi_plug)) (* (const -1/1) (obs A1) (obs Y)) (* (const -1/1) (obs A2) (obs Y)) (* (const -1/1) (param psi_plug)) (* (const -2/1) (nuisance m10 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (const -2/1) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A2) (obs Y) (param delta)) (* (const -2/1) (obs A1) (obs A2) (obs Y) (param delta)) (* (const -3/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta) (param psi_plug)) (* (const 2/1) (nuisance m10 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (const 2/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param delta) (param psi_plug)) (* (const 2/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta) (param psi_plug)) (* (const 2/1) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta) (param psi_plug)) (* (const 2/1) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2) (obs Y) (param delta)) (* (nuisance m10 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2))) (* (nuisance m10 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (nuisance m10 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1)) (* (nuisance m10 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (nuisance m10 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (nuisance m10 (obs X1)) (obs A1)) (* (nuisance m11 (obs X1)) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (nuisance m11 (obs X1)) (nuisance pi1 (obs X1)) (param delta)) (* (nuisance m11 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (nuisance m11 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1)) (* (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2)) (* (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A2) (param delta)) (* (nuisance mu (const 0/1) (const 0/1) (obs X1) (obs X2)) (obs A2)) (* (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param delta)) (* (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A2) (param delta)) (* (nuisance mu (const 0/1) (const 1/1) (obs X1) (obs X2)) (obs A1) (obs A2) (param delta)) (* (nuisance mu (const 1/1) (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (param delta)) (* (nuisance mu (const 1/1) (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2) (param delta)) (* (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param psi_plug)) (* (nuisance pi1 (obs X1)) (param psi_plug)) (* (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (obs A1) (obs A2) (obs Y) (param delta)) (* (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param psi_plug)) (* (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A1) (obs Y)) (* (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs A2) (obs Y)) (* (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (obs Y) (param delta)) (* (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param psi_plug)) (* (obs A1) (obs A2) (obs Y)) (* (obs A1) (obs Y) (param delta)) (* (obs A2) (obs Y) (param delta)) (obs Y)) (^ (+ (* (^ (param delta) 2) (const -3/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (^ (param delta) 2) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2))) (* (^ (param delta) 2) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (^ (param delta) 2) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (^ (param delta) 3) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (const -1/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (const -1/1) (nuisance pi1 (obs X1))) (* (const -1/1) (nuisance pi2 (const 0/1) (obs X1) (obs X2))) (* (const -1/1) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (const -2/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param delta)) (* (const -2/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (const -2/1) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (const 3/1) (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (* (nuisance pi1 (obs X1)) (nuisance pi2 (const 0/1) (obs X1) (obs X2))) (* (nuisance pi1 (obs X1)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (nuisance pi1 (obs X1)) (param delta)) (* (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (nuisance pi2 (const 1/1) (obs X1) (obs X2))) (* (nuisance pi2 (const 0/1) (obs X1) (obs X2)) (param delta)) (* (nuisance pi2 (const 1/1) (obs X1) (obs X2)) (param delta)) (const 1/1)) -1))"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "case": "A15_score_span_mean",
+ "violated_check": "from_dict|unsupported estimand kind _; supported: _",
+ "intended": "unsupported_kind",
+ "desc": "estimand.kind := median"
+}

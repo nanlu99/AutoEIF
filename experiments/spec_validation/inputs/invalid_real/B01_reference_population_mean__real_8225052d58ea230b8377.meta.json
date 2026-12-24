@@ -1,0 +1,7 @@
+{
+ "case": "B01_reference_population_mean",
+ "violated_check": "from_dict|unknown fields in model.factors_: _",
+ "src": "B01_reference_population_mean__8225052d58ea230b8377",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: unknown fields in model.factors[0]: ['coordinate']"
+}

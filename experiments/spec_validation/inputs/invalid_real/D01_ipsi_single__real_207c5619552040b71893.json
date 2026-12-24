@@ -1,0 +1,102 @@
+{
+ "estimand": {
+  "kind": "ratio_of_polynomials",
+  "numerator": {
+   "terms": [
+    {
+     "coeff": "δ",
+     "moments": [
+      {
+       "π(X)": 1,
+       "X": 1,
+       "μ(X,1)": 1
+      }
+     ],
+     "monomials": [
+      {
+       "π(X)": 1,
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    },
+    {
+     "coeff": "-δ",
+     "moments": [
+      {
+       "π(X)": 1,
+       "X": 1,
+       "μ(X,0)": 1
+      }
+     ],
+     "monomials": [
+      {
+       "π(X)": 1,
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    },
+    {
+     "coeff": "-1",
+     "moments": [
+      {
+       "μ(X,1)": 1
+      },
+      {
+       "π(X)": 1,
+       "X": 1
+      }
+     ],
+     "monomials": [
+      {
+       "μ(X,1)": 1
+      }
+     ]
+    },
+    {
+     "coeff": "1",
+     "moments": [
+      {
+       "μ(X,0)": 1
+      },
+      {
+       "π(X)": 1,
+       "X": 1
+      }
+     ],
+     "monomials": [
+      {
+       "μ(X,0)": 1
+      }
+     ]
+    }
+   ]
+  },
+  "denominator": {
+   "terms": [
+    {
+     "coeff": "δ",
+     "moments": [
+      {
+       "π(X)": 1
+      }
+     ]
+    },
+    {
+     "coeff": "1",
+     "moments": [
+      {
+       "π(X)": 1
+      }
+     ],
+     "monomials": [
+      {
+       "π(X)": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

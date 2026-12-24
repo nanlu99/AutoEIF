@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "mar_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "X",
+   "R",
+   "Y"
+  ]
+ }
+}

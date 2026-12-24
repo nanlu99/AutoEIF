@@ -1,0 +1,75 @@
+{
+ "spec_file": "ref_specs/E03_stochastic_mediation.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "stochastic_mediation_tilt",
+   "outcome": "Y",
+   "treatment": "A",
+   "mediator": "Z",
+   "covariate": "W",
+   "epsilon": "epsilon"
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "Y",
+    "A",
+    "Z",
+    "W"
+   ]
+  }
+ },
+ "seconds": 425.2204430103302,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "stochastic_mediation_tilt",
+ "candidate_sha": "63002734be69d27b7f0e2174f93f4800ba2d2720479aaf215fd5ae5ceadebb84",
+ "derivative_sha": "63002734be69d27b7f0e2174f93f4800ba2d2720479aaf215fd5ae5ceadebb84",
+ "candidate_sympy": "A_star*(Y_star*epsilon*g(1, W_star)/((epsilon*g(1, W_star) - g(1, W_star) + 1)*e(1, Z_star, W_star)) + epsilon*(e(1, Z_star, W_star) - 1)*g(1, W_star)*m(1, Z_star, W_star)/((epsilon*g(1, W_star) - g(1, W_star) + 1)*e(1, Z_star, W_star)) + epsilon*(g(1, W_star) - 1)*phi(0, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - epsilon*(g(1, W_star) - 1)*phi(1, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - psi_plug - (g(1, W_star) - 1)*m(0, Z_star, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)) + (1 - A_star)*(Y_star*(g(1, W_star) - 1)/((e(1, Z_star, W_star) - 1)*(epsilon*g(1, W_star) - g(1, W_star) + 1)) + epsilon*g(1, W_star)*m(1, Z_star, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1) + epsilon*g(1, W_star)*phi(0, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - epsilon*g(1, W_star)*phi(1, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - psi_plug - (g(1, W_star) - 1)*e(1, Z_star, W_star)*m(0, Z_star, W_star)/((e(1, Z_star, W_star) - 1)*(epsilon*g(1, W_star) - g(1, W_star) + 1)))",
+ "candidate_latex": "A_{star} \\left(\\frac{Y_{star} \\epsilon g{\\left(1,W_{star} \\right)}}{\\left(\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1\\right) e{\\left(1,Z_{star},W_{star} \\right)}} + \\frac{\\epsilon \\left(e{\\left(1,Z_{star},W_{star} \\right)} - 1\\right) g{\\left(1,W_{star} \\right)} m{\\left(1,Z_{star},W_{star} \\right)}}{\\left(\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1\\right) e{\\left(1,Z_{star},W_{star} \\right)}} + \\frac{\\epsilon \\left(g{\\left(1,W_{star} \\right)} - 1\\right) \\phi{\\left(0,W_{star} \\right)}}{\\left(\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1\\right)^{2}} - \\frac{\\epsilon \\left(g{\\left(1,W_{star} \\right)} - 1\\right) \\phi{\\left(1,W_{star} \\right)}}{\\left(\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1\\right)^{2}} - \\psi_{plug} - \\frac{\\left(g{\\left(1,W_{star} \\right)} - 1\\right) m{\\left(0,Z_{star},W_{star} \\right)}}{\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1}\\right) + \\left(1 - A_{star}\\right) \\left(\\frac{Y_{star} \\left(g{\\left(1,W_{star} \\right)} - 1\\right)}{\\left(e{\\left(1,Z_{star},W_{star} \\right)} - 1\\right) \\left(\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1\\right)} + \\frac{\\epsilon g{\\left(1,W_{star} \\right)} m{\\left(1,Z_{star},W_{star} \\right)}}{\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1} + \\frac{\\epsilon g{\\left(1,W_{star} \\right)} \\phi{\\left(0,W_{star} \\right)}}{\\left(\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1\\right)^{2}} - \\frac{\\epsilon g{\\left(1,W_{star} \\right)} \\phi{\\left(1,W_{star} \\right)}}{\\left(\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1\\right)^{2}} - \\psi_{plug} - \\frac{\\left(g{\\left(1,W_{star} \\right)} - 1\\right) e{\\left(1,Z_{star},W_{star} \\right)} m{\\left(0,Z_{star},W_{star} \\right)}}{\\left(e{\\left(1,Z_{star},W_{star} \\right)} - 1\\right) \\left(\\epsilon g{\\left(1,W_{star} \\right)} - g{\\left(1,W_{star} \\right)} + 1\\right)}\\right)",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'stochastic_mediation_tilt'; the continuous layer covers these estimand kinds: cdf, constant, covariance, estimating_equation, expected_conditional_variance, iterated_mean, mean, moment, polynomial_moment, ratio_of_means, variance"
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose weights, regressions and tilt are built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant on every cell of the declared binary support (binding: EQUAL_MOD_CONSTANT_ON_SUPPORT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms e, g, m, phi identified BY NAME within the typed kind's builder vocabulary (no definition check for this route); cells of the binary coordinates A declared by the estimand kind and stated as Lean law hypotheses."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "estimand": {
+  "kind": "transported_mediation",
+  "population": "S",
+  "covariate": "W",
+  "treatment": "A",
+  "intermediate": "Z",
+  "mediator": "M",
+  "outcome": "SY",
+  "active": "a_prime",
+  "control": "a_star"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "S",
+   "W",
+   "A",
+   "Z",
+   "M",
+   "SY"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "S is binary, with S = 1 source and S = 0 target.",
+   "The observed outcome coordinate is SY, with SY = Y on {S = 1} and SY = 0 on {S = 0}.",
+   "A takes values in a finite set; the two stated levels a_prime and a_star are fixed and known.",
+   "The law of O is locally nonparametric except for the stated conditions.",
+   "E_P[SY^2] < infinity, reading the stated E_P[S Y^2] in observed coordinates.",
+   "P(S = 0) > 0.",
+   "There exists c > 0 such that P(A = a_prime | W, S = 0) >= c and P(A = a_star | W, S = 0) >= c almost surely on {S = 0}.",
+   "There exists c > 0 such that P(S = 1 | W, A = a_prime, Z, M) >= c almost surely on {A = a_prime}.",
+   "There exists C < infinity such that, for P(·|S = 0)-almost every w, the product P(dz | A = a_prime, W = w, S = 0) times P(dm | A = a_star, W = w, S = 0) is dominated by C P(dz, dm | A = a_prime, W = w, S = 0)."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "discrete",
+    "of": "S"
+   },
+   {
+    "kind": "other",
+    "text": "The observed outcome coordinate is SY, with SY = Y on {S = 1} and SY = 0 on {S = 0}."
+   },
+   {
+    "kind": "other",
+    "text": "A takes values in a finite set."
+   },
+   {
+    "kind": "other",
+    "text": "W, Z, and M take values in general measurable spaces (discrete, continuous, or mixed) and are represented here as single coordinates."
+   },
+   {
+    "kind": "other",
+    "text": "E_P[SY^2] < infinity."
+   },
+   {
+    "kind": "other",
+    "text": "P(S = 0) > 0."
+   },
+   {
+    "kind": "other",
+    "text": "There exists c > 0 such that P(A = a_prime | W, S = 0) >= c and P(A = a_star | W, S = 0) >= c almost surely on {S = 0}."
+   },
+   {
+    "kind": "other",
+    "text": "There exists c > 0 such that P(S = 1 | W, A = a_prime, Z, M) >= c almost surely on {A = a_prime}."
+   },
+   {
+    "kind": "other",
+    "text": "There exists C < infinity such that, for P(·|S = 0)-almost every w, the product P(dz | A = a_prime, W = w, S = 0) times P(dm | A = a_star, W = w, S = 0) is dominated by C P(dz, dm | A = a_prime, W = w, S = 0)."
+   }
+  ]
+ }
+}

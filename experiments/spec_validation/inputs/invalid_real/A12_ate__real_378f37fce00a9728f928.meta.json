@@ -1,0 +1,7 @@
+{
+ "case": "A12_ate",
+ "violated_check": "from_dict|_ must be a two-element list _; the ATE is a contrast of exactly two potential-outcome means",
+ "src": "A12_ate__378f37fce00a9728f928",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.levels' must be a two-element list [treated, control]; the ATE is a contrast of exactly two potential-outcome means"
+}

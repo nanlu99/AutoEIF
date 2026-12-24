@@ -1,0 +1,22 @@
+{
+  "_comment": [
+    "Incremental propensity score intervention (Kennedy 2019), O = (X, A, Y), A binary,",
+    "nonparametric model, delta > 0 SYMBOLIC. One of the four kinds for which `autoeif proof-task emit`",
+    "writes the target-derivative theorem (docs/llm-assistance.md, 'Target-derivative proof')."
+  ],
+  "estimand": {
+    "kind": "incremental_propensity_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "X",
+    "delta": "delta"
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": [
+      "Y",
+      "A",
+      "X"
+    ]
+  }
+}

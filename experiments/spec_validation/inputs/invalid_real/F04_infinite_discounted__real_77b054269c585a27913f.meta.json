@@ -1,0 +1,7 @@
+{
+ "case": "F04_infinite_discounted",
+ "violated_check": "from_dict|_: only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r__ = ... = r_(T-_) = _, a member of every one of their models); write null for the",
+ "src": "F04_infinite_discounted__77b054269c585a27913f",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.stages': only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r_0 = ... = r_(T-1) = 0, a member of every one of their models); write null for the reward of every earlier stage"
+}

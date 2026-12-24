@@ -1,0 +1,128 @@
+{
+ "spec_file": "ref_specs/E02_lmtp_longitudinal.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "modified_treatment_policy_longitudinal",
+   "outcome": "Y",
+   "stages": [
+    [
+     "L1",
+     "A1"
+    ],
+    [
+     "L2",
+     "A2"
+    ]
+   ],
+   "policy": [
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   ]
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "L1",
+    "A1",
+    "L2",
+    "A2",
+    "Y"
+   ]
+  }
+ },
+ "seconds": 315.1678388118744,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "modified_treatment_policy_longitudinal",
+ "candidate_sha": "9665a23a7486c64628b06ac110b860d88a87287dfb732d4a56409221d73d039e",
+ "derivative_sha": "9665a23a7486c64628b06ac110b860d88a87287dfb732d4a56409221d73d039e",
+ "candidate_sympy": "A1_star*A2_star*(L1_star*(g_1(1, L1_star) - 1)*m_1(1, L1_star)/g_1(1, L1_star) - L2_star*(g_2(1, L1_star, 1, L2_star) - 1)*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*m_2(1, L1_star, 1, L2_star)/(g_1(1, L1_star)*g_2(1, L1_star, 1, L2_star)) + Y_star*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*(L2_star*g_2(1, L1_star, 1, L2_star) - L2_star - g_2(1, L1_star, 1, L2_star))/(g_1(1, L1_star)*g_2(1, L1_star, 1, L2_star)) - psi_plug) + A1_star*(1 - A2_star)*(L1_star*(g_1(1, L1_star) - 1)*m_1(1, L1_star)/g_1(1, L1_star) - L2_star*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*m_2(1, L1_star, 1, L2_star)/g_1(1, L1_star) + Y_star*(L2_star - 1)*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))/g_1(1, L1_star) - psi_plug) + A2_star*(1 - A1_star)*(L1_star*m_1(1, L1_star) - L2_star*(L1_star - 1)*(g_2(1, L1_star, 0, L2_star) - 1)*m_2(1, L1_star, 0, L2_star)/g_2(1, L1_star, 0, L2_star) + Y_star*(L1_star - 1)*(L2_star*g_2(1, L1_star, 0, L2_star) - L2_star - g_2(1, L1_star, 0, L2_star))/g_2(1, L1_star, 0, L2_star) - psi_plug) + (1 - A1_star)*(1 - A2_star)*(L1_star*m_1(1, L1_star) - L2_star*(L1_star - 1)*m_2(1, L1_star, 0, L2_star) + Y_star*(L1_star - 1)*(L2_star - 1) - psi_plug)",
+ "candidate_latex": "A_{1 star} A_{2 star} \\left(\\frac{L_{1 star} \\left(g_{1}{\\left(1,L_{1 star} \\right)} - 1\\right) m_{1}{\\left(1,L_{1 star} \\right)}}{g_{1}{\\left(1,L_{1 star} \\right)}} - \\frac{L_{2 star} \\left(g_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)} - 1\\right) \\left(L_{1 star} g_{1}{\\left(1,L_{1 star} \\right)} - L_{1 star} - g_{1}{\\left(1,L_{1 star} \\right)}\\right) m_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)}}{g_{1}{\\left(1,L_{1 star} \\right)} g_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)}} + \\frac{Y_{star} \\left(L_{1 star} g_{1}{\\left(1,L_{1 star} \\right)} - L_{1 star} - g_{1}{\\left(1,L_{1 star} \\right)}\\right) \\left(L_{2 star} g_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)} - L_{2 star} - g_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)}\\right)}{g_{1}{\\left(1,L_{1 star} \\right)} g_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)}} - \\psi_{plug}\\right) + A_{1 star} \\left(1 - A_{2 star}\\right) \\left(\\frac{L_{1 star} \\left(g_{1}{\\left(1,L_{1 star} \\right)} - 1\\right) m_{1}{\\left(1,L_{1 star} \\right)}}{g_{1}{\\left(1,L_{1 star} \\right)}} - \\frac{L_{2 star} \\left(L_{1 star} g_{1}{\\left(1,L_{1 star} \\right)} - L_{1 star} - g_{1}{\\left(1,L_{1 star} \\right)}\\right) m_{2}{\\left(1,L_{1 star},1,L_{2 star} \\right)}}{g_{1}{\\left(1,L_{1 star} \\right)}} + \\frac{Y_{star} \\left(L_{2 star} - 1\\right) \\left(L_{1 star} g_{1}{\\left(1,L_{1 star} \\right)} - L_{1 star} - g_{1}{\\left(1,L_{1 star} \\right)}\\right)}{g_{1}{\\left(1,L_{1 star} \\right)}} - \\psi_{plug}\\right) + A_{2 star} \\left(1 - A_{1 star}\\right) \\left(L_{1 star} m_{1}{\\left(1,L_{1 star} \\right)} - \\frac{L_{2 star} \\left(L_{1 star} - 1\\right) \\left(g_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} - 1\\right) m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)}}{g_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)}} + \\frac{Y_{star} \\left(L_{1 star} - 1\\right) \\left(L_{2 star} g_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} - L_{2 star} - g_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)}\\right)}{g_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)}} - \\psi_{plug}\\right) + \\left(1 - A_{1 star}\\right) \\left(1 - A_{2 star}\\right) \\left(L_{1 star} m_{1}{\\left(1,L_{1 star} \\right)} - L_{2 star} \\left(L_{1 star} - 1\\right) m_{2}{\\left(1,L_{1 star},0,L_{2 star} \\right)} + Y_{star} \\left(L_{1 star} - 1\\right) \\left(L_{2 star} - 1\\right) - \\psi_{plug}\\right)",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'modified_treatment_policy_longitudinal'; the continuous layer covers these estimand kinds: cdf, constant, covariance, estimating_equation, expected_conditional_variance, iterated_mean, mean, moment, polynomial_moment, ratio_of_means, variance"
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose density ratios and shifted regressions are built from the estimand and the policy tables; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant on every cell of the declared binary support (binding: EQUAL_MOD_CONSTANT_ON_SUPPORT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms g_1, g_2, m_1, m_2 identified BY NAME within the typed kind's builder vocabulary (no definition check for this route); cells of the binary coordinates A1, A2, L1, L2 declared by the estimand kind and stated as Lean law hypotheses."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

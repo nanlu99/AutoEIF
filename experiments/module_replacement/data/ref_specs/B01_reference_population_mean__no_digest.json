@@ -1,0 +1,19 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "p_0",
+  "regression": "y",
+  "reference_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "Y"
+  ]
+ }
+}

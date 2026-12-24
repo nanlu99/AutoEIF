@@ -1,0 +1,17 @@
+{
+ "estimand": {
+  "kind": "cox_score_root",
+  "time": "Y",
+  "event": "Delta",
+  "covariate": "Z",
+  "parameter": "w"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "Delta",
+   "Z"
+  ]
+ }
+}

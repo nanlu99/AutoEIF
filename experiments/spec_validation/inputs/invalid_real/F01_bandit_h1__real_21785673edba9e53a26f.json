@@ -1,0 +1,76 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   [
+    "S",
+    "A",
+    null
+   ],
+   [
+    "S",
+    "A",
+    "R"
+   ]
+  ],
+  "policy": "π^e"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R"
+  ],
+  "assumptions": [
+   "P has the given three-factor form.",
+   "0 <= R <= R_max almost surely.",
+   "For some C, π^e(a | s) <= π^b(a | s) for almost every (s, a)."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "S"
+   },
+   {
+    "kind": "other",
+    "text": "0 <= R <= R_max almost surely."
+   },
+   {
+    "kind": "other",
+    "text": "For some C, π^e(a | s) <= π^b(a | s) for almost every (s, a)."
+   },
+   {
+    "kind": "factorized",
+    "factors": [
+     {
+      "status": "unrestricted",
+      "v": "S"
+     },
+     {
+      "status": "unrestricted",
+      "v": "R"
+     }
+    ]
+   }
+  ],
+  "factors": [
+   {
+    "status": "unrestricted",
+    "v": "S"
+   },
+   {
+    "status": "unrestricted",
+    "v": "A"
+   },
+   {
+    "status": "unrestricted",
+    "v": "R"
+   },
+   {
+    "status": "known",
+    "v": "π^b(a|s)"
+   }
+  ]
+ }
+}

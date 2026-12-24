@@ -1,0 +1,53 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   [
+    "S",
+    "A",
+    "R"
+   ]
+  ],
+  "policy": "policy",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nmdp",
+  "assumptions": [
+   "Bounded rewards: $0 \\le R \\le R_{\\max}$ almost surely, for a known constant $R_{\\max} < \\infty$.",
+   "Overlap: there is a constant $C < \\infty$ such that $\\pi^e(a \\mid s) \\le C \\pi^b(a \\mid s)$ for $P_S \\otimes \\sigma_{\\mathcal A}$-almost every $(s, a)$, where $\\pi^e$ is the evaluation policy defined below."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_policy",
+    "given": [
+     "S"
+    ],
+    "policy": "pi^e"
+   },
+   {
+    "kind": "bounded",
+    "of": "R",
+    "min": 0,
+    "max": "R_max"
+   },
+   {
+    "kind": "overlap",
+    "treatment": "A",
+    "given": [
+     "S"
+    ],
+    "levels": [
+     "pi^e",
+     "pi^b"
+    ],
+    "overlap": "C"
+   }
+  ],
+  "observation": [
+   "S",
+   "A",
+   "R"
+  ]
+ }
+}

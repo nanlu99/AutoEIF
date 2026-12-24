@@ -1,0 +1,6 @@
+{
+ "case": "E08_stochastic_dose_response",
+ "violated_check": "from_dict|unsupported estimand kind _; supported: _",
+ "intended": "unsupported_kind",
+ "desc": "estimand.kind := median"
+}

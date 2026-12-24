@@ -1,0 +1,6 @@
+{
+ "case": "A05_variance",
+ "violated_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+ "intended": "undeclared_coordinate",
+ "desc": "estimand.of := Q"
+}

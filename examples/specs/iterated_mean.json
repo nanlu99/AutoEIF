@@ -1,0 +1,21 @@
+{
+  "_comment": [
+    "The iterated-expectation spelling of the mean: Psi(P) = E[E[Y | Z]].",
+    "Under a nonparametric model this equals E[Y], and the EIF is Y - Psi.",
+    "That collapse is derived by the pipeline, not assumed by the parser: the",
+    "numerical verifier evaluates Psi by stratifying on Z and averaging, so if",
+    "the collapse were wrong the two layers would disagree."
+  ],
+  "estimand": {
+    "kind": "iterated_mean",
+    "of": "Y",
+    "given": "Z"
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y", "Z"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P."
+    ]
+  }
+}

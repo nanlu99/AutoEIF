@@ -1,0 +1,7 @@
+{
+ "case": "F01_bandit_h1",
+ "violated_check": "from_dict|model.structured_assumptions_.kind must be one of _; got _",
+ "src": "F01_bandit_h1__228419d06bf39a780f3a",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[0].kind must be one of ['conditional_independence', 'consistency', 'discrete', 'iid', 'known_component', 'missing_at_random', 'other', 'positivity', 'unconfoundedness']; got 'known_policy'"
+}

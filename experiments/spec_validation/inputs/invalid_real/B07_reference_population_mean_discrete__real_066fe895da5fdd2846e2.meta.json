@@ -1,0 +1,7 @@
+{
+ "case": "B07_reference_population_mean_discrete",
+ "violated_check": "from_dict|model.structured_assumptions_ declares p(X | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+ "src": "B07_reference_population_mean_discrete__066fe895da5fdd2846e2",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[0] declares p(X | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'"
+}

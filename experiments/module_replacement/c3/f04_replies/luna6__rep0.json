@@ -1,0 +1,12 @@
+{
+ "case": "F04_infinite_discounted",
+ "model": "OpenAI gpt-6-luna",
+ "model_tag": "luna6",
+ "rep": 0,
+ "seed": 100,
+ "raw_record_sha256": "78aa59c225507138158ea11f1abcfbaad435ece0da9016119a857dca166faf57",
+ "prompt_sha256": "19b521f78b5c42b00b73505e6c1fe02c08ccc17a272596abc90fb51676bb8cd2",
+ "finish_reason": "stop",
+ "raw_text": "{\"phi\":\"(Expectation(h, S_star) - Expectation(h)) + (Expectation(h, A_star, S_star) - Expectation(h, S_star)) + (Expectation(h, R_star, A_star, S_star) - Expectation(h, A_star, S_star)) + (Expectation(h, S_next_star, A_star, S_star) - Expectation(h, A_star, S_star))\"}",
+ "phi": "(Expectation(h, S_star) - Expectation(h)) + (Expectation(h, A_star, S_star) - Expectation(h, S_star)) + (Expectation(h, R_star, A_star, S_star) - Expectation(h, A_star, S_star)) + (Expectation(h, S_next_star, A_star, S_star) - Expectation(h, A_star, S_star))"
+}

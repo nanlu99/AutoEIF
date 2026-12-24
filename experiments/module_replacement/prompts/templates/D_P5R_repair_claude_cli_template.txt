@@ -1,0 +1,11 @@
+# Claude CLI route (Haiku, Sonnet, Opus): ONE user message = repair_prompt(prompt, history) in D/harness/haiku_collect.py.
+# Round 0: the D_P5_user_template.txt rendering. Each rejected reply appends (verbatim):
+
+=== YOUR PREVIOUS REPLY ===
+<<REPLY_k>>
+=== END OF YOUR PREVIOUS REPLY ===
+
+Your reply was rejected by AutoEIF's parser and nothing was run.
+Reason (<<STATUS_k>>): <<DETAIL_k>>
+Reply again with ONE corrected JSON object in the required shape and nothing else.
+# Max 2 repair rounds (3 calls). History entries repeat the block above.

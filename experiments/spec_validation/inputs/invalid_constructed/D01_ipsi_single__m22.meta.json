@@ -1,0 +1,6 @@
+{
+ "case": "D01_ipsi_single",
+ "violated_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+ "intended": "bad_identifier",
+ "desc": "coordinate Y renamed 'Y 1' everywhere"
+}

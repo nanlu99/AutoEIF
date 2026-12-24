@@ -1,0 +1,35 @@
+{
+ "estimand": {
+  "kind": "ate",
+  "outcome": "Y",
+  "treatment": "X",
+  "covariate": "Z",
+  "levels": null
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^2] is finite.",
+   "0 ≤ P(X = 1 | Z) ≤ 1/2 almost surely."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] is finite."
+   },
+   {
+    "kind": "other",
+    "text": "0 ≤ P(X = 1 | Z) ≤ 1/2 almost surely."
+   }
+  ]
+ }
+}

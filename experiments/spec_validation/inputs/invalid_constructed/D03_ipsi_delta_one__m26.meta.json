@@ -1,0 +1,6 @@
+{
+ "case": "D03_ipsi_delta_one",
+ "violated_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+ "intended": "bad_structured_assumption",
+ "desc": "positivity on undeclared coordinate"
+}

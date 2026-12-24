@@ -1,0 +1,291 @@
+{
+ "case": "C02_cox_beta_score_operator",
+ "correct": {
+  "cand_id": "C02_cox_beta_score_operator#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 281.3630154132843,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "cox_score_operator",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861",
+   "candidate_ir": "(* (+ (* (^ (nuisance L0 (obs Y) (param theta)) -1) (const -1/1) (nuisance L1 (obs Y) (param theta)) (obs Delta)) (* (obs Delta) (obs Z)) (stieltjes Lambda (icc (const 0/1) (obs Y)) (* (+ (* (const -1/1) (nuisance L0 (bvar) (param theta)) (obs Z)) (nuisance L1 (bvar) (param theta))) (^ (nuisance L0 (bvar) (param theta)) -1) (exp (* (obs Z) (param theta)))))) (^ (stieltjes Lambda (ici (const 0/1)) (* (+ (* (^ (nuisance L1 (bvar) (param theta)) 2) (const -1/1)) (* (nuisance L0 (bvar) (param theta)) (nuisance L2 (bvar) (param theta)))) (^ (nuisance L0 (bvar) (param theta)) -1))) -1))",
+   "warnings": [
+    "the discrete (exact) numerical layer is inapplicable to this estimand: \u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand The continuous layer is therefore the only independent falsification of the compiled derivative.",
+    "membership of the candidate in the restricted model's tangent space could not be checked on any law, so the numerical layers do not establish efficiency (they test the derivative identity only); a numerical pass is therefore not reported as NUMERICALLY_VERIFIED_ONLY"
+   ],
+   "numerical_status": "UNSUPPORTED",
+   "numerical_detail": {
+    "reason": "\u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand"
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_PROVED",
+   "tangent_membership": "NOT_CHECKED",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "ESTIMAND_TEMPLATE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861"
+ },
+ "wrong": {
+  "C02_cox_beta_score_operator#ctl:C02_no_information": {
+   "outcome": "rejected_numerical",
+   "seconds": 179.5664405822754,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "cox_score_operator",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "a3f6f838301c32719d35cbc0b237c874d29a65af658f49c062d1143634792630",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, \u0128\u207b\u00b9(\u2113\u0307 \u2212 B a*) with a* = L1/L0. Usual causes: the projection dropped (\u2113\u0307/\u0128), its sign flipped (\u2113\u0307 + B a*), the information operator's multiplier wrong (a* = L1/L2), the efficient information wrong, a risk-set moment read at the wrong argument, or a Stieltjes integral over another interval or against another measure",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: \u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "membership of the candidate in the restricted model's tangent space could not be checked on any law, so the numerical layers do not establish efficiency (they test the derivative identity only); a numerical pass is therefore not reported as NUMERICALLY_VERIFIED_ONLY",
+     "continuous numerical verification FAILED: [witness] theta path theta-shift: E[phi * score] = 5.820855e-02, but d/dt psi(P_t) = 1 along it (|err| = 9.418e-01); [three-level] theta path theta-shift: E[phi * score] = 3.040805e-01, but d/dt psi(P_t) = 1 along it (|err| = 6.959e-01)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION, TANGENT_NOT_CHECKED"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "\u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_CHECKED",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION",
+     "TANGENT_NOT_CHECKED"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION",
+      "TANGENT_NOT_CHECKED"
+     ],
+     "candidate_sha256": "a3f6f838301c32719d35cbc0b237c874d29a65af658f49c062d1143634792630",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "a3f6f838301c32719d35cbc0b237c874d29a65af658f49c062d1143634792630",
+   "reused_pool_run": false
+  },
+  "C02_cox_beta_score_operator#ctl:C02_no_compensator": {
+   "outcome": "rejected_numerical",
+   "seconds": 163.73283457756042,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "cox_score_operator",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "2a0d1b070b4e085ab08326d998b1375c763efecb6e22d3ff1d073f658f880abf",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, \u0128\u207b\u00b9(\u2113\u0307 \u2212 B a*) with a* = L1/L0. Usual causes: the projection dropped (\u2113\u0307/\u0128), its sign flipped (\u2113\u0307 + B a*), the information operator's multiplier wrong (a* = L1/L2), the efficient information wrong, a risk-set moment read at the wrong argument, or a Stieltjes integral over another interval or against another measure",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: \u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "membership of the candidate in the restricted model's tangent space could not be checked on any law, so the numerical layers do not establish efficiency (they test the derivative identity only); a numerical pass is therefore not reported as NUMERICALLY_VERIFIED_ONLY",
+     "continuous numerical verification FAILED: [witness] theta path theta-shift: E[phi * score] = 7.868628e-01, but d/dt psi(P_t) = 1 along it (|err| = 2.131e-01); [witness] baseline_hazard path a=1: E[phi * score] = -1.065686e-01, but d/dt psi(P_t) = 0 along it (|err| = 1.066e-01)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION, TANGENT_NOT_CHECKED"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "\u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_CHECKED",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION",
+     "TANGENT_NOT_CHECKED"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION",
+      "TANGENT_NOT_CHECKED"
+     ],
+     "candidate_sha256": "2a0d1b070b4e085ab08326d998b1375c763efecb6e22d3ff1d073f658f880abf",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "2a0d1b070b4e085ab08326d998b1375c763efecb6e22d3ff1d073f658f880abf",
+   "reused_pool_run": false
+  },
+  "C02_cox_beta_score_operator#ctl:C02_info_missing_square": {
+   "outcome": "rejected_numerical",
+   "seconds": 162.2093665599823,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "cox_score_operator",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "b774a2de3f2f2a4ebf77bceac0b6719dcf1737c093d13a4ba61c92d092b71eca",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, \u0128\u207b\u00b9(\u2113\u0307 \u2212 B a*) with a* = L1/L0. Usual causes: the projection dropped (\u2113\u0307/\u0128), its sign flipped (\u2113\u0307 + B a*), the information operator's multiplier wrong (a* = L1/L2), the efficient information wrong, a risk-set moment read at the wrong argument, or a Stieltjes integral over another interval or against another measure",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: \u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "membership of the candidate in the restricted model's tangent space could not be checked on any law, so the numerical layers do not establish efficiency (they test the derivative identity only); a numerical pass is therefore not reported as NUMERICALLY_VERIFIED_ONLY",
+     "continuous numerical verification FAILED: [witness] theta path theta-shift: E[phi * score] = 3.725347e-01, but d/dt psi(P_t) = 1 along it (|err| = 6.275e-01); [three-level] theta path theta-shift: E[phi * score] = 8.454393e-01, but d/dt psi(P_t) = 1 along it (|err| = 1.546e-01)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION, TANGENT_NOT_CHECKED"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "\u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_CHECKED",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION",
+     "TANGENT_NOT_CHECKED"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION",
+      "TANGENT_NOT_CHECKED"
+     ],
+     "candidate_sha256": "b774a2de3f2f2a4ebf77bceac0b6719dcf1737c093d13a4ba61c92d092b71eca",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "b774a2de3f2f2a4ebf77bceac0b6719dcf1737c093d13a4ba61c92d092b71eca",
+   "reused_pool_run": false
+  },
+  "C02_cox_beta_score_operator#ctl:C02_uncentered_plus_theta": {
+   "outcome": "rejected_numerical",
+   "seconds": 165.01516127586365,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "cox_score_operator",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "ed46c95c8cb2cf9f8f744f825b172bd6297985da499d156f131bd0247ba2adb5",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, \u0128\u207b\u00b9(\u2113\u0307 \u2212 B a*) with a* = L1/L0. Usual causes: the projection dropped (\u2113\u0307/\u0128), its sign flipped (\u2113\u0307 + B a*), the information operator's multiplier wrong (a* = L1/L2), the efficient information wrong, a risk-set moment read at the wrong argument, or a Stieltjes integral over another interval or against another measure",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: \u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "membership of the candidate in the restricted model's tangent space could not be checked on any law, so the numerical layers do not establish efficiency (they test the derivative identity only); a numerical pass is therefore not reported as NUMERICALLY_VERIFIED_ONLY",
+     "continuous numerical verification FAILED: [witness] E_P[phi] = 6.931e-01 != 0; [witness] the candidate is not in the model's tangent space: its relative residual after projection onto the span of the model's scores is 1.649e-01 (piecewise degrees (6, 10, 14): 1.6e-01, 1.6e-01, 1.6e-01)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION, TANGENT_NOT_CHECKED"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "\u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, C01's contract, not the Cox-model EIF); the continuous Cox-model layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_CHECKED",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION",
+     "TANGENT_NOT_CHECKED"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION",
+      "TANGENT_NOT_CHECKED"
+     ],
+     "candidate_sha256": "ed46c95c8cb2cf9f8f744f825b172bd6297985da499d156f131bd0247ba2adb5",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "ed46c95c8cb2cf9f8f744f825b172bd6297985da499d156f131bd0247ba2adb5",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

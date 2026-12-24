@@ -1,0 +1,95 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:40:40+00:00",
+  "tree_digest": "2580e6ae1a7b1431"
+ },
+ "benchmark_id": "D01_ipsi_single",
+ "comparison_status": "EXACT_REFERENCE_FORM",
+ "declared_entry_surface": "dsl",
+ "entry_surface": "dsl",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "A",
+ "error": "",
+ "expression_size": {
+  "chars": 4031,
+  "nodes": 945,
+  "ops": 617
+ },
+ "family": "D",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "01f50185e954e6584753ed5e97d04e4165a6cd7700c530f68a7cdb7d0f189142",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "f_{A,X}(a, x) = P(A=a | X=x) f_X(x), P(A=1 | X) = E[A | X] = pi(X): binary treatment; heads found by their density bindings",
+     "1{A* = 1} = A*, 1{A* = 0} = 1 \u2212 A*: binary treatment",
+     "psi_plug = the plug-in expectations, checked to be k\u00b7E[m_\u03b4]",
+     "typed \u03c0, \u03bc\u2081, \u03bc\u2080 = DSL pi, mu1, mu0 (same registered definitions)"
+    ]
+   },
+   "checks": [
+    "structure: E_X[\u03bc\u2081(X)\u00b7q\u2081 + \u03bc\u2080(X)\u00b7q\u2080], \u03bc_a := E[Y | A=a, X], \u03c0 := E[A | X], A discrete; \u03b4 = (c\u2081/c\u2080)(1\u2212\u03c0)/\u03c0 = delta",
+    "functional: compiler.lower(DSL) == compiler.lower(the odds-ratio shift rebuilt with the public sugar) up to bound-variable names"
+   ],
+   "spec": {
+    "estimand": {
+     "covariate": "X",
+     "delta": "delta",
+     "kind": "incremental_propensity_mean",
+     "outcome": "Y",
+     "treatment": "A"
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "Y",
+      "A",
+      "X"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": "UNSUPPORTED",
+   "finite": "PASS"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "incremental_propensity_mean",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "(-A_star*delta*f_A_X(0, X_star)*f_A_X(1, X_star)*mu0(X_star) + A_star*delta*f_A_X(0, X_star)*f_A_X(1, X_star)*mu1(X_star...",
+ "raw_output_chars": 4031,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_REFERENCE_MATCH"
+}

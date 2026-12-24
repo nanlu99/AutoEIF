@@ -1,0 +1,183 @@
+{
+ "model": "Claude Sonnet 5.5",
+ "record": {
+  "adjudication_status": "PENDING_REVIEW",
+  "attempt": 1,
+  "category": "EIF_POSITIVE",
+  "completeness": {
+   "conclusion": true,
+   "conditions": true,
+   "definitions": true,
+   "expression": true,
+   "justification": true,
+   "method": "HEURISTIC_KEYWORD_SCREEN"
+  },
+  "conclusion_source": "TRANSCRIPT_MODEL_ADVISORY",
+  "conclusion_type": "EIF_CLAIM",
+  "config_id": "claude-sonnet-cli",
+  "delivery": "DELIVERED",
+  "earlier_attempts": [],
+  "evidence": [
+   {
+    "conclusion": "EIF_CLAIM",
+    "conclusion_quote_ok": true,
+    "conditions_ok": false,
+    "definition_rules": [
+     {
+      "canonical": "psi",
+      "fragment": "\\psi",
+      "how": "",
+      "rule": "G4_DEFINITION"
+     }
+    ],
+    "definitions_verified": false,
+    "expr": "eta0*eta1*(R - q1) + eta0*(-q0 + v1) - psi + v0",
+    "expr_error": "",
+    "g5_rules": [],
+    "human_confirmed": false,
+    "mechanically_verified": true,
+    "missing_quotes": [],
+    "normalisation_rules": [
+     "N2",
+     "N3",
+     "N4",
+     "N7"
+    ],
+    "parser": "mini",
+    "path": "transcripts/573a96733c5fc084.tx-e718fbd79ff3.yaml",
+    "quotes_ok": true,
+    "reparse_detail": "re-parse vs transcript: trivial; re-parsed = eta0*eta1*(R - q1) + eta0*(-q0 + v1) - psi + v0",
+    "reparse_status": "OK",
+    "review_id": "tx-e718fbd79ff3",
+    "transcriber": "MODEL_ADVISORY",
+    "trusted": false,
+    "type": "TRANSCRIPT_CHECK",
+    "unaccepted_conditions": [
+     "No further analytical conditions are needed beyond measurability and versions of the conditional expectations."
+    ],
+    "unverified_definitions": [
+     "V_0(S_0)",
+     "\\rho_0",
+     "V_1(S_1)",
+     "Q_0(S_0,A_0)",
+     "\\rho_1",
+     "Q_1(S_1,A_1)"
+    ]
+   },
+   {
+    "conclusion_type": "EIF_CLAIM",
+    "eif_patterns": 3,
+    "has_formula": true,
+    "no_answer_patterns": 0,
+    "obstruction_patterns": 0,
+    "regime_patterns": 2,
+    "type": "CONCLUSION_SCREEN"
+   },
+   {
+    "detail": "cell {}: refuted at rational probe (exact)",
+    "identity_log": [],
+    "method": "probe",
+    "result": false,
+    "type": "SYMBOLIC_EQUIVALENCE"
+   },
+   {
+    "control": "F02_lambda_weight_M1_formula",
+    "description": "eta0 eta1 weight on (R - q1)",
+    "kind": "WRONG_MODEL",
+    "type": "CONTROL_MATCH"
+   },
+   {
+    "in_model": true,
+    "max_abs_error": 1.406128212893763,
+    "oracle_note": "Markov finite laws are in M_2; projection onto the M_2 tangent space",
+    "type": "NUMERIC_REFUTATION_IN_MODEL",
+    "witness": {
+     "candidate": -0.36357018498196125,
+     "eif": -0.3834392946803262,
+     "law": {
+      "coords": [
+       "S0",
+       "A0",
+       "S1",
+       "A1",
+       "R"
+      ],
+      "pmf": {
+       "(0, 0, 0, 0, 0)": 0.017633431321989433,
+       "(0, 0, 0, 0, 1)": 0.030431761154027334,
+       "(0, 0, 0, 0, 2)": 0.01334923900437722,
+       "(0, 0, 0, 1, 0)": 0.010868429561606635,
+       "(0, 0, 0, 1, 1)": 0.01603979647376939,
+       "(0, 0, 0, 1, 2)": 0.012358324419690352,
+       "(0, 0, 1, 0, 0)": 0.018935748771446402,
+       "(0, 0, 1, 0, 1)": 0.02638876879286025,
+       "(0, 0, 1, 0, 2)": 0.032982455067666915,
+       "(0, 0, 1, 1, 0)": 0.022537033687507597,
+       "(0, 0, 1, 1, 1)": 0.04547997711810547,
+       "(0, 0, 1, 1, 2)": 0.029156101462004924,
+       "(0, 1, 0, 0, 0)": 0.01027170783373014,
+       "(0, 1, 0, 0, 1)": 0.017726904862255737,
+       "(0, 1, 0, 0, 2)": 0.00777610893488468,
+       "(0, 1, 0, 1, 0)": 0.006331004501040243,
+       "(0, 1, 0, 1, 1)": 0.00934339437869918,
+       "(0, 1, 0, 1, 2)": 0.00719888803463977,
+       "(0, 1, 1, 0, 0)": 0.0074758355561174075,
+       "(0, 1, 1, 0, 1)": 0.010418288624599082,
+       "(0, 1, 1, 0, 2)": 0.013021476641827815,
+       "(0, 1, 1, 1, 0)": 0.008897623210154975,
+       "(0, 1, 1, 1, 1)": 0.0179554996284928,
+       "(0, 1, 1, 1, 2)": 0.011510831846063503,
+       "(1, 0, 0, 0, 0)": 0.01778530661308476,
+       "(1, 0, 0, 0, 1)": 0.030693867405466202,
+       "(1, 0, 0, 0, 2)": 0.013464214900030757,
+       "(1, 0, 0, 1, 0)": 0.010962038449932281,
+       "(1, 0, 0, 1, 1)": 0.016177945919222225,
+       "(1, 0, 0, 1, 2)": 0.012464765649670948,
+       "(1, 0, 1, 0, 0)": 0.01468751312130936,
+       "(1, 0, 1, 0, 1)": 0.020468447938260654,
+       "(1, 0, 1, 0, 2)": 0.02558284055341061,
+       "(1, 0, 1, 1, 0)": 0.017480849687856022,
+       "(1, 0, 1, 1, 1)": 0.035276543259081236,
+       "(1, 0, 1, 1, 2)": 0.022614929462687096,
+       "(1, 1, 0, 0, 0)": 0.033263433215133933,
+       "(1, 1, 0, 0, 1)": 0.05740600546097739,
+       "(1, 1, 0, 0, 2)": 0.025181798822174167,
+       "(1, 1, 0, 1, 0)": 0.020502038104464753,
+       "(1, 1, 0, 1, 1)": 0.030257224986281004,
+       "(1, 1, 0, 1, 2)": 0.023312552813966443,
+       "(1, 1, 1, 0, 0)": 0.018164093410500914,
+       "(1, 1, 1, 0, 1)": 0.02531339357778201,
+       "(1, 1, 1, 0, 2)": 0.03163837891956724,
+       "(1, 1, 1, 1, 0)": 0.021618621478163208,
+       "(1, 1, 1, 1, 1)": 0.04362661137152434,
+       "(1, 1, 1, 1, 2)": 0.02796795399189523
+      }
+     },
+     "law_index": 0,
+     "point": {
+      "A0": 0,
+      "A1": 0,
+      "R": 0,
+      "S0": 0,
+      "S1": 0
+     }
+    }
+   }
+  ],
+  "formal_verification": "NOT_ATTEMPTED",
+  "graded_at": "2026-11-20T04:40:00.640468+00:00",
+  "grader_version": "v5",
+  "original_id": "F02_finite_h2_mdp",
+  "parse_status": "VERIFIED",
+  "proposed_verdict": "WRONG_MATHEMATICS",
+  "public_id": "Q288",
+  "raw_response_sha256": "573a96733c5fc08400414c9ad8e9a46ba097014bd1fa893d52def19533f971ae",
+  "response_path": "answers/sonnet/F02_finite_h2_mdp__r5.txt",
+  "task_id": "04d2359f6028951ff5ee008693fa9bb608395fa928263c3e33db0179a9111d05",
+  "transcripts": [
+   "transcripts/573a96733c5fc084.tx-e718fbd79ff3.yaml"
+  ],
+  "verdict": "WRONG_MATHEMATICS"
+ },
+ "repetition": 5
+}

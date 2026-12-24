@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "AutoEIF: a certifying system for deriving efficient influence functions"
+message: >-
+  If you use AutoEIF in academic work, please cite it using the metadata below.
+type: software
+authors:
+  - name: "The AutoEIF Authors"
+repository-code: "https://github.com/nanlu99/AutoEIF"
+abstract: >-
+  AutoEIF is a certifying system for deriving efficient influence functions
+  (EIFs): it derives EIFs for semiparametric estimands from a typed,
+  declarative specification of an estimand together with a statistical model,
+  and every positive result ships with independently re-checkable evidence. A candidate is produced symbolically by the Gateaux /
+  von Mises point-mass derivative, then attacked by two independent numerical
+  falsification layers — one exact on finite discrete laws, one on model-valid
+  density paths for continuous models — and, where the encoded theory reaches,
+  certified by a generated Lean 4 proof checked against a pinned StatLean.
+  The system is built so that it cannot certify itself: proof-route
+  applicability is a property of the estimand family and the model, never of
+  the candidate, and a wrong candidate fails to compile rather than being
+  declined.
+keywords:
+  - semiparametric efficiency
+  - efficient influence function
+  - causal inference
+  - double machine learning
+  - formal verification
+  - Lean 4
+  - computer algebra
+license: MIT
+version: 0.5.1
+date-released: 2026-12-23

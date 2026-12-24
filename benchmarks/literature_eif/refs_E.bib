@@ -1,0 +1,107 @@
+% Family E - modern causal estimands (2017 onwards) with explicit published EIFs.
+%
+% Every entry below was transcribed from the authors' own arXiv LaTeX e-print
+% source. Where the published
+% journal version renumbers a theorem relative to the preprint, the note says so.
+
+@article{diaz2023lmtp,
+  author  = {D{\'i}az, Iv{\'a}n and Williams, Nicholas and Hoffman, Katherine L. and Schenck, Edward J.},
+  title   = {Nonparametric Causal Effects Based on Longitudinal Modified Treatment Policies},
+  journal = {Journal of the American Statistical Association},
+  volume  = {118},
+  number  = {542},
+  pages   = {846--857},
+  year    = {2023},
+  doi     = {10.1080/01621459.2021.1955691},
+  note    = {Preprint: arXiv:2006.01366v4 (6 Jul 2021), title
+             ``Non-parametric causal effects based on longitudinal modified
+             treatment policies''. All theorem numbers cited in this corpus are
+             arXiv v4 numbers: Thm 1 identification, Thm 2 EIF, Lem 1 first-order
+             expansion, Assumptions 1--4. The negative member of the E05/E06 pair
+             is the opening paragraph of the section ``Optimality theory''.},
+  eprint       = {2006.01366},
+  archivePrefix= {arXiv},
+  primaryClass = {stat.ME},
+  url          = {https://arxiv.org/abs/2006.01366}
+}
+
+@article{diaz2012population,
+  author  = {D{\'i}az Mu{\~n}oz, Iv{\'a}n and van der Laan, Mark J.},
+  title   = {Population Intervention Causal Effects Based on Stochastic Interventions},
+  journal = {Biometrics},
+  volume  = {68},
+  number  = {2},
+  pages   = {541--549},
+  year    = {2012},
+  doi     = {10.1111/j.1541-0420.2011.01685.x},
+  note    = {PMCID PMC4117410; PMID 21977966. The single-time-point EIF that
+             diaz2023lmtp's tau = 1 sentence points back to. Cited here only
+             through that sentence; nothing is transcribed from this paper.}
+}
+
+@article{diaz2020mediation,
+  author  = {D{\'i}az, Iv{\'a}n and Hejazi, Nima S.},
+  title   = {Causal Mediation Analysis for Stochastic Interventions},
+  journal = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  volume  = {82},
+  number  = {3},
+  pages   = {661--683},
+  year    = {2020},
+  doi     = {10.1111/rssb.12362},
+  note    = {Preprint: arXiv:1901.02776v2. Numbers cited are arXiv v2 numbers,
+             recovered by counting theorem environments in document order:
+             Thm 1 identification, Thm 2 EIF, Lem 1 modified treatment policies,
+             Lem 2 exponential tilt. E03 uses Lemma 2.},
+  eprint       = {1901.02776},
+  archivePrefix= {arXiv},
+  primaryClass = {stat.ME},
+  url          = {https://arxiv.org/abs/1901.02776}
+}
+
+@article{rudolph2024practical,
+  author  = {Rudolph, Kara E. and Williams, Nicholas T. and D{\'i}az, Iv{\'a}n},
+  title   = {Practical causal mediation analysis: extending nonparametric estimators
+             to accommodate multiple mediators and multiple intermediate confounders},
+  journal = {Biostatistics},
+  volume  = {25},
+  number  = {4},
+  pages   = {997--1014},
+  year    = {2024},
+  doi     = {10.1093/biostatistics/kxae012},
+  note    = {PMCID PMC11471960; PMID 38576206. Preprint arXiv:2212.08164v1 has a
+             DIFFERENT title: ``Nonparametric estimators of interventional
+             (transported) direct and indirect effects that accommodate multiple
+             mediators and multiple intermediate confounders''. Numbering differs:
+             arXiv Thm 1 (nontransported) = published Thm 4.1; arXiv Thm 2
+             (transported) moved to published Supplementary Material Section S5,
+             whose theorem number could not be read from the PMC rendering.},
+  eprint       = {2212.08164},
+  archivePrefix= {arXiv},
+  primaryClass = {stat.ME},
+  url          = {https://arxiv.org/abs/2212.08164}
+}
+
+@article{kennedy2017continuous,
+  author  = {Kennedy, Edward H. and Ma, Zongming and McHugh, Matthew D. and Small, Dylan S.},
+  title   = {Non-parametric Methods for Doubly Robust Estimation of Continuous
+             Treatment Effects},
+  journal = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  volume  = {79},
+  number  = {4},
+  pages   = {1229--1245},
+  year    = {2017},
+  doi     = {10.1111/rssb.12212},
+  note    = {Preprint arXiv:1507.00747v3; theorems are unlabelled environments,
+             numbered by document order, and the text itself says ``in Theorem 1
+             below we give the efficient influence function''. NEGATIVE member
+             (E07): section ``Setup and doubly robust mapping'' -- theta(a) is not
+             pathwise differentiable and root-n consistent estimators do not exist.
+             POSITIVE member (E08): Theorem 1, the EIF of the
+             stochastic-intervention parameter psi. Their xi is the UNCENTERED
+             doubly robust mapping, with E{xi | A = a} = theta(a); it is not the
+             EIF.},
+  eprint       = {1507.00747},
+  archivePrefix= {arXiv},
+  primaryClass = {stat.ME},
+  url          = {https://arxiv.org/abs/1507.00747}
+}

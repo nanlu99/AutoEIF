@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "Psi(P) = E[Y] / E[Z], a functional NONLINEAR in P.",
+    "",
+    "A proof route for it needs the Riesz representer of the derivative. The",
+    "quotient rule on two linear functionals gives",
+    "    dPsi(g) = <Y,g>/D - (N/D^2)<Z,g>,   N = E[Y], D = E[Z]",
+    "so h = (Y*E[Z] - Z*E[Y]) / E[Z]^2. Note h is already mean-zero; the",
+    "generated linearity lemma is what establishes that, rather than assuming",
+    "it.",
+    "",
+    "E[Z] != 0 is surfaced as an assumption: the representer divides by it,",
+    "and it is exactly the condition under which the functional is defined and",
+    "pathwise differentiable at P."
+  ],
+  "estimand": {
+    "kind": "ratio_of_means",
+    "numerator": "Y",
+    "denominator": "Z"
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y", "Z"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "E_P[Z] != 0, so the ratio functional is defined and pathwise differentiable."
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+2026-12-17 13:45:52 EST
+frozen before any v2 model call

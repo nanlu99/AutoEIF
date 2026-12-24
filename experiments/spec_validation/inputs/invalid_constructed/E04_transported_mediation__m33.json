@@ -1,0 +1,36 @@
+{
+ "estimand": {
+  "kind": "transported_mediation",
+  "population": "S",
+  "covariate": "W",
+  "treatment": "A",
+  "intermediate": "Z",
+  "mediator": "M",
+  "outcome": "Y",
+  "active": 1,
+  "control": 0
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "S",
+   "W",
+   "A",
+   "Z",
+   "M",
+   "Y"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "treatment": "Q",
+    "given": [
+     "S"
+    ],
+    "levels": [
+     1
+    ]
+   }
+  ]
+ }
+}

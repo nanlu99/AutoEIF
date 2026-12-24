@@ -1,0 +1,43 @@
+{
+ "estimand": {
+  "kind": "shifted_policy_mean",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "L",
+  "delta": {
+   "parameter_coeff": 1,
+   "constant": "delta"
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L",
+   "A",
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^2] < ∞.",
+   "For P-almost every l, the conditional law of A given L = l has a density with respect to Lebesgue measure.",
+   "For P-almost every l and Lebesgue-almost every a, if the conditional density of A given L = l is positive at a, then it is also positive at a + δ."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] < ∞."
+   },
+   {
+    "kind": "other",
+    "text": "For P-almost every l, the conditional law of A given L = l has a density with respect to Lebesgue measure."
+   },
+   {
+    "kind": "other",
+    "text": "For P-almost every l and Lebesgue-almost every a, if the conditional density of A given L = l is positive at a, then it is also positive at a + δ."
+   }
+  ]
+ }
+}

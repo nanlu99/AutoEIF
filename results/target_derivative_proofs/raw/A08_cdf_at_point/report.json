@@ -1,0 +1,440 @@
+{
+  "adjudication": {
+    "adjudicator_version": "autoeif.adjudication.v1",
+    "certified": false,
+    "controls": {},
+    "identification": "OBSERVED_DATA_TARGET",
+    "mechanism": "NONE",
+    "model_sha256": "f78cafe1c542bb7a182c1f9353ffdd948b7402a77aadae4b72fe70e02b07aad4",
+    "open_conditions": [],
+    "request_sha256": "1de27a7a285db3b4c66b391402cc84c1e23ed0094fecbd0c8baafed912431ee7",
+    "scope": "NONE",
+    "search_complete": true,
+    "selected_by": "the declared model and the target; no candidate is read",
+    "structural_reason": "no full-data model is declared: the target is a functional of the observed-data law",
+    "target_sha256": "a48a2f19635162b6e4f31e1256017bb76589a84b4e4e63d52967c4e4de738344",
+    "theorem_reference": "",
+    "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+    "witness": {},
+    "witness_sha256": ""
+  },
+  "assumptions": [
+    "Observations are i.i.d. draws from P.",
+    "P is a probability measure on the observation space.",
+    "The model is locally nonparametric: the tangent space is all of L\u00b2\u2080(P).",
+    "The representer h of the estimand's derivative is square-integrable under P (MemLp h 2 P); this is what makes g \u21a6 \u222b h\u00b7g dP a bounded linear functional on the tangent space.",
+    "For this estimand h(O) = -E[1{1/2 - Y \u2265 0}] + 1{1/2 - Y \u2265 0}, where Y denote the coordinates of O and E[\u00b7] is the expectation under P; so the hypothesis is E_P[(-E[1{1/2 - Y \u2265 0}] + 1{1/2 - Y \u2265 0})\u00b2] < \u221e.",
+    "The kernel `(if (0 : \u211d) \u2264 (((-1 : \u211d) * (Y \u03c9)) + ((1 : \u211d) / (2 : \u211d))) then (1 : \u211d) else (0 : \u211d))` is P-integrable (side condition of linearity of the integral; it constrains the model, not the candidate).",
+    "Target-derivative clause: for every bounded measurable score g with \u222b g dP = 0 and bound M, with the moment integrands of the target and of its derivative, and their products with g, P-integrable, the path dP_t = (1 + t g) dP is a probability measure dominated by P for |t| < 1/M. This covers that path class, not all QMD paths."
+  ],
+  "candidate": {
+    "canonical_ir": "(+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step (+ (* (const -1/1) (obs Y)) (const 1/2))))",
+    "latex": "- \\mathbb{E}\\!\\left[\\theta\\left(\\frac{1}{2} - Y, 1\\right)\\right] + \\theta\\left(\\frac{1}{2} - Y_{star}, 1\\right)",
+    "replay_json": "{\"node\":{\"args\":[{\"args\":[{\"body\":{\"arg\":{\"args\":[{\"args\":[{\"op\":\"const\",\"value\":\"-1\"},{\"name\":\"Y\",\"op\":\"obs\"}],\"op\":\"mul\"},{\"op\":\"const\",\"value\":\"1/2\"}],\"op\":\"add\"},\"op\":\"step\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"arg\":{\"args\":[{\"args\":[{\"op\":\"const\",\"value\":\"-1\"},{\"name\":\"Y\",\"op\":\"obs\"}],\"op\":\"mul\"},{\"op\":\"const\",\"value\":\"1/2\"}],\"op\":\"add\"},\"op\":\"step\"}],\"op\":\"add\"},\"sha256\":\"f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a\",\"version\":1}",
+    "sha256": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+    "sympy": "-Expectation(Heaviside(1/2 - Y, 1)) + Heaviside(1/2 - Y_star, 1)"
+  },
+  "compiled_derivative": {
+    "canonical_ir": "(+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step (+ (* (const -1/1) (obs Y)) (const 1/2))))",
+    "sha256": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a"
+  },
+  "contract_binding": {
+    "candidate_ir_sha256": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+    "candidate_is_derived": true,
+    "compiled_derivative_ir_sha256": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+    "contract_sha256": "0e34dc18f51c3c7757c4f3d7797b769487b97d6f9b35e029c967499b9b14ac46",
+    "derived_candidate_ir_sha256": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+    "projected": false,
+    "returned_expression_sha256": "fa2a5c3c6c3db44c5866983fc6a7e2cff396cd78d8a4b8ebe553dbbd2006add9"
+  },
+  "dependency_contract": {
+    "assumptions": [],
+    "available": true,
+    "by_head": [
+      [
+        "Heaviside",
+        "structural"
+      ],
+      [
+        "f",
+        "law"
+      ]
+    ],
+    "conditions": [],
+    "contract_sha256": "0e34dc18f51c3c7757c4f3d7797b769487b97d6f9b35e029c967499b9b14ac46",
+    "density_bindings": {},
+    "free_symbols": [],
+    "held_arguments": [],
+    "integration_variables": [
+      "Y"
+    ],
+    "nuisances": [],
+    "reason": "",
+    "schema": 2,
+    "sources": [
+      "law:P"
+    ],
+    "target": {
+      "expression": "Expectation(target=Heaviside(1/2 - Y, 1), given=(), over=())",
+      "kind": "Estimand",
+      "sha256": "bfe8dff9f1f7fc68ad3b2480eb8ed05d31125bc5da2f3095bdb6437aa35dd98a"
+    },
+    "trace": [
+      {
+        "sha256": "667e312a527c20db510a8df199bcc7358d131a6691dfd376e8021861544459f6",
+        "stage": "lowered_input"
+      },
+      {
+        "sha256": "d7807b25d99773136d4ba00b7ef7d3f36f1f41d09f3fb8be950e86b1b6045fba",
+        "stage": "sifted_derivative_before_refold"
+      },
+      {
+        "sha256": "fa2a5c3c6c3db44c5866983fc6a7e2cff396cd78d8a4b8ebe553dbbd2006add9",
+        "stage": "returned_expression"
+      }
+    ],
+    "unresolved_obligations": [],
+    "varies_with_P": true
+  },
+  "error": "",
+  "estimand": "\u03a8(P) = P(Y \u2264 1/2) = F_Y(1/2)",
+  "formal_not_completed_detail": "",
+  "formal_not_completed_reason": "",
+  "formal_unsupported_reason": "",
+  "formal_verification": {
+    "artifact_path": "out/lean/AutoEIFCertificate_f919eb29fdf7.lean",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "candidate_bound": true,
+    "certificate_sha256": "2af336a8d59fe7486281901aefcbbfba5a2075de963e41a564924cbaadc45b13",
+    "contained": true,
+    "containment": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+    "derivative_bound": true,
+    "expected_type": "\u2200 {\u03a9 : Type*} [MeasurableSpace \u03a9] (P : Measure \u03a9) [IsProbabilityMeasure P] (Y : \u03a9 \u2192 \u211d)\n    (hh : MemLp (hRepr P Y) 2 P) (hk0 : Integrable (fun \u03c9 => (if (0 : \u211d) \u2264 (((-1 : \u211d) * (Y \u03c9)) + ((1 : \u211d) / (2 : \u211d))) then (1 : \u211d) else (0 : \u211d))) P),\n  Pathwise.IsEfficientInfluenceFunction\n    P (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))\n    (deriv P Y hh (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P)))\n    (candidate P Y hh hk0).toL2ZeroMean \u2227\n  (\u2200 (g : \u21a5(\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))) (s : \u03a9 \u2192 \u211d)\n    (hrep : (((g : \u21a5(L2ZeroMean P)) : Lp \u211d 2 P) : \u03a9 \u2192 \u211d) =\u1d50[P] s)\n    (cM : \u211d) (hpositive : 0 < cM) (hbound : \u2200 \u03c9, |s \u03c9| \u2264 cM)\n    (hmeas : Measurable s) (hintegrable : Integrable s P)\n    (hzero : \u222b \u03c9, s \u03c9 \u2202P = 0)\n    (dK0 : Integrable (fun \u03c9 => (if (0 : \u211d) \u2264 (((-1 : \u211d) * (Y \u03c9)) + ((1 : \u211d) / (2 : \u211d))) then (1 : \u211d) else (0 : \u211d))) P)\n    (dKs0 : Integrable (fun \u03c9 => (if (0 : \u211d) \u2264 (((-1 : \u211d) * (Y \u03c9)) + ((1 : \u211d) / (2 : \u211d))) then (1 : \u211d) else (0 : \u211d)) * s \u03c9) P),\n    AutoEIF.PsiDeriv.affinePath P s 0 = P \u2227 0 < 1 / cM \u2227\n    (\u2200 t : \u211d, |t| < 1 / cM \u2192\n      IsProbabilityMeasure (AutoEIF.PsiDeriv.affinePath P s t) \u2227\n      Measure.AbsolutelyContinuous (AutoEIF.PsiDeriv.affinePath P s t) P) \u2227\n    HasDerivAt (fun t => (\u222b \u03c9, (if (0 : \u211d) \u2264 (((-1 : \u211d) * (Y \u03c9)) + ((1 : \u211d) / (2 : \u211d))) then (1 : \u211d) else (0 : \u211d)) \u2202(AutoEIF.PsiDeriv.affinePath P s t)))\n      (deriv P Y hh (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P)) g) 0) \u2227\n  (\u2200 (dK0 : Integrable (fun \u03c9 => (if (0 : \u211d) \u2264 (((-1 : \u211d) * (Y \u03c9)) + ((1 : \u211d) / (2 : \u211d))) then (1 : \u211d) else (0 : \u211d))) P),\n    Nonempty (AsymptoticStatistics.Core.NondominatedPathwise.NondominatedPathwiseDifferentiableAt P (AutoEIF.BoundedScorePath.boundedScoreCone P)\n      (fun Q : Measure \u03a9 => (\u222b \u03c9, (if (0 : \u211d) \u2264 (((-1 : \u211d) * (Y \u03c9)) + ((1 : \u211d) / (2 : \u211d))) then (1 : \u211d) else (0 : \u211d)) \u2202(Q)))) \u2227\n    AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P) = \u22a4 \u2227\n    \u2200 (hpd : AsymptoticStatistics.Core.NondominatedPathwise.NondominatedPathwiseDifferentiableAt P (AutoEIF.BoundedScorePath.boundedScoreCone P)\n      (fun Q : Measure \u03a9 => (\u222b \u03c9, (if (0 : \u211d) \u2264 (((-1 : \u211d) * (Y \u03c9)) + ((1 : \u211d) / (2 : \u211d))) then (1 : \u211d) else (0 : \u211d)) \u2202(Q)))),\n      Pathwise.IsEfficientInfluenceFunction P (AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P))\n        hpd.derivative (candidate P Y hh hk0).toL2ZeroMean \u2227\n      \u2200 (v : \u21a5(AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P))),\n        hpd.derivative v = (deriv P Y hh (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))) \u27e8(v : \u21a5(L2ZeroMean P)), Submodule.mem_top\u27e9)",
+    "lean_toolchain": "leanprover/lean4:v4.29.1",
+    "missing_modules": [],
+    "prelude_pins": [
+      {
+        "block_sha256": "6d8e15a3a5a9384c0175a16bffb7504194c817c078d958fbeb5be508262af720",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "61d272e59207bb673a717db3f3f059b94b5de1e1414e4f06234588d444119f5b",
+        "file_sha256": "2eeb87b9a1d44054d6a32b30f3d8e2dd927f67e418c04b14684a211f9dad0e0c",
+        "length": 9544,
+        "offset": 1508,
+        "source": "lean/proofs/PsiDeriv.lean",
+        "text": "",
+        "transform": "psideriv"
+      },
+      {
+        "block_sha256": "5f4bc595ffb6330a7ad4ba10254a0303bff474f3764a4e257e185c51b56c32c7",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "61d272e59207bb673a717db3f3f059b94b5de1e1414e4f06234588d444119f5b",
+        "file_sha256": "9eb44d48c1814e4b008efa54897545e652cc448b6215597c0756df6084f61b9a",
+        "length": 26095,
+        "offset": 11053,
+        "source": "lean/proofs/BoundedScorePath.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      }
+    ],
+    "prelude_reference": {
+      "cache": "none",
+      "compile_seconds": 60.6,
+      "constants": {
+        "AutoEIF.BoundedScorePath.boundedScoreCone": [
+          "prelude",
+          "7246438005036401989"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_1": [
+          "prelude",
+          "16258048868820015554"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_2": [
+          "prelude",
+          "3224057989514285276"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_3": [
+          "prelude",
+          "6490460050339096127"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_4": [
+          "prelude",
+          "2103464888022682771"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_5": [
+          "prelude",
+          "4506830070368582033"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_6": [
+          "prelude",
+          "18136779984619346252"
+        ],
+        "AutoEIF.Generated.candidate": [
+          "generated",
+          "1529728499"
+        ],
+        "AutoEIF.Generated.deriv": [
+          "generated",
+          "395710622"
+        ],
+        "AutoEIF.Generated.hRepr": [
+          "generated",
+          "1513954421"
+        ],
+        "AutoEIF.Generated.psiFun": [
+          "generated",
+          "2184242445"
+        ],
+        "AutoEIF.PsiDeriv.affinePath": [
+          "prelude",
+          "10848940671125707958"
+        ]
+      },
+      "generated_names": [
+        "AutoEIF.Generated.candidate",
+        "AutoEIF.Generated.deriv",
+        "AutoEIF.Generated.hRepr",
+        "AutoEIF.Generated.psiFun",
+        "AutoEIF.Generated.hRepr_memLp"
+      ],
+      "headline_type": "definitional",
+      "module": "AutoEIFCert",
+      "olean_sha256": "94dcd7c8dc83f80f34394c89d926c4c684d02633cd67ffd29ef7301480094934",
+      "pins": [
+        "lean/proofs/PsiDeriv.lean",
+        "lean/proofs/BoundedScorePath.lean"
+      ],
+      "source_sha256": "2d384a67454eade0e38f9ceedbef6aedab050bf2af33d1b26cd0346ed92a8a76",
+      "statements": {
+        "AutoEIF.Generated.__autoeif_expected_check": "1371092998",
+        "AutoEIF.Generated.__autoeif_expected_check_bind0": "1600506518",
+        "AutoEIF.Generated.__autoeif_expected_check_bind1": "502602726",
+        "AutoEIF.Generated.__autoeif_expected_check_bind2": "1875933821",
+        "AutoEIF.Generated.__autoeif_expected_check_bind3": "3743736325"
+      }
+    },
+    "proof_scope": {
+      "axiom_audit": "PASS",
+      "candidate_membership": "PROVED",
+      "candidate_representation": "PROVED",
+      "certification_basis": "COMPILED_DERIVATIVE",
+      "certified_eif_relative_to_compiled_derivative": true,
+      "contract_version": 3,
+      "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+      "functional_derivative_statement_bound": true,
+      "lean_typechecked": true,
+      "notes": [
+        "The externally bound headline ends in StatLean's own vocabulary: the input target is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP (NondominatedPathwiseDifferentiableAt on the bounded-score cone; van der Vaart 25.3 with the submodels of Example 25.16), whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models; not PROVED_DECLARED_MODEL.",
+        "Hypotheses of that theorem (none involves the score): the compiled representer is in L2(P); every moment integrand of the target and of its derivative is P-integrable; every denominator of the target is non-zero at P; for an iterated mean, the conditioning coordinate is measurable. The outcome need not be bounded.",
+        "The externally bound headline additionally proves the input target's derivative along every bounded measurable mean-zero affine score path in the stated moment domain. Its radius 1/M is positive; at zero the path equals P and throughout that neighbourhood it is a probability measure dominated by P. This clause alone is one named path class, not all QMD paths or PROVED_DECLARED_MODEL.",
+        "The candidate's L2 membership and centering are proved from the separately bound compiled representer's L2 regularity and the explicit moment-integrability hypotheses. No candidate-correctness hypothesis is assumed. The compiled derivative itself is AutoEIF's symbolic calculation (symbolic_derivative = TRUSTED_COMPILER); the headline proves \u03a8 \u2192 D\u03a8 in Lean only for the stated path class.",
+        "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+      ],
+      "retained_derivative_binding": "BOUND",
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "PASS",
+      "tangent_connection": "STRUCTURAL",
+      "undischarged": [
+        "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+        "\u03a8 \u2192 D\u03a8 is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+      ]
+    },
+    "reason": "",
+    "returncode": 0,
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+    "status": "VERIFIED",
+    "stderr_tail": "",
+    "theorem": "AutoEIF.Generated.autoeif_certificate",
+    "type_checked": true
+  },
+  "model": "nonparametric model on observation (Y); T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+  "next_steps": {
+    "acceptance": "A model never decides acceptance; Lean does. A lean-assist result is an LLM-assisted result: its statement is model-written and confirmed by you (with `--confirm-statement`) or, with `--yes`, by nobody.",
+    "facts": {
+      "candidate_present": true,
+      "derivative_retained": true,
+      "model_kind": "nonparametric",
+      "refusal_code": "",
+      "refusal_module": "",
+      "route": true,
+      "verdict": "FORMALLY_VERIFIED",
+      "withheld": false
+    },
+    "llm_assistance": "off by default; every command below is run by you with your own provider file",
+    "options": [
+      {
+        "command": "autoeif derive-report --spec experiments/module_replacement/data/ref_specs/A08_cdf_at_point.json --assist --assist-provider-config provider.json --simplify --out-dir out-simplify",
+        "id": "simplify",
+        "model_can": "propose a shorter candidate for the same problem; it is another candidate, checked by every ordinary check and by Lean",
+        "model_cannot": "change this result, its certificate or its exit code: a shorter form is shown second, and only if Lean certifies it",
+        "reason": "the result is certified; a model can propose a shorter equal form of the candidate",
+        "slot": "4",
+        "title": "A shorter form of the candidate"
+      }
+    ],
+    "situation": "certified"
+  },
+  "numerical_verification": {
+    "converged": true,
+    "exact_arithmetic": true,
+    "failures": [],
+    "laws": [
+      "uniform",
+      "skewed",
+      "near-degenerate"
+    ],
+    "max_derivative_error": 0.0,
+    "max_mean_zero_error": 0.0,
+    "max_relative_error": 0.0,
+    "n_directions": 15,
+    "paths": [
+      "point_mass",
+      "model_scores"
+    ],
+    "reason": "",
+    "status": "PASS",
+    "step_sizes": [
+      "1/1000",
+      "1/2000",
+      "1/4000",
+      "1/8000"
+    ],
+    "warnings": []
+  },
+  "numerical_verification_continuous": {
+    "converged": true,
+    "exact_arithmetic": false,
+    "failures": [],
+    "laws": [
+      "uniform",
+      "smooth-unimodal",
+      "tilted"
+    ],
+    "max_derivative_error": 3.453882349568893e-08,
+    "max_mass_error": 2.220446049250313e-16,
+    "max_mean_zero_error": 6.938893903907228e-17,
+    "max_quadrature_drift": 9.992007221626409e-16,
+    "max_relative_error": 3.453882349568893e-08,
+    "n_directions": 24,
+    "n_invalid_paths": 0,
+    "paths": [
+      "affine",
+      "exp_tilt"
+    ],
+    "quadrature_nodes": [
+      24,
+      40
+    ],
+    "reason": "",
+    "roundoff_limited": false,
+    "status": "PASS",
+    "step_sizes": [
+      "0.01",
+      "0.005",
+      "0.0025",
+      "0.00125"
+    ],
+    "warnings": []
+  },
+  "open_conditions": [],
+  "projected_from_canonical_ir": "",
+  "projection": null,
+  "proof_route": "expression_target_derivative_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "functional_derivative_statement_bound": true,
+    "lean_typechecked": true,
+    "notes": [
+      "The externally bound headline ends in StatLean's own vocabulary: the input target is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP (NondominatedPathwiseDifferentiableAt on the bounded-score cone; van der Vaart 25.3 with the submodels of Example 25.16), whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models; not PROVED_DECLARED_MODEL.",
+      "Hypotheses of that theorem (none involves the score): the compiled representer is in L2(P); every moment integrand of the target and of its derivative is P-integrable; every denominator of the target is non-zero at P; for an iterated mean, the conditioning coordinate is measurable. The outcome need not be bounded.",
+      "The externally bound headline additionally proves the input target's derivative along every bounded measurable mean-zero affine score path in the stated moment domain. Its radius 1/M is positive; at zero the path equals P and throughout that neighbourhood it is a probability measure dominated by P. This clause alone is one named path class, not all QMD paths or PROVED_DECLARED_MODEL.",
+      "The candidate's L2 membership and centering are proved from the separately bound compiled representer's L2 regularity and the explicit moment-integrability hypotheses. No candidate-correctness hypothesis is assumed. The compiled derivative itself is AutoEIF's symbolic calculation (symbolic_derivative = TRUSTED_COMPILER); the headline proves \u03a8 \u2192 D\u03a8 in Lean only for the stated path class.",
+      "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+      "\u03a8 \u2192 D\u03a8 is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+    ]
+  },
+  "report_schema_version": 1,
+  "retained_derivative_binding": {
+    "bound": true,
+    "conditions": [],
+    "definitional_aliases": [],
+    "derivative_sha": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+    "difference": "",
+    "lean_proved": false,
+    "method": "direct IR-to-Lean rendering of the retained derivative as hRepr; no symbolic template comparison",
+    "reason": "the route renders hRepr from the retained derivative node",
+    "route": "expression_target_derivative_full_tangent",
+    "status": "LEAN_RENDERED",
+    "template": "",
+    "template_sha": "",
+    "trusted_symbolic_step": false
+  },
+  "sampling_design_scope": {
+    "clt_established": false,
+    "conditional_centering_established": false,
+    "confidence_interval_validity_established": false,
+    "declarations": {},
+    "design_declared": false,
+    "design_validity_established": false,
+    "iid_declared": false,
+    "policy_semantics_validated": false,
+    "scope": "population_only",
+    "sequential_efficiency_established": false,
+    "source_spec_sha256": "1de27a7a285db3b4c66b391402cc84c1e23ed0094fecbd0c8baafed912431ee7",
+    "unsupported_design": false,
+    "unsupported_inference": false,
+    "warnings": [
+      "Sampling declarations are not proved. Applicable population claims remain relative to the target, model, and verification evidence.",
+      "Sampling design is NOT_DECLARED; no iid guarantee is established."
+    ]
+  },
+  "tangent_verification": {
+    "describe": "T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+    "excluded_directions_checked": 0,
+    "failures": [],
+    "formal_entry_point": "candidate_isEIF_of_full_tangent",
+    "is_full": true,
+    "laws": [
+      "uniform",
+      "skewed",
+      "near-degenerate"
+    ],
+    "max_membership_residual": "0",
+    "membership": "NOT_APPLICABLE",
+    "obligations": [],
+    "projection_laws": "OK",
+    "status": "TANGENT_STRUCTURAL",
+    "warnings": []
+  },
+  "target_derivative_request": {
+    "fallback": false,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "option": "--prove-target-derivative",
+    "path_class": "the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope)",
+    "reported_result": "JOINED_THEOREM",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "OBTAINED"
+  },
+  "target_obstruction": {},
+  "verdict": "FORMALLY_VERIFIED",
+  "verdict_meaning": "The generated certificate was accepted by the Lean kernel against StatLean; no `sorry`, no `sorryAx`. Kernel acceptance is not by itself a claim that the candidate is the EIF of the declared estimand, and \u2014 where the route bound no statement \u2014 not even a claim about *which* proposition was proved. What this certificate establishes is stated link by link under **Proof scope** below.",
+  "warnings": []
+}

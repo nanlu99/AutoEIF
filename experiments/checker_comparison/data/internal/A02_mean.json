@@ -1,0 +1,43 @@
+{
+ "case": "A02_mean",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A02_mean#sys",
+  "ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+  "ir_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "run_candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "same_as_run_candidate": true,
+  "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+  "sstr": "Y_star - Expectation(Y)",
+  "text_sha256": "30328362b7304300d60fe77c19bb2431d06f6d4c3b7dff1f4a3eea8388591081",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A02_mean#ctl:uncentered_Y",
+   "key": "7c6cc58e8acd385789a7",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(obs Y)",
+   "ir_sha": "260beeba496bea0467cfc6ca3f666f3bfc3f96378ae6d9f16ab305f0aa2c60e7",
+   "latex": "Y_{star}",
+   "sstr": "Y_star",
+   "text_sha256": "feace56505578d91f86ccd533a6cd949f7bd16cd32e6b51e26d659bf6f8dd12a"
+  },
+  {
+   "cand_id": "A02_mean#ctl:variance_scaled_Y_minus_EY",
+   "key": "a98a828bc9809c889ade",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E (obs Y)) (const -1/1)) (obs Y)) (^ (+ (* (^ (E (obs Y)) 2) (const -1/1)) (E (^ (obs Y) 2))) -1))",
+   "ir_sha": "cafa82eec56fee101419665179d7f3dc577d791e83282a8642e3324af0080b2a",
+   "latex": "\\frac{Y_{star} - \\mathbb{E}\\!\\left[Y\\right]}{- \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2} + \\mathbb{E}\\!\\left[Y^{2}\\right]}",
+   "sstr": "(Y_star - Expectation(Y))/(-Expectation(Y)**2 + Expectation(Y**2))",
+   "text_sha256": "3e406d034174a7ca31753e8c8cf2794c80066c92da01307e3d2783951afcca09"
+  }
+ ]
+}

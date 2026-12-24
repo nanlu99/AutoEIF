@@ -1,0 +1,7 @@
+{
+ "case": "D01_ipsi_single",
+ "violated_check": "from_dict|_ is not an exact rational: _",
+ "src": "D01_ipsi_single__80fdf834e024e705890c",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'estimand.delta' is not an exact rational: '\\\\delta'"
+}

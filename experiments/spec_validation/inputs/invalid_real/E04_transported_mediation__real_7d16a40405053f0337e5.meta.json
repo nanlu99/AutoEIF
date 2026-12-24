@@ -1,0 +1,7 @@
+{
+ "case": "E04_transported_mediation",
+ "violated_check": "from_dict|unknown fields in model.factors_: _",
+ "src": "E04_transported_mediation__7d16a40405053f0337e5",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: unknown fields in model.factors[0]: ['coordinate']"
+}

@@ -1,0 +1,79 @@
+{
+ "case": "E03_stochastic_mediation",
+ "kind": "stochastic_mediation_tilt",
+ "model": "nonparametric",
+ "observation": [
+  "Y",
+  "A",
+  "Z",
+  "W"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 16.384450674057007,
+ "raw": "A_star*(Y_star*epsilon*g(1, W_star)/((epsilon*g(1, W_star) - g(1, W_star) + 1)*e(1, Z_star, W_star)) + epsilon*(e(1, Z_star, W_star) - 1)*g(1, W_star)*m(1, Z_star, W_star)/((epsilon*g(1, W_star) - g(1, W_star) + 1)*e(1, Z_star, W_star)) + epsilon*(g(1, W_star) - 1)*phi(0, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - epsilon*(g(1, W_star) - 1)*phi(1, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - psi_plug - (g(1, W_star) - 1)*m(0, Z_star, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)) + (1 - A_star)*(Y_star*(g(1, W_star) - 1)/((e(1, Z_star, W_star) - 1)*(epsilon*g(1, W_star) - g(1, W_star) + 1)) + epsilon*g(1, W_star)*m(1, Z_star, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1) + epsilon*g(1, W_star)*phi(0, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - epsilon*g(1, W_star)*phi(1, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - psi_plug - (g(1, W_star) - 1)*e(1, Z_star, W_star)*m(0, Z_star, W_star)/((e(1, Z_star, W_star) - 1)*(epsilon*g(1, W_star) - g(1, W_star) + 1)))",
+ "raw_srepr": "Add(Mul(Symbol('A_star', real=True), Add(Mul(Symbol('Y_star', real=True), Symbol('epsilon', positive=True), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Pow(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Symbol('epsilon', positive=True), Add(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Pow(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Function('g')(Integer(1), Symbol('W_star', real=True)), Function('m')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True))), Mul(Symbol('epsilon', positive=True), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-2)), Function('phi')(Integer(0), Symbol('W_star', real=True))), Mul(Integer(-1), Symbol('epsilon', positive=True), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-2)), Function('phi')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Symbol('psi_plug', real=True)), Mul(Integer(-1), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Function('m')(Integer(0), Symbol('Z_star', real=True), Symbol('W_star', real=True))))), Mul(Add(Integer(1), Mul(Integer(-1), Symbol('A_star', real=True))), Add(Mul(Symbol('Y_star', real=True), Pow(Add(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Integer(-1)), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1))), Mul(Symbol('epsilon', positive=True), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Function('g')(Integer(1), Symbol('W_star', real=True)), Function('m')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True))), Mul(Symbol('epsilon', positive=True), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-2)), Function('g')(Integer(1), Symbol('W_star', real=True)), Function('phi')(Integer(0), Symbol('W_star', real=True))), Mul(Integer(-1), Symbol('epsilon', positive=True), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-2)), Function('g')(Integer(1), Symbol('W_star', real=True)), Function('phi')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Symbol('psi_plug', real=True)), Mul(Integer(-1), Pow(Add(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Integer(-1)), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Function('m')(Integer(0), Symbol('Z_star', real=True), Symbol('W_star', real=True))))))",
+ "compiled": "A_star*(Y_star*epsilon*g(1, W_star)/((epsilon*g(1, W_star) - g(1, W_star) + 1)*e(1, Z_star, W_star)) + epsilon*(e(1, Z_star, W_star) - 1)*g(1, W_star)*m(1, Z_star, W_star)/((epsilon*g(1, W_star) - g(1, W_star) + 1)*e(1, Z_star, W_star)) + epsilon*(g(1, W_star) - 1)*phi(0, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - epsilon*(g(1, W_star) - 1)*phi(1, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - psi_plug - (g(1, W_star) - 1)*m(0, Z_star, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)) + (1 - A_star)*(Y_star*(g(1, W_star) - 1)/((e(1, Z_star, W_star) - 1)*(epsilon*g(1, W_star) - g(1, W_star) + 1)) + epsilon*g(1, W_star)*m(1, Z_star, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1) + epsilon*g(1, W_star)*phi(0, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - epsilon*g(1, W_star)*phi(1, W_star)/(epsilon*g(1, W_star) - g(1, W_star) + 1)**2 - psi_plug - (g(1, W_star) - 1)*e(1, Z_star, W_star)*m(0, Z_star, W_star)/((e(1, Z_star, W_star) - 1)*(epsilon*g(1, W_star) - g(1, W_star) + 1)))",
+ "compiled_srepr": "Add(Mul(Symbol('A_star', real=True), Add(Mul(Symbol('Y_star', real=True), Symbol('epsilon', positive=True), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Pow(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Symbol('epsilon', positive=True), Add(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Pow(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Function('g')(Integer(1), Symbol('W_star', real=True)), Function('m')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True))), Mul(Symbol('epsilon', positive=True), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-2)), Function('phi')(Integer(0), Symbol('W_star', real=True))), Mul(Integer(-1), Symbol('epsilon', positive=True), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-2)), Function('phi')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Symbol('psi_plug', real=True)), Mul(Integer(-1), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Function('m')(Integer(0), Symbol('Z_star', real=True), Symbol('W_star', real=True))))), Mul(Add(Integer(1), Mul(Integer(-1), Symbol('A_star', real=True))), Add(Mul(Symbol('Y_star', real=True), Pow(Add(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Integer(-1)), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1))), Mul(Symbol('epsilon', positive=True), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Function('g')(Integer(1), Symbol('W_star', real=True)), Function('m')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True))), Mul(Symbol('epsilon', positive=True), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-2)), Function('g')(Integer(1), Symbol('W_star', real=True)), Function('phi')(Integer(0), Symbol('W_star', real=True))), Mul(Integer(-1), Symbol('epsilon', positive=True), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-2)), Function('g')(Integer(1), Symbol('W_star', real=True)), Function('phi')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Symbol('psi_plug', real=True)), Mul(Integer(-1), Pow(Add(Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Integer(-1)), Integer(-1)), Add(Function('g')(Integer(1), Symbol('W_star', real=True)), Integer(-1)), Pow(Add(Mul(Symbol('epsilon', positive=True), Function('g')(Integer(1), Symbol('W_star', real=True))), Mul(Integer(-1), Function('g')(Integer(1), Symbol('W_star', real=True))), Integer(1)), Integer(-1)), Function('e')(Integer(1), Symbol('Z_star', real=True), Symbol('W_star', real=True)), Function('m')(Integer(0), Symbol('Z_star', real=True), Symbol('W_star', real=True))))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "e",
+  "g",
+  "m",
+  "phi"
+ ],
+ "param_names": [
+  "epsilon",
+  "psi_plug"
+ ],
+ "nuisances": [],
+ "density_bindings": {
+  "f_A_W": {
+   "coordinates": [
+    "A",
+    "W"
+   ],
+   "modality": [
+    "discrete",
+    "discrete"
+   ],
+   "integrated_out": [
+    "Y",
+    "Z"
+   ],
+   "role": "partial_marginal_of_joint"
+  },
+  "f_A_Z_W": {
+   "coordinates": [
+    "A",
+    "Z",
+    "W"
+   ],
+   "modality": [
+    "discrete",
+    "discrete",
+    "discrete"
+   ],
+   "integrated_out": [
+    "Y"
+   ],
+   "role": "partial_marginal_of_joint"
+  },
+  "f_A": {
+   "coordinates": [
+    "A"
+   ],
+   "modality": [
+    "discrete"
+   ],
+   "integrated_out": [
+    "Y",
+    "Z",
+    "W"
+   ],
+   "role": "rv_marginal_of_joint"
+  }
+ },
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

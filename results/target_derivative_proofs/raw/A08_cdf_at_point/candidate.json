@@ -1,0 +1,6 @@
+{
+  "canonical_ir": "(+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step (+ (* (const -1/1) (obs Y)) (const 1/2))))",
+  "latex": "- \\mathbb{E}\\!\\left[\\theta\\left(\\frac{1}{2} - Y, 1\\right)\\right] + \\theta\\left(\\frac{1}{2} - Y_{star}, 1\\right)",
+  "sha256": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+  "sympy": "-Expectation(Heaviside(1/2 - Y, 1)) + Heaviside(1/2 - Y_star, 1)"
+}

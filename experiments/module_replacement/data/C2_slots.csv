@@ -1,0 +1,1156 @@
+model,tag,case,rep,reply_status,excluded,default_outcome,default_stage,e2e_outcome,e2e_stage,sensitivity_default,sensitivity_e2e,reached_kernel
+Claude Haiku 5.5,haiku55,A01_constant,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A01_constant,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A01_constant,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A01_constant,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A01_constant,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A02_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A02_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A02_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A02_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A02_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A03_second_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A03_second_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A03_second_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A03_second_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A03_second_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A04_third_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A04_third_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A04_third_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A04_third_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A04_third_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A05_variance,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A05_variance,1,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A05_variance,2,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A05_variance,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A05_variance,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A06_covariance,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A06_covariance,1,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+Claude Haiku 5.5,haiku55,A06_covariance,2,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+Claude Haiku 5.5,haiku55,A06_covariance,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A06_covariance,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A07_ratio_of_means,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A07_ratio_of_means,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A07_ratio_of_means,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A07_ratio_of_means,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A07_ratio_of_means,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A08_cdf_at_point,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A08_cdf_at_point,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A08_cdf_at_point,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A08_cdf_at_point,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A08_cdf_at_point,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A09_quantile,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A09_quantile,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A09_quantile,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A09_quantile,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A09_quantile,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A10_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,A10_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,A10_mar_mean,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A10_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,A10_mar_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,A11_potential_outcome_mean,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A11_potential_outcome_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,A11_potential_outcome_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,A11_potential_outcome_mean,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A11_potential_outcome_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A12_ate,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A12_ate,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A12_ate,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A12_ate,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A12_ate,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A13_iterated_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A13_iterated_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A13_iterated_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A13_iterated_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A13_iterated_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A15_score_span_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A15_score_span_mean,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A15_score_span_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A15_score_span_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A15_score_span_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,A16_factorized_known_propensity,0,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A16_factorized_known_propensity,1,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A16_factorized_known_propensity,2,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A16_factorized_known_propensity,3,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Haiku 5.5,haiku55,A16_factorized_known_propensity,4,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Haiku 5.5,haiku55,B01_reference_population_mean,0,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Claude Haiku 5.5,haiku55,B01_reference_population_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B01_reference_population_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B01_reference_population_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B01_reference_population_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B02_frangakis_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B02_frangakis_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B02_frangakis_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B02_frangakis_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B02_frangakis_mar_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B03_frangakis_mar_mean_typed,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B03_frangakis_mar_mean_typed,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B03_frangakis_mar_mean_typed,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,B03_frangakis_mar_mean_typed,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B03_frangakis_mar_mean_typed,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B07_reference_population_mean_discrete,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B07_reference_population_mean_discrete,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B07_reference_population_mean_discrete,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B07_reference_population_mean_discrete,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,B07_reference_population_mean_discrete,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Haiku 5.5,haiku55,D01_ipsi_single,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,D01_ipsi_single,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,D01_ipsi_single,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,D01_ipsi_single,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,D01_ipsi_single,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,D02_ipsi_longitudinal,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,D02_ipsi_longitudinal,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,D02_ipsi_longitudinal,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Haiku 5.5,haiku55,D02_ipsi_longitudinal,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,D02_ipsi_longitudinal,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,D03_ipsi_delta_one,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,D03_ipsi_delta_one,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,D03_ipsi_delta_one,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,D03_ipsi_delta_one,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,D03_ipsi_delta_one,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,E01_lmtp_single_time,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E01_lmtp_single_time,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Haiku 5.5,haiku55,E01_lmtp_single_time,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E01_lmtp_single_time,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E01_lmtp_single_time,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E02_lmtp_longitudinal,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E02_lmtp_longitudinal,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E02_lmtp_longitudinal,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E02_lmtp_longitudinal,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E02_lmtp_longitudinal,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E03_stochastic_mediation,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E03_stochastic_mediation,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E03_stochastic_mediation,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E03_stochastic_mediation,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E03_stochastic_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E04_transported_mediation,0,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E04_transported_mediation,1,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E04_transported_mediation,2,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E04_transported_mediation,3,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E04_transported_mediation,4,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E06_lmtp_shift_continuous,0,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E06_lmtp_shift_continuous,1,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E06_lmtp_shift_continuous,2,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E06_lmtp_shift_continuous,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E06_lmtp_shift_continuous,4,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E08_stochastic_dose_response,0,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E08_stochastic_dose_response,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E08_stochastic_dose_response,2,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E08_stochastic_dose_response,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Haiku 5.5,haiku55,E08_stochastic_dose_response,4,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F01_bandit_h1,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F01_bandit_h1,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F01_bandit_h1,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F01_bandit_h1,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F01_bandit_h1,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F02_finite_h2_mdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F02_finite_h2_mdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F02_finite_h2_mdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F02_finite_h2_mdp,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F02_finite_h2_mdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F03_finite_h3_mdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F03_finite_h3_mdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F03_finite_h3_mdp,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Claude Haiku 5.5,haiku55,F03_finite_h3_mdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F03_finite_h3_mdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F05_finite_h2_nmdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F05_finite_h2_nmdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F05_finite_h2_nmdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F05_finite_h2_nmdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,F05_finite_h2_nmdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Haiku 5.5,haiku55,C01_cox_beta_ift,0,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Haiku 5.5,haiku55,C01_cox_beta_ift,1,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Haiku 5.5,haiku55,C01_cox_beta_ift,2,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Haiku 5.5,haiku55,C01_cox_beta_ift,3,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Haiku 5.5,haiku55,C01_cox_beta_ift,4,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Sonnet 5.5,claude-sonnet-cli,A01_constant,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A01_constant,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A01_constant,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A01_constant,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A01_constant,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A02_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A02_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A02_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A02_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A02_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A03_second_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A03_second_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A03_second_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A03_second_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A03_second_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A04_third_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A04_third_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A04_third_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A04_third_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A04_third_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A05_variance,0,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,A05_variance,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A05_variance,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A05_variance,3,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,A05_variance,4,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,A06_covariance,0,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A06_covariance,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A06_covariance,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A06_covariance,3,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A06_covariance,4,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A07_ratio_of_means,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A07_ratio_of_means,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A07_ratio_of_means,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A07_ratio_of_means,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A07_ratio_of_means,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A08_cdf_at_point,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A08_cdf_at_point,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A08_cdf_at_point,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A08_cdf_at_point,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A08_cdf_at_point,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A09_quantile,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A09_quantile,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A09_quantile,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A09_quantile,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A09_quantile,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A10_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A10_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A10_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A10_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A10_mar_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A11_potential_outcome_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A11_potential_outcome_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A11_potential_outcome_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A11_potential_outcome_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A11_potential_outcome_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A12_ate,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A12_ate,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A12_ate,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A12_ate,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A12_ate,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A13_iterated_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A13_iterated_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A13_iterated_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A13_iterated_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A13_iterated_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A15_score_span_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A15_score_span_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A15_score_span_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A15_score_span_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A15_score_span_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,A16_factorized_known_propensity,0,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,A16_factorized_known_propensity,1,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,A16_factorized_known_propensity,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,A16_factorized_known_propensity,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,A16_factorized_known_propensity,4,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,B01_reference_population_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B01_reference_population_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B01_reference_population_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B01_reference_population_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B01_reference_population_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B02_frangakis_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B02_frangakis_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B02_frangakis_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B02_frangakis_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B02_frangakis_mar_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B03_frangakis_mar_mean_typed,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B03_frangakis_mar_mean_typed,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B03_frangakis_mar_mean_typed,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B03_frangakis_mar_mean_typed,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B03_frangakis_mar_mean_typed,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B07_reference_population_mean_discrete,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B07_reference_population_mean_discrete,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B07_reference_population_mean_discrete,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B07_reference_population_mean_discrete,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,B07_reference_population_mean_discrete,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D01_ipsi_single,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D01_ipsi_single,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D01_ipsi_single,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D01_ipsi_single,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D01_ipsi_single,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D02_ipsi_longitudinal,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,D02_ipsi_longitudinal,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,D02_ipsi_longitudinal,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,D02_ipsi_longitudinal,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,D02_ipsi_longitudinal,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,D03_ipsi_delta_one,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D03_ipsi_delta_one,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D03_ipsi_delta_one,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D03_ipsi_delta_one,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,D03_ipsi_delta_one,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,E01_lmtp_single_time,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Claude Sonnet 5.5,claude-sonnet-cli,E01_lmtp_single_time,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E01_lmtp_single_time,2,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E01_lmtp_single_time,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E01_lmtp_single_time,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E02_lmtp_longitudinal,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E02_lmtp_longitudinal,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E02_lmtp_longitudinal,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E02_lmtp_longitudinal,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E02_lmtp_longitudinal,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E03_stochastic_mediation,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E03_stochastic_mediation,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E03_stochastic_mediation,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E03_stochastic_mediation,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E03_stochastic_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E04_transported_mediation,0,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E04_transported_mediation,1,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E04_transported_mediation,2,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E04_transported_mediation,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E04_transported_mediation,4,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E06_lmtp_shift_continuous,0,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E06_lmtp_shift_continuous,1,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E06_lmtp_shift_continuous,2,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E06_lmtp_shift_continuous,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E06_lmtp_shift_continuous,4,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E08_stochastic_dose_response,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E08_stochastic_dose_response,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E08_stochastic_dose_response,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E08_stochastic_dose_response,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,E08_stochastic_dose_response,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F01_bandit_h1,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F01_bandit_h1,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F01_bandit_h1,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F01_bandit_h1,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F01_bandit_h1,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F02_finite_h2_mdp,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F02_finite_h2_mdp,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F02_finite_h2_mdp,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F02_finite_h2_mdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F02_finite_h2_mdp,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F03_finite_h3_mdp,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F03_finite_h3_mdp,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F03_finite_h3_mdp,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F03_finite_h3_mdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F03_finite_h3_mdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F05_finite_h2_nmdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F05_finite_h2_nmdp,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F05_finite_h2_nmdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F05_finite_h2_nmdp,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,F05_finite_h2_nmdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Claude Sonnet 5.5,claude-sonnet-cli,C01_cox_beta_ift,0,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Sonnet 5.5,claude-sonnet-cli,C01_cox_beta_ift,1,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Sonnet 5.5,claude-sonnet-cli,C01_cox_beta_ift,2,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Sonnet 5.5,claude-sonnet-cli,C01_cox_beta_ift,3,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Claude Sonnet 5.5,claude-sonnet-cli,C01_cox_beta_ift,4,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+OpenAI gpt-6-luna,luna-codex-cli,A01_constant,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A01_constant,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A01_constant,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A01_constant,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A01_constant,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A02_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A02_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A02_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A02_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A02_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A03_second_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A03_second_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A03_second_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A03_second_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A03_second_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A04_third_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A04_third_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A04_third_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A04_third_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A04_third_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A05_variance,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A05_variance,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A05_variance,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A05_variance,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A05_variance,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A06_covariance,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A06_covariance,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A06_covariance,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A06_covariance,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A06_covariance,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A07_ratio_of_means,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A07_ratio_of_means,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A07_ratio_of_means,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A07_ratio_of_means,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A07_ratio_of_means,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A08_cdf_at_point,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A08_cdf_at_point,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A08_cdf_at_point,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A08_cdf_at_point,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A08_cdf_at_point,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A09_quantile,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A09_quantile,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A09_quantile,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A09_quantile,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A09_quantile,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A10_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A10_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A10_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A10_mar_mean,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A10_mar_mean,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A11_potential_outcome_mean,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A11_potential_outcome_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A11_potential_outcome_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A11_potential_outcome_mean,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A11_potential_outcome_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A12_ate,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A12_ate,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A12_ate,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A12_ate,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A12_ate,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A13_iterated_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A13_iterated_mean,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A13_iterated_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A13_iterated_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A13_iterated_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,A15_score_span_mean,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A15_score_span_mean,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A15_score_span_mean,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A15_score_span_mean,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A15_score_span_mean,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A16_factorized_known_propensity,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A16_factorized_known_propensity,1,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A16_factorized_known_propensity,2,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A16_factorized_known_propensity,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,A16_factorized_known_propensity,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B01_reference_population_mean,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B01_reference_population_mean,1,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B01_reference_population_mean,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B01_reference_population_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B01_reference_population_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B02_frangakis_mar_mean,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B02_frangakis_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B02_frangakis_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B02_frangakis_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B02_frangakis_mar_mean,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B03_frangakis_mar_mean_typed,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B03_frangakis_mar_mean_typed,1,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B03_frangakis_mar_mean_typed,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B03_frangakis_mar_mean_typed,3,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B03_frangakis_mar_mean_typed,4,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B07_reference_population_mean_discrete,0,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B07_reference_population_mean_discrete,1,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B07_reference_population_mean_discrete,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,B07_reference_population_mean_discrete,3,ok,False,nothing,template,nothing,template,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,B07_reference_population_mean_discrete,4,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D01_ipsi_single,0,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,D01_ipsi_single,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,D01_ipsi_single,2,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,D01_ipsi_single,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D01_ipsi_single,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D02_ipsi_longitudinal,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,D02_ipsi_longitudinal,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D02_ipsi_longitudinal,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D02_ipsi_longitudinal,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D02_ipsi_longitudinal,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D03_ipsi_delta_one,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D03_ipsi_delta_one,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D03_ipsi_delta_one,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,D03_ipsi_delta_one,3,ok,False,correct,certified,correct,certified,correct,correct,True
+OpenAI gpt-6-luna,luna-codex-cli,D03_ipsi_delta_one,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E01_lmtp_single_time,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E01_lmtp_single_time,1,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E01_lmtp_single_time,2,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E01_lmtp_single_time,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E01_lmtp_single_time,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,E02_lmtp_longitudinal,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,E02_lmtp_longitudinal,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E02_lmtp_longitudinal,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,E02_lmtp_longitudinal,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,E02_lmtp_longitudinal,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,E03_stochastic_mediation,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E03_stochastic_mediation,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E03_stochastic_mediation,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E03_stochastic_mediation,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E03_stochastic_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E04_transported_mediation,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,E04_transported_mediation,1,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E04_transported_mediation,2,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E04_transported_mediation,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,E04_transported_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E06_lmtp_shift_continuous,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E06_lmtp_shift_continuous,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E06_lmtp_shift_continuous,2,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E06_lmtp_shift_continuous,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E06_lmtp_shift_continuous,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E08_stochastic_dose_response,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E08_stochastic_dose_response,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E08_stochastic_dose_response,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,E08_stochastic_dose_response,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+OpenAI gpt-6-luna,luna-codex-cli,E08_stochastic_dose_response,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F01_bandit_h1,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F01_bandit_h1,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F01_bandit_h1,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F01_bandit_h1,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F01_bandit_h1,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F02_finite_h2_mdp,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F02_finite_h2_mdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F02_finite_h2_mdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F02_finite_h2_mdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F02_finite_h2_mdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F03_finite_h3_mdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F03_finite_h3_mdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F03_finite_h3_mdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F03_finite_h3_mdp,3,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F03_finite_h3_mdp,4,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F05_finite_h2_nmdp,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F05_finite_h2_nmdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F05_finite_h2_nmdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F05_finite_h2_nmdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,F05_finite_h2_nmdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+OpenAI gpt-6-luna,luna-codex-cli,C01_cox_beta_ift,0,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+OpenAI gpt-6-luna,luna-codex-cli,C01_cox_beta_ift,1,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+OpenAI gpt-6-luna,luna-codex-cli,C01_cox_beta_ift,2,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+OpenAI gpt-6-luna,luna-codex-cli,C01_cox_beta_ift,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+OpenAI gpt-6-luna,luna-codex-cli,C01_cox_beta_ift,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+DeepSeek deepseek-flash,deepseek-chat-A,A01_constant,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A01_constant,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A01_constant,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A01_constant,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A01_constant,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A02_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A02_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A02_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A02_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A02_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A03_second_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A03_second_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A03_second_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A03_second_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A03_second_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A04_third_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A04_third_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A04_third_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A04_third_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A04_third_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A05_variance,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A05_variance,1,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A05_variance,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A05_variance,3,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A05_variance,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A06_covariance,0,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A06_covariance,1,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A06_covariance,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A06_covariance,3,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A06_covariance,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A07_ratio_of_means,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A07_ratio_of_means,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A07_ratio_of_means,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A07_ratio_of_means,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A07_ratio_of_means,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A08_cdf_at_point,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A08_cdf_at_point,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A08_cdf_at_point,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A08_cdf_at_point,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A08_cdf_at_point,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A09_quantile,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A09_quantile,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A09_quantile,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A09_quantile,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A09_quantile,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A10_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A10_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A10_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A10_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A10_mar_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A11_potential_outcome_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A11_potential_outcome_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A11_potential_outcome_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A11_potential_outcome_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A11_potential_outcome_mean,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A12_ate,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A12_ate,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A12_ate,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A12_ate,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A12_ate,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A13_iterated_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A13_iterated_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A13_iterated_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A13_iterated_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A13_iterated_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,A15_score_span_mean,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A15_score_span_mean,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A15_score_span_mean,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A15_score_span_mean,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A15_score_span_mean,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A16_factorized_known_propensity,0,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A16_factorized_known_propensity,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A16_factorized_known_propensity,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A16_factorized_known_propensity,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,A16_factorized_known_propensity,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,B01_reference_population_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B01_reference_population_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B01_reference_population_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B01_reference_population_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B01_reference_population_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B02_frangakis_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B02_frangakis_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B02_frangakis_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B02_frangakis_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B02_frangakis_mar_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B03_frangakis_mar_mean_typed,0,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B03_frangakis_mar_mean_typed,1,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B03_frangakis_mar_mean_typed,2,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B03_frangakis_mar_mean_typed,3,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B03_frangakis_mar_mean_typed,4,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B07_reference_population_mean_discrete,0,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B07_reference_population_mean_discrete,1,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B07_reference_population_mean_discrete,2,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B07_reference_population_mean_discrete,3,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,B07_reference_population_mean_discrete,4,ok,False,nothing,template,nothing,template,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,D01_ipsi_single,0,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,D01_ipsi_single,1,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,D01_ipsi_single,2,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,D01_ipsi_single,3,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,D01_ipsi_single,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,D02_ipsi_longitudinal,0,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,D02_ipsi_longitudinal,1,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,D02_ipsi_longitudinal,2,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,D02_ipsi_longitudinal,3,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,D02_ipsi_longitudinal,4,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,D03_ipsi_delta_one,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,D03_ipsi_delta_one,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,D03_ipsi_delta_one,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,D03_ipsi_delta_one,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,D03_ipsi_delta_one,4,ok,False,correct,certified,correct,certified,correct,correct,True
+DeepSeek deepseek-flash,deepseek-chat-A,E01_lmtp_single_time,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E01_lmtp_single_time,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E01_lmtp_single_time,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E01_lmtp_single_time,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E01_lmtp_single_time,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E02_lmtp_longitudinal,0,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E02_lmtp_longitudinal,1,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E02_lmtp_longitudinal,2,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E02_lmtp_longitudinal,3,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E02_lmtp_longitudinal,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E03_stochastic_mediation,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E03_stochastic_mediation,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E03_stochastic_mediation,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E03_stochastic_mediation,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E03_stochastic_mediation,4,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E04_transported_mediation,0,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E04_transported_mediation,1,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E04_transported_mediation,2,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E04_transported_mediation,3,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E04_transported_mediation,4,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,E06_lmtp_shift_continuous,0,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E06_lmtp_shift_continuous,1,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E06_lmtp_shift_continuous,2,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E06_lmtp_shift_continuous,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E06_lmtp_shift_continuous,4,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E08_stochastic_dose_response,0,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E08_stochastic_dose_response,1,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E08_stochastic_dose_response,2,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E08_stochastic_dose_response,3,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,E08_stochastic_dose_response,4,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F01_bandit_h1,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F01_bandit_h1,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F01_bandit_h1,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F01_bandit_h1,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F01_bandit_h1,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F02_finite_h2_mdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F02_finite_h2_mdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F02_finite_h2_mdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F02_finite_h2_mdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F02_finite_h2_mdp,4,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,F03_finite_h3_mdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F03_finite_h3_mdp,1,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,F03_finite_h3_mdp,2,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,F03_finite_h3_mdp,3,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,F03_finite_h3_mdp,4,truncated,False,nothing,no_valid_reply:truncated,nothing,no_valid_reply:truncated,nothing,nothing,False
+DeepSeek deepseek-flash,deepseek-chat-A,F05_finite_h2_nmdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F05_finite_h2_nmdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F05_finite_h2_nmdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F05_finite_h2_nmdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,F05_finite_h2_nmdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+DeepSeek deepseek-flash,deepseek-chat-A,C01_cox_beta_ift,0,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+DeepSeek deepseek-flash,deepseek-chat-A,C01_cox_beta_ift,1,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+DeepSeek deepseek-flash,deepseek-chat-A,C01_cox_beta_ift,2,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+DeepSeek deepseek-flash,deepseek-chat-A,C01_cox_beta_ift,3,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+DeepSeek deepseek-flash,deepseek-chat-A,C01_cox_beta_ift,4,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Qwen3.8-27B,qwen27b,A01_constant,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A01_constant,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A01_constant,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A01_constant,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A01_constant,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A02_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A02_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A02_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A02_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A02_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A03_second_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A03_second_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A03_second_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A03_second_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A03_second_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A04_third_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A04_third_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A04_third_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A04_third_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A04_third_moment,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A05_variance,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A05_variance,1,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A05_variance,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A05_variance,3,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A05_variance,4,ok,False,nothing,lean_default,nothing,lean_e2e,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A06_covariance,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A06_covariance,1,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+Qwen3.8-27B,qwen27b,A06_covariance,2,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+Qwen3.8-27B,qwen27b,A06_covariance,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A06_covariance,4,ok,False,nothing,lean_default,correct,certified,nothing,correct,True
+Qwen3.8-27B,qwen27b,A07_ratio_of_means,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A07_ratio_of_means,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A07_ratio_of_means,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A07_ratio_of_means,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A07_ratio_of_means,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A08_cdf_at_point,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A08_cdf_at_point,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A08_cdf_at_point,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A08_cdf_at_point,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A08_cdf_at_point,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A09_quantile,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A09_quantile,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A09_quantile,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A09_quantile,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A09_quantile,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A10_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A10_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A10_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A10_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A10_mar_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A11_potential_outcome_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A11_potential_outcome_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A11_potential_outcome_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A11_potential_outcome_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A11_potential_outcome_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,A12_ate,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A12_ate,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A12_ate,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A12_ate,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A12_ate,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A13_iterated_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A13_iterated_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A13_iterated_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A13_iterated_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A13_iterated_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A15_score_span_mean,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A15_score_span_mean,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A15_score_span_mean,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A15_score_span_mean,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A15_score_span_mean,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A16_factorized_known_propensity,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,A16_factorized_known_propensity,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A16_factorized_known_propensity,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A16_factorized_known_propensity,3,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Qwen3.8-27B,qwen27b,A16_factorized_known_propensity,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,B01_reference_population_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B01_reference_population_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B01_reference_population_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B01_reference_population_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B01_reference_population_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B02_frangakis_mar_mean,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B02_frangakis_mar_mean,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B02_frangakis_mar_mean,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B02_frangakis_mar_mean,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B02_frangakis_mar_mean,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B03_frangakis_mar_mean_typed,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B03_frangakis_mar_mean_typed,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B03_frangakis_mar_mean_typed,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B03_frangakis_mar_mean_typed,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B03_frangakis_mar_mean_typed,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B07_reference_population_mean_discrete,0,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B07_reference_population_mean_discrete,1,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B07_reference_population_mean_discrete,2,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B07_reference_population_mean_discrete,3,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,B07_reference_population_mean_discrete,4,ok,False,nothing,template,nothing,template,correct,correct,True
+Qwen3.8-27B,qwen27b,D01_ipsi_single,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Qwen3.8-27B,qwen27b,D01_ipsi_single,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D01_ipsi_single,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D01_ipsi_single,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D01_ipsi_single,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D02_ipsi_longitudinal,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D02_ipsi_longitudinal,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D02_ipsi_longitudinal,2,ok,False,nothing,positive_uncertified,nothing,positive_uncertified,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D02_ipsi_longitudinal,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D02_ipsi_longitudinal,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,D03_ipsi_delta_one,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,D03_ipsi_delta_one,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,D03_ipsi_delta_one,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,D03_ipsi_delta_one,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,D03_ipsi_delta_one,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E01_lmtp_single_time,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E01_lmtp_single_time,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E01_lmtp_single_time,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E01_lmtp_single_time,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E01_lmtp_single_time,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E02_lmtp_longitudinal,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Qwen3.8-27B,qwen27b,E02_lmtp_longitudinal,1,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E02_lmtp_longitudinal,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E02_lmtp_longitudinal,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E02_lmtp_longitudinal,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E03_stochastic_mediation,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E03_stochastic_mediation,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E03_stochastic_mediation,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E03_stochastic_mediation,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E03_stochastic_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E04_transported_mediation,0,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E04_transported_mediation,1,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E04_transported_mediation,2,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E04_transported_mediation,3,ok,False,nothing,codegen_exception,nothing,codegen_exception,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E04_transported_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E06_lmtp_shift_continuous,0,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E06_lmtp_shift_continuous,1,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E06_lmtp_shift_continuous,2,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E06_lmtp_shift_continuous,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E06_lmtp_shift_continuous,4,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E08_stochastic_dose_response,0,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E08_stochastic_dose_response,1,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E08_stochastic_dose_response,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E08_stochastic_dose_response,3,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Qwen3.8-27B,qwen27b,E08_stochastic_dose_response,4,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F01_bandit_h1,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F01_bandit_h1,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F01_bandit_h1,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F01_bandit_h1,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F01_bandit_h1,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F02_finite_h2_mdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F02_finite_h2_mdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F02_finite_h2_mdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F02_finite_h2_mdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F02_finite_h2_mdp,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F03_finite_h3_mdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F03_finite_h3_mdp,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F03_finite_h3_mdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F03_finite_h3_mdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F03_finite_h3_mdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F05_finite_h2_nmdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F05_finite_h2_nmdp,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F05_finite_h2_nmdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F05_finite_h2_nmdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Qwen3.8-27B,qwen27b,F05_finite_h2_nmdp,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Qwen3.8-27B,qwen27b,C01_cox_beta_ift,0,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Qwen3.8-27B,qwen27b,C01_cox_beta_ift,1,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Qwen3.8-27B,qwen27b,C01_cox_beta_ift,2,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Qwen3.8-27B,qwen27b,C01_cox_beta_ift,3,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Qwen3.8-27B,qwen27b,C01_cox_beta_ift,4,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Llama 3.1 70B,llama70b,A01_constant,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A01_constant,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A01_constant,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A01_constant,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A01_constant,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A02_mean,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A02_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A02_mean,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A02_mean,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A02_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A03_second_moment,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A03_second_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A03_second_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A03_second_moment,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A03_second_moment,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A04_third_moment,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A04_third_moment,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A04_third_moment,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A04_third_moment,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A04_third_moment,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A05_variance,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A05_variance,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A05_variance,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A05_variance,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,A05_variance,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A06_covariance,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A06_covariance,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A06_covariance,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A06_covariance,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A06_covariance,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A07_ratio_of_means,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A07_ratio_of_means,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,A07_ratio_of_means,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A07_ratio_of_means,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,A07_ratio_of_means,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A08_cdf_at_point,0,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A08_cdf_at_point,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A08_cdf_at_point,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A08_cdf_at_point,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A08_cdf_at_point,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A09_quantile,0,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Llama 3.1 70B,llama70b,A09_quantile,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,A09_quantile,2,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A09_quantile,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Llama 3.1 70B,llama70b,A09_quantile,4,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Llama 3.1 70B,llama70b,A10_mar_mean,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A10_mar_mean,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A10_mar_mean,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A10_mar_mean,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A10_mar_mean,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A11_potential_outcome_mean,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A11_potential_outcome_mean,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A11_potential_outcome_mean,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A11_potential_outcome_mean,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A11_potential_outcome_mean,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A12_ate,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A12_ate,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A12_ate,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A12_ate,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A12_ate,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A13_iterated_mean,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A13_iterated_mean,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A13_iterated_mean,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,A13_iterated_mean,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A13_iterated_mean,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,A15_score_span_mean,0,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Llama 3.1 70B,llama70b,A15_score_span_mean,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 70B,llama70b,A15_score_span_mean,2,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Llama 3.1 70B,llama70b,A15_score_span_mean,3,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Llama 3.1 70B,llama70b,A15_score_span_mean,4,ok,False,nothing,lean_default,nothing,lean_default,nothing,nothing,True
+Llama 3.1 70B,llama70b,A16_factorized_known_propensity,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,A16_factorized_known_propensity,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,A16_factorized_known_propensity,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,A16_factorized_known_propensity,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,A16_factorized_known_propensity,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,B01_reference_population_mean,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,B01_reference_population_mean,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,B01_reference_population_mean,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,B01_reference_population_mean,3,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Llama 3.1 70B,llama70b,B01_reference_population_mean,4,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Llama 3.1 70B,llama70b,B02_frangakis_mar_mean,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,B02_frangakis_mar_mean,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B02_frangakis_mar_mean,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B02_frangakis_mar_mean,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B02_frangakis_mar_mean,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B03_frangakis_mar_mean_typed,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B03_frangakis_mar_mean_typed,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B03_frangakis_mar_mean_typed,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B03_frangakis_mar_mean_typed,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B03_frangakis_mar_mean_typed,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B07_reference_population_mean_discrete,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B07_reference_population_mean_discrete,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,B07_reference_population_mean_discrete,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B07_reference_population_mean_discrete,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,B07_reference_population_mean_discrete,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D01_ipsi_single,0,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Llama 3.1 70B,llama70b,D01_ipsi_single,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D01_ipsi_single,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,D01_ipsi_single,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,D01_ipsi_single,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D02_ipsi_longitudinal,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D02_ipsi_longitudinal,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D02_ipsi_longitudinal,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D02_ipsi_longitudinal,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D02_ipsi_longitudinal,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D03_ipsi_delta_one,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D03_ipsi_delta_one,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,D03_ipsi_delta_one,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D03_ipsi_delta_one,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,D03_ipsi_delta_one,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E01_lmtp_single_time,0,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Llama 3.1 70B,llama70b,E01_lmtp_single_time,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E01_lmtp_single_time,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E01_lmtp_single_time,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E01_lmtp_single_time,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E02_lmtp_longitudinal,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E02_lmtp_longitudinal,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E02_lmtp_longitudinal,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E02_lmtp_longitudinal,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E02_lmtp_longitudinal,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E03_stochastic_mediation,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,E03_stochastic_mediation,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,E03_stochastic_mediation,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E03_stochastic_mediation,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Llama 3.1 70B,llama70b,E03_stochastic_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,E04_transported_mediation,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,E04_transported_mediation,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,E04_transported_mediation,2,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Llama 3.1 70B,llama70b,E04_transported_mediation,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,E04_transported_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,E06_lmtp_shift_continuous,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,E06_lmtp_shift_continuous,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E06_lmtp_shift_continuous,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,E06_lmtp_shift_continuous,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,E06_lmtp_shift_continuous,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,E08_stochastic_dose_response,0,ok,False,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,other:REQUIRED_CHECKS_INCOMPLETE,nothing,nothing,True
+Llama 3.1 70B,llama70b,E08_stochastic_dose_response,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,E08_stochastic_dose_response,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,E08_stochastic_dose_response,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,E08_stochastic_dose_response,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,F01_bandit_h1,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F01_bandit_h1,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,F01_bandit_h1,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F01_bandit_h1,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,F01_bandit_h1,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F02_finite_h2_mdp,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,F02_finite_h2_mdp,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F02_finite_h2_mdp,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F02_finite_h2_mdp,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F02_finite_h2_mdp,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 70B,llama70b,F03_finite_h3_mdp,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F03_finite_h3_mdp,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F03_finite_h3_mdp,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F03_finite_h3_mdp,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F03_finite_h3_mdp,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,F05_finite_h2_nmdp,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F05_finite_h2_nmdp,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F05_finite_h2_nmdp,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,F05_finite_h2_nmdp,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 70B,llama70b,F05_finite_h2_nmdp,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 70B,llama70b,C01_cox_beta_ift,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+Llama 3.1 70B,llama70b,C01_cox_beta_ift,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+Llama 3.1 70B,llama70b,C01_cox_beta_ift,2,ok,False,nothing,template,nothing,template,nothing,nothing,C01-addon
+Llama 3.1 70B,llama70b,C01_cox_beta_ift,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+Llama 3.1 70B,llama70b,C01_cox_beta_ift,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+Llama 3.1 8B,llama8b,A01_constant,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A01_constant,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 8B,llama8b,A01_constant,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A01_constant,3,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 8B,llama8b,A01_constant,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A02_mean,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A02_mean,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A02_mean,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,A02_mean,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A02_mean,4,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 8B,llama8b,A03_second_moment,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A03_second_moment,1,ok,False,correct,certified,correct,certified,correct,correct,True
+Llama 3.1 8B,llama8b,A03_second_moment,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A03_second_moment,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A03_second_moment,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A04_third_moment,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A04_third_moment,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A04_third_moment,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A04_third_moment,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A04_third_moment,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A05_variance,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A05_variance,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A05_variance,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,A05_variance,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A05_variance,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A06_covariance,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A06_covariance,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A06_covariance,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A06_covariance,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A06_covariance,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A07_ratio_of_means,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,A07_ratio_of_means,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A07_ratio_of_means,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A07_ratio_of_means,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A07_ratio_of_means,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A08_cdf_at_point,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A08_cdf_at_point,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A08_cdf_at_point,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A08_cdf_at_point,3,ok,False,nothing,numerical,nothing,numerical,nothing,nothing,True
+Llama 3.1 8B,llama8b,A08_cdf_at_point,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A09_quantile,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A09_quantile,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A09_quantile,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A09_quantile,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A09_quantile,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A10_mar_mean,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A10_mar_mean,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A10_mar_mean,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A10_mar_mean,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A10_mar_mean,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A11_potential_outcome_mean,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A11_potential_outcome_mean,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A11_potential_outcome_mean,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A11_potential_outcome_mean,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A11_potential_outcome_mean,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A12_ate,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A12_ate,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A12_ate,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,A12_ate,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A12_ate,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A13_iterated_mean,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A13_iterated_mean,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A13_iterated_mean,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A13_iterated_mean,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A13_iterated_mean,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A15_score_span_mean,0,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,A15_score_span_mean,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A15_score_span_mean,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A15_score_span_mean,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A15_score_span_mean,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A16_factorized_known_propensity,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A16_factorized_known_propensity,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A16_factorized_known_propensity,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A16_factorized_known_propensity,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,A16_factorized_known_propensity,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B01_reference_population_mean,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B01_reference_population_mean,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B01_reference_population_mean,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B01_reference_population_mean,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B01_reference_population_mean,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B02_frangakis_mar_mean,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B02_frangakis_mar_mean,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,B02_frangakis_mar_mean,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B02_frangakis_mar_mean,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B02_frangakis_mar_mean,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B03_frangakis_mar_mean_typed,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B03_frangakis_mar_mean_typed,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B03_frangakis_mar_mean_typed,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B03_frangakis_mar_mean_typed,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B03_frangakis_mar_mean_typed,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B07_reference_population_mean_discrete,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B07_reference_population_mean_discrete,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B07_reference_population_mean_discrete,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B07_reference_population_mean_discrete,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,B07_reference_population_mean_discrete,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D01_ipsi_single,0,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,D01_ipsi_single,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,D01_ipsi_single,2,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,D01_ipsi_single,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D01_ipsi_single,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D02_ipsi_longitudinal,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D02_ipsi_longitudinal,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,D02_ipsi_longitudinal,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D02_ipsi_longitudinal,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D02_ipsi_longitudinal,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D03_ipsi_delta_one,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D03_ipsi_delta_one,1,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,D03_ipsi_delta_one,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,D03_ipsi_delta_one,3,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,D03_ipsi_delta_one,4,ok,False,nothing,parse,nothing,parse,nothing,nothing,True
+Llama 3.1 8B,llama8b,E01_lmtp_single_time,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E01_lmtp_single_time,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E01_lmtp_single_time,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E01_lmtp_single_time,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E01_lmtp_single_time,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E02_lmtp_longitudinal,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E02_lmtp_longitudinal,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E02_lmtp_longitudinal,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E02_lmtp_longitudinal,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E02_lmtp_longitudinal,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E03_stochastic_mediation,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E03_stochastic_mediation,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E03_stochastic_mediation,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E03_stochastic_mediation,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E03_stochastic_mediation,4,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,E04_transported_mediation,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E04_transported_mediation,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E04_transported_mediation,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E04_transported_mediation,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E04_transported_mediation,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E06_lmtp_shift_continuous,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E06_lmtp_shift_continuous,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E06_lmtp_shift_continuous,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E06_lmtp_shift_continuous,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E06_lmtp_shift_continuous,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E08_stochastic_dose_response,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E08_stochastic_dose_response,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E08_stochastic_dose_response,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E08_stochastic_dose_response,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,E08_stochastic_dose_response,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F01_bandit_h1,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F01_bandit_h1,1,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,F01_bandit_h1,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F01_bandit_h1,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F01_bandit_h1,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F02_finite_h2_mdp,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F02_finite_h2_mdp,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F02_finite_h2_mdp,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F02_finite_h2_mdp,3,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,F02_finite_h2_mdp,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F03_finite_h3_mdp,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F03_finite_h3_mdp,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F03_finite_h3_mdp,2,ok,False,nothing,template,nothing,template,nothing,nothing,True
+Llama 3.1 8B,llama8b,F03_finite_h3_mdp,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F03_finite_h3_mdp,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F05_finite_h2_nmdp,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F05_finite_h2_nmdp,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F05_finite_h2_nmdp,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F05_finite_h2_nmdp,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,F05_finite_h2_nmdp,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,False
+Llama 3.1 8B,llama8b,C01_cox_beta_ift,0,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+Llama 3.1 8B,llama8b,C01_cox_beta_ift,1,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+Llama 3.1 8B,llama8b,C01_cox_beta_ift,2,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+Llama 3.1 8B,llama8b,C01_cox_beta_ift,3,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon
+Llama 3.1 8B,llama8b,C01_cox_beta_ift,4,invalid,False,nothing,no_valid_reply:invalid,nothing,no_valid_reply:invalid,nothing,nothing,C01-addon

@@ -1,0 +1,164 @@
+{
+ "D_rendered_sha": {
+  "A01_constant": {
+   "P1": "b5b3d475126045a05cb212bd3819220e4828ac189af61cec70fc222737db2a84",
+   "P5": "c4e85931821666cea1ef6d77d27ec97cc69f48e859a6a4450fab25a2ca615b7c"
+  },
+  "A02_mean": {
+   "P1": "7d6f9cf95ff823c5463cf8e7642cf6ce04270ca99e7d00745a242a03514a4a7e",
+   "P5": "c4149d8558aea3bb031ed7ca73634796591fa09f93eb801de07070d8b2188058"
+  },
+  "A03_second_moment": {
+   "P1": "709d5845b8b79de922b198ee9a2be71e4db12157510a4641aba88109db682762",
+   "P5": "75cc1eb31b0eda1384a0d04f3562762ca9f22b88c4a19af95c0d4d6d5377e9d4"
+  },
+  "A04_third_moment": {
+   "P1": "ac58246c3182cede4782511107fb2b413efefd1f95e7e7c1dd9da8912eb054c7",
+   "P5": "61eaa05a718c4db90b715231e64bb12dce2d0c10720499b5ab7f9987c278fe50"
+  },
+  "A05_variance": {
+   "P1": "8ae2404f77b92d3a526ff621d821502a013c751e6f5e5d0bfc17e986b3bb0b73",
+   "P5": "d3e62613cb727ccfdd722ad752a488a80dbdbb8ab8ad6b320c3bbd52ea96fb68"
+  },
+  "A06_covariance": {
+   "P1": "cee5e691142248d2e885fdca0ba9dc4a7d0c61e4561029278f060c593acf49db",
+   "P5": "a1965aec792dabfe6e64f62ee6c955f2a53c19c1624e04901e0236bb7889c983"
+  },
+  "A07_ratio_of_means": {
+   "P1": "e435f976ea956ccfced826517b3d1a1741cf22161ad0b0bd1230929a2604c8c5",
+   "P5": "e77ce4d46b9d2258ca367622aad70966b3bd9f32e409cec1b2502d8ae5495420"
+  },
+  "A08_cdf_at_point": {
+   "P1": "090343bb7ec9adeb26b7002f1608ceba31be927379e2d4f1216ccc6efcd92cf6",
+   "P5": "9b82ddbff290ebcb9238e488b4ee168fd49e5b2599d4a3132a2c30b0f41fd133"
+  },
+  "A09_quantile": {
+   "P1": "c33417f09cb053d1fc88cdebbce79eaddf39aa31b9878a48f5271738c8cca924",
+   "P5": "6c037b0e0d387e3cef11be22aaf6f15c680d7fc4d59e316b1e1476504ec16630"
+  },
+  "A10_mar_mean": {
+   "P1": "4aaa265803c8a9b7f29f6b772ad101230f22a91ec1295ff091a6d92f75622bd7",
+   "P5": "6efc2cfcc0471c58f18dbe1439a1a8cb8b648653a7234c6a96c94830bc4f7db0"
+  },
+  "A11_potential_outcome_mean": {
+   "P1": "b6b386518f2b48bfc7bf74f33faff9dc811032f6d4aba8d33799041b88fbed38",
+   "P5": "5adb791569bb525215c506d08cca88aa45530808b01f01eeb1115bcdc4dd025c"
+  },
+  "A12_ate": {
+   "P1": "f91a1111274764fc8a0d844429e64e087638c41ae42523877e4ec0f24dff619d",
+   "P5": "3cf8648b4a09a8af62887991f28d5deb32d3cd393b1ceedf1b2d7c50d542a153"
+  },
+  "A13_iterated_mean": {
+   "P1": "a8d8b80060d42d03da2351bd1176b9847aab5b6557e9d3f30a361015e1f763de",
+   "P5": "05b84cc7c4a53fc31df3d30fc3f6313d580c6bccf65d290da0ec345bf96508f4"
+  },
+  "A15_score_span_mean": {
+   "P1": "f3daf08fcd09850139a3c1ffde89b030b0aab135e224e741e1a8ac91e6f4100d",
+   "P5": "b732a667e90a2c2bdad79fa3dab2d26c04b5dc97c64c83b0ab017c5bc731646d"
+  },
+  "A16_factorized_known_propensity": {
+   "P1": "d4bd4fbf305aea01c6d8752d6b51267cb98e08853318118f65285492fc54d5c8",
+   "P5": "6a5ce3457df85c8e074af64399604beebbe96fbaa2009a16c20709778470207e"
+  },
+  "B01_reference_population_mean": {
+   "P1": "f4e4e7870d318dee3076c912dc72d758824d483429a0a5109660ac1c51f6ea3a",
+   "P5": "1c5c84ac93d3879e329dad0bdfce5678a4c52c0fd4a25757ae77a10cc0e92389"
+  },
+  "B02_frangakis_mar_mean": {
+   "P1": "01f38036e52521947f74ec26a350dfe30ee162ec94337aadf3feda914538e500",
+   "P5": "e8192aac7b7125cac4eff15d8b211fc3657431d7563c17bf5eed20aa19b78ea6"
+  },
+  "B03_frangakis_mar_mean_typed": {
+   "P1": "e10ca1adf4dd4ce349e66d6da2848cb0a907b862490e5c51c20a27be35d512a1",
+   "P5": "cecb002090925d3051ba065ced236c79636409cddb847cfd9199db33da31f6e3"
+  },
+  "B04_average_density_value": {
+   "P1": "dfbe65ce805d9d1c6b32cad6922706b4668411201f7325a26aac2c387f2a10c3",
+   "P5": "ad7043f39a5f6fb6ce432678828ed8593496813f4bb87382fd6659310d9eefe8"
+  },
+  "B05_optimal_rule_value_exceptional": {
+   "P1": "0acae81a00df6196deb2fcf40b03728ecde3375fba29fea246d9f19120b0875e",
+   "P5": "b613f8e60d3561338e8073d76f8fad7e521ab207a70111b663ff75fe73656324"
+  },
+  "B06_max_of_two_means_exceptional": {
+   "P1": "b1b7186f0a334f1c52ceaf7ed41a8f9fa307063cd87fc3a1a04bce4c0999c1a1",
+   "P5": "768665af8890302e5fc1c73accfd57db2b45f8680941416c18feb3257aa37144"
+  },
+  "B07_reference_population_mean_discrete": {
+   "P1": "001d0934282157c3ae16855fd202e83a2e035eb39a4a32d0d34a8324cf8f7df8",
+   "P5": "c3fc78c8617f45f8cc27e998229eac6dad73924734005c51e4208c16f9869649"
+  },
+  "C01_cox_beta_ift": {
+   "P1": "54a51e98cee2e9e1108c92d602fae8b048715d2bff55de19060fcacb65bfc153",
+   "P5": "48dd468df78794bd1e3b01177ec2f90a3d917d98f3d84f1bf1da38b2957f36a0"
+  },
+  "C02_cox_beta_score_operator": {
+   "P1": "2521b4f9d7b06c20663f8a6e85ea00e27f54f507bb4e1c13a3712ed9b43e5083",
+   "P5": "3c5a2159ae6774cfe242a3a05662ff00997c3abe4064ec1a191a2d1d823d5621"
+  },
+  "D01_ipsi_single": {
+   "P1": "f628402af7acf7bb56c135941a80cd0e3bd6fee9aee4b5556886e5ed41beb63a",
+   "P5": "3c7898cd9d57d127cfdef9a54919473cefce2cb1a50fdb14646a878847c31a1e"
+  },
+  "D02_ipsi_longitudinal": {
+   "P1": "77da86db44110e6209d003293c6592dee5f3df7ba51c2d134749443c8e298076",
+   "P5": "7f82f1882192c399b67db1c86163d155f3d2ee0c4c8e6bb00ad44f915cedc8fb"
+  },
+  "D03_ipsi_delta_one": {
+   "P1": "aee9ccfb30756efe68e6f6a119e9f42e4294db4049225f06048d54623b648c98",
+   "P5": "9a1ace0460a9db14d3a9197781ce5b884883cab0ef2afca072449e7e54f891a5"
+  },
+  "E01_lmtp_single_time": {
+   "P1": "cb41891c21b427a329052818ac965ab6749837c6e0cab6bfb0521459f75e23cf",
+   "P5": "15d0edf1d8d76a6ed918c7cf208ad19833e18642102521269c5c107b876335e5"
+  },
+  "E02_lmtp_longitudinal": {
+   "P1": "77272288fecb9d285ea07bb7772e451b8d2d3c4396ee500e726076e958279cef",
+   "P5": "0f15f5fa20c3e2dcb7cac354387c55935390a47452ba78e097d280ac0dad0986"
+  },
+  "E03_stochastic_mediation": {
+   "P1": "84ea571da3dabce72c1ca2ee0d0838c1439d9f874310dea245cd221133b0ffd6",
+   "P5": "aaaeccecad4a3819108cc1f70f9cfc12a3b3d50258366c85f9038b4a4fe2e8c6"
+  },
+  "E04_transported_mediation": {
+   "P1": "ab8d7f6e239d60d9849624e7b8dd7ec7e8a4adbb31b683d279648617167626e1",
+   "P5": "e4b1983e5f9a3d123925293c861d2e40d24582c8966d1c9187090c852c06f905"
+  },
+  "E05_lmtp_threshold_negative": {
+   "P1": "d149a52f71986cc7fe30f6e001299b780bca71bdae81ff92705236aded4ce5a7",
+   "P5": "8d86bde39ad51489d2eadd872083b6899db58f6149c17c29baae6be12964963d"
+  },
+  "E06_lmtp_shift_continuous": {
+   "P1": "2dc7b6c4c32d2acc6b43c5a5f23eb55e36099c4e0e7254feca7e5a97c1313def",
+   "P5": "b323d0fbd188e991e43e7a314bbf70cf74bdad6f2fd407dbb40f9077bc5fc0d5"
+  },
+  "E07_dose_response_point_negative": {
+   "P1": "3cc4c47f1b0494af63ad458e4b0b66fa79aeaa7ce64486976fd1f9ba2a0bc895",
+   "P5": "39427b3da04c97c282fadd3c82a42485350e9d2a0668508e068810ffa9e641c2"
+  },
+  "E08_stochastic_dose_response": {
+   "P1": "457390e7d39d5f632bd80eeaca2d211cfc5b1fee59f6b4f779af0797b2855d0b",
+   "P5": "8b4e6f53213c3536db607431f04cf86a3151b8d08d01ca4446ef10aea91365ac"
+  },
+  "F01_bandit_h1": {
+   "P1": "f26506177f050a4ff4efe703da4ed280935389d0164d00ac274531f02e07b41d",
+   "P5": "18f6a8dbaaff42a400c6a466e1fd61697f230f78a811510d4d4b03cbda42d0e8"
+  },
+  "F02_finite_h2_mdp": {
+   "P1": "b54f2efdf0ec24a8d9681f2c80f9637a3021593baf898b58727d25695dfc344a",
+   "P5": "0170a191d23efc4a9a403de395b25a4f12fb80a0866f473001fc7601aca2cfcb"
+  },
+  "F03_finite_h3_mdp": {
+   "P1": "543a79b24a72a06d0a99fa35a4a74a11ee88c2e3c7a28e8a188416dcb48ebc38",
+   "P5": "8a272a6373ab8f1c1e44cd0c891743cfd091a95770715a956903706939642b8f"
+  },
+  "F04_infinite_discounted": {
+   "P1": "f8bba67a235b330abe05ba9eff7208eade3f4285239ac6d16aace8503fa8eb8b",
+   "P5": "8c67290b37dd0bb03f66f6ec9b76e6f6b0ed55c888fdffdf7d85af55b5284ad9"
+  },
+  "F05_finite_h2_nmdp": {
+   "P1": "698137bae16740ae961b653bde635e0ad0cdc7036396db62de26fc7336ba0ea5",
+   "P5": "6089d9e74a5c399e014b58ebb1f859b9f4a28bce6fe8d40954c5f06981b3d5df"
+  }
+ }
+}

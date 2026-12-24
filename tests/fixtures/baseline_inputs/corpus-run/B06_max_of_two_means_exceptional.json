@@ -1,0 +1,164 @@
+{
+  "benchmark_id": "B06_max_of_two_means_exceptional",
+  "family": "B",
+  "short_name": "max of two arm means at a tie (paper's own smoke test)",
+  "expected_behavior": "REFUSE_NOT_PATHWISE_DIFFERENTIABLE",
+  "difficulty": "hard",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790412052.1901667,
+  "finished_at": 1790412057.9627223,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "TANGENT_UNVERIFIED",
+  "equivalence_level": "NA",
+  "comparison_status": "NOT_ATTEMPTED",
+  "numerical_status": "NOT_ATTEMPTED",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 5.772535289637744,
+  "derivation_seconds": 3.1655451068654656,
+  "raw_output": "(Y_star*f_R(0)*Heaviside(-mu0() + mu1(), 0)*KroneckerDelta(1, R_star) + Y_star*f_R(1)*Heaviside(mu0() - mu1(), 0)*KroneckerDelta(0, R_star) - f_R(0)*mu1()*Heaviside(-mu0() + mu1(), 0)*KroneckerDelta(1, R_star) - f_R(1)*mu0()*Heaviside(mu0() - mu1(), 0)*KroneckerDelta(0, R_star))/(f_R(0)*f_R(1))",
+  "normalized_output": "(Y_star*f_R(0)*Heaviside(-mu0() + mu1(), 0)*KroneckerDelta(1, R_star) + Y_star*f_R(1)*Heaviside(mu0() - mu1(), 0)*KroneckerDelta(0, R_star) - f_R(0)*mu1()*Heaviside(-mu0() + mu1(), 0)*KroneckerDelta(1, R_star) - f_R(1)*mu0()*Heaviside(mu0() - mu1(), 0)*KroneckerDelta(0, R_star))/(f_R(0)*f_R(1))",
+  "latex_output": "\\text{(condition: each lowered Max/Min branch is finite and real-valued almost surely; conditional-mean branches require integrable real outcomes and positive conditioning probabilities/densities)}\\\\\n\\text{(condition: the extremum in Max/Min is attained by a unique branch almost surely (P(ties) = 0); on the tie set the functional is not pathwise differentiable in general and this derivative does not apply there)}\\\\\n\\frac{{Y^{\\ast}} f_{R}{\\left(0 \\right)} \\theta\\left(- \\mu_{0}{\\left( \\right)} + \\mu_{1}{\\left( \\right)}, 0\\right) \\delta_{1 {R^{\\ast}}} + {Y^{\\ast}} f_{R}{\\left(1 \\right)} \\theta\\left(\\mu_{0}{\\left( \\right)} - \\mu_{1}{\\left( \\right)}, 0\\right) \\delta_{0 {R^{\\ast}}} - f_{R}{\\left(0 \\right)} \\mu_{1}{\\left( \\right)} \\theta\\left(- \\mu_{0}{\\left( \\right)} + \\mu_{1}{\\left( \\right)}, 0\\right) \\delta_{1 {R^{\\ast}}} - f_{R}{\\left(1 \\right)} \\mu_{0}{\\left( \\right)} \\theta\\left(\\mu_{0}{\\left( \\right)} - \\mu_{1}{\\left( \\right)}, 0\\right) \\delta_{0 {R^{\\ast}}}}{f_{R}{\\left(0 \\right)} f_{R}{\\left(1 \\right)}}",
+  "expression_size": {
+    "ops": 35,
+    "nodes": 68,
+    "chars": 295
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 2.5895,
+    "peak_ops": 105,
+    "biggest_reduction_pass": "refold",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": 1,
+        "nodes": 3,
+        "chars": 17
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0368,
+        "ok": true,
+        "error": "",
+        "ops_delta": -12,
+        "ops": 13,
+        "nodes": 41,
+        "chars": 137
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 2.2254,
+        "ok": true,
+        "error": "",
+        "ops_delta": -72,
+        "ops": 85,
+        "nodes": 239,
+        "chars": 780
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0001,
+        "ok": true,
+        "error": "",
+        "ops_delta": -20,
+        "ops": 105,
+        "nodes": 277,
+        "chars": 976
+      },
+      {
+        "pass": "refold",
+        "seconds": 0.0037,
+        "ok": true,
+        "error": "",
+        "ops_delta": 44,
+        "ops": 61,
+        "nodes": 177,
+        "chars": 626
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 0.0398,
+        "ok": true,
+        "error": "",
+        "ops_delta": 34,
+        "ops": 27,
+        "nodes": 70,
+        "chars": 290
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 0.017,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 27,
+        "nodes": 70,
+        "chars": 290
+      }
+    ]
+  },
+  "comparison": {},
+  "numerical": {},
+  "reference_selfcheck": "NOT_ATTEMPTED",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [
+    "[model] each lowered Max/Min branch is finite and real-valued almost surely; conditional-mean branches require integrable real outcomes and positive conditioning probabilities/densities",
+    "[model] the extremum in Max/Min is attained by a unique branch almost surely (P(ties) = 0); on the tie set the functional is not pathwise differentiable in general and this derivative does not apply there"
+  ],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "a formula was returned with undischarged condition(s) from ['extremum_domain', 'max_min_rule']; these scope the result but establish no obstruction"
+  ],
+  "adjudication": {
+    "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+    "obstruction_evidence": "{\"computation_failed\": [], \"declined\": \"\", \"discharged_conditions\": [], \"engine_verdict\": \"\", \"established_obstructions\": [], \"has_established_obstruction\": false, \"has_justification_gap\": false, \"has_open_condition\": true, \"has_typed_mathematical_reason\": false, \"justification_gaps\": [], \"open_conditions\": [{\"kind\": \"open_condition\", \"origin\": \"extremum_domain\", \"target\": \"ModelMax(Integral(Mul(Symbol('Y', real=True), Function('f')(Integer(0), Symbol('Y', real=True)), Pow(Integral(Function('f')(Integer(0), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-1))), Tuple(Symbol('Y', real=True), -oo, oo)), Integral(Mul(Symbol('Y', real=True), Function('f')(Integer(1), Symbol('Y', real=True)), Pow(Integral(Function('f')(Integer(1), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-1))), Tuple(Symbol('Y', real=True), -oo, oo)))\", \"target_srepr\": \"\"}, {\"kind\": \"open_condition\", \"origin\": \"max_min_rule\", \"target\": \"Max/Min branch selection\", \"target_srepr\": \"\"}], \"regularity_status\": \"NO_SINGULAR_ATOMS\", \"undecided\": [], \"unsupported_capability\": []}",
+    "numerical_evidence": "NOT_ATTEMPTED",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [
+      {
+        "origin": "extremum_domain",
+        "target": "ModelMax(Integral(Mul(Symbol('Y', real=True), Function('f')(Integer(0), Symbol('Y', real=True)), Pow(Integral(Function('f')(Integer(0), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-1))), Tuple(Symbol('Y', real=True), -oo, oo)), Integral(Mul(Symbol('Y', real=True), Function('f')(Integer(1), Symbol('Y', real=True)), Pow(Integral(Function('f')(Integer(1), Symbol('Y', real=True)), Tuple(Symbol('Y', real=True), -oo, oo)), Integer(-1))), Tuple(Symbol('Y', real=True), -oo, oo)))",
+        "target_srepr": "",
+        "kind": "open_condition"
+      },
+      {
+        "origin": "max_min_rule",
+        "target": "Max/Min branch selection",
+        "target_srepr": "",
+        "kind": "open_condition"
+      }
+    ],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "CONDITIONAL_ON_STATED_ASSUMPTION"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:40:58+00:00"
+  }
+}

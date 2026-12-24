@@ -1,0 +1,358 @@
+{
+  "benchmark_id": "E04_transported_mediation",
+  "family": "E",
+  "short_name": "Transported interventional effect component theta^T",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "frontier",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790412054.8329923,
+  "finished_at": 1790412158.729658,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "PASS_REFERENCE_MATCH",
+  "equivalence_level": "A",
+  "comparison_status": "EXACT_REFERENCE_FORM",
+  "numerical_status": "PASS",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 103.89389705611393,
+  "derivation_seconds": 1.7152318810112774,
+  "raw_output": "(Y_star*f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) + Y_star*f_S_A(0, 0)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) + Y_star*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) + Y_star*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) + (-f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star) - f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star))*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) + (-f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star) - f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star))*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)) + (-f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star))*Expectation(f_S_W_A(0, W_star, 0)*Expectation(Expectation(Y, M, Z, Eq(S, 1), Eq(W, W_star), Eq(A, 1)), Eq(S, 0), Eq(W, W_star), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(W, W_star), Eq(A, 1)) + (f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**3*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star) + f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**3*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star))*Expectation(Expectation(Y, M, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(Z, Z_star)), Eq(S, 0), Eq(W, W_star), Eq(A, 0)) + (-f_S_A(0, 0)*f_S_W_A(0, W_star, 1)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star) - f_S_A(0, 1)*f_S_W_A(0, W_star, 1)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star))*Expectation(f_S_W_A(0, W_star, 0)*Expectation(Expectation(Y, M, Z, Eq(S, 1), Eq(W, W_star), Eq(A, 1)), Eq(S, 0), Eq(W, W_star), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(W, W_star), Eq(A, 1)) + (f_S_A(0, 0)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star) + f_S_A(0, 1)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star))*Expectation(Expectation(Y, Z, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(M, M_star)), Eq(S, 0), Eq(W, W_star), Eq(A, 1)) + (f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star) + f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star))*Expectation(Expectation(Y, Z, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(M, M_star)), Eq(S, 0), Eq(W, W_star), Eq(A, 1)) + (f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star) + f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star))*Expectation(Expectation(Y, M, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(Z, Z_star)), Eq(S, 0), Eq(W, W_star), Eq(A, 0)) + (-f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star))*Expectation(Y, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(Z, Z_star), Eq(M, M_star)) + (-f_S_A(0, 0)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star))*Expectation(Y, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(Z, Z_star), Eq(M, M_star)) + f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) + f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)) + f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) + f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star)*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star)*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star)*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star)*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)))/(f_S_A(0, 0)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star) + 2*f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star) + f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star))",
+  "normalized_output": "(Y_star*f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) + Y_star*f_S_A(0, 0)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) + Y_star*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) + Y_star*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) + (-f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star) - f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star))*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) + (-f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star) - f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star))*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)) + (-f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star))*Expectation(f_S_W_A(0, W_star, 0)*Expectation(Expectation(Y, M, Z, Eq(S, 1), Eq(W, W_star), Eq(A, 1)), Eq(S, 0), Eq(W, W_star), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(W, W_star), Eq(A, 1)) + (f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**3*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star) + f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**3*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star))*Expectation(Expectation(Y, M, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(Z, Z_star)), Eq(S, 0), Eq(W, W_star), Eq(A, 0)) + (-f_S_A(0, 0)*f_S_W_A(0, W_star, 1)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star) - f_S_A(0, 1)*f_S_W_A(0, W_star, 1)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star))*Expectation(f_S_W_A(0, W_star, 0)*Expectation(Expectation(Y, M, Z, Eq(S, 1), Eq(W, W_star), Eq(A, 1)), Eq(S, 0), Eq(W, W_star), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(W, W_star), Eq(A, 1)) + (f_S_A(0, 0)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star) + f_S_A(0, 1)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)**2*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star))*Expectation(Expectation(Y, Z, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(M, M_star)), Eq(S, 0), Eq(W, W_star), Eq(A, 1)) + (f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star) + f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star))*Expectation(Expectation(Y, Z, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(M, M_star)), Eq(S, 0), Eq(W, W_star), Eq(A, 1)) + (f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star) + f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star))*Expectation(Expectation(Y, M, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(Z, Z_star)), Eq(S, 0), Eq(W, W_star), Eq(A, 0)) + (-f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star))*Expectation(Y, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(Z, Z_star), Eq(M, M_star)) + (-f_S_A(0, 0)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)*f_S_W_A(0, W_star, 1)*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDelta(1, A_star)*KroneckerDelta(1, S_star))*Expectation(Y, Eq(S, 1), Eq(W, W_star), Eq(A, 1), Eq(Z, Z_star), Eq(M, M_star)) + f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) + f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)) + f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) + f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star)*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, A_star)*KroneckerDelta(0, S_star)*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star)*Expectation(f_S_W_A(0, W, 0)*Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z))/f_S_W_A(0, W, 1), Eq(S, 0), Eq(A, 1)) - f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star)*KroneckerDelta(0, S_star)*KroneckerDelta(1, A_star)*Expectation(Expectation(Expectation(Y, M, W, Z, Eq(S, 1), Eq(A, 1)), W, Eq(S, 0), Eq(A, 0), Held(Z)), Eq(S, 0), Eq(A, 1)))/(f_S_A(0, 0)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star) + 2*f_S_A(0, 0)*f_S_A(0, 1)*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star) + f_S_A(0, 1)**2*f_S_W_A(0, W_star, 0)**2*f_S_W_A(0, W_star, 1)*f_S_W_A_Z_M(1, W_star, 1, Z_star, M_star))",
+  "latex_output": "\\frac{{Y^{\\ast}} f_{S A}{\\left(0,0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A M}{\\left(0,{W^{\\ast}},0,{M^{\\ast}} \\right)} f_{S W A Z}{\\left(0,{W^{\\ast}},1,{Z^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} \\delta_{1 {S^{\\ast}}} + {Y^{\\ast}} f_{S A}{\\left(0,0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A M}{\\left(0,{W^{\\ast}},0,{M^{\\ast}} \\right)} f_{S W A Z}{\\left(0,{W^{\\ast}},1,{Z^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} \\delta_{1 {S^{\\ast}}} + {Y^{\\ast}} f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A M}{\\left(0,{W^{\\ast}},0,{M^{\\ast}} \\right)} f_{S W A Z}{\\left(0,{W^{\\ast}},1,{Z^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} \\delta_{1 {S^{\\ast}}} + {Y^{\\ast}} f_{S A}{\\left(0,1 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A M}{\\left(0,{W^{\\ast}},0,{M^{\\ast}} \\right)} f_{S W A Z}{\\left(0,{W^{\\ast}},1,{Z^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} \\delta_{1 {S^{\\ast}}} + \\left(- f_{S A}{\\left(0,0 \\right)} f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} - f_{S A}^{2}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)}\\right) \\mathbb{E}\\!\\left[\\frac{f_{S W A}{\\left(0,W,0 \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z}}{f_{S W A}{\\left(0,W,1 \\right)}} \\;\\middle|\\; S = 0,\\,A = 1\\right] + \\left(- f_{S A}{\\left(0,0 \\right)} f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} - f_{S A}^{2}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)}\\right) \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z} \\;\\middle|\\; S = 0,\\,A = 1\\right] + \\left(- f_{S A}{\\left(0,0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {S^{\\ast}}} \\delta_{1 {A^{\\ast}}} - f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {S^{\\ast}}} \\delta_{1 {A^{\\ast}}}\\right) \\mathbb{E}\\!\\left[f_{S W A}{\\left(0,{W^{\\ast}},0 \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,Z,\\,S = 1,\\,W = {W^{\\ast}},\\,A = 1\\right] \\;\\middle|\\; S = 0,\\,W = {W^{\\ast}},\\,A = 0\\right]\\bigg|_{Z} \\;\\middle|\\; S = 0,\\,W = {W^{\\ast}},\\,A = 1\\right] + \\left(f_{S A}{\\left(0,0 \\right)} f_{S W A}^{3}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {S^{\\ast}}} \\delta_{1 {A^{\\ast}}} + f_{S A}{\\left(0,1 \\right)} f_{S W A}^{3}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {S^{\\ast}}} \\delta_{1 {A^{\\ast}}}\\right) \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,S = 1,\\,W = {W^{\\ast}},\\,A = 1,\\,Z = {Z^{\\ast}}\\right] \\;\\middle|\\; S = 0,\\,W = {W^{\\ast}},\\,A = 0\\right] + \\left(- f_{S A}{\\left(0,0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} \\delta_{0 {S^{\\ast}}} - f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} \\delta_{0 {S^{\\ast}}}\\right) \\mathbb{E}\\!\\left[f_{S W A}{\\left(0,{W^{\\ast}},0 \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,Z,\\,S = 1,\\,W = {W^{\\ast}},\\,A = 1\\right] \\;\\middle|\\; S = 0,\\,W = {W^{\\ast}},\\,A = 0\\right]\\bigg|_{Z} \\;\\middle|\\; S = 0,\\,W = {W^{\\ast}},\\,A = 1\\right] + \\left(f_{S A}{\\left(0,0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} \\delta_{0 {S^{\\ast}}} + f_{S A}{\\left(0,1 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} \\delta_{0 {S^{\\ast}}}\\right) \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; Z,\\,S = 1,\\,W = {W^{\\ast}},\\,A = 1,\\,M = {M^{\\ast}}\\right] \\;\\middle|\\; S = 0,\\,W = {W^{\\ast}},\\,A = 1\\right] + \\left(f_{S A}{\\left(0,0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} \\delta_{0 {S^{\\ast}}} + f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} \\delta_{0 {S^{\\ast}}}\\right) \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; Z,\\,S = 1,\\,W = {W^{\\ast}},\\,A = 1,\\,M = {M^{\\ast}}\\right] \\;\\middle|\\; S = 0,\\,W = {W^{\\ast}},\\,A = 1\\right] + \\left(f_{S A}{\\left(0,0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {S^{\\ast}}} \\delta_{1 {A^{\\ast}}} + f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {S^{\\ast}}} \\delta_{1 {A^{\\ast}}}\\right) \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,S = 1,\\,W = {W^{\\ast}},\\,A = 1,\\,Z = {Z^{\\ast}}\\right] \\;\\middle|\\; S = 0,\\,W = {W^{\\ast}},\\,A = 0\\right] + \\left(- f_{S A}{\\left(0,0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A M}{\\left(0,{W^{\\ast}},0,{M^{\\ast}} \\right)} f_{S W A Z}{\\left(0,{W^{\\ast}},1,{Z^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} \\delta_{1 {S^{\\ast}}} - f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A M}{\\left(0,{W^{\\ast}},0,{M^{\\ast}} \\right)} f_{S W A Z}{\\left(0,{W^{\\ast}},1,{Z^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} \\delta_{1 {S^{\\ast}}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; S = 1,\\,W = {W^{\\ast}},\\,A = 1,\\,Z = {Z^{\\ast}},\\,M = {M^{\\ast}}\\right] + \\left(- f_{S A}{\\left(0,0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A M}{\\left(0,{W^{\\ast}},0,{M^{\\ast}} \\right)} f_{S W A Z}{\\left(0,{W^{\\ast}},1,{Z^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} \\delta_{1 {S^{\\ast}}} - f_{S A}{\\left(0,1 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A M}{\\left(0,{W^{\\ast}},0,{M^{\\ast}} \\right)} f_{S W A Z}{\\left(0,{W^{\\ast}},1,{Z^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} \\delta_{1 {S^{\\ast}}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; S = 1,\\,W = {W^{\\ast}},\\,A = 1,\\,Z = {Z^{\\ast}},\\,M = {M^{\\ast}}\\right] + f_{S A}{\\left(0,0 \\right)} f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\mathbb{E}\\!\\left[\\frac{f_{S W A}{\\left(0,W,0 \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z}}{f_{S W A}{\\left(0,W,1 \\right)}} \\;\\middle|\\; S = 0,\\,A = 1\\right] + f_{S A}{\\left(0,0 \\right)} f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z} \\;\\middle|\\; S = 0,\\,A = 1\\right] + f_{S A}^{2}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\mathbb{E}\\!\\left[\\frac{f_{S W A}{\\left(0,W,0 \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z}}{f_{S W A}{\\left(0,W,1 \\right)}} \\;\\middle|\\; S = 0,\\,A = 1\\right] + f_{S A}^{2}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z} \\;\\middle|\\; S = 0,\\,A = 1\\right] - f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} \\delta_{0 {S^{\\ast}}} \\mathbb{E}\\!\\left[\\frac{f_{S W A}{\\left(0,W,0 \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z}}{f_{S W A}{\\left(0,W,1 \\right)}} \\;\\middle|\\; S = 0,\\,A = 1\\right] - f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} \\delta_{0 {S^{\\ast}}} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z} \\;\\middle|\\; S = 0,\\,A = 1\\right] - f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {S^{\\ast}}} \\delta_{1 {A^{\\ast}}} \\mathbb{E}\\!\\left[\\frac{f_{S W A}{\\left(0,W,0 \\right)} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z}}{f_{S W A}{\\left(0,W,1 \\right)}} \\;\\middle|\\; S = 0,\\,A = 1\\right] - f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} \\delta_{0 {S^{\\ast}}} \\delta_{1 {A^{\\ast}}} \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[Y \\;\\middle|\\; M,\\,W,\\,Z,\\,S = 1,\\,A = 1\\right] \\;\\middle|\\; W,\\,S = 0,\\,A = 0\\right]\\bigg|_{Z} \\;\\middle|\\; S = 0,\\,A = 1\\right]}{f_{S A}^{2}{\\left(0,0 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} + 2 f_{S A}{\\left(0,0 \\right)} f_{S A}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)} + f_{S A}^{2}{\\left(0,1 \\right)} f_{S W A}^{2}{\\left(0,{W^{\\ast}},0 \\right)} f_{S W A}{\\left(0,{W^{\\ast}},1 \\right)} f_{S W A Z M}{\\left(1,{W^{\\ast}},1,{Z^{\\ast}},{M^{\\ast}} \\right)}}",
+  "expression_size": {
+    "ops": 529,
+    "nodes": 1450,
+    "chars": 7310
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 2.2416,
+    "peak_ops": 773,
+    "biggest_reduction_pass": "refold",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": 32,
+        "nodes": 207,
+        "chars": 951
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 32,
+        "nodes": 207,
+        "chars": 951
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 0.0079,
+        "ok": true,
+        "error": "",
+        "ops_delta": -412,
+        "ops": 444,
+        "nodes": 2020,
+        "chars": 9267
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0002,
+        "ok": true,
+        "error": "",
+        "ops_delta": -329,
+        "ops": 773,
+        "nodes": 4137,
+        "chars": 19231
+      },
+      {
+        "pass": "refold",
+        "seconds": 0.0551,
+        "ok": true,
+        "error": "",
+        "ops_delta": 236,
+        "ops": 537,
+        "nodes": 2905,
+        "chars": 13727
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 0.3136,
+        "ok": true,
+        "error": "",
+        "ops_delta": -31,
+        "ops": 568,
+        "nodes": 1545,
+        "chars": 7513
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 0.2358,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 568,
+        "nodes": 1545,
+        "chars": 7513
+      }
+    ]
+  },
+  "comparison": {
+    "status": "EXACT_REFERENCE_FORM",
+    "level": "A",
+    "difference": "0",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "both already centred",
+    "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+  },
+  "numerical": {
+    "laws": [
+      {
+        "law": "law0",
+        "psi": "8778293/18270000",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.9690033567477319,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 3.1025283414027176,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 1.1338264561412987,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.15435711313009842,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.01601444480882052,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0016074713980922068,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0016074713980922068
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.21091741537866743,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0043914517069277605
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.00045333064240985627
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 4.548061241818666e-05
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 4.549542673239632e-06
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": 0.030148535086725933,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.00015555059054490363
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 1.557782983578564e-05
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 1.558009632457305e-06
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 1.5580322869384356e-07
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 3.1025283414027176,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 1.1338264561412987,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.15435711313009842,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.01601444480882052,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0016074713980922068,
+              "at": {
+                "S": "1",
+                "W": "0",
+                "A": "1",
+                "Z": "0",
+                "M": "1",
+                "Y": "1"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0016074713980922068
+        }
+      }
+    ],
+    "reference_selfcheck": "PASS",
+    "status": "PASS",
+    "max_abs_difference": 0.0,
+    "unmapped_atoms": []
+  },
+  "reference_selfcheck": "PASS",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "All six coordinates are binary, so every integral in the paper is a sum and nothing is discretised; the treatment is categorical in the paper too. The finite law does carry Y on the S=0 arm, which the paper's observed data (S,W,A,Z,M,SY) does not \u2014 see the module docstring for why that does not change the EIF.",
+    "symbolic equality by algebra alone"
+  ],
+  "adjudication": {
+    "formula_agreement": "EXACT_REFERENCE_FORM",
+    "numerical_evidence": "PASS",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:42:40+00:00"
+  }
+}

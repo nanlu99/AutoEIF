@@ -1,0 +1,6 @@
+{
+  "canonical_ir": "(+ (* (E (^ (obs Y) 3)) (const -1/1)) (^ (obs Y) 3))",
+  "latex": "Y_{star}^{3} - \\mathbb{E}\\!\\left[Y^{3}\\right]",
+  "sha256": "5d96f8be1b590835574000921318ce6dd55a760dffcbb2cf4a0900caa4509213",
+  "sympy": "Y_star**3 - Expectation(Y**3)"
+}

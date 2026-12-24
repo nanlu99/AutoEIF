@@ -1,0 +1,18 @@
+{
+ "estimand": {
+  "kind": "ratio_of_means",
+  "numerator": "Y 1",
+  "denominator": "Z"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y 1",
+   "Z"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Z] != 0, so the ratio functional is defined and pathwise differentiable."
+  ]
+ }
+}

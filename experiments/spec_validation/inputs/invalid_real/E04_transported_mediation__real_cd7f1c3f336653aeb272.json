@@ -1,0 +1,67 @@
+{
+ "estimand": {
+  "kind": "transported_mediation",
+  "population": "S",
+  "covariate": "W",
+  "treatment": "A",
+  "intermediate": "Z",
+  "mediator": "M",
+  "outcome": "SY",
+  "active": 1,
+  "control": 0
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "S",
+   "W",
+   "A",
+   "Z",
+   "M",
+   "SY"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "S is binary: 1 is the source population and 0 is the target population.",
+   "By construction, SY = Y when S = 1 and SY = 0 when S = 0.",
+   "E_P[S Y^2] < infinity, equivalently E_P[SY^2] < infinity.",
+   "P(S = 0) > 0.",
+   "There exist constants c > 0 and C < infinity such that P(A = 1 | W, S = 0) >= c and P(A = 0 | W, S = 0) >= c almost surely on {S = 0}, where 1 encodes a' and 0 encodes a*.",
+   "P(S = 1 | W, A = 1, Z, M) >= c almost surely on {A = 1}, using the same c.",
+   "For P(conditional on S = 0)-almost every w, the product measure P(dz | A = 1, W = w, S = 0) X P(dm | A = 0, W = w, S = 0) is <= C P(dz, dm | A = 1, W = w, S = 0) as measures."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "discrete",
+    "of": "S"
+   },
+   {
+    "kind": "other",
+    "text": "SY = 0 when S = 0 and SY = Y when S = 1."
+   },
+   {
+    "kind": "other",
+    "text": "E_P[S Y^2] < infinity, equivalently E_P[SY^2] < infinity."
+   },
+   {
+    "kind": "other",
+    "text": "P(S = 0) > 0."
+   },
+   {
+    "kind": "other",
+    "text": "Target-population treatment positivity: there exist c > 0 such that P(A = 1 | W, S = 0) >= c and P(A = 0 | W, S = 0) >= c on {S = 0}."
+   },
+   {
+    "kind": "other",
+    "text": "Selection positivity for the active treatment level: P(S = 1 | W, A = 1, Z, M) >= c on {A = 1}."
+   },
+   {
+    "kind": "other",
+    "text": "Dominated product-measure condition: for some C < infinity, P(Z | A = 1, W = w, S = 0) X P(M | A = 0, W = w, S = 0) <= C P(Z, M | A = 1, W = w, S = 0) for P(conditional on S = 0)-a.e. w."
+   }
+  ]
+ }
+}

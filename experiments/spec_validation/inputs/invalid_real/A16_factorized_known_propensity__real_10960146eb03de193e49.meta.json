@@ -1,0 +1,7 @@
+{
+ "case": "A16_factorized_known_propensity",
+ "violated_check": "from_dict|model.structured_assumptions_ declares a factor p(A | X) that model.factors does not contain",
+ "src": "A16_factorized_known_propensity__10960146eb03de193e49",
+ "model": "Claude Sonnet 5.5",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[1] declares a factor p(A | X) that model.factors does not contain"
+}

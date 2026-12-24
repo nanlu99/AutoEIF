@@ -1,0 +1,554 @@
+{
+ "A01_constant": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "A01_constant__m00": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "A02_mean": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "stage": "run"
+ },
+ "A03_second_moment": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "642c49913e2d0c296d94b4e78e8f45a2d85e405af2c241cdc41875e53be44d2b",
+  "stage": "run"
+ },
+ "A03_second_moment__m01": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "642c49913e2d0c296d94b4e78e8f45a2d85e405af2c241cdc41875e53be44d2b",
+  "stage": "run"
+ },
+ "A04_third_moment": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "5d96f8be1b590835574000921318ce6dd55a760dffcbb2cf4a0900caa4509213",
+  "stage": "run"
+ },
+ "A04_third_moment__m01": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "642c49913e2d0c296d94b4e78e8f45a2d85e405af2c241cdc41875e53be44d2b",
+  "stage": "run"
+ },
+ "A05_variance": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "baf18057666fa52225c108042fa8ce76787cd896d7161ee5d3730ee1deea03da",
+  "stage": "run"
+ },
+ "A06_covariance": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "f7d866b8cd9da8bc7211f7c89b1afac418c25d7741d5e8e5775d693a3f7ea0aa",
+  "stage": "run"
+ },
+ "A07_ratio_of_means": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "5716635950f42aeb231b94d10a145c9dc3a8662a0684bbfb003aa5cf102f0897",
+  "stage": "run"
+ },
+ "A07_ratio_of_means__m14": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "A07_ratio_of_means__m15": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "A08_cdf_at_point": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+  "stage": "run"
+ },
+ "A08_cdf_at_point__m01": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "95d5343196c037c5cd587f7d422fb1e0c86778be846a846750aacd99bf2b2d73",
+  "stage": "run"
+ },
+ "A09_quantile": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "02a211cd87143b917d83a5620ba43b67c69b6c0521692013d22d7c7f12a6bbc6",
+  "stage": "run"
+ },
+ "A10_mar_mean": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "50d2b4a963c014de2990e65c3483ed98ba1207b05b7f754963830bc930a6686e",
+  "stage": "run"
+ },
+ "A10_mar_mean__m16": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "A10_mar_mean__m17": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "00c25d8c12efdfcf6af6c05f54e492875f89cd710af94d67a23b55234a642086",
+  "stage": "run"
+ },
+ "A11_potential_outcome_mean": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "579e9edcf6df9a5a512d7cdbbbfff1f462b6dcc7dc78fde26f4809b46e2f29f7",
+  "stage": "run"
+ },
+ "A11_potential_outcome_mean__m03": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "579e9edcf6df9a5a512d7cdbbbfff1f462b6dcc7dc78fde26f4809b46e2f29f7",
+  "stage": "run"
+ },
+ "A11_potential_outcome_mean__m18": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "A11_potential_outcome_mean__m19": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "A12_ate": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "7b47344399f00a9e19bb654029f7ef26e50f851037df15f0899699fc5bcf8073",
+  "stage": "run"
+ },
+ "A12_ate__m03": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "7b47344399f00a9e19bb654029f7ef26e50f851037df15f0899699fc5bcf8073",
+  "stage": "run"
+ },
+ "A12_ate__m19": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "A12_ate__m20": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "A13_iterated_mean": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "stage": "run"
+ },
+ "A15_score_span_mean": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "stage": "run"
+ },
+ "A16_factorized_known_propensity": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "493ea4b13e654d31f3cb9a61e9dad774495db2d36394ffaf7441c5a15679656d",
+  "stage": "run"
+ },
+ "B01_reference_population_mean": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B01_reference_population_mean__m03": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B01_reference_population_mean__m04": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B01_reference_population_mean__m05": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B01_reference_population_mean__m06": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B01_reference_population_mean__m20": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "B01_reference_population_mean__m21": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "B02_frangakis_mar_mean": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "3239e0cb7634464fe16105ffdaaad9c674af4fbca135d6337b30b89d4776c781",
+  "stage": "run"
+ },
+ "B02_frangakis_mar_mean__m16": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "B02_frangakis_mar_mean__m17": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "00c25d8c12efdfcf6af6c05f54e492875f89cd710af94d67a23b55234a642086",
+  "stage": "run"
+ },
+ "B03_frangakis_mar_mean_typed": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "50d2b4a963c014de2990e65c3483ed98ba1207b05b7f754963830bc930a6686e",
+  "stage": "run"
+ },
+ "B03_frangakis_mar_mean_typed__m16": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "stage": "run"
+ },
+ "B03_frangakis_mar_mean_typed__m17": {
+  "verdict": "FORMAL_PROOF_FAILED",
+  "certified": false,
+  "candidate_sha": "00c25d8c12efdfcf6af6c05f54e492875f89cd710af94d67a23b55234a642086",
+  "stage": "run"
+ },
+ "B07_reference_population_mean_discrete": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B07_reference_population_mean_discrete__m03": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B07_reference_population_mean_discrete__m04": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B07_reference_population_mean_discrete__m06": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B07_reference_population_mean_discrete__m07": {
+  "verdict": "REQUIRED_CHECKS_INCOMPLETE",
+  "certified": false,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "stage": "run"
+ },
+ "B07_reference_population_mean_discrete__m27": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "B07_reference_population_mean_discrete__m28": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "C01_cox_beta_ift": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "cd83fcf0880ae69b721dd51ae7ad3ada31b22440ca85aa00e20368ac49f7f384",
+  "stage": "run"
+ },
+ "C01_cox_beta_ift__m03": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "cd83fcf0880ae69b721dd51ae7ad3ada31b22440ca85aa00e20368ac49f7f384",
+  "stage": "run"
+ },
+ "C01_cox_beta_ift__m04": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "326c3d96d208e4fb3a592047e0bff281e57818cb7b83663aafb2412d12621293",
+  "stage": "run"
+ },
+ "C02_cox_beta_score_operator": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861",
+  "stage": "run"
+ },
+ "C02_cox_beta_score_operator__m03": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861",
+  "stage": "run"
+ },
+ "C02_cox_beta_score_operator__real_11e5fa44d13685b3c540": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861",
+  "stage": "run"
+ },
+ "D01_ipsi_single": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "01f50185e954e6584753ed5e97d04e4165a6cd7700c530f68a7cdb7d0f189142",
+  "stage": "run"
+ },
+ "D01_ipsi_single__m17": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "D01_ipsi_single__m18": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "D02_ipsi_longitudinal": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "5bf90b8ae7261477775359bbbaa20b59600dbf6dcc8b811fc346c6e7f506c3bd",
+  "stage": "run"
+ },
+ "D03_ipsi_delta_one": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "00c25d8c12efdfcf6af6c05f54e492875f89cd710af94d67a23b55234a642086",
+  "stage": "run"
+ },
+ "D03_ipsi_delta_one__m18": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "D03_ipsi_delta_one__m19": {
+  "verdict": "DERIVATION_FAILED",
+  "certified": false,
+  "candidate_sha": "",
+  "stage": "run"
+ },
+ "E01_lmtp_single_time": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "8737acba2cd67b456bd1d8a2272c55271d13887a5bdd317b8cafdce41e44e494",
+  "stage": "run"
+ },
+ "E01_lmtp_single_time__m30": {
+  "verdict": "REQUIRED_CHECKS_INCOMPLETE",
+  "certified": false,
+  "candidate_sha": "8737acba2cd67b456bd1d8a2272c55271d13887a5bdd317b8cafdce41e44e494",
+  "stage": "run"
+ },
+ "E01_lmtp_single_time__m31": {
+  "verdict": "REQUIRED_CHECKS_INCOMPLETE",
+  "certified": false,
+  "candidate_sha": "8737acba2cd67b456bd1d8a2272c55271d13887a5bdd317b8cafdce41e44e494",
+  "stage": "run"
+ },
+ "E02_lmtp_longitudinal": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "9665a23a7486c64628b06ac110b860d88a87287dfb732d4a56409221d73d039e",
+  "stage": "run"
+ },
+ "E03_stochastic_mediation": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "63002734be69d27b7f0e2174f93f4800ba2d2720479aaf215fd5ae5ceadebb84",
+  "stage": "run"
+ },
+ "E04_transported_mediation": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "4e413c9878b7d28d1eb05a3cea97b57395dbd17b3fb904d1d2f2471c6b12d5eb",
+  "stage": "run"
+ },
+ "E04_transported_mediation__real_cd7f1c3f336653aeb272": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "b518d53760e41ab36a605d6b0d932386b8ab64ed11207325d43b96f35b9b2a06",
+  "stage": "run"
+ },
+ "E06_lmtp_shift_continuous": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "cf313746ecedfa0ba8eec4c7cb0ea08771099fcfb5d523ac50dbc8accbece46f",
+  "stage": "run"
+ },
+ "E06_lmtp_shift_continuous__m20": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "cf313746ecedfa0ba8eec4c7cb0ea08771099fcfb5d523ac50dbc8accbece46f",
+  "stage": "run"
+ },
+ "E08_stochastic_dose_response": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "e1174c0e2ed022c078cc33af53cace14cdfee660711e96184a2f2c413b84ed62",
+  "stage": "run"
+ },
+ "F01_bandit_h1": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+  "stage": "run"
+ },
+ "F01_bandit_h1__m01": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+  "stage": "run"
+ },
+ "F01_bandit_h1__m02": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+  "stage": "run"
+ },
+ "F02_finite_h2_mdp": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "e031c54e92cc6bba34dab32fe70649ce1114ae2e9ad2255fe7ae75ecf30e1b9a",
+  "stage": "run"
+ },
+ "F02_finite_h2_mdp__m01": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "e031c54e92cc6bba34dab32fe70649ce1114ae2e9ad2255fe7ae75ecf30e1b9a",
+  "stage": "run"
+ },
+ "F02_finite_h2_mdp__m02": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "e031c54e92cc6bba34dab32fe70649ce1114ae2e9ad2255fe7ae75ecf30e1b9a",
+  "stage": "run"
+ },
+ "F03_finite_h3_mdp": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "a89f474f397fdb63335901ab6bbc4552f6dae904535b1795432b54a9067c39cc",
+  "stage": "run"
+ },
+ "F03_finite_h3_mdp__m01": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "a89f474f397fdb63335901ab6bbc4552f6dae904535b1795432b54a9067c39cc",
+  "stage": "run"
+ },
+ "F03_finite_h3_mdp__m02": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "a89f474f397fdb63335901ab6bbc4552f6dae904535b1795432b54a9067c39cc",
+  "stage": "run"
+ },
+ "F04_infinite_discounted": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "stage": "run"
+ },
+ "F04_infinite_discounted__m00": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "stage": "run"
+ },
+ "F04_infinite_discounted__m01": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "stage": "run"
+ },
+ "F04_infinite_discounted__m02": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "stage": "run"
+ },
+ "F04_infinite_discounted__m03": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "stage": "run"
+ },
+ "F04_infinite_discounted__m04": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "stage": "run"
+ },
+ "F04_infinite_discounted__m05": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "stage": "run"
+ },
+ "F04_infinite_discounted__m07": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "stage": "run"
+ },
+ "F05_finite_h2_nmdp": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2a85073aa7e19f5507d272d842aedd3d697841dcf9f9cc6ae343a13d101ffd87",
+  "stage": "run"
+ },
+ "F05_finite_h2_nmdp__m01": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2a85073aa7e19f5507d272d842aedd3d697841dcf9f9cc6ae343a13d101ffd87",
+  "stage": "run"
+ },
+ "F05_finite_h2_nmdp__m02": {
+  "verdict": "FORMALLY_VERIFIED",
+  "certified": true,
+  "candidate_sha": "2a85073aa7e19f5507d272d842aedd3d697841dcf9f9cc6ae343a13d101ffd87",
+  "stage": "run"
+ }
+}

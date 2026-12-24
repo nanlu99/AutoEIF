@@ -1,0 +1,153 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:44:34+00:00",
+  "tree_digest": "5aefaefe94d937b1"
+ },
+ "benchmark_id": "E02_lmtp_longitudinal",
+ "comparison_status": "SYMBOLICALLY_EQUIVALENT_AFTER_REFOLD",
+ "declared_entry_surface": "dsl",
+ "entry_surface": "dsl",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "B",
+ "error": "",
+ "expression_size": {
+  "chars": 62770,
+  "nodes": 9099,
+  "ops": 4178
+ },
+ "family": "E",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "9665a23a7486c64628b06ac110b860d88a87287dfb732d4a56409221d73d039e",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "closure rule leaf: definition of a registered conditional mean",
+     "closure rule binary: the declared binary coordinates take values in {0, 1}; definition of a conditional pmf (which sums to one over {0, 1})",
+     "closure rule linear: linearity of conditional expectation (integrability)",
+     "closure rule recognise: definition of a registered conditional mean / of the target",
+     "binary normal form over the two treatments"
+    ]
+   },
+   "checks": [
+    "structure: H\u2081 = L1, H\u2082 = (L1, A1, L2); stage regressions read off the registered definitions; policy tables [{(0, 0): 0, (0, 1): 1, (1, 0): 1, (1, 1): 1}, {(0, 0): 0, (0, 1): 1, (1, 0): 1, (1, 1): 1}] read off the weights at level 1",
+    "binary support: every stage coordinate declared discrete, and each stage weight is a combination of the regression at levels 0 and 1 only",
+    "heads: g_1 = g_1, g_2 = g_2, m_1 = m_1, m_2 = m_2 (found structurally, not by name)",
+    "functional: compiler.lower(DSL) == compiler.lower(the production two-stage policy target) up to bound-variable names and expansion"
+   ],
+   "spec": {
+    "estimand": {
+     "kind": "modified_treatment_policy_longitudinal",
+     "outcome": "Y",
+     "policy": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        1
+       ]
+      ]
+     ],
+     "stages": [
+      [
+       "L1",
+       "A1"
+      ],
+      [
+       "L2",
+       "A2"
+      ]
+     ]
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "L1",
+      "A1",
+      "L2",
+      "A2",
+      "Y"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": "UNSUPPORTED",
+   "finite": "PASS"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "modified_treatment_policy_longitudinal",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "(A1_star*L1_star*f_L1_A1(L1_star, 0)*f_L1_A1(L1_star, 1)*f_L1_A1_L2_A2(L1_star, 0, L2_star, 0)*f_L1_A1_L2_A2(L1_star, 0,...",
+ "raw_output_chars": 62770,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_EQUIVALENT_FORM"
+}

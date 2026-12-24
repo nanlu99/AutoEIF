@@ -1,0 +1,26 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "state_measure": "sigma_S",
+  "policy": "pi_e",
+  "initial_law": "nu_0"
+ },
+ "model": {
+  "kind": "nmdp",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_prime"
+  ],
+  "assumptions": [
+   "1. Positivity and base measure.",
+   "2. Bounded rewards: 0 <= R <= R_max a.s.",
+   "3. Overlap: pi_e(a | s) <= C pi_b(a | s) a.s. and (1-gamma) sum gamma^t Pr(S^e_t in B) <= C P(S in B)."
+  ]
+ }
+}

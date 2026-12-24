@@ -1,0 +1,18 @@
+{
+ "_comment": "SUPERSEDED reference of C01 (hazard-ratio scale, w = e^beta; candidate phi_w = w * phi_beta). Kept as a record only: it is not the reference of any arm and not an accepted alternate; a translation of this form is a different problem than the beta-scale reference of data/ref_specs/C01_cox_beta_ift.json.",
+ "estimand": {
+  "kind": "cox_score_root",
+  "time": "T",
+  "event": "Delta",
+  "covariate": "X",
+  "parameter": "w"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "T",
+   "Delta",
+   "X"
+  ]
+ }
+}

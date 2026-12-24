@@ -1,0 +1,275 @@
+{
+ "case": "E06_lmtp_shift_continuous",
+ "correct": {
+  "cand_id": "E06_lmtp_shift_continuous#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 144.03511786460876,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "shifted_policy_mean",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "cf313746ecedfa0ba8eec4c7cb0ea08771099fcfb5d523ac50dbc8accbece46f",
+   "candidate_ir": "(* (+ (* (E| (A L) (obs Y)) (const -1/1) (nuisance f_A_L (+ (* (const -1/1) (param delta)) (obs A)) (obs L))) (* (E|event ((A (+ (obs A) (param delta)))) (L) (obs Y)) (nuisance f_A_L (obs A) (obs L))) (* (const -1/1) (intQ (draw (law f_A_L (coord A Lebesgue (shift (param delta))) (coord L counting))) (held ) (E| (A L) (obs Y))) (nuisance f_A_L (obs A) (obs L))) (* (nuisance f_A_L (+ (* (const -1/1) (param delta)) (obs A)) (obs L)) (obs Y))) (^ (nuisance f_A_L (obs A) (obs L)) -1))",
+   "warnings": [
+    "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand The continuous layer is therefore the only independent falsification of the compiled derivative."
+   ],
+   "numerical_status": "UNSUPPORTED",
+   "numerical_detail": {
+    "reason": "the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand"
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "cf313746ecedfa0ba8eec4c7cb0ea08771099fcfb5d523ac50dbc8accbece46f"
+ },
+ "wrong": {
+  "E06_lmtp_shift_continuous#ctl:inverse_density_weight": {
+   "outcome": "other:REQUIRED_CHECKS_INCOMPLETE",
+   "seconds": 0.7571122646331787,
+   "result": {
+    "verdict": "REQUIRED_CHECKS_INCOMPLETE",
+    "route": "",
+    "error": "",
+    "route_unsupported_reason": "proof route 'shifted_policy_mean' cannot render this candidate: the candidate contains a marginal density at a point, which no proof route renders (an opaque spelling would hide the density-positivity hypothesis the functional needs) [LEAN_RENDER_UNSUPPORTED_MARGINAL_DENSITY_AT_POINT]",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "0e8fae7ec91a21574ffcdc34fc58e02d61708541cf4a3817350c788c35695584",
+    "candidate_ir": "",
+    "warnings": [
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification not attempted: no evaluation for Density in the whole-line shift layer",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED"
+    ],
+    "formal_status": null,
+    "formal_reason": null,
+    "formal_type_checked": null,
+    "formal_artifact_path": null,
+    "certification_basis": null,
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED"
+     ],
+     "candidate_sha256": "0e8fae7ec91a21574ffcdc34fc58e02d61708541cf4a3817350c788c35695584",
+     "reason": "No candidate is released: required mathematical checks did not establish an answer. Inspect the preserved verification diagnostics; an incomplete check is not a mathematical refutation, a non-identification or a claim that no EIF exists."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "0e8fae7ec91a21574ffcdc34fc58e02d61708541cf4a3817350c788c35695584",
+   "reused_pool_run": false
+  },
+  "E06_lmtp_shift_continuous#ctl:wrong_direction_ratio": {
+   "outcome": "rejected_numerical",
+   "seconds": 65.6323230266571,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "shifted_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "c2ed882e692f71493520eef24953cd89b8a4629de49e6b05e572ab753e2d2111",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, the translated-policy representer minus \u03b8. Usual causes: the density ratio in the wrong direction f(A + \u03b4, L)/f(A, L), the ratio dropped, the regression read at A instead of A + \u03b4, or a missing or wrong centring constant",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: [logistic/A-depends-on-L @ \u03b4 = 1/2] score sin(Y), affine: d/dt \u03a8 = 0.7374477251556932 vs E[\u03c6 s] = 0.7634670369763072 (error 2.602e-02 does not shrink with the step; noise floor 8.0e-12); [logistic/A-depends-on-L @ \u03b4 = 1/2] score sin(Y), exp_tilt: d/dt \u03a8 = 0.7374475817251369 vs E[\u03c6 s] = 0.7634670369763072 (error 2.602e-02 does not shrink with the step; noise floor 8.0e-12)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "c2ed882e692f71493520eef24953cd89b8a4629de49e6b05e572ab753e2d2111",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "c2ed882e692f71493520eef24953cd89b8a4629de49e6b05e572ab753e2d2111",
+   "reused_pool_run": false
+  },
+  "E06_lmtp_shift_continuous#ctl:plugin_at_observed_exposure": {
+   "outcome": "rejected_numerical",
+   "seconds": 57.3626024723053,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "shifted_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "c4004aa69764a89887ee36f8bac73ac586eab692fee1b843247a2e1a28dc4773",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, the translated-policy representer minus \u03b8. Usual causes: the density ratio in the wrong direction f(A + \u03b4, L)/f(A, L), the ratio dropped, the regression read at A instead of A + \u03b4, or a missing or wrong centring constant",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: [logistic/A-depends-on-L @ \u03b4 = 1/2] E_P[\u03c6] = -2.618e-01; [cauchy/heavy-tails @ \u03b4 = 1/2] E_P[\u03c6] = -2.388e-01",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "c4004aa69764a89887ee36f8bac73ac586eab692fee1b843247a2e1a28dc4773",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "c4004aa69764a89887ee36f8bac73ac586eab692fee1b843247a2e1a28dc4773",
+   "reused_pool_run": false
+  },
+  "E06_lmtp_shift_continuous#ctl:uncentered": {
+   "outcome": "rejected_numerical",
+   "seconds": 58.7928512096405,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "shifted_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "3802d6ca811fb71edfae669c4c60fc682fea20399331b2e02be9a7b21bc8d47e",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, the translated-policy representer minus \u03b8. Usual causes: the density ratio in the wrong direction f(A + \u03b4, L)/f(A, L), the ratio dropped, the regression read at A instead of A + \u03b4, or a missing or wrong centring constant",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: [logistic/A-depends-on-L @ \u03b4 = 1/2] E_P[\u03c6] = 5.510e-01; [cauchy/heavy-tails @ \u03b4 = 1/2] E_P[\u03c6] = 5.812e-01",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identified on it; the whole-line continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "3802d6ca811fb71edfae669c4c60fc682fea20399331b2e02be9a7b21bc8d47e",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "3802d6ca811fb71edfae669c4c60fc682fea20399331b2e02be9a7b21bc8d47e",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

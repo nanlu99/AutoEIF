@@ -1,0 +1,27 @@
+{
+ "estimand": {
+  "kind": "incremental_propensity_longitudinal",
+  "outcome": "Y",
+  "stages": [
+   [
+    "X1",
+    "A1"
+   ],
+   [
+    "X2",
+    "A2"
+   ]
+  ],
+  "delta": "-1"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X1",
+   "A1",
+   "X2",
+   "A2",
+   "Y"
+  ]
+ }
+}

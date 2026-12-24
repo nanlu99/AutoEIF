@@ -1,0 +1,12 @@
+{
+ "case": "F04_infinite_discounted",
+ "model": "Claude Haiku 5.5",
+ "model_tag": "haiku55",
+ "rep": 2,
+ "seed": 102,
+ "raw_record_sha256": "1285b41aaf1f4492537913fab0be00b53b8f6a6247b0980077aec0ff88d74ae7",
+ "prompt_sha256": "19b521f78b5c42b00b73505e6c1fe02c08ccc17a272596abc90fb51676bb8cd2",
+ "finish_reason": "stop",
+ "raw_text": "{\"phi\": \"(2*R_star - 2*Expectation(R, A_star, S_star) - Expectation(v(S_next), A_star, S_star) + v(S_next_star))*d_e(S_star, A_star)/(2*f_S_A(S_star, A_star))\"}",
+ "phi": "(2*R_star - 2*Expectation(R, A_star, S_star) - Expectation(v(S_next), A_star, S_star) + v(S_next_star))*d_e(S_star, A_star)/(2*f_S_A(S_star, A_star))"
+}

@@ -1,0 +1,46 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "G_0",
+  "reference_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "X",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "$G_0(B) \\le C\\, P(X \\in B)$ for every Borel set $B \\subseteq \\mathbb{R}^d$, for some constant $C < \\infty$",
+   "$P(R = 1 \\mid X = x) \\ge c$ for $G_0$-almost every $x$, for some $c > 0$",
+   "$E_P[R\\,Y^2] < \\infty$"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "discrete",
+    "of": "R"
+   }
+  ],
+  "factors": [
+   {
+    "coordinate": "RY",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "R",
+    "status": "unrestricted",
+    "given": [
+     "X"
+    ]
+   },
+   {
+    "coordinate": "X",
+    "status": "unrestricted"
+   }
+  ]
+ }
+}

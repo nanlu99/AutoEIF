@@ -1,0 +1,641 @@
+{
+  "adjudication": {
+    "adjudicator_version": "autoeif.adjudication.v1",
+    "certified": false,
+    "controls": {},
+    "identification": "ASSUMED_IN_PROSE",
+    "mechanism": "NONE",
+    "model_sha256": "891a7493e2af4c55bab0a633d3dcc833c7b6ce9034b4452007ebcb20b1d35664",
+    "open_conditions": [
+      {
+        "assumptions": [],
+        "discharged": false,
+        "kind": "identification",
+        "note": "the estimand kind is defined by an identification formula and no identification assumption is declared",
+        "origin": "declared_prose",
+        "statement": "identification assumed as declared in prose; not checked"
+      }
+    ],
+    "request_sha256": "7d818999c718ca95df7c66fd39d028b7dab61ef45d5ad1c86830016c4c74e946",
+    "scope": "NONE",
+    "search_complete": false,
+    "selected_by": "the declared model and the target; no candidate is read",
+    "structural_reason": "no full-data model is declared: the target is derived as a functional of the observed-data law, and its identification with any other quantity rests on declarations that are not checked",
+    "target_sha256": "b065d161ee6e97bd199afd9d82a0b40673aa342eb1c15103171727eb210fac87",
+    "theorem_reference": "",
+    "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+    "witness": {},
+    "witness_sha256": ""
+  },
+  "assumptions": [
+    "The source derivative is restricted to the named bounded affine path class, not every model-valid or QMD path.",
+    "P is a probability measure; the model is locally nonparametric, so T = L\u00b2\u2080(P).",
+    "The covariate coordinate is measurable; the selection indicator's selected-arm event is measurable; the outcome coordinate is measurable and bounded in absolute value by an explicit K. Boundedness of the outcome is a restriction of this certificate.",
+    "The DECLARED reference law is a FIXED finite probability table on the covariate, read from 'estimand.reference_law' with 'reference_measure' counting. Its weights and its listed points do not move with P, and values of the covariate outside the listed points remain possible.",
+    "[discrete denotation] Under the counting reference measure, the estimand's three registered symbols are read as their source objects: the reference density is the declared table's nested-if lookup (zero off its points), the selected density at the selected level is the selected mass of the covariate fiber with P(selected) left unrenormalised, and the regression is that fiber's selected cell mean. This is a discrete/counting-table denotation, not an identity between a continuous density and point masses.",
+    "Every POSITIVE-weight reference row has nonzero selected fiber mass under P. Zero-weight rows carry no overlap obligation, and no uniform lower bound on a selected overlap is assumed.",
+    "Source differentiability and the local probability/absolute-continuity facts hold for bounded measurable mean-zero affine scores only.",
+    "[OPEN selected cell domain] (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (0 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202P) \u2260 0",
+    "[OPEN selected cell domain] (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (1 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202P) \u2260 0",
+    "[OPEN selected cell domain] (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (2 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202P) \u2260 0"
+  ],
+  "candidate": {
+    "canonical_ir": "(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (nuisance y (obs X))) (* (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (obs Y))) (^ (nuisance f_X_R (obs X) (const 1/1)) -1))",
+    "latex": "\\frac{Y_{star} p_{0}{\\left(X_{star} \\right)} \\delta_{1 R_{star}} - p_{0}{\\left(X_{star} \\right)} y{\\left(X_{star} \\right)} \\delta_{1 R_{star}}}{f_{X R}{\\left(X_{star},1 \\right)}}",
+    "replay_reason": "Nuisance is outside the raw replay vocabulary",
+    "replay_status": "UNSUPPORTED_CAPABILITY",
+    "sha256": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+    "sympy": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)"
+  },
+  "compiled_derivative": {
+    "canonical_ir": "(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (nuisance y (obs X))) (* (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (obs Y))) (^ (nuisance f_X_R (obs X) (const 1/1)) -1))",
+    "sha256": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd"
+  },
+  "contract_binding": {
+    "candidate_ir_sha256": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+    "candidate_is_derived": true,
+    "compiled_derivative_ir_sha256": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+    "contract_sha256": "4d1ac31352378088602b7ea2d9adc02e0a0796a49512a63d99eee35b204eb435",
+    "derived_candidate_ir_sha256": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+    "projected": false,
+    "returned_expression_sha256": "9d7cdd3960a4bf32c5cb80af9581061a2a87d33648d3d4b1964b11d898504730"
+  },
+  "dependency_contract": {
+    "assumptions": [],
+    "available": true,
+    "by_head": [
+      [
+        "f",
+        "law"
+      ],
+      [
+        "f_X",
+        "law"
+      ],
+      [
+        "p_0",
+        "fixed"
+      ]
+    ],
+    "conditions": [],
+    "contract_sha256": "4d1ac31352378088602b7ea2d9adc02e0a0796a49512a63d99eee35b204eb435",
+    "density_bindings": {
+      "f_X": "the marginal density of X (discrete), the density f with R and Y integrated out; it varies with P",
+      "f_X_R": "the marginal density of (X, R) (discrete), the density f with Y integrated out; it varies with P"
+    },
+    "free_symbols": [],
+    "held_arguments": [],
+    "integration_variables": [
+      "R",
+      "X",
+      "Y"
+    ],
+    "nuisances": [
+      "y"
+    ],
+    "reason": "",
+    "schema": 2,
+    "sources": [
+      "fixed:p_0",
+      "law:P"
+    ],
+    "target": {
+      "expression": "Expectation(target=p_0(X)*y(X)/f_X(X), given=(), over=(RV(name='X', continuous=False),))",
+      "kind": "Estimand",
+      "sha256": "f0ed3a1a47199f799036735abd0870105a5392d0fc1aa6df877cb9876e6b0872"
+    },
+    "trace": [
+      {
+        "sha256": "9744d3413397af681a8fc8f4e134941626d30ab03a3a2a28ab1725308011732d",
+        "stage": "lowered_input"
+      },
+      {
+        "sha256": "bccabccf88ed0610edcaab82918908dd6b1f7b7cfba2e1c66b9d67ce592bd1e4",
+        "stage": "sifted_derivative_before_refold"
+      },
+      {
+        "sha256": "9d7cdd3960a4bf32c5cb80af9581061a2a87d33648d3d4b1964b11d898504730",
+        "stage": "returned_expression"
+      }
+    ],
+    "unresolved_obligations": [],
+    "varies_with_P": true
+  },
+  "error": "",
+  "estimand": "\u03a8(P) = \u222b E_P[Y | R=1, X] p_0(X) dcounting(X)  (fixed reference population G_0)",
+  "formal_not_completed_detail": "",
+  "formal_not_completed_reason": "",
+  "formal_unsupported_reason": "",
+  "formal_verification": {
+    "artifact_path": "out/lean/AutoEIFCertificate_2eb68de47451.lean",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "candidate_bound": true,
+    "certificate_sha256": "63844f9883199b2b4e275818cfc1fd5ea2f87653fd8afedfbf6c8bbdc5ca45ec",
+    "contained": true,
+    "containment": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+    "derivative_bound": true,
+    "expected_type": "\u2200 {\u03a9 : Type*} [MeasurableSpace \u03a9] (P : Measure \u03a9) [IsProbabilityMeasure P] (\u03c70 \u03c71 \u03c72 : \u03a9 \u2192 \u211d) (K : \u211d) (hX : Measurable \u03c70)\n    (hI : Measurable (fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))))\n    (hg : Measurable \u03c72) (hgb : \u2200 \u03c9, |\u03c72 \u03c9| \u2264 K)\n    (hcell0 : (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (0 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202P) \u2260 0)\n    (hcell1 : (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (1 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202P) \u2260 0)\n    (hcell2 : (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (2 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202P) \u2260 0),\n  Pathwise.IsEfficientInfluenceFunction P (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))\n    (deriv P \u03c70 \u03c71 \u03c72 K hX hI hg hgb hcell0 hcell1 hcell2 (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))) (candidate P \u03c70 \u03c71 \u03c72 K hX hI hg hgb hcell0 hcell1 hcell2).toL2ZeroMean \u2227\n  (\u2200 (g : \u21a5(\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))) (s : \u03a9 \u2192 \u211d)\n    (hrep : (((g : \u21a5(L2ZeroMean P)) : Lp \u211d 2 P) : \u03a9 \u2192 \u211d) =\u1d50[P] s)\n    (cM : \u211d) (hpositive : 0 < cM) (hbound : \u2200 \u03c9, |s \u03c9| \u2264 cM)\n    (hmeas : Measurable s) (hintegrable : Integrable s P) (hzero : \u222b \u03c9, s \u03c9 \u2202P = 0),\n    AutoEIF.PsiDeriv.affinePath P s 0 = P \u2227 0 < 1 / cM \u2227\n    (\u2200 t : \u211d, |t| < 1 / cM \u2192\n      IsProbabilityMeasure (AutoEIF.PsiDeriv.affinePath P s t) \u2227\n      Measure.AbsolutelyContinuous (AutoEIF.PsiDeriv.affinePath P s t) P) \u2227\n    HasDerivAt (fun t => ((((1 : \u211d) / (2 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (0 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(AutoEIF.PsiDeriv.affinePath P s t)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (0 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(AutoEIF.PsiDeriv.affinePath P s t)))) + (((1 : \u211d) / (4 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (1 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(AutoEIF.PsiDeriv.affinePath P s t)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (1 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(AutoEIF.PsiDeriv.affinePath P s t)))) + (((1 : \u211d) / (4 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (2 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(AutoEIF.PsiDeriv.affinePath P s t)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (2 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(AutoEIF.PsiDeriv.affinePath P s t))))))\n      (deriv P \u03c70 \u03c71 \u03c72 K hX hI hg hgb hcell0 hcell1 hcell2 (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P)) g) 0) \u2227\n  (Nonempty (AsymptoticStatistics.Core.NondominatedPathwise.NondominatedPathwiseDifferentiableAt P (AutoEIF.BoundedScorePath.boundedScoreCone P)\n      (fun Q : Measure \u03a9 => ((((1 : \u211d) / (2 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (0 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(Q)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (0 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(Q)))) + (((1 : \u211d) / (4 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (1 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(Q)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (1 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(Q)))) + (((1 : \u211d) / (4 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (2 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(Q)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (2 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(Q))))))) \u2227\n    AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P) = \u22a4 \u2227\n    \u2200 (hpd : AsymptoticStatistics.Core.NondominatedPathwise.NondominatedPathwiseDifferentiableAt P (AutoEIF.BoundedScorePath.boundedScoreCone P)\n      (fun Q : Measure \u03a9 => ((((1 : \u211d) / (2 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (0 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(Q)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (0 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(Q)))) + (((1 : \u211d) / (4 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (1 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(Q)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (1 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(Q)))) + (((1 : \u211d) / (4 : \u211d)) * ((\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (2 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) * (\u03c72 \u03c9) \u2202(Q)) / (\u222b \u03c9 in {\u03c9 | (\u03c70 \u03c9) = (2 : \u211d)}, ((fun o => (if (\u03c71 o) = (1 : \u211d) then (1 : \u211d) else (0 : \u211d))) \u03c9) \u2202(Q))))))),\n      Pathwise.IsEfficientInfluenceFunction P (AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P))\n        hpd.derivative (candidate P \u03c70 \u03c71 \u03c72 K hX hI hg hgb hcell0 hcell1 hcell2).toL2ZeroMean \u2227\n      \u2200 (v : \u21a5(AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P))),\n        hpd.derivative v = (deriv P \u03c70 \u03c71 \u03c72 K hX hI hg hgb hcell0 hcell1 hcell2 (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))) \u27e8(v : \u21a5(L2ZeroMean P)), Submodule.mem_top\u27e9)",
+    "lean_toolchain": "leanprover/lean4:v4.29.1",
+    "missing_modules": [],
+    "prelude_pins": [
+      {
+        "block_sha256": "6d8e15a3a5a9384c0175a16bffb7504194c817c078d958fbeb5be508262af720",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "2eeb87b9a1d44054d6a32b30f3d8e2dd927f67e418c04b14684a211f9dad0e0c",
+        "length": 9544,
+        "offset": 2401,
+        "source": "lean/proofs/PsiDeriv.lean",
+        "text": "",
+        "transform": "psideriv"
+      },
+      {
+        "block_sha256": "3af6a13a72bdc3fdf23664670af5b2f99d5541769e3915af4102b9028b639d7a",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "6f103081a724f04297d3df4c61604909c71c602feed67659d0cd8ffd232d083f",
+        "length": 53428,
+        "offset": 11946,
+        "source": "lean/proofs/CondExpPath.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "28fb358eeb6d47a9681d4ea743621402e8dde98892390c657469e0f4ac3c05d4",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "f25a88ef6261f1ff47fe4842a84d7db398e8a2392d607556166a43f456488ee4",
+        "length": 9836,
+        "offset": 65375,
+        "source": "lean/proofs/CondExpFixedWeight.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "203779414c9bb81fc6ffbb88fedaaa8ad3ec5e4b94a7070c27747f4e3560990e",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "d60f793889a86b56579e01cd2ceeb690dc3040141a402ad6730d832e725544ba",
+        "length": 8596,
+        "offset": 75212,
+        "source": "lean/proofs/FiniteFixedLawLift.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "219f1367958b496468d7e05189e6e481b54cbfc97366b55e5dfc5dd25741218d",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "57f7325e5b65057a5819d660e4a9b6c5e1cefb0283ea61ee01e44b8fca65ee7a",
+        "length": 8456,
+        "offset": 83809,
+        "source": "lean/proofs/FiniteConditionalFixedLaw.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "3d1499c481eaf1b3a157c9b443758108b3838604881d4201547e070e4018c46f",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "bc5bcba77dc191a18bc2bacfe13aa701ee5e95270cfbbe5814bf07bad7c46f37",
+        "length": 8453,
+        "offset": 92266,
+        "source": "lean/proofs/FiniteReferenceCells.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "d831393cf51306ce3232620d7efd94ce77e0fca9607083a1e35b8cb700d633e4",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "844e1d7602db6e0e71e2a38207d2d006b232623806bfa43a52debf072787f943",
+        "length": 10060,
+        "offset": 100720,
+        "source": "lean/proofs/FixedSelectedCoordinatePath.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "c4d1499adfbd7c692b5b7569737262448ed88a4b55bbfbf0194fd8b2186d7939",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "c4dbc5f9aa508edee25b32b32fa3018c5c9276ec478d3ac19ce510830700b187",
+        "length": 5917,
+        "offset": 110781,
+        "source": "lean/proofs/LiteralFixedReferenceSource.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "358fbd603b4fc52ec1a6f057840683c584aa87723621ad090af49171dd0998b8",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "e3706723e2ae69801382bd75c352c24aa9e036da89d4304278376104ed2af916",
+        "length": 25285,
+        "offset": 116699,
+        "source": "lean/proofs/SelectedReferenceGradient.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "5f4bc595ffb6330a7ad4ba10254a0303bff474f3764a4e257e185c51b56c32c7",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal",
+        "context_sha256": "babe633221466f0f1e372a05a55c91da71130bde48f99f9d88bc3ccb8ee23caf",
+        "file_sha256": "9eb44d48c1814e4b008efa54897545e652cc448b6215597c0756df6084f61b9a",
+        "length": 26095,
+        "offset": 141985,
+        "source": "lean/proofs/BoundedScorePath.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "e514969d123b61807bffa2eb9aff65c95dced8d23e2f0045b634924409a57086",
+        "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Data.ENNReal.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Function.FactorsThrough\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.MeasurableSpace.Constructions\nimport Mathlib.MeasureTheory.Measure.Dirac\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal\nnamespace AutoEIF.Generated\nvariable {\u03a9 : Type*} [MeasurableSpace \u03a9]",
+        "context_sha256": "c25aa660b9676ff3aad3363eee705eec9a5310589b7b0e9d030f77402051a9bc",
+        "file_sha256": "e514969d123b61807bffa2eb9aff65c95dced8d23e2f0045b634924409a57086",
+        "length": 287,
+        "offset": 168153,
+        "source": "generated",
+        "text": "/-- The DECLARED finite reference table, in literal declaration order. -/\nnoncomputable def sourceWeights : Fin 3 \u2192 \u211d := ![((1 : \u211d) / (2 : \u211d)), ((1 : \u211d) / (4 : \u211d)), ((1 : \u211d) / (4 : \u211d))]\nnoncomputable def sourceLevels : Fin 3 \u2192 \u211d := ![(0 : \u211d), (1 : \u211d), (2 : \u211d)]\n",
+        "transform": "generated_helper"
+      }
+    ],
+    "prelude_reference": {
+      "cache": "none",
+      "compile_seconds": 151.5,
+      "constants": {
+        "AutoEIF.BoundedScorePath.boundedScoreCone": [
+          "prelude",
+          "13529193439988429676"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_1": [
+          "prelude",
+          "16258048868820015554"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_2": [
+          "prelude",
+          "6490460050339096127"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_3": [
+          "prelude",
+          "12910808169086516926"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_4": [
+          "prelude",
+          "11943722207985222757"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_5": [
+          "prelude",
+          "3054447640720813925"
+        ],
+        "AutoEIF.CondExpPath.Example.unif._proof_2": [
+          "prelude",
+          "9746974759504429869"
+        ],
+        "AutoEIF.CondExpPath.weightedRatioSquareDeriv._proof_1": [
+          "prelude",
+          "3224057989514285276"
+        ],
+        "AutoEIF.Generated.candidate": [
+          "generated",
+          "1009929114"
+        ],
+        "AutoEIF.Generated.deriv": [
+          "generated",
+          "1353260266"
+        ],
+        "AutoEIF.Generated.hRepr": [
+          "generated",
+          "678272463"
+        ],
+        "AutoEIF.Generated.hRepr_memLp": [
+          "generated",
+          "2053623123"
+        ],
+        "AutoEIF.Generated.psiFun": [
+          "generated",
+          "4268065951"
+        ],
+        "AutoEIF.Generated.sourceLevels": [
+          "prelude",
+          "8032211015791290784"
+        ],
+        "AutoEIF.Generated.sourceWeights": [
+          "prelude",
+          "2127312180161332887"
+        ],
+        "AutoEIF.LiteralFixedReferenceSource.referenceDensity": [
+          "prelude",
+          "5220855732197797518"
+        ],
+        "AutoEIF.LiteralFixedReferenceSource.referenceDensity._proof_1": [
+          "prelude",
+          "14516072948715015297"
+        ],
+        "AutoEIF.LiteralFixedReferenceSource.referenceDensity.match_1": [
+          "prelude",
+          "14576267322959514665"
+        ],
+        "AutoEIF.PsiDeriv.affinePath": [
+          "prelude",
+          "10848940671125707958"
+        ]
+      },
+      "generated_names": [
+        "AutoEIF.Generated.candidate",
+        "AutoEIF.Generated.deriv",
+        "AutoEIF.Generated.hRepr",
+        "AutoEIF.Generated.psiFun",
+        "AutoEIF.Generated.hRepr_memLp"
+      ],
+      "headline_type": "definitional",
+      "module": "AutoEIFCert",
+      "olean_sha256": "54fe41660d5b19089c45fd5d33bf69e393c549413061a51fa6d58ae45c95b778",
+      "pins": [
+        "lean/proofs/PsiDeriv.lean",
+        "lean/proofs/CondExpPath.lean",
+        "lean/proofs/CondExpFixedWeight.lean",
+        "lean/proofs/FiniteFixedLawLift.lean",
+        "lean/proofs/FiniteConditionalFixedLaw.lean",
+        "lean/proofs/FiniteReferenceCells.lean",
+        "lean/proofs/FixedSelectedCoordinatePath.lean",
+        "lean/proofs/LiteralFixedReferenceSource.lean",
+        "lean/proofs/SelectedReferenceGradient.lean",
+        "lean/proofs/BoundedScorePath.lean",
+        "generated"
+      ],
+      "source_sha256": "2339ad4f98d67421f4945798a08b2cfa5876800abbdc250a2947ca9d916195a1",
+      "statements": {
+        "AutoEIF.Generated.__autoeif_expected_check": "2478332559",
+        "AutoEIF.Generated.__autoeif_expected_check_bind0": "3490025785",
+        "AutoEIF.Generated.__autoeif_expected_check_bind1": "1155253733",
+        "AutoEIF.Generated.__autoeif_expected_check_bind2": "2454992033",
+        "AutoEIF.Generated.__autoeif_expected_check_bind3": "2871020704"
+      }
+    },
+    "proof_scope": {
+      "axiom_audit": "PASS",
+      "candidate_membership": "PROVED",
+      "candidate_representation": "PROVED",
+      "certification_basis": "COMPILED_DERIVATIVE",
+      "certified_eif_relative_to_compiled_derivative": true,
+      "contract_version": 3,
+      "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+      "functional_derivative_statement_bound": true,
+      "lean_typechecked": true,
+      "notes": [
+        "The headline ends in StatLean's own vocabulary: the declared finite-table source is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models.",
+        "Hypotheses of that theorem: the outcome is POINTWISE BOUNDED, |Y| <= K (stronger than square-integrability); the covariate and the selection event are measurable; every positive-weight row of the reference table has non-zero selected mass under P. The theorem is about the LITERAL declared reference table, not an arbitrary reference law.",
+        "Finite fixed-reference SELECTED-mean source certificate: these declared conclusions require the normal successful kernel/reference/axiom audit before being reported. The actual candidate and the separately retained compiled derivative are rendered independently and reconciled with the analytic core's selected-event gradient. Raw counting-density IR is not covered, and no claim is made about every QMD path.",
+        "What this does NOT establish: nothing about the CONTINUOUS (Lebesgue-reference) instance of this parameter, which this module refuses; no efficiency or tangent-completeness claim beyond the declared full tangent space; and no identification result.",
+        "The counting-measure denotation of the registered reference density, selected density and regression symbols is a reading of the frozen specification. A derivation that registered those heads with a different meaning is outside this route's admitted grammar and is refused rather than reinterpreted.",
+        "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+      ],
+      "retained_derivative_binding": "BOUND",
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "PASS",
+      "tangent_connection": "STRUCTURAL",
+      "undischarged": [
+        "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+        "\u03a8 \u2192 D\u03a8 is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+      ]
+    },
+    "reason": "",
+    "returncode": 0,
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+    "status": "VERIFIED",
+    "stderr_tail": "",
+    "theorem": "AutoEIF.Generated.autoeif_certificate",
+    "type_checked": true
+  },
+  "model": "nonparametric model on observation (X, R, Y); T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+  "next_steps": {
+    "acceptance": "A model never decides acceptance; Lean does. A lean-assist result is an LLM-assisted result: its statement is model-written and confirmed by you (with `--confirm-statement`) or, with `--yes`, by nobody.",
+    "facts": {
+      "candidate_present": true,
+      "derivative_retained": true,
+      "model_kind": "nonparametric",
+      "refusal_code": "",
+      "refusal_module": "",
+      "route": true,
+      "verdict": "FORMALLY_VERIFIED",
+      "withheld": false
+    },
+    "llm_assistance": "off by default; every command below is run by you with your own provider file",
+    "options": [
+      {
+        "command": "autoeif derive-report --spec experiments/module_replacement/data/ref_specs/B07_reference_population_mean_discrete.json --assist --assist-provider-config provider.json --simplify --out-dir out-simplify",
+        "id": "simplify",
+        "model_can": "propose a shorter candidate for the same problem; it is another candidate, checked by every ordinary check and by Lean",
+        "model_cannot": "change this result, its certificate or its exit code: a shorter form is shown second, and only if Lean certifies it",
+        "reason": "the result is certified; a model can propose a shorter equal form of the candidate",
+        "slot": "4",
+        "title": "A shorter form of the candidate"
+      }
+    ],
+    "situation": "certified"
+  },
+  "numerical_verification": {
+    "converged": true,
+    "exact_arithmetic": true,
+    "failures": [],
+    "laws": [
+      "uniform",
+      "skewed",
+      "near-degenerate"
+    ],
+    "max_derivative_error": 0.0032522350643475373,
+    "max_mean_zero_error": 0.0,
+    "max_relative_error": 8.63425238322355e-05,
+    "n_directions": 93,
+    "paths": [
+      "point_mass",
+      "model_scores"
+    ],
+    "reason": "",
+    "status": "PASS",
+    "step_sizes": [
+      "1/1000",
+      "1/2000",
+      "1/4000",
+      "1/8000"
+    ],
+    "warnings": []
+  },
+  "numerical_verification_continuous": {
+    "converged": true,
+    "exact_arithmetic": false,
+    "failures": [],
+    "laws": [],
+    "max_derivative_error": 0.0,
+    "max_mass_error": 0.0,
+    "max_mean_zero_error": 0.0,
+    "max_quadrature_drift": 0.0,
+    "max_relative_error": 0.0,
+    "n_directions": 0,
+    "n_invalid_paths": 0,
+    "paths": [],
+    "quadrature_nodes": [],
+    "reason": "no continuous \u03a8 evaluator for estimand kind 'fixed_reference_selected_mean'; the continuous layer covers these estimand kinds: cdf, constant, covariance, estimating_equation, expected_conditional_variance, iterated_mean, mean, moment, polynomial_moment, ratio_of_means, variance",
+    "roundoff_limited": false,
+    "status": "UNSUPPORTED",
+    "step_sizes": [],
+    "warnings": []
+  },
+  "open_conditions": [
+    {
+      "assumptions": [],
+      "discharged": false,
+      "kind": "identification",
+      "note": "the estimand kind is defined by an identification formula and no identification assumption is declared",
+      "origin": "declared_prose",
+      "statement": "identification assumed as declared in prose; not checked"
+    },
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "lowered_target",
+      "origins": [
+        "lowered_target",
+        "compiled_derivative"
+      ],
+      "statement": "f_X(X) > 0"
+    },
+    {
+      "discharged": false,
+      "kind": "nonzero_denominator",
+      "origin": "lowered_target",
+      "origins": [
+        "lowered_target",
+        "compiled_derivative"
+      ],
+      "statement": "Integral(f(X, 1, Y), (Y, -oo, oo)) != 0"
+    },
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "compiled_derivative",
+      "statement": "f_X(X_star) > 0"
+    },
+    {
+      "discharged": false,
+      "kind": "nonzero_denominator",
+      "origin": "compiled_derivative",
+      "statement": "Integral(f(X_star, 1, Y), (Y, -oo, oo)) != 0"
+    },
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "candidate",
+      "origins": [
+        "candidate",
+        "checked_candidate"
+      ],
+      "statement": "f_X_R(X_star, 1) > 0"
+    }
+  ],
+  "projected_from_canonical_ir": "",
+  "projection": null,
+  "proof_route": "expression_target_derivative_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "functional_derivative_statement_bound": true,
+    "lean_typechecked": true,
+    "notes": [
+      "The headline ends in StatLean's own vocabulary: the declared finite-table source is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models.",
+      "Hypotheses of that theorem: the outcome is POINTWISE BOUNDED, |Y| <= K (stronger than square-integrability); the covariate and the selection event are measurable; every positive-weight row of the reference table has non-zero selected mass under P. The theorem is about the LITERAL declared reference table, not an arbitrary reference law.",
+      "Finite fixed-reference SELECTED-mean source certificate: these declared conclusions require the normal successful kernel/reference/axiom audit before being reported. The actual candidate and the separately retained compiled derivative are rendered independently and reconciled with the analytic core's selected-event gradient. Raw counting-density IR is not covered, and no claim is made about every QMD path.",
+      "What this does NOT establish: nothing about the CONTINUOUS (Lebesgue-reference) instance of this parameter, which this module refuses; no efficiency or tangent-completeness claim beyond the declared full tangent space; and no identification result.",
+      "The counting-measure denotation of the registered reference density, selected density and regression symbols is a reading of the frozen specification. A derivation that registered those heads with a different meaning is outside this route's admitted grammar and is refused rather than reinterpreted.",
+      "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+      "\u03a8 \u2192 D\u03a8 is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+    ]
+  },
+  "report_schema_version": 1,
+  "retained_derivative_binding": {
+    "bound": true,
+    "conditions": [],
+    "definitional_aliases": [],
+    "derivative_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+    "difference": "",
+    "lean_proved": false,
+    "method": "direct IR-to-Lean rendering of the retained derivative as hRepr; no symbolic template comparison",
+    "reason": "the route renders hRepr from the retained derivative node",
+    "route": "expression_target_derivative_full_tangent",
+    "status": "LEAN_RENDERED",
+    "template": "",
+    "template_sha": "",
+    "trusted_symbolic_step": false
+  },
+  "sampling_design_scope": {
+    "clt_established": false,
+    "conditional_centering_established": false,
+    "confidence_interval_validity_established": false,
+    "declarations": {},
+    "design_declared": false,
+    "design_validity_established": false,
+    "iid_declared": false,
+    "policy_semantics_validated": false,
+    "scope": "population_only",
+    "sequential_efficiency_established": false,
+    "source_spec_sha256": "7d818999c718ca95df7c66fd39d028b7dab61ef45d5ad1c86830016c4c74e946",
+    "unsupported_design": false,
+    "unsupported_inference": false,
+    "warnings": [
+      "Sampling declarations are not proved. Applicable population claims remain relative to the target, model, and verification evidence.",
+      "Sampling design is NOT_DECLARED; no iid guarantee is established."
+    ]
+  },
+  "tangent_verification": {
+    "describe": "T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+    "excluded_directions_checked": 0,
+    "failures": [],
+    "formal_entry_point": "candidate_isEIF_of_full_tangent",
+    "is_full": true,
+    "laws": [
+      "uniform",
+      "skewed",
+      "near-degenerate"
+    ],
+    "max_membership_residual": "0",
+    "membership": "NOT_APPLICABLE",
+    "obligations": [],
+    "projection_laws": "OK",
+    "status": "TANGENT_STRUCTURAL",
+    "warnings": []
+  },
+  "target_derivative_request": {
+    "fallback": false,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "option": "--prove-target-derivative",
+    "path_class": "the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope)",
+    "reported_result": "JOINED_THEOREM",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "OBTAINED"
+  },
+  "target_obstruction": {},
+  "verdict": "FORMALLY_VERIFIED",
+  "verdict_meaning": "The generated certificate was accepted by the Lean kernel against StatLean; no `sorry`, no `sorryAx`. Kernel acceptance is not by itself a claim that the candidate is the EIF of the declared estimand, and \u2014 where the route bound no statement \u2014 not even a claim about *which* proposition was proved. What this certificate establishes is stated link by link under **Proof scope** below.",
+  "warnings": [
+    "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'fixed_reference_selected_mean'; the continuous layer covers these estimand kinds: cdf, constant, covariance, estimating_equation, expected_conditional_variance, iterated_mean, mean, moment, polynomial_moment, ratio_of_means, variance"
+  ]
+}

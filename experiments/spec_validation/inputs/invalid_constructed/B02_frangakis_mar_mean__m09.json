@@ -1,0 +1,17 @@
+{
+ "estimand": {
+  "kind": "mar_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "bogus": 1
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "Y"
+  ]
+ }
+}

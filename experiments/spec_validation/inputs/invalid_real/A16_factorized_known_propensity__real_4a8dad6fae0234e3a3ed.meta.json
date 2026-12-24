@@ -1,0 +1,7 @@
+{
+ "case": "A16_factorized_known_propensity",
+ "violated_check": "from_dict|model.structured_assumptions_ declares p(A | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+ "src": "A16_factorized_known_propensity__4a8dad6fae0234e3a3ed",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[0] declares p(A | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'"
+}

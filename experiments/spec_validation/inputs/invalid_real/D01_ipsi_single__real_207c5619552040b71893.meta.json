@@ -1,0 +1,7 @@
+{
+ "case": "D01_ipsi_single",
+ "violated_check": "from_dict|specification requires a _ section \u2014 an EIF is a property of an estimand together with a model, never of an estimand alone",
+ "src": "D01_ipsi_single__207c5619552040b71893",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: specification requires a 'model' section \u2014 an EIF is a property of an estimand together with a model, never of an estimand alone"
+}

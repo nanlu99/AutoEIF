@@ -1,0 +1,57 @@
+{
+  "_comment": [
+    "Psi(P) = Cov(Y,W) / Cov(X,W): the Wald ratio for a binary instrument W,",
+    "treatment X and outcome Y.",
+    "",
+    "Reference: Imbens & Angrist, 'Identification and estimation of local",
+    "average treatment effects', Econometrica 62(2), 1994.",
+    "",
+    "WHAT AUTOEIF DOES AND DOES NOT SAY. It derives the efficient influence",
+    "function of the OBSERVED-DATA functional Cov(Y,W)/Cov(X,W),",
+    "",
+    "    phi = [ (W - EW)(Y - EY) - lambda * (W - EW)(X - EX) ] / Cov(X,W).",
+    "",
+    "That this functional equals a LOCAL AVERAGE TREATMENT EFFECT requires",
+    "instrument validity, exclusion and monotonicity. AutoEIF establishes none",
+    "of those. They are declared below as model assumptions and reproduced in",
+    "the report: they are conditions on the world, not on the algebra.",
+    "",
+    "Cov(X,W) != 0 is the instrument-relevance condition. It is surfaced as an",
+    "assumption and bound in the generated theorem as `hden`.",
+    "",
+    "Domain of the functional: under a law",
+    "where X and W are independent, Cov(X,W) = 0 and Psi is UNDEFINED. The",
+    "verifier skips such a law and says so, rather than reporting a failure --",
+    "a law outside the estimand's domain is not a counterexample. If every law",
+    "tried is outside the domain the verdict is ERROR, not PASS."
+  ],
+  "estimand": {
+    "kind": "ratio_of_polynomials",
+    "numerator": {
+      "_comment": "Cov(Y,W) = E[YW] - E[Y]E[W]",
+      "terms": [
+        {"coeff": 1, "moments": [{"Y": 1, "W": 1}]},
+        {"coeff": -1, "moments": [{"Y": 1}, {"W": 1}]}
+      ]
+    },
+    "denominator": {
+      "_comment": "Cov(X,W) = E[XW] - E[X]E[W]",
+      "terms": [
+        {"coeff": 1, "moments": [{"X": 1, "W": 1}]},
+        {"coeff": -1, "moments": [{"X": 1}, {"W": 1}]}
+      ]
+    }
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y", "X", "W"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "Relevance: Cov_P(X, W) != 0, so the Wald ratio is defined and pathwise differentiable.",
+      "Instrument validity: W is independent of the potential outcomes and of the compliance type.",
+      "Exclusion: W affects Y only through X.",
+      "Monotonicity: there are no defiers.",
+      "The last three are NOT established by AutoEIF. Without them the derived influence function is still correct for Cov(Y,W)/Cov(X,W), but that functional is not a treatment effect."
+    ]
+  }
+}

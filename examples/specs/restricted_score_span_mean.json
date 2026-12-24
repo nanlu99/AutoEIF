@@ -1,0 +1,17 @@
+{
+  "estimand": {
+    "kind": "mean",
+    "of": "Y"
+  },
+  "model": {
+    "kind": "score_span",
+    "observation": ["Y"],
+    "generator": {
+      "of": "Y"
+    },
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "The submodel's score is the centred coordinate Y − E_P[Y]."
+    ]
+  }
+}

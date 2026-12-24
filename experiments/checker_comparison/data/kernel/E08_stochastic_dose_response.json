@@ -1,0 +1,335 @@
+{
+ "case": "E08_stochastic_dose_response",
+ "correct": {
+  "cand_id": "E08_stochastic_dose_response#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 145.45318412780762,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "stochastic_dose_response",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "e1174c0e2ed022c078cc33af53cace14cdfee660711e96184a2f2c413b84ed62",
+   "candidate_ir": "(* (+ (* (E| (A L) (obs Y)) (const -1/1) (density A (obs A)) (density L (obs L))) (* (const -2/1) (intQ (draw (law f_A (coord A Lebesgue)) (law f_L (coord L counting))) (held ) (E| (A L) (obs Y))) (nuisance f_A_L (obs A) (obs L))) (* (density A (obs A)) (density L (obs L)) (obs Y)) (* (intQ (draw (law f_A (coord A Lebesgue))) (held L) (E| (A L) (obs Y))) (nuisance f_A_L (obs A) (obs L))) (* (intQ (draw (law f_L (coord L counting))) (held A) (E| (A L) (obs Y))) (nuisance f_A_L (obs A) (obs L)))) (^ (nuisance f_A_L (obs A) (obs L)) -1))",
+   "warnings": [
+    "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand The continuous layer is therefore the only independent falsification of the compiled derivative."
+   ],
+   "numerical_status": "UNSUPPORTED",
+   "numerical_detail": {
+    "reason": "the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand"
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "e1174c0e2ed022c078cc33af53cace14cdfee660711e96184a2f2c413b84ed62"
+ },
+ "wrong": {
+  "E08_stochastic_dose_response#ctl:fixed_varpi_missing_term": {
+   "outcome": "rejected_numerical",
+   "seconds": 61.96279835700989,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "stochastic_dose_response",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "fa3d57f4f60989c3ee3214ad3d73b2cfa42dfc11e29f1b3545b60cba546aeb29",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, the stochastic dose-response representer minus 2\u03c8. Usual causes: the intervention density treated as fixed (the T_A block dropped and the centring at \u03c8), a marginal block deleted or counted twice, \u2212\u03c8 in place of \u22122\u03c8, or the weight \u03d6(A)p(L)/f(A, L) dropped or replaced by p(L)/f(A, L)",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: [witness/linear-tilt] score sin(Y), affine: d/dt \u03a8 = 0.5184763555783789 vs E[\u03c6 s] = 0.41636594245277053 (error 1.021e-01 does not shrink with the step; noise floor 3.2e-11); [witness/linear-tilt] score sin(Y), exp_tilt: d/dt \u03a8 = 0.5184763538581549 vs E[\u03c6 s] = 0.41636594245277053 (error 1.021e-01 does not shrink with the step; noise floor 3.2e-11)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "fa3d57f4f60989c3ee3214ad3d73b2cfa42dfc11e29f1b3545b60cba546aeb29",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "fa3d57f4f60989c3ee3214ad3d73b2cfa42dfc11e29f1b3545b60cba546aeb29",
+   "reused_pool_run": false
+  },
+  "E08_stochastic_dose_response#ctl:missing_PL_term": {
+   "outcome": "rejected_numerical",
+   "seconds": 64.4649965763092,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "stochastic_dose_response",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "edb76a3c79be4cf42f4efe924d31441665689082b48e646c6e60cde3027e3517",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, the stochastic dose-response representer minus 2\u03c8. Usual causes: the intervention density treated as fixed (the T_A block dropped and the centring at \u03c8), a marginal block deleted or counted twice, \u2212\u03c8 in place of \u22122\u03c8, or the weight \u03d6(A)p(L)/f(A, L) dropped or replaced by p(L)/f(A, L)",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: [witness/linear-tilt] score sin(Y), affine: d/dt \u03a8 = 0.5184763555783789 vs E[\u03c6 s] = 0.4418768040794928 (error 7.660e-02 does not shrink with the step; noise floor 3.2e-11); [witness/linear-tilt] score sin(Y), exp_tilt: d/dt \u03a8 = 0.5184763538581549 vs E[\u03c6 s] = 0.4418768040794928 (error 7.660e-02 does not shrink with the step; noise floor 3.2e-11)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "edb76a3c79be4cf42f4efe924d31441665689082b48e646c6e60cde3027e3517",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "edb76a3c79be4cf42f4efe924d31441665689082b48e646c6e60cde3027e3517",
+   "reused_pool_run": false
+  },
+  "E08_stochastic_dose_response#ctl:xi_uncentered_as_eif": {
+   "outcome": "rejected_numerical",
+   "seconds": 65.49127507209778,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "stochastic_dose_response",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "a017f223ddcc95e8762ff35d153c9fe2b5c90b83f5afccd7425652ad0320a366",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, the stochastic dose-response representer minus 2\u03c8. Usual causes: the intervention density treated as fixed (the T_A block dropped and the centring at \u03c8), a marginal block deleted or counted twice, \u2212\u03c8 in place of \u22122\u03c8, or the weight \u03d6(A)p(L)/f(A, L) dropped or replaced by p(L)/f(A, L)",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: [witness/linear-tilt] E_P[\u03c6] = 7.917e-01; [exp-tilt/three-levels] E_P[\u03c6] = 8.029e-01",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "a017f223ddcc95e8762ff35d153c9fe2b5c90b83f5afccd7425652ad0320a366",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "a017f223ddcc95e8762ff35d153c9fe2b5c90b83f5afccd7425652ad0320a366",
+   "reused_pool_run": false
+  },
+  "E08_stochastic_dose_response#ctl:xi_minus_psi_only": {
+   "outcome": "rejected_numerical",
+   "seconds": 65.40983271598816,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "stochastic_dose_response",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "edb76a3c79be4cf42f4efe924d31441665689082b48e646c6e60cde3027e3517",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, the stochastic dose-response representer minus 2\u03c8. Usual causes: the intervention density treated as fixed (the T_A block dropped and the centring at \u03c8), a marginal block deleted or counted twice, \u2212\u03c8 in place of \u22122\u03c8, or the weight \u03d6(A)p(L)/f(A, L) dropped or replaced by p(L)/f(A, L)",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: [witness/linear-tilt] score sin(Y), affine: d/dt \u03a8 = 0.5184763555783789 vs E[\u03c6 s] = 0.4418768040794928 (error 7.660e-02 does not shrink with the step; noise floor 3.2e-11); [witness/linear-tilt] score sin(Y), exp_tilt: d/dt \u03a8 = 0.5184763538581549 vs E[\u03c6 s] = 0.4418768040794928 (error 7.660e-02 does not shrink with the step; noise floor 3.2e-11)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "edb76a3c79be4cf42f4efe924d31441665689082b48e646c6e60cde3027e3517",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "edb76a3c79be4cf42f4efe924d31441665689082b48e646c6e60cde3027e3517",
+   "reused_pool_run": false
+  },
+  "E08_stochastic_dose_response#ctl:weight_missing_varpi": {
+   "outcome": "rejected_numerical",
+   "seconds": 55.93709063529968,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "stochastic_dose_response",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "02f6bd8083ea459a75734b43bf2dc08edf91ffd535af99008f769891e06711bc",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, the stochastic dose-response representer minus 2\u03c8. Usual causes: the intervention density treated as fixed (the T_A block dropped and the centring at \u03c8), a marginal block deleted or counted twice, \u2212\u03c8 in place of \u22122\u03c8, or the weight \u03d6(A)p(L)/f(A, L) dropped or replaced by p(L)/f(A, L)",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: [witness/linear-tilt] score sin(Y), affine: d/dt \u03a8 = 0.5184763555783789 vs E[\u03c6 s] = 0.502674171592892 (error 1.580e-02 does not shrink with the step; noise floor 3.2e-11); [witness/linear-tilt] score sin(Y), exp_tilt: d/dt \u03a8 = 0.5184763538581549 vs E[\u03c6 s] = 0.502674171592892 (error 1.580e-02 does not shrink with the step; noise floor 3.2e-11)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "02f6bd8083ea459a75734b43bf2dc08edf91ffd535af99008f769891e06711bc",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "02f6bd8083ea459a75734b43bf2dc08edf91ffd535af99008f769891e06711bc",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

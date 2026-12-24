@@ -1,0 +1,35 @@
+[bundle verdict FORMALLY_VERIFIED; candidate c763009b0d0f…]
+
+[proof scope] what the Lean certificate establishes
+  AutoEIF symbolically compiled the functional derivative (a formal symbolic
+  calculation, checked numerically). Lean/StatLean formally certified the
+  emitted candidate as the efficient influence function relative to that
+  compiled derivative and the tangent space the model declaration defines.
+  In addition, Lean proved that the compiled derivative is the pathwise
+  derivative of the declared Ψ along every path the declared model admits,
+  so the chain from the input estimand is closed formally: Ψ → DΨ is proved
+  in Lean on this run.
+  chain: Ψ→DΨ-core-step=TRUSTED_COMPILER  numeric=PASS  represents-dΨ=PROVED
+         T=STRUCTURAL  φ∈T=PROVED  axioms=PASS
+         Ψ→DΨ-in-Lean=PROVED_DECLARED_MODEL  statement-bound=True
+  open items, but the candidate IS certified relative to the compiled derivative:
+    - Tangent space: concluded from the model declaration (a locally
+      nonparametric model has T = L²₀(P)); no Lean theorem connects T to the
+      model.
+    note: T = ⊤ because the model was DECLARED locally nonparametric; that
+          is the model's definition, not a theorem derived from a structural
+          factorisation.
+    note: The certificate's derivative (hRepr) is the route's template; a
+          SymPy comparison, not a Lean proof, shows it equal to the
+          derivative AutoEIF compiled (binding: EQUAL). Side conditions:
+          every tangent direction of the certificate is mean-zero (T is a
+          submodule of L2_0(P)), so a P-constant difference does not change
+          D_h(s) = <h, s>; SymPy cancellation assumes the denominators it
+          cancels are nonzero; the route's positivity/overlap hypotheses
+          state them.
+  exit 0: Lean also proved Ψ → DΨ over the declared model, as
+          --require-end-to-end demanded.
+[target-derivative proof: not needed; the default certificate already records functional_derivative_lean=PROVED_DECLARED_MODEL]
+[--require-end-to-end is not relaxed by --prove-target-derivative: the result reported is the default pipeline's, and the gate judged it exactly as without the request; exit 0]
+
+[written: out/report.md, out/report.json, out/ (bundle: manifest.json, REPRODUCE.md, certificate.lean, verify_bundle.sh, SHA256SUMS, …)]

@@ -1,0 +1,22 @@
+{
+ "case": "A01_constant",
+ "kind": "constant",
+ "model": "nonparametric",
+ "observation": [
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.20093369483947754,
+ "raw": "0",
+ "raw_srepr": "Integer(0)",
+ "compiled": "0",
+ "compiled_srepr": "Integer(0)",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

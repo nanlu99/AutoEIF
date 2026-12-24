@@ -1,0 +1,38 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "p",
+  "reference_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "The marginal distribution of X is absolutely continuous with respect to Lebesgue measure.",
+   "The conditional probability of R=1 given X is bounded below by a positive constant almost surely.",
+   "E_F[R * Y^2] is finite."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "X",
+    "given": []
+   },
+   {
+    "kind": "other",
+    "text": "The conditional probability of R = 1 given X is bounded below by a positive constant almost surely."
+   },
+   {
+    "kind": "other",
+    "text": "E_F[R * Y^2] is finite"
+   }
+  ]
+ }
+}

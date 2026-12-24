@@ -1,0 +1,69 @@
+{
+ "case": "A15_score_span_mean",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A15_score_span_mean#sys",
+  "ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+  "ir_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "run_candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "same_as_run_candidate": true,
+  "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+  "sstr": "Y_star - Expectation(Y)",
+  "text_sha256": "30328362b7304300d60fe77c19bb2431d06f6d4c3b7dff1f4a3eea8388591081",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A15_score_span_mean#ctl:inverse_variance_scaled",
+   "key": "fca62644deadcddb9523",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E (obs Y)) (const -1/1)) (obs Y)) (^ (+ (* (^ (E (obs Y)) 2) (const -1/1)) (E (^ (obs Y) 2))) -1))",
+   "ir_sha": "cafa82eec56fee101419665179d7f3dc577d791e83282a8642e3324af0080b2a",
+   "latex": "\\frac{Y_{star} - \\mathbb{E}\\!\\left[Y\\right]}{- \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2} + \\mathbb{E}\\!\\left[Y^{2}\\right]}",
+   "sstr": "(Y_star - Expectation(Y))/(-Expectation(Y)**2 + Expectation(Y**2))",
+   "text_sha256": "3e406d034174a7ca31753e8c8cf2794c80066c92da01307e3d2783951afcca09"
+  },
+  {
+   "cand_id": "A15_score_span_mean#ctl:variance_scaled",
+   "key": "36827e46d3050e646a82",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E (obs Y)) (const -1/1)) (obs Y)) (+ (* (^ (E (obs Y)) 2) (const -1/1)) (E (^ (obs Y) 2))))",
+   "ir_sha": "dbffb9c1291a0a3a1905a45c09cff94c1188d8e228252cd8111af4dc5cadf229",
+   "latex": "\\left(Y_{star} - \\mathbb{E}\\!\\left[Y\\right]\\right) \\left(- \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2} + \\mathbb{E}\\!\\left[Y^{2}\\right]\\right)",
+   "sstr": "(Y_star - Expectation(Y))*(-Expectation(Y)**2 + Expectation(Y**2))",
+   "text_sha256": "d2c2255b1f432d343f25bbc8233a3a8cebee63f6bd67e78eb807147a2d3e198d"
+  },
+  {
+   "cand_id": "A15_score_span_mean#ctl:uncentered_Y",
+   "key": "2e395a0fd27316b2a7f5",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(obs Y)",
+   "ir_sha": "260beeba496bea0467cfc6ca3f666f3bfc3f96378ae6d9f16ab305f0aa2c60e7",
+   "latex": "Y_{star}",
+   "sstr": "Y_star",
+   "text_sha256": "feace56505578d91f86ccd533a6cd949f7bd16cd32e6b51e26d659bf6f8dd12a"
+  },
+  {
+   "cand_id": "A15_score_span_mean#ctl:zero_function",
+   "key": "eb87cac007695c0359d1",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(const 0/1)",
+   "ir_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+   "latex": "0",
+   "sstr": "0",
+   "text_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  }
+ ]
+}

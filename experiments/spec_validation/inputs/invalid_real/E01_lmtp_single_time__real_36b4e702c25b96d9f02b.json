@@ -1,0 +1,40 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_mean",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "L",
+  "levels": [
+   0,
+   1,
+   2
+  ],
+  "covariate_levels": [],
+  "policy": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L",
+   "A",
+   "Y"
+  ],
+  "assumptions": [
+   "E[Y^2] < ∞",
+   "Support condition: ∀ l ∈ L P-almost surely, ∀ a ∈ {0, 1} : if P(A = a | L = l) > 0, then P(A = a + 1 | L = l) ≥ c for some c > 0."
+  ]
+ }
+}

@@ -1,0 +1,1081 @@
+{
+  "artifact_dir": "<path>",
+  "evidence": {
+    "candidate_sha256": [
+      "0284f0ca60e99ed625338c5c463826e8d8b1d359e24dbf8bbbf932cec493ec6b"
+    ],
+    "candidates": [
+      {
+        "node": {
+          "args": [
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "-355/108"
+                },
+                {
+                  "name": "Y00",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "1471/216"
+                },
+                {
+                  "name": "Y01",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "2551/324"
+                },
+                {
+                  "name": "Y10",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "7151/648"
+                },
+                {
+                  "name": "Y11",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "op": "const",
+              "value": "-601/6"
+            }
+          ],
+          "op": "add"
+        },
+        "sha256": "0284f0ca60e99ed625338c5c463826e8d8b1d359e24dbf8bbbf932cec493ec6b",
+        "version": 1
+      }
+    ],
+    "chart": {
+      "coordinate_order": "A_row_major_then_R_row_major_then_S_row_major",
+      "dimension": 3,
+      "domain": "det(A+t*dA) != 0",
+      "exact_rank": 1,
+      "free_physical_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "Schur_complement_rank_chart",
+      "pivot_inverse": [
+        [
+          "1"
+        ]
+      ],
+      "point_coordinates": [
+        "1",
+        "2",
+        "3"
+      ],
+      "real_path": "[[A+t*dA,R+t*dR],[S+t*dS,(S+t*dS)*(A+t*dA)^(-1)*(R+t*dR)]]"
+    },
+    "checks": {
+      "actual_candidate_matches_coefficients": true,
+      "all_tangent_derivative_pairings": true,
+      "candidate_centered": true,
+      "candidate_in_score_span": true,
+      "finite_gaussian_second_moments": true,
+      "retained_derivative_centered": true,
+      "retained_derivative_matches_independent_target_jacobian": true,
+      "score_adjoint_gaussian_moments": true
+    },
+    "ci_valid": false,
+    "coefficient_contract": {
+      "candidate_coefficients": [
+        [
+          "-355/108",
+          "1471/216",
+          "2551/324",
+          "7151/648"
+        ]
+      ],
+      "candidate_covariance": [
+        [
+          "5786555/7776"
+        ]
+      ],
+      "center": [
+        "1",
+        "2",
+        "3",
+        "6"
+      ],
+      "derivative_on_chart": [
+        [
+          "-139/2",
+          "479/12",
+          "539/18"
+        ]
+      ],
+      "gaussian_tangent_theorem_kernel_proved": false,
+      "information": [
+        [
+          "32",
+          "-14",
+          "-9"
+        ],
+        [
+          "-14",
+          "34/5",
+          "18/5"
+        ],
+        [
+          "-9",
+          "18/5",
+          "16/5"
+        ]
+      ],
+      "noise_covariance": [
+        [
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "2"
+        ]
+      ],
+      "observation_order": [
+        "Y00",
+        "Y01",
+        "Y10",
+        "Y11"
+      ],
+      "retained_derivative_coefficients": [
+        [
+          "7/3",
+          "4",
+          "6",
+          "431/36"
+        ]
+      ],
+      "score_coefficients": [
+        [
+          "2",
+          "1",
+          "1",
+          "-5"
+        ],
+        [
+          "-4/5",
+          "1/5",
+          "-4/5",
+          "11/5"
+        ],
+        [
+          "-3/5",
+          "-3/5",
+          "2/5",
+          "7/5"
+        ]
+      ],
+      "span_weights": [
+        [
+          "6203/324",
+          "18949/648",
+          "1091/36"
+        ]
+      ],
+      "tangent_basis": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "-6",
+          "3",
+          "2"
+        ]
+      ],
+      "tangent_connection": "DECLARED_GAUSSIAN_EXACT_RANK_SCORE_SPAN",
+      "target_jacobian": [
+        [
+          "7/3",
+          "4",
+          "6",
+          "431/36"
+        ]
+      ],
+      "version": 1
+    },
+    "coefficient_contract_sha256": "1ee31f961369501856b7a3773d2a0e704f701066acebbd8a840a100dd3f97d60",
+    "evaluation_backend": "exact_rational_point_and_known_noise",
+    "formal_verification": {
+      "reason": "No Gaussian model Lean certificate in this API.",
+      "status": "UNSUPPORTED"
+    },
+    "method": "exact_gaussian_rank_chart_score_span_moments",
+    "model": {
+      "column_permutation": [
+        0,
+        1
+      ],
+      "entry_layout": [
+        [
+          "Y00",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Y01",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Y10",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Y11",
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "lowrank_gaussian",
+      "known_covariance": [
+        [
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "2"
+        ]
+      ],
+      "observation_scheme": "fully_observed",
+      "rank": 1,
+      "row_permutation": [
+        0,
+        1
+      ],
+      "shape": [
+        2,
+        2
+      ],
+      "version": 1
+    },
+    "model_sha256": "2ba9a8b179e75469e89120daa407d3f2892a12371d8732ec9a6cafc22671d6ce",
+    "point": {
+      "mean": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "6"
+        ]
+      ]
+    },
+    "point_sha256": "59dca391a6441131771a8e627dd54a5d6d866077c3bc87742217fc2a24230296",
+    "qmd_proved": false,
+    "record_sha256": "84dde128106b5f5845c2ee05d2cc44b03b846dcfdfb5e54a031a53108e1711d9",
+    "retained_derivative_sha256": [
+      "25b924a9b47a0163f125e8f464155345b9ae1ee274b00add581cb91468b3c0aa"
+    ],
+    "retained_derivatives": [
+      {
+        "node": {
+          "args": [
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "4"
+                },
+                {
+                  "name": "Y01",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "431/36"
+                },
+                {
+                  "name": "Y11",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "6"
+                },
+                {
+                  "name": "Y10",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "7/3"
+                },
+                {
+                  "name": "Y00",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "op": "const",
+              "value": "-601/6"
+            }
+          ],
+          "op": "add"
+        },
+        "sha256": "25b924a9b47a0163f125e8f464155345b9ae1ee274b00add581cb91468b3c0aa",
+        "version": 1
+      }
+    ],
+    "source_program": {
+      "body": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "name": "M",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "name": "M",
+                        "op": "ref"
+                      }
+                    ],
+                    "op": "transpose"
+                  }
+                ],
+                "op": "matmul"
+              }
+            ],
+            "op": "trace"
+          },
+          {
+            "args": [
+              {
+                "base": {
+                  "body": {
+                    "name": "Y00",
+                    "op": "coord"
+                  },
+                  "law": "P",
+                  "op": "expectation",
+                  "over": [
+                    "Y00",
+                    "Y01",
+                    "Y10",
+                    "Y11"
+                  ]
+                },
+                "op": "pow",
+                "power": 2
+              },
+              {
+                "body": {
+                  "name": "Y11",
+                  "op": "coord"
+                },
+                "law": "P",
+                "op": "expectation",
+                "over": [
+                  "Y00",
+                  "Y01",
+                  "Y10",
+                  "Y11"
+                ]
+              }
+            ],
+            "op": "div"
+          }
+        ],
+        "op": "add"
+      },
+      "definitions": {
+        "M": {
+          "body": {
+            "args": [
+              {
+                "name": "Y00",
+                "op": "coord"
+              },
+              {
+                "name": "Y01",
+                "op": "coord"
+              },
+              {
+                "name": "Y10",
+                "op": "coord"
+              },
+              {
+                "name": "Y11",
+                "op": "coord"
+              }
+            ],
+            "op": "stack",
+            "shape": [
+              2,
+              2
+            ]
+          },
+          "law": "P",
+          "op": "expectation",
+          "over": [
+            "Y00",
+            "Y01",
+            "Y10",
+            "Y11"
+          ]
+        }
+      },
+      "version": 2
+    },
+    "source_program_sha256": "5cff77917f55a1186996cd5d53c98a73f3fceb944f2e9444be6c15d77b8c5746",
+    "statistical_parameter_domain": "real_exact_rank_open_Schur_chart",
+    "status": "NUMERICALLY_VERIFIED_ONLY",
+    "target_shape": [],
+    "target_value": [
+      "301/6"
+    ],
+    "trusted_compilation": {
+      "conditions": [
+        {
+          "condition": "nonzero locally",
+          "kind": "denominator",
+          "source_path": [
+            1
+          ],
+          "value_at_point": "6"
+        }
+      ],
+      "coordinate_order": [
+        "Y00",
+        "Y01",
+        "Y10",
+        "Y11"
+      ],
+      "differentiation_kernel_proved": false,
+      "mean_expressions": [
+        "M_0**2 + M_0**2/M_3 + M_1**2 + M_2**2 + M_3**2"
+      ],
+      "rule": "affine_gaussian_expectation_then_sympy_diff",
+      "status": "TRUSTED_SYMBOLIC",
+      "target_shape": []
+    },
+    "trusted_compilation_sha256": "258de42aa9abf64454018c7a17b6240ccd40edae1cb910ff4e386ae6f598684e",
+    "version": 1
+  },
+  "family": "lowrank_gaussian",
+  "formal": {
+    "accepted": true,
+    "artifact_contract": {
+      "candidate_binding": [
+        "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 4 → ↥(L2ZeroMean P)) (k : Fin 1), candidate P z k = AutoEIF.FiniteScoreLift.combination ((![![(-355 / 108 : ℝ), (1471 / 216 : ℝ), (2551 / 324 : ℝ), (7151 / 648 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z",
+        "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 4 → ↥(L2ZeroMean P)) (k : Fin 1), retained P z k = AutoEIF.FiniteScoreLift.combination ((![![(7 / 3 : ℝ), (4 : ℝ), (6 : ℝ), (431 / 36 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z",
+        "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 4 → ↥(L2ZeroMean P)), scoreSpan P z = AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)",
+        "noiseCovariance = (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (1 : ℝ)], ![(1 : ℝ), (2 : ℝ), (1 : ℝ), (1 : ℝ)], ![(1 : ℝ), (1 : ℝ), (2 : ℝ), (1 : ℝ)], ![(1 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ)]] : Fin 4 → Fin 4 → ℝ)",
+        "scoreCoefficients = (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)",
+        "candidateCoefficients = (![![(-355 / 108 : ℝ), (1471 / 216 : ℝ), (2551 / 324 : ℝ), (7151 / 648 : ℝ)]] : Fin 1 → Fin 4 → ℝ)",
+        "retainedCoefficients = (![![(7 / 3 : ℝ), (4 : ℝ), (6 : ℝ), (431 / 36 : ℝ)]] : Fin 1 → Fin 4 → ℝ)",
+        "spanWeights = (![![(6203 / 324 : ℝ), (18949 / 648 : ℝ), (1091 / 36 : ℝ)]] : Fin 1 → Fin 3 → ℝ)",
+        "meanCenter = (![(1 : ℝ), (2 : ℝ), (3 : ℝ), (6 : ℝ)] : Fin 4 → ℝ)",
+        "observationNames = (![\"Y00\", \"Y01\", \"Y10\", \"Y11\"] : Fin 4 → String)",
+        "sourceBinding = \"5cff77917f55a1186996cd5d53c98a73f3fceb944f2e9444be6c15d77b8c5746\"",
+        "modelBinding = \"2ba9a8b179e75469e89120daa407d3f2892a12371d8732ec9a6cafc22671d6ce\"",
+        "pointBinding = \"59dca391a6441131771a8e627dd54a5d6d866077c3bc87742217fc2a24230296\"",
+        "contractBinding = \"b9f194949478680639bd0dc66abc1261cb16b90e0ec583fceffd7a2f21071f5c\""
+      ],
+      "expected_type": "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 4 → ↥(L2ZeroMean P)) (hCov : ∀ i j, ⟪z i, z j⟫_ℝ = (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (1 : ℝ)], ![(1 : ℝ), (2 : ℝ), (1 : ℝ), (1 : ℝ)], ![(1 : ℝ), (1 : ℝ), (2 : ℝ), (1 : ℝ)], ![(1 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ)]] : Fin 4 → Fin 4 → ℝ) i j),\n  (∀ k : Fin 1, _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction P (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)) (AutoEIF.FiniteScoreLift.derivative (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)) ((fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(7 / 3 : ℝ), (4 : ℝ), (6 : ℝ), (431 / 36 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z) k)) ((fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-355 / 108 : ℝ), (1471 / 216 : ℝ), (2551 / 324 : ℝ), (7151 / 648 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z) k)) ∧\n  (∀ a : Fin 1 → ℝ, _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction P (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)) (AutoEIF.FiniteScoreLift.derivative (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)) (AutoEIF.FiniteScoreLift.combination a (fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(7 / 3 : ℝ), (4 : ℝ), (6 : ℝ), (431 / 36 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z))) (AutoEIF.FiniteScoreLift.combination a (fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-355 / 108 : ℝ), (1471 / 216 : ℝ), (2551 / 324 : ℝ), (7151 / 648 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z)))",
+      "prelude_pins": [
+        {
+          "block_sha256": "b8e39a0b716cffdb3687ad15e52bb1ee430facca07441636a7fb8ed2e90c56f0",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen AsymptoticStatistics.Core.Pathwise\nopen scoped InnerProductSpace ENNReal BigOperators",
+          "context_sha256": "c92fe0d5b3016b1bafed1b6a68997b2aef4fe1f5b3852706e7e8ed8942379fd5",
+          "file_sha256": "cdceab3a54ace6529ccd1f4a25414b5bfacad8408f94a38d08a7ce1271e6a7df",
+          "length": 11768,
+          "offset": 227,
+          "source": "lean/proofs/Projection.lean",
+          "text": "",
+          "transform": "projection"
+        },
+        {
+          "block_sha256": "2f91f7840e5cca280cac7b79172585bd2975b6f4626cef28a56b757c1cc2795d",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen AsymptoticStatistics.Core.Pathwise\nopen scoped InnerProductSpace ENNReal BigOperators",
+          "context_sha256": "c92fe0d5b3016b1bafed1b6a68997b2aef4fe1f5b3852706e7e8ed8942379fd5",
+          "file_sha256": "39d5fb9bfa18e029aee2ccdae6caf10494e6dcd4e90cc16365f693b31c818789",
+          "length": 5352,
+          "offset": 11996,
+          "source": "lean/proofs/FiniteScoreLift.lean",
+          "text": "",
+          "transform": "strip_imports_and_axiom_prints"
+        }
+      ],
+      "route": "finite_score_span_lift",
+      "source_sha256": "e27616f80657fe0ed6cdfe6597efa45ab06765e5c76e9f04d3bdce101be3c19e",
+      "statement_names": [],
+      "theorem": "AutoEIF.GeneratedFiniteScore.autoeif_certificate"
+    },
+    "assumptions": [
+      "The ordered observation residuals are centered L² variables on one common probability law P.",
+      "Their actual inner products equal the bound covariance matrix; this may be singular.",
+      "The tangent is DECLARED to be the span of the bound score combinations. Statistical-model attainability/QMD and identification with the full tangent are not kernel-proved.",
+      "Source differentiation and normalization of the actual affine IR to centered coefficients are compiler operations, not proved in Lean. Source/model/point, candidate, retained derivative and coordinate order have separate external bindings. The generic constructor binds caller-declared identity strings; source-record consistency requires an independently replaying adapter."
+    ],
+    "checks": {
+      "allowed_axioms": true,
+      "candidate_bound": true,
+      "contained": true,
+      "kernel_status": true,
+      "retained_derivative_bound": true,
+      "statement_bound": true
+    },
+    "compiled_dependencies_authenticated": false,
+    "declared_artifact_scope": {
+      "axiom_audit": "FAIL",
+      "candidate_membership": "PROVED",
+      "candidate_representation": "PROVED",
+      "certified_eif_relative_to_compiled_derivative": false,
+      "contract_version": 3,
+      "functional_derivative_lean": "NONE",
+      "lean_typechecked": false,
+      "notes": [
+        "Conditional finite score-span certificate for every component and every fixed linear contrast on one shared experiment."
+      ],
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "UNSUPPORTED",
+      "tangent_connection": "DECLARED",
+      "undischarged": [
+        "NO KERNEL-CHECKED TYPED WITNESS. Nothing ties the headline theorem to a declared statement, so nothing establishes WHICH proposition was proved — even if the file compiled with a clean axiom audit. Every Lean row is therefore at its weakest value, whatever the route intended.",
+        "The axiom audit did not pass. Either a declaration rests on something outside Lean's three standard axioms, or no audit ran — and an audit that never ran is not a pass.",
+        "No independent numerical check ran, so the compiled symbolic step carries no falsification evidence on this run.",
+        "T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.",
+        "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove Ψ → DΨ on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation.",
+        "No retained-derivative binding was recorded for this certificate, so nothing ties its derivative to the one AutoEIF compiled and no claim relative to the compiled derivative is made."
+      ]
+    },
+    "runner": {
+      "artifact_path": "<path>",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "candidate_bound": true,
+      "certificate_sha256": "4756f3c3920e8fad035c755d2abd5032ede5ec281c2e5ece68bdffb195e8f8bd",
+      "contained": true,
+      "containment": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+      "derivative_bound": true,
+      "expected_type": "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 4 → ↥(L2ZeroMean P)) (hCov : ∀ i j, ⟪z i, z j⟫_ℝ = (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (1 : ℝ)], ![(1 : ℝ), (2 : ℝ), (1 : ℝ), (1 : ℝ)], ![(1 : ℝ), (1 : ℝ), (2 : ℝ), (1 : ℝ)], ![(1 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ)]] : Fin 4 → Fin 4 → ℝ) i j),\n  (∀ k : Fin 1, _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction P (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)) (AutoEIF.FiniteScoreLift.derivative (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)) ((fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(7 / 3 : ℝ), (4 : ℝ), (6 : ℝ), (431 / 36 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z) k)) ((fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-355 / 108 : ℝ), (1471 / 216 : ℝ), (2551 / 324 : ℝ), (7151 / 648 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z) k)) ∧\n  (∀ a : Fin 1 → ℝ, _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction P (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)) (AutoEIF.FiniteScoreLift.derivative (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (1 : ℝ), (1 : ℝ), (-5 : ℝ)], ![(-4 / 5 : ℝ), (1 / 5 : ℝ), (-4 / 5 : ℝ), (11 / 5 : ℝ)], ![(-3 / 5 : ℝ), (-3 / 5 : ℝ), (2 / 5 : ℝ), (7 / 5 : ℝ)]] : Fin 3 → Fin 4 → ℝ)) (AutoEIF.FiniteScoreLift.combination a (fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(7 / 3 : ℝ), (4 : ℝ), (6 : ℝ), (431 / 36 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z))) (AutoEIF.FiniteScoreLift.combination a (fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-355 / 108 : ℝ), (1471 / 216 : ℝ), (2551 / 324 : ℝ), (7151 / 648 : ℝ)]] : Fin 1 → Fin 4 → ℝ) k) z)))",
+      "lean_toolchain": "leanprover/lean4:v4.29.1",
+      "missing_modules": [],
+      "prelude_pins": [
+        {
+          "block_sha256": "b8e39a0b716cffdb3687ad15e52bb1ee430facca07441636a7fb8ed2e90c56f0",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen AsymptoticStatistics.Core.Pathwise\nopen scoped InnerProductSpace ENNReal BigOperators",
+          "context_sha256": "c92fe0d5b3016b1bafed1b6a68997b2aef4fe1f5b3852706e7e8ed8942379fd5",
+          "file_sha256": "cdceab3a54ace6529ccd1f4a25414b5bfacad8408f94a38d08a7ce1271e6a7df",
+          "length": 11768,
+          "offset": 227,
+          "source": "lean/proofs/Projection.lean",
+          "text": "",
+          "transform": "projection"
+        },
+        {
+          "block_sha256": "2f91f7840e5cca280cac7b79172585bd2975b6f4626cef28a56b757c1cc2795d",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen AsymptoticStatistics.Core.Pathwise\nopen scoped InnerProductSpace ENNReal BigOperators",
+          "context_sha256": "c92fe0d5b3016b1bafed1b6a68997b2aef4fe1f5b3852706e7e8ed8942379fd5",
+          "file_sha256": "39d5fb9bfa18e029aee2ccdae6caf10494e6dcd4e90cc16365f693b31c818789",
+          "length": 5352,
+          "offset": 11996,
+          "source": "lean/proofs/FiniteScoreLift.lean",
+          "text": "",
+          "transform": "strip_imports_and_axiom_prints"
+        }
+      ],
+      "prelude_reference": {
+        "cache": "none",
+        "compile_seconds": 186.8,
+        "constants": {
+          "AutoEIF.FiniteScoreLift.combination": [
+            "prelude",
+            "8719527693834833110"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative": [
+            "prelude",
+            "7817350996808022127"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_1": [
+            "prelude",
+            "15787611572815578866"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_2": [
+            "prelude",
+            "7470265567623893822"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_3": [
+            "prelude",
+            "13599976571926079546"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_4": [
+            "prelude",
+            "13566722230754627040"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_5": [
+            "prelude",
+            "16978935844810796905"
+          ],
+          "AutoEIF.FiniteScoreLift.tangent": [
+            "prelude",
+            "16820812285858542734"
+          ],
+          "AutoEIF.FiniteScoreLift.tangent._proof_1": [
+            "prelude",
+            "16258048868820015554"
+          ],
+          "AutoEIF.GeneratedFiniteScore.candidate": [
+            "generated",
+            "1548556175"
+          ],
+          "AutoEIF.GeneratedFiniteScore.candidateCoefficients": [
+            "generated",
+            "381816493"
+          ],
+          "AutoEIF.GeneratedFiniteScore.contractBinding": [
+            "generated",
+            "3265150928"
+          ],
+          "AutoEIF.GeneratedFiniteScore.meanCenter": [
+            "generated",
+            "1153674917"
+          ],
+          "AutoEIF.GeneratedFiniteScore.modelBinding": [
+            "generated",
+            "3265150928"
+          ],
+          "AutoEIF.GeneratedFiniteScore.noiseCovariance": [
+            "generated",
+            "777748962"
+          ],
+          "AutoEIF.GeneratedFiniteScore.observationNames": [
+            "generated",
+            "4094685239"
+          ],
+          "AutoEIF.GeneratedFiniteScore.pointBinding": [
+            "generated",
+            "3265150928"
+          ],
+          "AutoEIF.GeneratedFiniteScore.retained": [
+            "generated",
+            "1548556175"
+          ],
+          "AutoEIF.GeneratedFiniteScore.retainedCoefficients": [
+            "generated",
+            "381816493"
+          ],
+          "AutoEIF.GeneratedFiniteScore.scoreCoefficients": [
+            "generated",
+            "3680842683"
+          ],
+          "AutoEIF.GeneratedFiniteScore.scoreSpan": [
+            "generated",
+            "1914550871"
+          ],
+          "AutoEIF.GeneratedFiniteScore.sourceBinding": [
+            "generated",
+            "3265150928"
+          ],
+          "AutoEIF.GeneratedFiniteScore.spanWeights": [
+            "generated",
+            "2518655987"
+          ],
+          "AutoEIF.Projection.smulC._proof_1": [
+            "prelude",
+            "6490460050339096127"
+          ],
+          "AutoEIF.Projection.smulC._proof_2": [
+            "prelude",
+            "3224057989514285276"
+          ]
+        },
+        "generated_names": [
+          "AutoEIF.GeneratedFiniteScore.candidate",
+          "AutoEIF.GeneratedFiniteScore.retained",
+          "AutoEIF.GeneratedFiniteScore.scoreSpan",
+          "AutoEIF.GeneratedFiniteScore.noiseCovariance",
+          "AutoEIF.GeneratedFiniteScore.scoreCoefficients",
+          "AutoEIF.GeneratedFiniteScore.candidateCoefficients",
+          "AutoEIF.GeneratedFiniteScore.retainedCoefficients",
+          "AutoEIF.GeneratedFiniteScore.spanWeights",
+          "AutoEIF.GeneratedFiniteScore.meanCenter",
+          "AutoEIF.GeneratedFiniteScore.observationNames",
+          "AutoEIF.GeneratedFiniteScore.sourceBinding",
+          "AutoEIF.GeneratedFiniteScore.modelBinding",
+          "AutoEIF.GeneratedFiniteScore.pointBinding",
+          "AutoEIF.GeneratedFiniteScore.contractBinding",
+          "AutoEIF.GeneratedFiniteScore.hRepr_memLp"
+        ],
+        "headline_type": "definitional",
+        "module": "AutoEIFCert",
+        "olean_sha256": "fcc66751e120138213f2d1a6473ebfc3dfd2849b8937c28e465a94987e456d42",
+        "pins": [
+          "lean/proofs/Projection.lean",
+          "lean/proofs/FiniteScoreLift.lean"
+        ],
+        "source_sha256": "669018aaeebf7ff18d099b183bc65c200d6f0aedaa57006d29deb68317eb0c39",
+        "statements": {
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check": "1363741498",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind0": "3056309620",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind1": "1636989927",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind10": "2028391845",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind11": "3329713824",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind12": "4175219543",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind13": "1736486573",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind2": "538666548",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind3": "2524237235",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind4": "787751127",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind5": "2948572904",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind6": "327802729",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind7": "870544985",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind8": "2669559377",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind9": "669612796"
+        }
+      },
+      "reason": "",
+      "returncode": 0,
+      "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+      "status": "VERIFIED",
+      "stderr_tail": "",
+      "theorem": "AutoEIF.GeneratedFiniteScore.autoeif_certificate",
+      "type_checked": true
+    },
+    "scope": {
+      "axiom_audit": "PASS",
+      "candidate_membership": "PROVED",
+      "candidate_representation": "PROVED",
+      "certification_basis": "COMPILED_DERIVATIVE",
+      "certified_eif_relative_to_compiled_derivative": true,
+      "contract_version": 3,
+      "functional_derivative_lean": "NONE",
+      "lean_typechecked": true,
+      "notes": [
+        "Conditional finite score-span certificate for every component and every fixed linear contrast on one shared experiment.",
+        "The compiled-derivative-relative claim uses the independently retained native IR and the DECLARED score tangent. It does not establish that this tangent is the full statistical-model tangent."
+      ],
+      "retained_derivative_binding": "BOUND",
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "PASS",
+      "tangent_connection": "DECLARED",
+      "undischarged": [
+        "T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.",
+        "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove Ψ → DΨ on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+      ]
+    },
+    "status": "CONDITIONAL_CERTIFICATE"
+  },
+  "reason": "",
+  "record_sha256": "475b7588dc8663113fb9919fb9f3b6f6409119b42e56853cfa8f5c8fb555957e",
+  "request": {
+    "family": "lowrank_gaussian",
+    "model": {
+      "entry_layout": [
+        [
+          "Y00",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Y01",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Y10",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Y11",
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "lowrank_gaussian",
+      "known_covariance": [
+        [
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "2"
+        ]
+      ],
+      "observation_scheme": "fully_observed",
+      "rank": 1,
+      "shape": [
+        2,
+        2
+      ],
+      "version": 1
+    },
+    "point": {
+      "mean": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "6"
+        ]
+      ]
+    },
+    "program": {
+      "body": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "name": "M",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "name": "M",
+                        "op": "ref"
+                      }
+                    ],
+                    "op": "transpose"
+                  }
+                ],
+                "op": "matmul"
+              }
+            ],
+            "op": "trace"
+          },
+          {
+            "args": [
+              {
+                "base": {
+                  "body": {
+                    "name": "Y00",
+                    "op": "coord"
+                  },
+                  "law": "P",
+                  "op": "expectation",
+                  "over": [
+                    "Y00",
+                    "Y01",
+                    "Y10",
+                    "Y11"
+                  ]
+                },
+                "op": "pow",
+                "power": 2
+              },
+              {
+                "body": {
+                  "name": "Y11",
+                  "op": "coord"
+                },
+                "law": "P",
+                "op": "expectation",
+                "over": [
+                  "Y00",
+                  "Y01",
+                  "Y10",
+                  "Y11"
+                ]
+              }
+            ],
+            "op": "div"
+          }
+        ],
+        "op": "add"
+      },
+      "definitions": {
+        "M": {
+          "body": {
+            "args": [
+              {
+                "name": "Y00",
+                "op": "coord"
+              },
+              {
+                "name": "Y01",
+                "op": "coord"
+              },
+              {
+                "name": "Y10",
+                "op": "coord"
+              },
+              {
+                "name": "Y11",
+                "op": "coord"
+              }
+            ],
+            "op": "stack",
+            "shape": [
+              2,
+              2
+            ]
+          },
+          "law": "P",
+          "op": "expectation",
+          "over": [
+            "Y00",
+            "Y01",
+            "Y10",
+            "Y11"
+          ]
+        }
+      },
+      "version": 2
+    },
+    "version": 1
+  },
+  "request_sha256": "1026895903621ab8ecf4c9ef109099c94504af1981303d563871669877bb2411",
+  "schema": "autoeif_system_request_report_v1",
+  "scope": {
+    "ci_validity_established": false,
+    "clt_established": false,
+    "finite_horizon_experiment": false,
+    "sequential_asymptotic_efficiency_established": false,
+    "statistical_model_tangent_kernel_proved": false,
+    "tangent_connection": "DECLARED"
+  },
+  "status": "CONDITIONAL_CERTIFICATE",
+  "trust": {
+    "compiled_dependencies_authenticated": false,
+    "hashes_authenticate_certificates": false,
+    "symbolic_target_differentiation": "COMPILED_NOT_PROVED_IN_LEAN"
+  }
+}

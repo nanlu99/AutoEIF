@@ -1,0 +1,700 @@
+{
+  "adjudication": {
+    "adjudicator_version": "autoeif.adjudication.v1",
+    "certified": false,
+    "controls": {},
+    "identification": "ASSUMED_IN_PROSE",
+    "mechanism": "NONE",
+    "model_sha256": "6e605e18e0f6cba69d07c527dd36820e01052a424a9320f2d5a2fa3e31f8f50e",
+    "open_conditions": [
+      {
+        "assumptions": [
+          "Kallus and Uehara's Assumption 1 (sequential overlap): \"The density ratios \u03b7_t, \u03bc_t satisfy 0 \u2264 \u03b7_t \u2264 C, 0 \u2264 \u03bc_t \u2264 C\u2032 for all t = 0, . . . , T.\" At one stage \u03bc_0 = \u03b7_0 = \u03c0^e(A0 | S0)/\u03c0^b(A0 | S0), so it is 0 \u2264 \u03b7_0 \u2264 C (in particular \u03c0^b > 0 wherever \u03c0^e > 0)."
+        ],
+        "discharged": false,
+        "kind": "identification",
+        "note": "",
+        "origin": "declared_prose",
+        "statement": "identification assumed as declared in prose; not checked"
+      }
+    ],
+    "request_sha256": "1d9d6ac3b0c9ad3d58bac4b60507e6cf2ff591c57e42f3b248cd6ce9ae64d9c4",
+    "scope": "NONE",
+    "search_complete": false,
+    "selected_by": "the declared model and the target; no candidate is read",
+    "structural_reason": "no full-data model is declared: the target is derived as a functional of the observed-data law, and its identification with any other quantity rests on declarations that are not checked",
+    "target_sha256": "5a5bc0fe01bf91453285bc2ff6d85064f04dc79372c80919bb8fa7091d819463",
+    "theorem_reference": "",
+    "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+    "witness": {},
+    "witness_sha256": ""
+  },
+  "assumptions": [
+    "Kallus and Uehara's Assumption 1 (sequential overlap): \"The density ratios \u03b7_t, \u03bc_t satisfy 0 \u2264 \u03b7_t \u2264 C, 0 \u2264 \u03bc_t \u2264 C\u2032 for all t = 0, . . . , T.\" At one stage \u03bc_0 = \u03b7_0 = \u03c0^e(A0 | S0)/\u03c0^b(A0 | S0), so it is 0 \u2264 \u03b7_0 \u2264 C (in particular \u03c0^b > 0 wherever \u03c0^e > 0).",
+    "Kallus and Uehara's Assumption 2 (JMLR p. 5): \"The reward r_t satisfies 0 \u2264 r_t \u2264 R_max for all t = 0, . . . , T.\" Here 0 \u2264 R \u2264 R_max.",
+    "The evaluation policy pi_e is fixed and known (JMLR p. 4: \"a given (known) target evaluation policy\"; it does not move with P); the initial-state law and the behaviour policy are unknown, part of P.",
+    "P is a probability measure; the model is locally nonparametric, so T = L\u00b2\u2080(P).",
+    "The law hypotheses are the one-stage route's PolicyValueLaw, which is Kallus and Uehara's Assumption 1 (bounded density ratio) and Assumption 2 (bounded rewards).",
+    "The SOURCE half additionally assumes what PolicyValueLaw does NOT give: that the law's history \u03c3-algebras ARE the coordinate comaps (hSsig, hSAsig). PolicyValueLaw carries them abstractly and does not require it, so they are hypotheses of this certificate, stated in its type, and are not derived.",
+    "The source derivative is proved on bounded measurable mean-zero affine tilts dP_t = (1 + t\u00b7s)dP for |t| < 1/cM, not on every QMD path.",
+    "The source half further assumes the reference-measure domination and the non-vanishing of the after-action reference density, both explicit in the declared type. The \u03c3-finiteness of the tilted pushforwards and the non-vanishing of the tilted coordinate density are NOT assumed: they are proved in the certificate for every bounded measurable mean-zero score.",
+    "The final clause is relative to the class of bounded-score affine paths dP_t = (1 + t g) dP (StatLean's selected-path differentiability on the bounded-score cone), not to every QMD path."
+  ],
+  "candidate": {
+    "canonical_ir": "(* (+ (* (E (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)))) (const -1/1) (nuisance f_S0_A0 (obs S0) (obs A0))) (* (E| (A0 S0) (obs R)) (const -1/1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0))) (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)) (nuisance f_S0_A0 (obs S0) (obs A0))) (* (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1))",
+    "latex": "\\frac{R_{star} f_{S0}{\\left(S_{0 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)} - \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0}\\right] f_{S0}{\\left(S_{0} \\right)}\\right] f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)} + f_{S0}{\\left(S_{0 star} \\right)} f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)} \\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{0},S_{0 star} \\right)}}{f_{S0 A0}{\\left(S_{0 star},A_{0} \\right)}} \\;\\middle|\\; S_{0} = S_{0 star}\\right] - f_{S0}{\\left(S_{0 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)} \\mathbb{E}\\!\\left[R \\;\\middle|\\; S_{0} = S_{0 star},\\,A_{0} = A_{0 star}\\right]}{f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)}}",
+    "replay_reason": "compact P-average replay requires a closed compact body; raw captures and other averaging semantics are unsupported",
+    "replay_status": "UNSUPPORTED_CAPABILITY",
+    "sha256": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+    "sympy": "(R_star*f_S0(S0_star)*pi_e(A0_star, S0_star) - Expectation(Expectation(R*pi_e(A0, S0)/f_S0_A0(S0, A0), S0)*f_S0(S0))*f_S0_A0(S0_star, A0_star) + f_S0(S0_star)*f_S0_A0(S0_star, A0_star)*Expectation(R*pi_e(A0, S0_star)/f_S0_A0(S0_star, A0), Eq(S0, S0_star)) - f_S0(S0_star)*pi_e(A0_star, S0_star)*Expectation(R, Eq(S0, S0_star), Eq(A0, A0_star)))/f_S0_A0(S0_star, A0_star)"
+  },
+  "compiled_derivative": {
+    "canonical_ir": "(* (+ (* (E (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)))) (const -1/1) (nuisance f_S0_A0 (obs S0) (obs A0))) (* (E| (A0 S0) (obs R)) (const -1/1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0))) (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)) (nuisance f_S0_A0 (obs S0) (obs A0))) (* (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1))",
+    "sha256": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06"
+  },
+  "contract_binding": {
+    "candidate_ir_sha256": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+    "candidate_is_derived": true,
+    "compiled_derivative_ir_sha256": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+    "contract_sha256": "53dfb67f741e4845b3771c4deedddf05e44ce65aeea720095b47bebfd296d574",
+    "derived_candidate_ir_sha256": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+    "projected": false,
+    "returned_expression_sha256": "f70555faa1c3d4b561792913d1fc352c958e493e54f7f6e3421ee3044367da4d"
+  },
+  "dependency_contract": {
+    "assumptions": [],
+    "available": true,
+    "by_head": [
+      [
+        "f",
+        "law"
+      ],
+      [
+        "pi_e",
+        "fixed"
+      ]
+    ],
+    "conditions": [],
+    "contract_sha256": "53dfb67f741e4845b3771c4deedddf05e44ce65aeea720095b47bebfd296d574",
+    "density_bindings": {
+      "f_S0": "the marginal density of S0 (continuous), the density f with A0 and R integrated out; it varies with P",
+      "f_S0_A0": "the marginal density of (S0, A0) (continuous and discrete), the density f with R integrated out; it varies with P"
+    },
+    "free_symbols": [],
+    "held_arguments": [],
+    "integration_variables": [
+      "A0",
+      "A0prime",
+      "R",
+      "Rprime",
+      "S0"
+    ],
+    "nuisances": [],
+    "reason": "",
+    "schema": 2,
+    "sources": [
+      "fixed:pi_e",
+      "law:P"
+    ],
+    "target": {
+      "expression": "Integral(R*f(S0, A0, R)*pi_e(A0, S0)*Integral(f(S0, A0prime, Rprime), (A0prime, -oo, oo), (Rprime, -oo, oo))/Integral(f(S0, A0, Rprime), (Rprime, -oo, oo)), (R, -oo, oo), (A0, -oo, oo), (S0, -oo, oo))",
+      "kind": "Estimand",
+      "sha256": "51068fddcb4426c1a306611a71bbf6d3d3be18a9e4211934570e660f6618d907"
+    },
+    "trace": [
+      {
+        "sha256": "51068fddcb4426c1a306611a71bbf6d3d3be18a9e4211934570e660f6618d907",
+        "stage": "lowered_input"
+      },
+      {
+        "sha256": "976f0e7bf425f8d010d0da5bdcefbb6461f1d13a467e13325af8e7f0e08da5c7",
+        "stage": "sifted_derivative_before_refold"
+      },
+      {
+        "sha256": "f70555faa1c3d4b561792913d1fc352c958e493e54f7f6e3421ee3044367da4d",
+        "stage": "returned_expression"
+      }
+    ],
+    "unresolved_obligations": [],
+    "varies_with_P": true
+  },
+  "error": "",
+  "estimand": "\u03c1(P) = E_P[R \u00b7 pi_e(A0, S0) \u00b7 f_S0(S0) / f_S0,A0(S0, A0)] = E_{\u03c0^e}[R], \u03c0^e = pi_e FIXED and known, the behaviour policy \u03c0^b(A0 | S0) = f_S0,A0/f_S0 a functional of P, the initial-state law part of P; S0 with lebesgue reference measure, A0 discrete  (one-stage policy value; Kallus & Uehara 2020, Theorem 3 at T = 0)",
+  "formal_not_completed_detail": "",
+  "formal_not_completed_reason": "",
+  "formal_unsupported_reason": "",
+  "formal_verification": {
+    "artifact_path": "out/lean/AutoEIFCertificate_1e8dbf089fb2.lean",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "candidate_bound": true,
+    "certificate_sha256": "85ecd3c80d39f8eefcac9ba8e5ca5eba7bc371e9e03c7405c8738ad503781fa8",
+    "contained": true,
+    "containment": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+    "derivative_bound": true,
+    "expected_type": "\u2200 {\u03a9 : Type*} (sSA sS : MeasurableSpace \u03a9) [m\u2080 : MeasurableSpace \u03a9] (P : Measure \u03a9) [IsProbabilityMeasure P] {\u03c3 : Type*} [MeasurableSpace \u03c3] (\u03bd : Measure \u03c3) {\u03b1 : Type*} [MeasurableSpace \u03b1] (\u03bcA : Measure \u03b1) (obs_S0 : \u03a9 \u2192 \u03c3) (obs_A0 : \u03a9 \u2192 \u03b1) (obs_R : \u03a9 \u2192 \u211d) (fSA : \u03c3 \u2192 \u03b1 \u2192 \u211d) (fS : \u03c3 \u2192 \u211d) (obs_pi_e : \u03b1 \u2192 \u03c3 \u2192 \u211d) (q : \u03c3 \u2192 \u03b1 \u2192 \u211d) (g : \u03c3 \u2192 \u211d)\n    (h : AutoEIF.PolicyValue.PolicyValueLaw sSA sS P \u03bd \u03bcA obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g)\n    (hS : Measurable[m\u2080] obs_S0)\n    (hSA : Measurable[m\u2080] (fun w => (obs_S0 w, obs_A0 w)))\n    [SigmaFinite \u03bd] [SigmaFinite \u03bcA]\n    [SigmaFinite (P.map obs_S0)] [SigmaFinite (P.trim (AutoEIF.CoordinateDensityBridge.comap_le hS))]\n    [SigmaFinite (P.map (fun w => (obs_S0 w, obs_A0 w)))] [SigmaFinite (P.trim (AutoEIF.CoordinateDensityBridge.comap_le hSA))]\n    (hSsig : sS = MeasurableSpace.comap obs_S0 inferInstance)\n    (hSAsig : sSA = MeasurableSpace.comap (fun w => (obs_S0 w, obs_A0 w)) inferInstance)\n    (Hsrc : \u03a9 \u2192 \u211d) (hsrcEnv : Integrable Hsrc P)\n    (hsrcBound : \u2200\u1d50 w \u2202P,\n      |obs_R w * AutoEIF.PolicyValue.weight obs_pi_e fS fSA obs_S0 obs_A0 w| \u2264 Hsrc w)\n    (hint : \u2200 u, Integrable (fun b => fSA u b) \u03bcA)\n    (hPrefB : P.map obs_S0 \u226a \u03bd)\n    (hPrefA : P.map (fun w => (obs_S0 w, obs_A0 w)) \u226a \u03bd.prod \u03bcA)\n    (hposA : \u2200\u1d50 w \u2202P, AutoEIF.TrajectoryReferenceDensityBridge.referenceDensity (fun w => (obs_S0 w, obs_A0 w)) (\u03bd.prod \u03bcA) P w \u2260 0),\n    Pathwise.IsEfficientInfluenceFunction\n      P (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))\n      (deriv P obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g (hRepr_memLp sSA sS P \u03bd \u03bcA obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g h) (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P)))\n      (candidate sSA sS P \u03bd \u03bcA obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g h).toL2ZeroMean \u2227\n    (fun \u03c9 => ((((\u222b \u03c9', ((g (obs_S0 \u03c9')) * (fS (obs_S0 \u03c9'))) \u2202P) * (-1 : \u211d) * (fSA (obs_S0 \u03c9) (obs_A0 \u03c9))) + ((q (obs_S0 \u03c9) (obs_A0 \u03c9)) * (-1 : \u211d) * (fS (obs_S0 \u03c9)) * (obs_pi_e (obs_A0 \u03c9) (obs_S0 \u03c9))) + ((g (obs_S0 \u03c9)) * (fS (obs_S0 \u03c9)) * (fSA (obs_S0 \u03c9) (obs_A0 \u03c9))) + ((fS (obs_S0 \u03c9)) * (obs_pi_e (obs_A0 \u03c9) (obs_S0 \u03c9)) * (obs_R \u03c9))) * ((fSA (obs_S0 \u03c9) (obs_A0 \u03c9)))\u207b\u00b9))\n      =\u1d50[P] AutoEIF.PolicyValue.candidateRaw obs_pi_e fS fSA q g obs_S0 obs_A0 obs_R (AutoEIF.PolicyValue.target P obs_pi_e fS fSA obs_S0 obs_A0 obs_R) \u2227\n    (\u2200 (gTan : \u2191\u21a5(\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))) (s : \u03a9 \u2192 \u211d)\n      (hrep : (((gTan : \u2191\u21a5(L2ZeroMean P)) : Lp \u211d 2 P) : \u03a9 \u2192 \u211d) =\u1d50[P] s)\n      (cM : \u211d) (hpositive : 0 < cM) (hbound : \u2200 w, |s w| \u2264 cM)\n      (hmeas : Measurable s) (hintegrable : Integrable s P)\n      (hzero : \u222b w, s w \u2202P = 0),\n      AutoEIF.CondExpPath.affinePath P s 0 = P \u2227 0 < 1 / cM \u2227\n      (\u2200 t : \u211d, |t| < 1 / cM \u2192\n        IsProbabilityMeasure (AutoEIF.CondExpPath.affinePath P s t) \u2227\n        Measure.AbsolutelyContinuous (AutoEIF.CondExpPath.affinePath P s t) P) \u2227\n      HasDerivAt (fun t => psiFun (AutoEIF.CondExpPath.affinePath P s t) \u03bd \u03bcA obs_S0 obs_A0 obs_R obs_pi_e)\n        (deriv P obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g (hRepr_memLp sSA sS P \u03bd \u03bcA obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g h) (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P)) gTan) 0) \u2227\n    (Nonempty (AsymptoticStatistics.Core.NondominatedPathwise.NondominatedPathwiseDifferentiableAt P (AutoEIF.BoundedScorePath.boundedScoreCone P)\n      (fun Q : Measure \u03a9 => psiFun Q \u03bd \u03bcA obs_S0 obs_A0 obs_R obs_pi_e)) \u2227\n    AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P) = \u22a4 \u2227\n    \u2200 (hpd : AsymptoticStatistics.Core.NondominatedPathwise.NondominatedPathwiseDifferentiableAt P (AutoEIF.BoundedScorePath.boundedScoreCone P)\n      (fun Q : Measure \u03a9 => psiFun Q \u03bd \u03bcA obs_S0 obs_A0 obs_R obs_pi_e)),\n      Pathwise.IsEfficientInfluenceFunction P (AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P))\n        hpd.derivative (candidate sSA sS P \u03bd \u03bcA obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g h).toL2ZeroMean \u2227\n      \u2200 (v : \u21a5(AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCone P))),\n        hpd.derivative v = (deriv P obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g (hRepr_memLp sSA sS P \u03bd \u03bcA obs_S0 obs_A0 obs_R fSA fS obs_pi_e q g h) (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))) \u27e8(v : \u21a5(L2ZeroMean P)), Submodule.mem_top\u27e9)",
+    "lean_toolchain": "leanprover/lean4:v4.29.1",
+    "missing_modules": [],
+    "prelude_pins": [
+      {
+        "block_sha256": "f6ed33a46c71401e8168ffea620eac41b6e310af8d8cd9b0dc887eeae2124dde",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "2eeb87b9a1d44054d6a32b30f3d8e2dd927f67e418c04b14684a211f9dad0e0c",
+        "length": 19084,
+        "offset": 2692,
+        "source": "lean/proofs/PsiDeriv.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "3af6a13a72bdc3fdf23664670af5b2f99d5541769e3915af4102b9028b639d7a",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "6f103081a724f04297d3df4c61604909c71c602feed67659d0cd8ffd232d083f",
+        "length": 53428,
+        "offset": 21777,
+        "source": "lean/proofs/CondExpPath.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "e602568a6d535b63cc255323a91ec76b16269362d1f5b0b5a934006279bba6f6",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "7049135c431c475ad50accbbd4bb88783c6e1501d6806cf456a51fdc2e0822c9",
+        "length": 2485,
+        "offset": 75206,
+        "source": "lean/proofs/TrajectoryPathAdmissibility.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "6c6c559fea48d4d796a9fa4c7d8f7e0f31ba2d2fac3d8360a6f5805109cf996c",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "5ba5b4a75247049d5ae905f03e35ee64934e06d9786a1eaedaac7fc07aabd812",
+        "length": 29906,
+        "offset": 77692,
+        "source": "lean/proofs/PolicyValue.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "ff337163bde4f1d793172f45cec7dbd6ae93919cb60567ba1c1b88a7ff21e20d",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "becd9af182a141ed2f9b2a089305f4036949715251203776a88f690c82d029cf",
+        "length": 9898,
+        "offset": 107599,
+        "source": "lean/proofs/FinitePolicySourcePath.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "04220f330e4fac883f2469e9d1988cec23a286d0624d0b3827a5095c195faaab",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "076401e6e8cd7f21fdcd33c6d134b351f197e6e294d29a4522cddf0c591be720",
+        "length": 6877,
+        "offset": 117498,
+        "source": "lean/proofs/CoordinateDensityBridge.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "dd95aa410b63f47043e8e3192f27b1a380cee44f0fe820ba889990189eaf29cd",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "498cbb2500046ba6c8708d0768d0021649f80039201a1753e3da054ca20652ba",
+        "length": 7220,
+        "offset": 124376,
+        "source": "lean/proofs/TrajectoryCoordinateSource.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "acef5d1ec1ff22ba02d38df4da7b05e1beb5d9453cd4185faf609a86a9bc9714",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "063a836d824d640fc7404572dcf296d26660749620fbd0da753bd9d067ff721b",
+        "length": 4551,
+        "offset": 131597,
+        "source": "lean/proofs/TrajectoryReferenceDensityBridge.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "b6504cd7532db7e251e3b57df59d38c266958123f384988bfe33dc2cf01ad97a",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "5e6ce737f292a57c229f433c468598e18ecd1d7b1c91af64b4d0ee2cb548a5bb",
+        "length": 7250,
+        "offset": 136149,
+        "source": "lean/proofs/PolicyBaselineDensityMatch.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "4bafb19bb39b71c8ca3412041ec9d85439881dcfbd26a47e8f20a9089a2cf43b",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "3caf82e3170e160bf6730462d216e6d1afef88b136b406d2132380ec536a7b09",
+        "length": 9349,
+        "offset": 143400,
+        "source": "lean/proofs/SelectedRatioIntegral.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "3b6be2513481ad46cabcce899bb4f5df160ef8fefd97e2e854c714e9a88f8f5c",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "6121dcad810b76585be8dbe05002a8730519874a832fe0b1cada9661f8d6a7e1",
+        "length": 11836,
+        "offset": 152750,
+        "source": "lean/proofs/SelectedProductRatioIntegral.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "584e1a03462be02b00bbb6b26a879d7036772eac3e7f3df90750b55af6b110f1",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "b5db0b03daa96bdfd7713ff54909ae37197657f9147705b20a08de612441307f",
+        "length": 28547,
+        "offset": 164587,
+        "source": "lean/proofs/TrajectorySourceDerivative.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "be961f5f6797cfff94815ccec02c6f67014fb247567327aee13d857d36af7064",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "96e539095e80e2b99e0a27387d36c3c31692fdf7e0bda789e603df4d5de1d141",
+        "length": 5848,
+        "offset": 193135,
+        "source": "lean/proofs/TrajectoryRepresenterIdentity.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "dca9100b1f206ac2aac4b0beeca70260982f38cdd27307f780e732d5471b8ebc",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "62985906e0ba9a684347a6823f7d28a15e95a7a398cce160c1837fed26cad8fa",
+        "length": 5216,
+        "offset": 198984,
+        "source": "lean/proofs/PolicySourceEquivalence.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "23b51c9c66673fe148d005d9c5181a5a4daf4229463e7c2890e5be4a45441d8d",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "61984066efb8af1cd2b45b9d5b6848e05702f1712b7343b5763431b66ea81ebb",
+        "length": 8878,
+        "offset": 204201,
+        "source": "lean/proofs/PolicyCertificateHeadline.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      },
+      {
+        "block_sha256": "5f4bc595ffb6330a7ad4ba10254a0303bff474f3764a4e257e185c51b56c32c7",
+        "context": "import Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.Slope\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\nimport Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap\nimport Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym\nimport StatLean.AsymptoticStatistics.Core.EIF\nimport StatLean.AsymptoticStatistics.Core.MassMethod\nimport StatLean.AsymptoticStatistics.Core.NondominatedPathwise\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen scoped ENNReal InnerProductSpace",
+        "context_sha256": "5b3482f3d05886f8192ae4ec1cb700317b298d09a11f43a8d7fe494df972b52a",
+        "file_sha256": "9eb44d48c1814e4b008efa54897545e652cc448b6215597c0756df6084f61b9a",
+        "length": 26095,
+        "offset": 213080,
+        "source": "lean/proofs/BoundedScorePath.lean",
+        "text": "",
+        "transform": "strip_imports_and_axiom_prints"
+      }
+    ],
+    "prelude_reference": {
+      "cache": "none",
+      "compile_seconds": 130.3,
+      "constants": {
+        "AutoEIF.BoundedScorePath.boundedScoreCone": [
+          "prelude",
+          "4115463681342150202"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_1": [
+          "prelude",
+          "17861486062261629668"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_2": [
+          "prelude",
+          "16100100059628050078"
+        ],
+        "AutoEIF.BoundedScorePath.boundedScoreCone._proof_3": [
+          "prelude",
+          "8759870405587403192"
+        ],
+        "AutoEIF.CondExpPath.affinePath": [
+          "prelude",
+          "10848940671125707958"
+        ],
+        "AutoEIF.CoordinateDensityBridge.comap_le": [
+          "prelude",
+          "2192018428237800544"
+        ],
+        "AutoEIF.Generated.candidate": [
+          "generated",
+          "1146198007"
+        ],
+        "AutoEIF.Generated.deriv": [
+          "generated",
+          "1507276660"
+        ],
+        "AutoEIF.Generated.hRepr": [
+          "generated",
+          "3641080859"
+        ],
+        "AutoEIF.Generated.hRepr_memLp": [
+          "generated",
+          "1225803511"
+        ],
+        "AutoEIF.Generated.psiFun": [
+          "generated",
+          "893657738"
+        ],
+        "AutoEIF.PolicyValue.PolicyValueLaw": [
+          "prelude",
+          "16834116652378909465"
+        ],
+        "AutoEIF.PolicyValue.PolicyValueLaw.mk": [
+          "prelude",
+          "13433773003398537451"
+        ],
+        "AutoEIF.PolicyValue.candidate._proof_1": [
+          "prelude",
+          "6490460050339096127"
+        ],
+        "AutoEIF.PolicyValue.candidateRaw": [
+          "prelude",
+          "15024094792053235703"
+        ],
+        "AutoEIF.PolicyValue.derivCLM._proof_1": [
+          "prelude",
+          "16258048868820015554"
+        ],
+        "AutoEIF.PolicyValue.hRepr": [
+          "prelude",
+          "279243457356543265"
+        ],
+        "AutoEIF.PolicyValue.target": [
+          "prelude",
+          "11736123261987137535"
+        ],
+        "AutoEIF.PolicyValue.weight": [
+          "prelude",
+          "17357713937136217232"
+        ],
+        "AutoEIF.PsiDeriv.Example.coin._proof_2": [
+          "prelude",
+          "3224057989514285276"
+        ],
+        "AutoEIF.TrajectoryReferenceDensityBridge.referenceDensity": [
+          "prelude",
+          "7294178060902786287"
+        ]
+      },
+      "generated_names": [
+        "AutoEIF.Generated.candidate",
+        "AutoEIF.Generated.deriv",
+        "AutoEIF.Generated.hRepr",
+        "AutoEIF.Generated.psiFun",
+        "AutoEIF.Generated.hRepr_memLp"
+      ],
+      "headline_type": "syntactic",
+      "module": "AutoEIFCert",
+      "olean_sha256": "7e04f418250ac5a115fea12f0c6e02d2586511be851e34df80bfe7900b80e4ca",
+      "pins": [
+        "lean/proofs/PsiDeriv.lean",
+        "lean/proofs/CondExpPath.lean",
+        "lean/proofs/TrajectoryPathAdmissibility.lean",
+        "lean/proofs/PolicyValue.lean",
+        "lean/proofs/FinitePolicySourcePath.lean",
+        "lean/proofs/CoordinateDensityBridge.lean",
+        "lean/proofs/TrajectoryCoordinateSource.lean",
+        "lean/proofs/TrajectoryReferenceDensityBridge.lean",
+        "lean/proofs/PolicyBaselineDensityMatch.lean",
+        "lean/proofs/SelectedRatioIntegral.lean",
+        "lean/proofs/SelectedProductRatioIntegral.lean",
+        "lean/proofs/TrajectorySourceDerivative.lean",
+        "lean/proofs/TrajectoryRepresenterIdentity.lean",
+        "lean/proofs/PolicySourceEquivalence.lean",
+        "lean/proofs/PolicyCertificateHeadline.lean",
+        "lean/proofs/BoundedScorePath.lean"
+      ],
+      "source_sha256": "4a520897d95c2598f11c22db8a20ab50ad1124b05875423713ffc92a446f96cb",
+      "statements": {
+        "AutoEIF.Generated.__autoeif_expected_check": "3626709839",
+        "AutoEIF.Generated.__autoeif_expected_check_bind0": "3665871193",
+        "AutoEIF.Generated.__autoeif_expected_check_bind1": "2323179100",
+        "AutoEIF.Generated.__autoeif_expected_check_bind2": "1618004302",
+        "AutoEIF.Generated.__autoeif_expected_check_bind3": "4191477029"
+      }
+    },
+    "proof_scope": {
+      "axiom_audit": "PASS",
+      "candidate_membership": "PROVED",
+      "candidate_representation": "PROVED",
+      "certification_basis": "COMPILED_DERIVATIVE",
+      "certified_eif_relative_to_compiled_derivative": true,
+      "contract_version": 3,
+      "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+      "functional_derivative_statement_bound": true,
+      "lean_typechecked": true,
+      "notes": [
+        "The headline ends in StatLean's own vocabulary: the rendered source is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models.",
+        "Hypotheses of that theorem: PolicyValueLaw, i.e. Kallus and Uehara's Assumption 1 (bounded density ratio) and Assumption 2 (bounded rewards); the history sigma-algebras are the coordinate comaps; the state and state-action laws are dominated by the reference measures; an integrable envelope for the weighted reward; a non-vanishing after-action reference density. No per-score premise remains: the sigma-finiteness of the tilted pushforwards and the positivity of the tilted coordinate density are proved for every bounded score.",
+        "The EIF clause is the one-stage policy-value route's (policy_value_codegen.body), with the same candidate and compiled-derivative bindings.",
+        "The SOURCE half: the rendered original source is proved equal to the library's one-stage source, and its derivative along the affine tilt is proved to be the pairing of the COMPILED representer with the score.",
+        "The coordinate-comap equalities hSsig/hSAsig are assumptions, not conclusions. PolicyValueLaw's history \u03c3-algebras are abstract and are not required to be comaps, which is why these appear in the type.",
+        "Two stages are NOT covered: the differentiation theorem and the representer identity exist at horizon two, but the equivalence of the rendered two-stage source with the library's two-stage source is not proved.",
+        "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+      ],
+      "retained_derivative_binding": "BOUND",
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "PASS",
+      "tangent_connection": "STRUCTURAL",
+      "undischarged": [
+        "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+        "\u03a8 \u2192 D\u03a8 is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+      ]
+    },
+    "reason": "",
+    "returncode": 0,
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+    "status": "VERIFIED",
+    "stderr_tail": "",
+    "theorem": "AutoEIF.Generated.autoeif_source_certificate",
+    "type_checked": true
+  },
+  "model": "nonparametric model on observation (S0, A0, R); T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+  "next_steps": {
+    "acceptance": "A model never decides acceptance; Lean does. A lean-assist result is an LLM-assisted result: its statement is model-written and confirmed by you (with `--confirm-statement`) or, with `--yes`, by nobody.",
+    "facts": {
+      "candidate_present": true,
+      "derivative_retained": true,
+      "model_kind": "nonparametric",
+      "refusal_code": "",
+      "refusal_module": "",
+      "route": true,
+      "verdict": "FORMALLY_VERIFIED",
+      "withheld": false
+    },
+    "llm_assistance": "off by default; every command below is run by you with your own provider file",
+    "options": [
+      {
+        "command": "autoeif derive-report --spec experiments/module_replacement/data/ref_specs/F01_bandit_h1.json --assist --assist-provider-config provider.json --simplify --out-dir out-simplify",
+        "id": "simplify",
+        "model_can": "propose a shorter candidate for the same problem; it is another candidate, checked by every ordinary check and by Lean",
+        "model_cannot": "change this result, its certificate or its exit code: a shorter form is shown second, and only if Lean certifies it",
+        "reason": "the result is certified; a model can propose a shorter equal form of the candidate",
+        "slot": "4",
+        "title": "A shorter form of the candidate"
+      }
+    ],
+    "situation": "certified"
+  },
+  "numerical_verification": {
+    "converged": true,
+    "exact_arithmetic": true,
+    "failures": [],
+    "laws": [
+      "policy_law0",
+      "policy_law1",
+      "policy_law2",
+      "policy_law3"
+    ],
+    "max_derivative_error": 0.0,
+    "max_mean_zero_error": 0.0,
+    "max_relative_error": 0.0,
+    "n_directions": 2976,
+    "paths": [
+      "point_mass",
+      "model_scores"
+    ],
+    "reason": "",
+    "status": "PASS",
+    "step_sizes": [
+      "exact: forward-mode dual numbers"
+    ],
+    "warnings": [
+      "tested 48 (law, evaluation policy) pairs, exactly: laws ['policy_law0', 'policy_law1', 'policy_law2', 'policy_law3'] (strictly positive, 3 states \u00d7 3 actions \u00d7 3 rewards, seed 20261006); the stated family: stochastic_state_dependent, deterministic, state_independent, fixed_at_behaviour_policy, random0..random4 (seed 20261007) and near_boundary at \u03b5 \u2208 ['1/10', '1/100', '0'] (weight 1 \u2212 \u03b5 where \u03c0^b is smallest); tested pairs ['policy_law0/stochastic_state_dependent', 'policy_law0/deterministic', 'policy_law0/state_independent', 'policy_law0/fixed_at_behaviour_policy', 'policy_law0/random0', 'policy_law0/random1', 'policy_law0/random2', 'policy_law0/random3', 'policy_law0/random4', 'policy_law0/near_boundary_eps_1/10', 'policy_law0/near_boundary_eps_1/100', 'policy_law0/near_boundary_eps_0', 'policy_law1/stochastic_state_dependent', 'policy_law1/deterministic', 'policy_law1/state_independent', 'policy_law1/fixed_at_behaviour_policy', 'policy_law1/random0', 'policy_law1/random1', 'policy_law1/random2', 'policy_law1/random3', 'policy_law1/random4', 'policy_law1/near_boundary_eps_1/10', 'policy_law1/near_boundary_eps_1/100', 'policy_law1/near_boundary_eps_0', 'policy_law2/stochastic_state_dependent', 'policy_law2/deterministic', 'policy_law2/state_independent', 'policy_law2/fixed_at_behaviour_policy', 'policy_law2/random0', 'policy_law2/random1', 'policy_law2/random2', 'policy_law2/random3', 'policy_law2/random4', 'policy_law2/near_boundary_eps_1/10', 'policy_law2/near_boundary_eps_1/100', 'policy_law2/near_boundary_eps_0', 'policy_law3/stochastic_state_dependent', 'policy_law3/deterministic', 'policy_law3/state_independent', 'policy_law3/fixed_at_behaviour_policy', 'policy_law3/random0', 'policy_law3/random1', 'policy_law3/random2', 'policy_law3/random3', 'policy_law3/random4', 'policy_law3/near_boundary_eps_1/10', 'policy_law3/near_boundary_eps_1/100', 'policy_law3/near_boundary_eps_0']; state reference measures ['counting', 'rescaled']",
+      "largest density ratio \u03b7_0 = \u03c0^e/\u03c0^b reached per policy: deterministic 41/6, fixed_at_behaviour_policy 1, near_boundary_eps_0 41/6, near_boundary_eps_1/10 123/20, near_boundary_eps_1/100 1353/200, random0 41/9, random1 6, random2 64/15, random3 4, random4 7/2, state_independent 16/5, stochastic_state_dependent 32/11"
+    ]
+  },
+  "numerical_verification_continuous": null,
+  "open_conditions": [
+    {
+      "assumptions": [
+        "Kallus and Uehara's Assumption 1 (sequential overlap): \"The density ratios \u03b7_t, \u03bc_t satisfy 0 \u2264 \u03b7_t \u2264 C, 0 \u2264 \u03bc_t \u2264 C\u2032 for all t = 0, . . . , T.\" At one stage \u03bc_0 = \u03b7_0 = \u03c0^e(A0 | S0)/\u03c0^b(A0 | S0), so it is 0 \u2264 \u03b7_0 \u2264 C (in particular \u03c0^b > 0 wherever \u03c0^e > 0)."
+      ],
+      "discharged": false,
+      "kind": "identification",
+      "note": "",
+      "origin": "declared_prose",
+      "statement": "identification assumed as declared in prose; not checked"
+    },
+    {
+      "discharged": false,
+      "kind": "nonzero_denominator",
+      "origin": "lowered_target",
+      "origins": [
+        "lowered_target",
+        "compiled_derivative"
+      ],
+      "statement": "Integral(f(S0, A0, Rprime), (Rprime, -oo, oo)) != 0"
+    },
+    {
+      "discharged": false,
+      "kind": "nonzero_denominator",
+      "origin": "compiled_derivative",
+      "statement": "Integral(f(S0_star, A0_star, Rprime), (Rprime, -oo, oo)) != 0"
+    },
+    {
+      "discharged": false,
+      "kind": "nonzero_denominator",
+      "origin": "compiled_derivative",
+      "statement": "Integral(f(S0_star, A0, Rprime), (Rprime, -oo, oo)) != 0"
+    },
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "candidate",
+      "origins": [
+        "candidate",
+        "checked_candidate"
+      ],
+      "statement": "f_S0_A0(S0_star, A0_star) > 0"
+    },
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "candidate",
+      "origins": [
+        "candidate",
+        "checked_candidate"
+      ],
+      "statement": "f_S0_A0(S0, A0) > 0"
+    },
+    {
+      "discharged": false,
+      "kind": "positivity",
+      "origin": "candidate",
+      "origins": [
+        "candidate",
+        "checked_candidate"
+      ],
+      "statement": "f_S0_A0(S0_star, A0) > 0"
+    }
+  ],
+  "projected_from_canonical_ir": "",
+  "projection": null,
+  "proof_route": "expression_target_derivative_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "functional_derivative_statement_bound": true,
+    "lean_typechecked": true,
+    "notes": [
+      "The headline ends in StatLean's own vocabulary: the rendered source is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models.",
+      "Hypotheses of that theorem: PolicyValueLaw, i.e. Kallus and Uehara's Assumption 1 (bounded density ratio) and Assumption 2 (bounded rewards); the history sigma-algebras are the coordinate comaps; the state and state-action laws are dominated by the reference measures; an integrable envelope for the weighted reward; a non-vanishing after-action reference density. No per-score premise remains: the sigma-finiteness of the tilted pushforwards and the positivity of the tilted coordinate density are proved for every bounded score.",
+      "The EIF clause is the one-stage policy-value route's (policy_value_codegen.body), with the same candidate and compiled-derivative bindings.",
+      "The SOURCE half: the rendered original source is proved equal to the library's one-stage source, and its derivative along the affine tilt is proved to be the pairing of the COMPILED representer with the score.",
+      "The coordinate-comap equalities hSsig/hSAsig are assumptions, not conclusions. PolicyValueLaw's history \u03c3-algebras are abstract and are not required to be comaps, which is why these appear in the type.",
+      "Two stages are NOT covered: the differentiation theorem and the representer identity exist at horizon two, but the equivalence of the rendered two-stage source with the library's two-stage source is not proved.",
+      "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+      "\u03a8 \u2192 D\u03a8 is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+    ]
+  },
+  "report_schema_version": 1,
+  "retained_derivative_binding": {
+    "bound": true,
+    "conditions": [],
+    "definitional_aliases": [],
+    "derivative_sha": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+    "difference": "",
+    "lean_proved": false,
+    "method": "direct IR-to-Lean rendering of the retained derivative as hRepr; no symbolic template comparison",
+    "reason": "the route renders hRepr from the retained derivative node",
+    "route": "expression_target_derivative_full_tangent",
+    "status": "LEAN_RENDERED",
+    "template": "",
+    "template_sha": "",
+    "trusted_symbolic_step": false
+  },
+  "sampling_design_scope": {
+    "clt_established": false,
+    "conditional_centering_established": false,
+    "confidence_interval_validity_established": false,
+    "declarations": {},
+    "design_declared": false,
+    "design_validity_established": false,
+    "iid_declared": false,
+    "policy_semantics_validated": false,
+    "scope": "population_only",
+    "sequential_efficiency_established": false,
+    "source_spec_sha256": "1d9d6ac3b0c9ad3d58bac4b60507e6cf2ff591c57e42f3b248cd6ce9ae64d9c4",
+    "unsupported_design": false,
+    "unsupported_inference": false,
+    "warnings": [
+      "Sampling declarations are not proved. Applicable population claims remain relative to the target, model, and verification evidence.",
+      "Sampling design is NOT_DECLARED; no iid guarantee is established."
+    ]
+  },
+  "tangent_verification": {
+    "describe": "T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+    "excluded_directions_checked": 0,
+    "failures": [],
+    "formal_entry_point": "candidate_isEIF_of_full_tangent",
+    "is_full": true,
+    "laws": [
+      "uniform",
+      "skewed",
+      "near-degenerate"
+    ],
+    "max_membership_residual": "0",
+    "membership": "NOT_APPLICABLE",
+    "obligations": [],
+    "projection_laws": "OK",
+    "status": "TANGENT_STRUCTURAL",
+    "warnings": []
+  },
+  "target_derivative_request": {
+    "fallback": false,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "option": "--prove-target-derivative",
+    "path_class": "the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope)",
+    "reported_result": "JOINED_THEOREM",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "OBTAINED"
+  },
+  "target_obstruction": {},
+  "verdict": "FORMALLY_VERIFIED",
+  "verdict_meaning": "The generated certificate was accepted by the Lean kernel against StatLean; no `sorry`, no `sorryAx`. Kernel acceptance is not by itself a claim that the candidate is the EIF of the declared estimand, and \u2014 where the route bound no statement \u2014 not even a claim about *which* proposition was proved. What this certificate establishes is stated link by link under **Proof scope** below.",
+  "warnings": []
+}

@@ -1,0 +1,136 @@
+{
+  "_comment": [
+    "Rotnitzky and Smucler (2020),",
+    "chi_a(P;G) = E_P[ E_P[Y | A=a, pa_G(A)] ] with a = 1 and the DAG Z -> A -> Y.",
+    "Estimand: the outer expectation over Z under P of the conditional expectation",
+    "E_P[Y | sigma(A, Z)] averaged over the fixed singleton law A = 1 (the typed",
+    "event-selection convention). Model M(G): the factorisation p(Z) p(A | Z) p(Y | A),",
+    "every factor unrestricted, with the strict-subset parents declared as a",
+    "conditional independence (Y independent of Z given A). Coordinates are declared",
+    "discrete because the reference laws are finitely supported and the",
+    "event selection requires it. No EIF is supplied: the tangent space is derived",
+    "by the factorisation compiler from these parent sets."
+  ],
+  "estimand": {
+    "kind": "expression",
+    "program": {
+      "version": 1,
+      "definitions": {},
+      "laws": {
+        "selectA1": {
+          "kind": "fixed_finite",
+          "coordinates": [
+            "A"
+          ],
+          "support": [
+            [
+              "1"
+            ]
+          ],
+          "weights": [
+            "1"
+          ]
+        }
+      },
+      "body": {
+        "op": "expectation",
+        "law": "P",
+        "over": [
+          "Z"
+        ],
+        "body": {
+          "op": "expectation",
+          "law": "selectA1",
+          "over": [
+            "A"
+          ],
+          "body": {
+            "op": "conditional_expectation",
+            "law": "P",
+            "given": [
+              "A",
+              "Z"
+            ],
+            "body": {
+              "op": "coord",
+              "name": "Y"
+            }
+          }
+        }
+      }
+    }
+  },
+  "model": {
+    "kind": "factorized",
+    "observation": [
+      "Z",
+      "A",
+      "Y"
+    ],
+    "conditional_independence": "declared",
+    "factors": [
+      {
+        "of": "Z",
+        "given": [],
+        "status": "unrestricted"
+      },
+      {
+        "of": "A",
+        "given": [
+          "Z"
+        ],
+        "status": "unrestricted"
+      },
+      {
+        "of": "Y",
+        "given": [
+          "A"
+        ],
+        "status": "unrestricted"
+      }
+    ],
+    "assumptions": [
+      "P is in M(G): the local Markov property relative to G = Z -> A -> Y.",
+      "Positivity: P(A = 1 | Z) > 0."
+    ],
+    "structured_assumptions": [
+      {
+        "kind": "iid"
+      },
+      {
+        "kind": "discrete",
+        "of": "Z"
+      },
+      {
+        "kind": "discrete",
+        "of": "A"
+      },
+      {
+        "kind": "discrete",
+        "of": "Y"
+      },
+      {
+        "kind": "positivity",
+        "treatment": "A",
+        "given": [
+          "Z"
+        ],
+        "levels": [
+          1
+        ]
+      },
+      {
+        "kind": "conditional_independence",
+        "left": [
+          "Y"
+        ],
+        "right": [
+          "Z"
+        ],
+        "given": [
+          "A"
+        ]
+      }
+    ]
+  }
+}

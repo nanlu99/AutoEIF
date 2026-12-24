@@ -1,0 +1,161 @@
+{
+ "case": "B01_reference_population_mean",
+ "correct": {
+  "cand_id": "B01_reference_population_mean#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 128.29757165908813,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "fixed_reference_selected_mean",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+   "candidate_ir": "(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (nuisance y (obs X))) (* (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (obs Y))) (^ (nuisance f_X_R (obs X) (const 1/1)) -1))",
+   "warnings": [
+    "the discrete (exact) numerical layer is inapplicable to this estimand: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law The continuous layer is therefore the only independent falsification of the compiled derivative."
+   ],
+   "numerical_status": "UNSUPPORTED",
+   "numerical_detail": {
+    "reason": "the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd"
+ },
+ "wrong": {
+  "B01_reference_population_mean#ctl:zero_point_mass_gateaux": {
+   "outcome": "rejected_numerical",
+   "seconds": 31.492169857025146,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "fixed_reference_selected_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not the derivative representer p_0(X)1{R=1}(Y \u2212 y(X))/f_{X,R}(X,1) built from the estimand. The usual causes, in order of how often they look right: a current-population augmentation y(X) \u2212 \u222by dP_X added (that is the missing-at-random mean, a DIFFERENT parameter); f_X in place of f_{X,R}(\u00b7,1), or p_0 omitted; the unselected arm; a sign; an added constant",
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: tilted-x/linear-propensity/uniform, score Y, affine: d/dt \u03a8 = 0.32268599318135693 vs E[\u03c6 s] = 0.0; tilted-x/linear-propensity/uniform, score Y, exp_tilt: d/dt \u03a8 = 0.32268595784546994 vs E[\u03c6 s] = 0.0",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+   "reused_pool_run": false
+  },
+  "B01_reference_population_mean#ctl:missing_density_ratio": {
+   "outcome": "other:REQUIRED_CHECKS_INCOMPLETE",
+   "seconds": 1.9255821704864502,
+   "result": {
+    "verdict": "REQUIRED_CHECKS_INCOMPLETE",
+    "route": "",
+    "error": "",
+    "route_unsupported_reason": "proof route 'fixed_reference_selected_mean' cannot render this candidate: the candidate contains a marginal density at a point, which no proof route renders (an opaque spelling would hide the density-positivity hypothesis the functional needs) [LEAN_RENDER_UNSUPPORTED_MARGINAL_DENSITY_AT_POINT]",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "3078daf49fbb73c0e4f9e1b892f06da20cf8d90bbd5ae57c261a700dc7df8376",
+    "candidate_ir": "",
+    "warnings": [
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification not attempted: law 'tilted-x/linear-propensity' carries no density function, so a marginal density at a point cannot be evaluated from it",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED"
+    ],
+    "formal_status": null,
+    "formal_reason": null,
+    "formal_type_checked": null,
+    "formal_artifact_path": null,
+    "certification_basis": null,
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED"
+     ],
+     "candidate_sha256": "3078daf49fbb73c0e4f9e1b892f06da20cf8d90bbd5ae57c261a700dc7df8376",
+     "reason": "No candidate is released: required mathematical checks did not establish an answer. Inspect the preserved verification diagnostics; an incomplete check is not a mathematical refutation, a non-identification or a claim that no EIF exists."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "3078daf49fbb73c0e4f9e1b892f06da20cf8d90bbd5ae57c261a700dc7df8376",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

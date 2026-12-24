@@ -1,0 +1,64 @@
+{
+ "case": "B01_reference_population_mean",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "B01_reference_population_mean#sys",
+  "ir": "(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (nuisance y (obs X))) (* (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (obs Y))) (^ (nuisance f_X_R (obs X) (const 1/1)) -1))",
+  "ir_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "run_candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{Y_{star} p_{0}{\\left(X_{star} \\right)} \\delta_{1 R_{star}} - p_{0}{\\left(X_{star} \\right)} y{\\left(X_{star} \\right)} \\delta_{1 R_{star}}}{f_{X R}{\\left(X_{star},1 \\right)}}",
+  "sstr": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+  "text_sha256": "a45ed7dca4452fb4f01d55365ae8bde6a0f479d31a31ed863537c8d2faa39cfc",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "B01_reference_population_mean#ctl:zero_point_mass_gateaux",
+   "key": "ac3298ee9d781599066f",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(const 0/1)",
+   "ir_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+   "latex": "0",
+   "sstr": "0",
+   "text_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+  },
+  {
+   "cand_id": "B01_reference_population_mean#ctl:frozen_weight_extra_term",
+   "key": "b1b53231662906ab49ca",
+   "status": "bridged",
+   "kernel_outcome": "not_expressible",
+   "kernel_stage": "ir"
+  },
+  {
+   "cand_id": "B01_reference_population_mean#ctl:frangakis_population_form",
+   "key": "817df631c5a7197fe660",
+   "status": "bridged",
+   "kernel_outcome": "not_expressible",
+   "kernel_stage": "ir"
+  },
+  {
+   "cand_id": "B01_reference_population_mean#ctl:missing_density_ratio",
+   "key": "b23b944ee972310de2e4",
+   "status": "bridged",
+   "kernel_outcome": "other:REQUIRED_CHECKS_INCOMPLETE",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (const -1/1) (nuisance y (obs X))) (obs Y)) (^ (nuisance f_X_R (obs X) (const 1/1)) -1) (density X (obs X)) (indicator (obs R) 1/1))",
+   "ir_sha": "3078daf49fbb73c0e4f9e1b892f06da20cf8d90bbd5ae57c261a700dc7df8376",
+   "latex": "\\frac{\\left(Y_{star} - y{\\left(X_{star} \\right)}\\right) f_{X}{\\left(X_{star} \\right)} \\delta_{1 R_{star}}}{f_{X R}{\\left(X_{star},1 \\right)}}",
+   "sstr": "(Y_star - y(X_star))*f_X(X_star)*KroneckerDelta(1, R_star)/f_X_R(X_star, 1)",
+   "text_sha256": "2830a47cdc4af5d6096136d4774ef7e87464ec62acc3d1a476cb119f555755dd"
+  },
+  {
+   "cand_id": "B01_reference_population_mean#ctl:spurious_centering",
+   "key": "94cb2dc21e115c1f39a5",
+   "status": "bridged",
+   "kernel_outcome": "not_expressible",
+   "kernel_stage": "ir"
+  }
+ ]
+}

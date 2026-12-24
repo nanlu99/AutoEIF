@@ -1,0 +1,53 @@
+{
+ "estimand": {
+  "kind": "stochastic_mediation_tilt",
+  "outcome": "Y",
+  "treatment": "A",
+  "mediator": "Z",
+  "covariate": "W",
+  "epsilon": "2^0.693147"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "A",
+   "Z",
+   "W",
+   "Y"
+  ],
+  "factors": [
+   {
+    "status": "unrestricted",
+    "of": "A",
+    "given": [
+     "W",
+     "Z"
+    ]
+   },
+   {
+    "status": "unrestricted",
+    "of": "W"
+   }
+  ],
+  "assumptions": [
+   "The law of O is unrestricted (nonparametric), except for the following conditions, which are part of the model: E_P[Y^2] < ∞, and there is a constant c > 0 such that P(A = a ∧ W, Z) ≥ c almost surely for a = 0, 1"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "P(A ∧ W, Z)",
+    "levels": [
+     "a = 0, 1"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] < ∞"
+   },
+   {
+    "kind": "other",
+    "text": "There is a constant c > 0 such that P(A = a ∧ W, Z) ≥ c almost surely for a = 0, 1"
+   }
+  ]
+ }
+}

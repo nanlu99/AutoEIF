@@ -1,0 +1,7 @@
+{
+ "case": "A09_quantile",
+ "violated_check": "from_dict|estimand.program: unsupported target operator _; event conditioning, external distributions and general root operators are unsupported",
+ "src": "A09_quantile__ed5666cb66e104e0c834",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: estimand.program: unsupported target operator 'indicator'; event conditioning, external distributions and general root operators are unsupported"
+}

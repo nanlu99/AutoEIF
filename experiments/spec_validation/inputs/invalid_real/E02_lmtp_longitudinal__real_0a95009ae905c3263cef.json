@@ -1,0 +1,70 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_longitudinal",
+  "outcome": "Y",
+  "stages": [
+   [
+    "L_1",
+    "A_1"
+   ],
+   [
+    "L_2",
+    "A_2"
+   ]
+  ],
+  "policy": [
+   [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "L_1",
+   "A_1",
+   "L_2",
+   "A_2"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^2] < infinity.",
+   "There is a constant c > 0 such that, for t = 1, 2, and almost surely on the event {B_t = 1}, P(A_t = 1 | H_t) >= c."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] < infinity."
+   },
+   {
+    "kind": "other",
+    "text": "There is a constant c > 0 such that, for t = 1, 2, and almost surely on the event {B_t = 1}, P(A_t = 1 | H_t) >= c."
+   }
+  ]
+ }
+}

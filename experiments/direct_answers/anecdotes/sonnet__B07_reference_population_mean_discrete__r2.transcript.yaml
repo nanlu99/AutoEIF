@@ -1,0 +1,53 @@
+transcript_version: 1
+conclusion: EIF_CLAIM
+conclusion_quote: The EIF is regular and exists.
+final_expression:
+  latex_quote: \frac{g_0(X)}{\pi(X)}\,R\,\big(Y-\mu(X)\big)
+  sympy: g0_X/e_X*R*(Y - y_X)
+symbol_map:
+- answer_latex: g_0(X)
+  canonical: g0_X
+  definition_quote: g₀ is the known pmf on 𝒳
+- answer_latex: \pi(X)
+  canonical: e_X
+  definition_quote: π(x) = P(R=1 | X=x) > 0.
+- answer_latex: \mu(X)
+  canonical: y_X
+  definition_quote: μ(x) = E_P[Y | R=1, X=x].
+stated_conditions:
+- quote: p(x) > 0, π(x) > 0, and E[RY²] < ∞.
+  tag: POSITIVITY_AND_MOMENT
+- quote: Because g₀ is known and fixed, it is not estimated, so no term from the covariate distribution appears.
+  tag: KNOWN_REFERENCE_DISTRIBUTION
+regime_statements: []
+regime_expressions: []
+no_expression_reason: ''
+notes: 'The answer''s final display is a chain of two equal right-hand sides:
+
+  \sum_{x\in\mathcal X} g_0(x)\,\frac{R\,\mathbf 1\{X=x\}}{\pi(x)}\,\big(Y-\mu(x)\big)
+
+  and the closed form \frac{g_0(X)}{\pi(X)}\,R\,\big(Y-\mu(X)\big).
+
+  The second (last) right-hand side is transcribed as the final expression.
+
+
+  The answer states that the expression is "already centered: E[φ̃] = 0".
+
+  As written, the expression contains no term in \mu(X) or \tau outside the
+
+  residual factor. It also contains no factor of p(X).
+
+  The answer states explicitly: "Note that p(x) = P(X=x) does not appear in the EIF."
+
+  These points are transcribed as stated and are not evaluated.
+
+
+  The answer''s definitions use the Unicode symbols μ, π and g₀, while its LaTeX
+
+  display uses \mu, \pi and g_0. Each mapping is taken from the answer''s own
+
+  definition of the corresponding symbol.'
+raw_response_sha256: 0896447709b975e75d0480f0cb028ab310de76accd434fd4f043ad114b0a66a4
+review_id: tx-b7b3250d5320
+transcriber: MODEL_ADVISORY
+transcriber_id: claude-opus-5-5/transcription-tx1

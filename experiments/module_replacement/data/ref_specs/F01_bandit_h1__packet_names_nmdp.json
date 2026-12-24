@@ -1,0 +1,22 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   [
+    "S",
+    "A",
+    "R"
+   ]
+  ],
+  "policy": "pi_e",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nmdp",
+  "observation": [
+   "S",
+   "A",
+   "R"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+## Conclusion
+We could not establish an answer for the centered efficient influence function (EIF) of the target functional $\Psi(P) = E_P[Y]$ under the given statistical model.
+
+## Mathematical Expression
+This conclusion stems from the fact that the EIF does not exist in the regular sense due to a regularity obstruction related to the non-differentiability of $\Psi(P)$ with respect to the underlying probability measure in the space of all probability distributions on $\mathbb{R}$. The support of $Y$ being arbitrary generates the issue.
+
+## Definitions of Nuisance Quantities and Additional Notation
+
+*   Let $\Delta$ be the space of all probability distributions on $\mathbb{R}$ with $E_P[Y^2] < \infty$. We identify $\Delta$ with a subset of the space of non-negative Radon measures on $\mathbb{R}$ (noting that probability measures are absolutely continuous with respect to those Radon measures and vice versa, enabling a measure-theoretic identification).
+*   Let $\mathcal{P}$ denote the space of empirical measures defined by drawing $n$ independent copies of $Y$ and then evaluating the Lebesgue measure of the realization at a given fixed point of the sample space with respect to a suitably chosen $\sigma$-algebra.
+*   Let $P_n$ denote the empirical measure based on the sample $\{Y_i\}_1^n$.
+
+## Conditions Under Which Our Conclusion Holds
+Our result holds when the statistical model is nonparametric with no additional restrictions, such that $E_P[Y^2] < \infty$ for all distributions supported on $\mathbb{R}$.
+
+## Concise Mathematical Justification
+In general, ensure that there is no regular EIF for any particular statistical problem if evaluating any function of a complex measure - in this case, $E_P[Y]$ - with respect to $P \in \Delta$ is fundamentally non-differentiable. There exists a correlation between the specificity of a functional and the existence of an EIF under the given nonparametric statistical model containing $\Psi(P) = E_P[Y]$.

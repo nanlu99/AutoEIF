@@ -1,0 +1,63 @@
+{
+ "estimand": {
+  "kind": "cox_ph_score_operator",
+  "time": "Y",
+  "event": "Delta",
+  "covariate": "Z",
+  "parameter": "theta"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "Y",
+   "Delta",
+   "Z"
+  ],
+  "assumptions": [
+   "Observations are independent and identically distributed draws from P.",
+   "|Z| ≤ K almost surely for some finite K; the law of Z is otherwise unrestricted.",
+   "Given Z, T* and C are independent.",
+   "Given Z = z, T* has a continuous Lebesgue density and hazard t ↦ e^(theta z) lambda(t), t ≥ 0, with unknown theta and an unknown, otherwise unrestricted baseline hazard lambda.",
+   "The conditional law of C given Z is unrestricted except that there is a finite tau > 0 with P(C ≥ tau | Z) = P(C = tau | Z) > 0 almost surely.",
+   "P(T* > tau) > 0 and Lambda(tau) > 0.",
+   "For every measurable function h, P(Z != h(Y)) > 0."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "Y"
+    ],
+    "right": [
+     "Delta"
+    ],
+    "given": [
+     "Z"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "|Z| ≤ K almost surely for some finite K; the law of Z is otherwise unrestricted."
+   },
+   {
+    "kind": "other",
+    "text": "Given Z = z, T* has a continuous Lebesgue density and hazard t ↦ e^(theta z) lambda(t), t ≥ 0, with unknown theta and an unknown, otherwise unrestricted baseline hazard lambda."
+   },
+   {
+    "kind": "other",
+    "text": "The conditional law of C given Z is unrestricted except that there is a finite tau > 0 with P(C ≥ tau | Z) = P(C = tau | Z) > 0 almost surely."
+   },
+   {
+    "kind": "other",
+    "text": "P(T* > tau) > 0 and Lambda(tau) > 0."
+   },
+   {
+    "kind": "other",
+    "text": "For every measurable function h, P(Z != h(Y)) > 0."
+   }
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "estimand": {
+  "kind": "expression",
+  "program": {
+   "version": 1,
+   "definitions": {},
+   "body": {
+    "op": "expectation",
+    "body": {
+     "op": "expectation",
+     "body": {
+      "op": "expectation",
+      "body": {
+       "op": "expectation",
+       "body": {
+        "op": "coord",
+        "name": "SY"
+       },
+       "over": [
+        "W",
+        "Z",
+        "M",
+        "A",
+        "S"
+       ],
+       "law": "P",
+       "given": [
+        "W",
+        "Z",
+        "M",
+        "A",
+        "S"
+       ]
+      },
+      "over": [
+       "Z",
+       "W",
+       "A",
+       "S"
+      ],
+      "law": "P",
+      "given": [
+       "Z",
+       "W",
+       "A",
+       "S"
+      ]
+     },
+     "over": [
+      "M",
+      "W",
+      "A",
+      "S"
+     ],
+     "law": "P",
+     "given": [
+      "M",
+      "W",
+      "A",
+      "S"
+     ]
+    },
+    "over": [
+     "W",
+     "S"
+    ],
+    "law": "P",
+    "given": [
+     "W",
+     "S"
+    ]
+   }
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "S",
+   "W",
+   "A",
+   "Z",
+   "M",
+   "SY"
+  ],
+  "assumptions": [
+   "The finite set of treatment values mathcal A is a fixed and known set.",
+   "The two distinct treatment levels a' and a^\\star in mathcal A are fixed and known.",
+   "E_P[S,Y^2] < ∞ and P(S = 0) > 0.",
+   "P(A = a \\mid W, S = 0) ≥ c almost surely on {S = 0} for a ∈ {a', a^\\star}.",
+   "P(S = 1 \\mid W, A = a', Z, M) ≥ c almost surely on {A = a'}.",
+   "For P( \\cdot \\mid S = 0)-almost every w, the product measure P(dz \\mid A = a', W = w, S = 0) \\otimes P(dm \\mid A = a^\\star, W = w, S = 0) is dominated by C times the joint conditional law, i.e. P(dz \\mid A = a', W = w, S = 0) \\otimes P(dm \\mid A = a^\\star, W = w, S = 0) ≤ C, P(dz, dm \\mid A = a', W = w, S = 0) as measures, with C the constant of condition 2."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "treatment": "A",
+    "given": [
+     "W",
+     "S"
+    ],
+    "levels": [
+     0,
+     1
+    ]
+   }
+  ]
+ }
+}

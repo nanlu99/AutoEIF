@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "median",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "L"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "A",
+   "L"
+  ]
+ }
+}

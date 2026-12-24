@@ -1,0 +1,12 @@
+{
+ "case": "F04_infinite_discounted",
+ "model": "Claude Sonnet 5.5",
+ "model_tag": "sonnet55",
+ "rep": 0,
+ "seed": 100,
+ "raw_record_sha256": "78597787ba50439cf38953a20fe63d11cd971923ca418cdda57e5cd92457dbe2",
+ "prompt_sha256": "19b521f78b5c42b00b73505e6c1fe02c08ccc17a272596abc90fb51676bb8cd2",
+ "finish_reason": "stop",
+ "raw_text": "{\"phi\": \"(2*R_star - 2*Expectation(R, A_star, S_star) - Expectation(v(S_next), A_star, S_star) + v(S_next_star))*d_e(S_star, A_star)/(2*f_S_A(S_star, A_star))\"}",
+ "phi": "(2*R_star - 2*Expectation(R, A_star, S_star) - Expectation(v(S_next), A_star, S_star) + v(S_next_star))*d_e(S_star, A_star)/(2*f_S_A(S_star, A_star))"
+}

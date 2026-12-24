@@ -1,0 +1,48 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "G_0"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "X",
+    "given": []
+   },
+   {
+    "kind": "positivity",
+    "treatment": "R",
+    "given": [
+     "X"
+    ],
+    "levels": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "infinite_second_moment",
+    "of": "RY"
+   },
+   {
+    "kind": "marginal_absolutely_continuous",
+    "of": "X"
+   },
+   {
+    "kind": "measurable_set",
+    "left": "G_0",
+    "right": "G_X"
+   }
+  ],
+  "observation": [
+   "X",
+   "R",
+   "RY"
+  ]
+ }
+}

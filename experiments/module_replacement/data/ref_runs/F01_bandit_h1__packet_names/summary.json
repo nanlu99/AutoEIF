@@ -1,0 +1,80 @@
+{
+ "spec_file": "ref_specs/F01_bandit_h1__packet_names.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "trajectory_policy_value",
+   "stages": [
+    [
+     "S",
+     "A",
+     "R"
+    ]
+   ],
+   "policy": "pi_e",
+   "state_measure": "lebesgue"
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "S",
+    "A",
+    "R"
+   ]
+  }
+ },
+ "seconds": 262.47307562828064,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "trajectory_policy_value",
+ "candidate_sha": "23e2ea301c46b26a69445a94ab90edda8cbdf9750ea191cbd215d40ccd62db6c",
+ "derivative_sha": "23e2ea301c46b26a69445a94ab90edda8cbdf9750ea191cbd215d40ccd62db6c",
+ "candidate_sympy": "(R_star*f_S(S_star)*pi_e(A_star, S_star) - Expectation(Expectation(R*pi_e(A, S)/f_S_A(S, A), S)*f_S(S))*f_S_A(S_star, A_star) + f_S(S_star)*f_S_A(S_star, A_star)*Expectation(R*pi_e(A, S_star)/f_S_A(S_star, A), Eq(S, S_star)) - f_S(S_star)*pi_e(A_star, S_star)*Expectation(R, Eq(S, S_star), Eq(A, A_star)))/f_S_A(S_star, A_star)",
+ "candidate_latex": "\\frac{R_{star} f_{S}{\\left(S_{star} \\right)} \\pi_{e}{\\left(A_{star},S_{star} \\right)} - \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A,S \\right)}}{f_{S A}{\\left(S,A \\right)}} \\;\\middle|\\; S\\right] f_{S}{\\left(S \\right)}\\right] f_{S A}{\\left(S_{star},A_{star} \\right)} + f_{S}{\\left(S_{star} \\right)} f_{S A}{\\left(S_{star},A_{star} \\right)} \\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A,S_{star} \\right)}}{f_{S A}{\\left(S_{star},A \\right)}} \\;\\middle|\\; S = S_{star}\\right] - f_{S}{\\left(S_{star} \\right)} \\pi_{e}{\\left(A_{star},S_{star} \\right)} \\mathbb{E}\\!\\left[R \\;\\middle|\\; S = S_{star},\\,A = A_{star}\\right]}{f_{S A}{\\left(S_{star},A_{star} \\right)}}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose representer is built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The law hypotheses are Kallus and Uehara's Assumption 1 (bounded density ratio) and Assumption 2 (bounded rewards) as Kallus and Uehara state them; the bounds the proof uses, the weight's bound and the reward's L\u00b2 are derived (dom_abs, weight_abs_le, R_abs_le, R_L2), never assumed.",
+   "Kallus and Uehara's efficiency theorems do not assume them (\"Note that we do not assume Assumptions 1 and 2 in the above\", Kallus and Uehara, JMLR 2020, model M1); the certificate assumes them, so it covers the sub-class of the theorem's laws that satisfy both.",
+   "The candidate is bound almost surely (Lean's x/0 = 0 differs on the null set {f_{S,A}(S, A) = 0}); CandidateIF.toL2ZeroMean_eq_of_aeEq makes that exactly enough.",
+   "Because the initial-state law is part of P ([initial_state_law]), the initial-value term v_0(S) \u2212 \u03c1^{\u03c0^e} is part of the influence function; a known initial-state law is a different estimand and is not certified here.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant, which defines the same functional on mean-zero scores (binding: EQUAL_MOD_CONSTANT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms f_S_A, pi_e identified BY NAME within the typed kind's builder vocabulary (no definition check for this route)."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

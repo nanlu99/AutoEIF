@@ -1,0 +1,343 @@
+{
+ "case": "F03_finite_h3_mdp",
+ "correct": {
+  "cand_id": "F03_finite_h3_mdp#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 329.4888892173767,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "trajectory_policy_value",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "a89f474f397fdb63335901ab6bbc4552f6dae904535b1795432b54a9067c39cc",
+   "candidate_ir": "(+ (* (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0))) (+ (* (E| (A0 S0 S1) (* (E| (A0 A1 S0 S1 S2) (* (^ (nuisance f_S0_A0_S1_A1_S2_A2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2) (obs A2)) -1) (nuisance pi_e (obs A2) (obs S2)) (obs R))) (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (nuisance f_S0_A0_S1_A1_S2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2)) (nuisance pi_e (obs A1) (obs S1)))) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1))) (* (E| (A0 S0) (* (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (^ (nuisance f_S0_A0_S1_A1_S2_A2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2) (obs A2)) -1) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance f_S0_A0_S1_A1_S2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2)) (nuisance pi_e (obs A1) (obs S1)) (nuisance pi_e (obs A2) (obs S2)) (obs R))) (const -1/1)))) (* (+ (* (E| (A0 A1 A2 S0 S1 S2) (obs R)) (const -1/1)) (obs R)) (E| (A2 S2) (* (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0))) (* (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance pi_e (obs A1) (obs S1))) (* (^ (nuisance f_S0_A0_S1_A1_S2_A2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2) (obs A2)) -1) (nuisance f_S0_A0_S1_A1_S2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2)) (nuisance pi_e (obs A2) (obs S2)))))) (* (+ (* (E| (A0 A1 S0 S1 S2) (* (^ (nuisance f_S0_A0_S1_A1_S2_A2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2) (obs A2)) -1) (nuisance pi_e (obs A2) (obs S2)) (obs R))) (nuisance f_S0_A0_S1_A1_S2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2))) (* (E| (A0 A1 S0 S1) (* (E| (A0 A1 S0 S1 S2) (* (^ (nuisance f_S0_A0_S1_A1_S2_A2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2) (obs A2)) -1) (nuisance pi_e (obs A2) (obs S2)) (obs R))) (nuisance f_S0_A0_S1_A1_S2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2)))) (const -1/1))) (E| (A1 S1) (* (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0))) (* (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance pi_e (obs A1) (obs S1)))))) (* (E (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (^ (nuisance f_S0_A0_S1_A1_S2_A2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2) (obs A2)) -1) (density S0 (obs S0)) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance f_S0_A0_S1_A1_S2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2)) (nuisance pi_e (obs A0) (obs S0)) (nuisance pi_e (obs A1) (obs S1)) (nuisance pi_e (obs A2) (obs S2)) (obs R))) (const -1/1)) (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (^ (nuisance f_S0_A0_S1_A1_S2_A2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2) (obs A2)) -1) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance f_S0_A0_S1_A1_S2 (obs S0) (obs A0) (obs S1) (obs A1) (obs S2)) (nuisance pi_e (obs A0) (obs S0)) (nuisance pi_e (obs A1) (obs S1)) (nuisance pi_e (obs A2) (obs S2)) (obs R))) (density S0 (obs S0))))",
+   "warnings": [],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": null,
+   "tangent_status": "TANGENT_UNVERIFIED",
+   "tangent_membership": "IN_TANGENT",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": false,
+   "projected": false
+  },
+  "candidate_sha": "a89f474f397fdb63335901ab6bbc4552f6dae904535b1795432b54a9067c39cc"
+ },
+ "wrong": {
+  "F03_finite_h3_mdp#ctl:F03_lambda_weights_M1_formula": {
+   "outcome": "rejected_tangent",
+   "seconds": 249.4501760005951,
+   "result": {
+    "verdict": "CANDIDATE_NOT_EFFICIENT_FOR_MODEL",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "7585f50e399ccdf29c76597abb46c491eca30cc731aa34af1f21f26962486cec",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 3's function at T = 2: the projection of the compiled representer onto T_M2 minus \u03c1. Usual causes: an unprojected weight \u03bb_1 = \u03b7_0 \u03b7_1 or \u03bb_2 = \u03b7_0 \u03b7_1 \u03b7_2 kept (Theorem 1's function: an influence function of M2, not its efficient one), \u03bc_t conditioned on the wrong coordinates (E[\u03bb_2 | S2], E[\u03bb_2 | S1, A1]), a stage residual dropped or misindexed, or a missing or doubled centring constant",
+     "the derived candidate represents the derivative correctly -- both numerical layers agree -- but it does not lie in the declared tangent space, so it is an influence function and not the EFFICIENT one for this model. Projection was not attempted on this run \u2014 either the caller passed project_onto_tangent=False to see the diagnosis, or it supplied a candidate override, which is never silently projected because doing so could repair a deliberately introduced error before anything had a chance to detect it.",
+     "law 'markov_law0' / stochastic_state_dependent / counting: the candidate is NOT in T_M2 (\u2016\u03c6 \u2212 \u03a0_T \u03c6\u2016\u00b2 = 288641458141232575948058880599998964793767/110421959894463019201744124132720640000000): an influence function of M2, not its efficient one",
+     "OUTPUT_GATE: candidate_withheld -- TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "PASS",
+    "numerical_detail": {
+     "reason": ""
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "7585f50e399ccdf29c76597abb46c491eca30cc731aa34af1f21f26962486cec",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "7585f50e399ccdf29c76597abb46c491eca30cc731aa34af1f21f26962486cec",
+   "reused_pool_run": false
+  },
+  "F03_finite_h3_mdp#ctl:F03_behaviour_regressions": {
+   "outcome": "rejected_numerical",
+   "seconds": 215.75998950004578,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "0cd2dac96c78ca69ccf616b7e061844c190513aa6e7e8074aa65e9a0e2b7228c",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 3's function at T = 2: the projection of the compiled representer onto T_M2 minus \u03c1. Usual causes: an unprojected weight \u03bb_1 = \u03b7_0 \u03b7_1 or \u03bb_2 = \u03b7_0 \u03b7_1 \u03b7_2 kept (Theorem 1's function: an influence function of M2, not its efficient one), \u03bc_t conditioned on the wrong coordinates (E[\u03bb_2 | S2], E[\u03bb_2 | S1, A1]), a stage residual dropped or misindexed, or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "796 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction S0:e0: d\u03a8/dt = -13439729/5310950022144 \u2260 E[\u03c6 s] = -4280922855643/1489528295404336512",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction A0:e0: d\u03a8/dt = 0 \u2260 E[\u03c6 s] = -29520743/106799885601552",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction A0:e96: d\u03a8/dt = 0 \u2260 E[\u03c6 s] = -51363222595279/2891437279314300288",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction S1:e0: d\u03a8/dt = 13439729/737631947520 \u2260 E[\u03c6 s] = 213327558426179/3972075454411564032",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction S1:e48: d\u03a8/dt = 13439729/491754631680 \u2260 E[\u03c6 s] = 72392040710881/662012575735260672"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "0cd2dac96c78ca69ccf616b7e061844c190513aa6e7e8074aa65e9a0e2b7228c",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "0cd2dac96c78ca69ccf616b7e061844c190513aa6e7e8074aa65e9a0e2b7228c",
+   "reused_pool_run": false
+  },
+  "F03_finite_h3_mdp#ctl:F03_missing_v0": {
+   "outcome": "rejected_numerical",
+   "seconds": 226.62911558151245,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "b27983a97458405b1ac903097a3ba88da8d2d4d8757d8b16de07aa6da1fed140",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 3's function at T = 2: the projection of the compiled representer onto T_M2 minus \u03c1. Usual causes: an unprojected weight \u03bb_1 = \u03b7_0 \u03b7_1 or \u03bb_2 = \u03b7_0 \u03b7_1 \u03b7_2 kept (Theorem 1's function: an influence function of M2, not its efficient one), \u03bc_t conditioned on the wrong coordinates (E[\u03bb_2 | S2], E[\u03bb_2 | S1, A1]), a stage residual dropped or misindexed, or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "190 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] E_P[\u03c6] = -17804736251/13350804480 \u2260 0",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction S0:e0: d\u03a8/dt = -13439729/5310950022144 \u2260 E[\u03c6 s] = 0",
+     "[markov_law0 / stochastic_state_dependent / rescaled reference measure] E_P[\u03c6] = -17804736251/13350804480 \u2260 0",
+     "[markov_law0 / stochastic_state_dependent / rescaled reference measure] T_M2 basis direction S0:e0: d\u03a8/dt = -13439729/5310950022144 \u2260 E[\u03c6 s] = 0",
+     "[markov_law0 / deterministic / counting reference measure] E_P[\u03c6] = -443731/365976 \u2260 0"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "b27983a97458405b1ac903097a3ba88da8d2d4d8757d8b16de07aa6da1fed140",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "b27983a97458405b1ac903097a3ba88da8d2d4d8757d8b16de07aa6da1fed140",
+   "reused_pool_run": false
+  },
+  "F03_finite_h3_mdp#ctl:F03_uncentered": {
+   "outcome": "rejected_numerical",
+   "seconds": 253.92710208892822,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "825eec45cd33340bde71340663f05e18543af18c73f97087c699ebc852053440",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 3's function at T = 2: the projection of the compiled representer onto T_M2 minus \u03c1. Usual causes: an unprojected weight \u03bb_1 = \u03b7_0 \u03b7_1 or \u03bb_2 = \u03b7_0 \u03b7_1 \u03b7_2 kept (Theorem 1's function: an influence function of M2, not its efficient one), \u03bc_t conditioned on the wrong coordinates (E[\u03bb_2 | S2], E[\u03bb_2 | S1, A1]), a stage residual dropped or misindexed, or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "96 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] E_P[\u03c6] = 17804736251/13350804480 \u2260 0",
+     "[markov_law0 / stochastic_state_dependent / rescaled reference measure] E_P[\u03c6] = 17804736251/13350804480 \u2260 0",
+     "[markov_law0 / deterministic / counting reference measure] E_P[\u03c6] = 443731/365976 \u2260 0",
+     "[markov_law0 / deterministic / rescaled reference measure] E_P[\u03c6] = 443731/365976 \u2260 0",
+     "[markov_law0 / state_independent / counting reference measure] E_P[\u03c6] = 1131606851/844855596 \u2260 0"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "825eec45cd33340bde71340663f05e18543af18c73f97087c699ebc852053440",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "825eec45cd33340bde71340663f05e18543af18c73f97087c699ebc852053440",
+   "reused_pool_run": false
+  },
+  "F03_finite_h3_mdp#ctl:F03_mu2_drops_eta0": {
+   "outcome": "rejected_numerical",
+   "seconds": 238.27046275138855,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "e18418c6753cad5fec8c2063bc3975b2e0c1d5d7beece2bf61badc0b6906fc7e",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 3's function at T = 2: the projection of the compiled representer onto T_M2 minus \u03c1. Usual causes: an unprojected weight \u03bb_1 = \u03b7_0 \u03b7_1 or \u03bb_2 = \u03b7_0 \u03b7_1 \u03b7_2 kept (Theorem 1's function: an influence function of M2, not its efficient one), \u03bc_t conditioned on the wrong coordinates (E[\u03bb_2 | S2], E[\u03bb_2 | S1, A1]), a stage residual dropped or misindexed, or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "562 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction R:e0: d\u03a8/dt = -2543959/1242687488 \u2260 E[\u03c6 s] = -8249219/3994352640",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction R:e1: d\u03a8/dt = -2543959/4349406208 \u2260 E[\u03c6 s] = -8249219/13980234240",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction R:e3: d\u03a8/dt = -22895631/6419742980 \u2260 E[\u03c6 s] = -8249219/2292765350",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction R:e4: d\u03a8/dt = -2543959/5135794384 \u2260 E[\u03c6 s] = -8249219/16507910520",
+     "[markov_law0 / stochastic_state_dependent / counting reference measure] T_M2 basis direction R:e6: d\u03a8/dt = -78503029/67522568192 \u2260 E[\u03c6 s] = -1751659943/1519257784320"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "e18418c6753cad5fec8c2063bc3975b2e0c1d5d7beece2bf61badc0b6906fc7e",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "e18418c6753cad5fec8c2063bc3975b2e0c1d5d7beece2bf61badc0b6906fc7e",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

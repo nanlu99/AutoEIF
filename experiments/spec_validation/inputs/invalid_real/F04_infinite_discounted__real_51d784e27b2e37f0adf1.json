@@ -1,0 +1,102 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S_prime",
+  "policy": "pi_e",
+  "initial_law": "nu_0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_prime"
+  ],
+  "factors": [
+   {
+    "of": "S",
+    "given": [],
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "given": [
+     "S"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "R",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "S_prime",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are i.i.d. transitions from P.",
+   "The model factorizes as p(s) pi_b(a | s) P_R(r | s, a) k(s_prime | s, a), with R and S_prime conditionally independent given (S, A).",
+   "The state density p, behaviour density pi_b, reward kernel P_R and transition density k are unknown and otherwise unrestricted.",
+   "p(s) > 0 for sigma_S-almost every s, and pi_b(a | s) > 0 for sigma_S ⊗ sigma_A-almost every (s, a).",
+   "0 <= R <= R_max almost surely for a known finite R_max.",
+   "Overlap: pi_e(a | s) <= C pi_b(a | s) and (1 - gamma) sum_t gamma^t P(S^e_t in B) <= C P(S in B) for every measurable B, for some finite C.",
+   "The evaluation policy pi_e and initial law nu_0 are fixed, known, and independent of P; gamma = 1/2."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "R"
+    ],
+    "right": [
+     "S_prime"
+    ],
+    "given": [
+     "S",
+     "A"
+    ]
+   },
+   {
+    "kind": "positivity",
+    "treatment": "A",
+    "given": [
+     "S"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "p(s) > 0 for sigma_S-almost every s."
+   },
+   {
+    "kind": "other",
+    "text": "0 <= R <= R_max almost surely for a known finite R_max."
+   },
+   {
+    "kind": "other",
+    "text": "Overlap: pi_e(a | s) <= C pi_b(a | s) and (1 - gamma) sum_t gamma^t P(S^e_t in B) <= C P(S in B) for every measurable B, for some finite C."
+   },
+   {
+    "kind": "other",
+    "text": "The evaluation policy pi_e and initial law nu_0 are fixed, known, and independent of P; gamma = 1/2."
+   }
+  ]
+ }
+}

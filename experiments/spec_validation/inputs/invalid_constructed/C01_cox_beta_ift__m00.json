@@ -1,0 +1,17 @@
+{
+ "estimand": {
+  "kind": "cox_score_root",
+  "event": "Delta",
+  "covariate": "X",
+  "parameter": "w",
+  "scale": "log"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "T",
+   "Delta",
+   "X"
+  ]
+ }
+}

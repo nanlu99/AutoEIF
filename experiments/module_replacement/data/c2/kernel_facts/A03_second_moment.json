@@ -1,0 +1,22 @@
+{
+ "case": "A03_second_moment",
+ "kind": "moment",
+ "model": "nonparametric",
+ "observation": [
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.19944119453430176,
+ "raw": "Y_star**2 - Expectation(Y**2)",
+ "raw_srepr": "Add(Pow(Symbol('Y_star', real=True), Integer(2)), Mul(Integer(-1), Expectation(Pow(Symbol('Y', real=True), Integer(2)))))",
+ "compiled": "Y_star**2 - Expectation(Y**2)",
+ "compiled_srepr": "Add(Pow(Symbol('Y_star', real=True), Integer(2)), Mul(Integer(-1), Expectation(Pow(Symbol('Y', real=True), Integer(2)))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

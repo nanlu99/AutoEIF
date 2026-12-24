@@ -1,0 +1,6 @@
+{
+  "canonical_ir": "(+ (* (E (+ (* (E (obs Y)) (const -2/1) (obs Y)) (^ (E (obs Y)) 2) (^ (obs Y) 2))) (const -1/1)) (* (E (obs Y)) (const -2/1) (obs Y)) (^ (E (obs Y)) 2) (^ (obs Y) 2))",
+  "latex": "Y_{star}^{2} - 2 Y_{star} \\mathbb{E}\\!\\left[Y\\right] + \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2} - \\mathbb{E}\\!\\left[Y^{2} - 2 Y \\mathbb{E}\\!\\left[Y\\right] + \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2}\\right]",
+  "sha256": "baf18057666fa52225c108042fa8ce76787cd896d7161ee5d3730ee1deea03da",
+  "sympy": "Y_star**2 - 2*Y_star*Expectation(Y) + Expectation(Y)**2 - Expectation(Y**2 - 2*Y*Expectation(Y) + Expectation(Y)**2)"
+}

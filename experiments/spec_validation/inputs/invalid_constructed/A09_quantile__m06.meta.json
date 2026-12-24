@@ -1,0 +1,6 @@
+{
+ "case": "A09_quantile",
+ "violated_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+ "intended": "undeclared_coordinate",
+ "desc": "estimand.score.0.indicators.0.of := Q"
+}

@@ -1,0 +1,3102 @@
+{
+  "artifact_dir": "<path>",
+  "evidence": {
+    "anytime_valid": false,
+    "binding_sha256": "75154921ddcc17fe31c1fac2790b14abcd350088c832400049320c599ed942ed",
+    "ci_validity_established": false,
+    "clt_established": false,
+    "components": [
+      {
+        "experiment": {
+          "basis": [
+            {
+              "cell": [
+                "0",
+                "2",
+                "-1"
+              ],
+              "kind": "outcome",
+              "local_radius": "1/4",
+              "reference": "2",
+              "target_action": "-4/3",
+              "u": [
+                "0"
+              ],
+              "v": [
+                "1",
+                "-2",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "cell": [
+                "0",
+                "5",
+                "-1"
+              ],
+              "kind": "outcome",
+              "local_radius": "1/2",
+              "reference": "2",
+              "target_action": "-1/3",
+              "u": [
+                "0"
+              ],
+              "v": [
+                "0",
+                "0",
+                "1",
+                "-1/2"
+              ]
+            }
+          ],
+          "basis_order": "context nonreference cells, then context/action/outcome nonreference cells; declared level order",
+          "candidate_mean": "0",
+          "ci_validity_established": false,
+          "clt_established": false,
+          "coefficients": [
+            "-2/3",
+            "-2/3"
+          ],
+          "compiled_dependencies_authenticated": false,
+          "design_validity_established": false,
+          "execution_budget": {
+            "max_basis": 8,
+            "max_gram_work": 4096,
+            "max_leaves": 64
+          },
+          "finite_experiment_canonical_gradient_established": false,
+          "finite_experiment_representation_established": true,
+          "formally_verified": false,
+          "gram": [
+            [
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "1/2"
+            ]
+          ],
+          "identification": "full_rank",
+          "law": {
+            "coords": [
+              "X",
+              "A",
+              "Y"
+            ],
+            "label": "four-cell shared kernel",
+            "probs": [
+              "1/3",
+              "1/6",
+              "1/6",
+              "1/3"
+            ],
+            "support": [
+              [
+                "0",
+                "2",
+                "-1"
+              ],
+              [
+                "0",
+                "2",
+                "2"
+              ],
+              [
+                "0",
+                "5",
+                "-1"
+              ],
+              [
+                "0",
+                "5",
+                "2"
+              ]
+            ]
+          },
+          "law_sha256": "49b8c0ff0142ffad21e7e6d8808964d801cc4256b38243b02d79a52815fdd591",
+          "likelihood": "product_t p(x_t)*pi_t(a_t|history,x_t)*q(y_t|x_t,a_t)",
+          "model": "full-support shared p(X), q(Y|X,A); fixed known predictable policy",
+          "nominal_dimension": 2,
+          "pairing_residuals": [
+            "0",
+            "0"
+          ],
+          "path": "p_e=p*(1+e*u), q_e=q*(1+e*v), abs(e)<local_radius; eta/pi/horizon fixed",
+          "qmd_established": false,
+          "rank": 2,
+          "redundancy": "none",
+          "resource_policy": "recorded caps must cover actual work; replay enforces caller caps independently, allows different adequate caps, and returns caller-budget provenance",
+          "sampling_design": {
+            "filtration": [
+              "past",
+              "current"
+            ],
+            "history": [
+              "past_X",
+              "past_A",
+              "past_Y"
+            ],
+            "horizon": {
+              "kind": "fixed",
+              "value": 2
+            },
+            "kind": "adaptive",
+            "observation_unit": "round",
+            "policy": {
+              "definition": {
+                "behavior": [
+                  {
+                    "history": [],
+                    "probabilities": [
+                      "1/2",
+                      "1/2"
+                    ],
+                    "round": 1,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        -1
+                      ]
+                    ],
+                    "probabilities": [
+                      "3/4",
+                      "1/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        2
+                      ]
+                    ],
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        -1
+                      ]
+                    ],
+                    "probabilities": [
+                      "3/4",
+                      "1/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        2
+                      ]
+                    ],
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  }
+                ],
+                "kind": "finite_history_v1",
+                "levels": {
+                  "action": [
+                    2,
+                    5
+                  ],
+                  "context": [
+                    0
+                  ],
+                  "outcome": [
+                    -1,
+                    2
+                  ]
+                },
+                "nuisance": [
+                  {
+                    "history": [],
+                    "round": 1,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        -1
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        2
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        -1
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        2
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  }
+                ],
+                "regime": {
+                  "contexts": "fresh_iid",
+                  "outcomes": "stable_conditional"
+                },
+                "roles": {
+                  "action": "A",
+                  "context": "X",
+                  "outcome": "Y"
+                },
+                "target_policy": {
+                  "id": "eta",
+                  "rows": [
+                    {
+                      "probabilities": [
+                        "2/3",
+                        "1/3"
+                      ],
+                      "x": 0
+                    }
+                  ]
+                }
+              },
+              "kind": "adaptive",
+              "predictable": true
+            },
+            "positivity": {
+              "declared": true,
+              "lower_bound": "1/4"
+            },
+            "propensity": {
+              "knowledge": "known",
+              "recorded": true
+            },
+            "reveal_order": [
+              "X",
+              "A",
+              "Y"
+            ],
+            "stationarity": "stationary",
+            "stopping": {
+              "kind": "fixed_horizon"
+            }
+          },
+          "sampling_design_sha256": "4c1de8c28f1c2115dfeff3d10343d6c18d1e2bd66d82f9cc93958937c9bdfe5f",
+          "schema": "finite_shared_kernel_experiment_v1",
+          "scope": "exact full-basis finite-experiment score/target/Gram representation checks; finite-model spanning argument is not a formal certificate",
+          "score": "sum_t (u(x_t)+v(x_t,a_t,y_t)); no policy score",
+          "sequential_efficiency_established": false,
+          "shared_kernels": {
+            "cell_order": [
+              [
+                "0",
+                "2",
+                "-1"
+              ],
+              [
+                "0",
+                "2",
+                "2"
+              ],
+              [
+                "0",
+                "5",
+                "-1"
+              ],
+              [
+                "0",
+                "5",
+                "2"
+              ]
+            ],
+            "context_order": [
+              "0"
+            ],
+            "p": [
+              "1"
+            ],
+            "q": [
+              "2/3",
+              "1/3",
+              "1/3",
+              "2/3"
+            ],
+            "sharing": "one p and one conditional q reused at every round/history"
+          },
+          "shared_kernels_sha256": "bf958b86900d98f82c2842943fca236985bafdca707fccc219ebe8ba5dc06088",
+          "source_spec": {
+            "estimand": {
+              "kind": "trajectory_policy_value",
+              "policy": "eta",
+              "stages": [
+                [
+                  "X",
+                  "A",
+                  "Y"
+                ]
+              ],
+              "state_measure": "counting"
+            },
+            "model": {
+              "assumptions": [],
+              "kind": "nonparametric",
+              "observation": [
+                "X",
+                "A",
+                "Y"
+              ]
+            },
+            "sampling_design": {
+              "filtration": [
+                "past",
+                "current"
+              ],
+              "history": [
+                "past_X",
+                "past_A",
+                "past_Y"
+              ],
+              "horizon": {
+                "kind": "fixed",
+                "value": 2
+              },
+              "kind": "adaptive",
+              "observation_unit": "round",
+              "policy": {
+                "definition": {
+                  "behavior": [
+                    {
+                      "history": [],
+                      "probabilities": [
+                        "1/2",
+                        "1/2"
+                      ],
+                      "round": 1,
+                      "x": 0
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          2,
+                          -1
+                        ]
+                      ],
+                      "probabilities": [
+                        "3/4",
+                        "1/4"
+                      ],
+                      "round": 2,
+                      "x": 0
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          2,
+                          2
+                        ]
+                      ],
+                      "probabilities": [
+                        "1/4",
+                        "3/4"
+                      ],
+                      "round": 2,
+                      "x": 0
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          5,
+                          -1
+                        ]
+                      ],
+                      "probabilities": [
+                        "3/4",
+                        "1/4"
+                      ],
+                      "round": 2,
+                      "x": 0
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          5,
+                          2
+                        ]
+                      ],
+                      "probabilities": [
+                        "1/4",
+                        "3/4"
+                      ],
+                      "round": 2,
+                      "x": 0
+                    }
+                  ],
+                  "kind": "finite_history_v1",
+                  "levels": {
+                    "action": [
+                      2,
+                      5
+                    ],
+                    "context": [
+                      0
+                    ],
+                    "outcome": [
+                      -1,
+                      2
+                    ]
+                  },
+                  "nuisance": [
+                    {
+                      "history": [],
+                      "round": 1,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          2,
+                          -1
+                        ]
+                      ],
+                      "round": 2,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          2,
+                          2
+                        ]
+                      ],
+                      "round": 2,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          5,
+                          -1
+                        ]
+                      ],
+                      "round": 2,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          5,
+                          2
+                        ]
+                      ],
+                      "round": 2,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "regime": {
+                    "contexts": "fresh_iid",
+                    "outcomes": "stable_conditional"
+                  },
+                  "roles": {
+                    "action": "A",
+                    "context": "X",
+                    "outcome": "Y"
+                  },
+                  "target_policy": {
+                    "id": "eta",
+                    "rows": [
+                      {
+                        "probabilities": [
+                          "2/3",
+                          "1/3"
+                        ],
+                        "x": 0
+                      }
+                    ]
+                  }
+                },
+                "kind": "adaptive",
+                "predictable": true
+              },
+              "positivity": {
+                "declared": true,
+                "lower_bound": "1/4"
+              },
+              "propensity": {
+                "knowledge": "known",
+                "recorded": true
+              },
+              "reveal_order": [
+                "X",
+                "A",
+                "Y"
+              ],
+              "stationarity": "stationary",
+              "stopping": {
+                "kind": "fixed_horizon"
+              }
+            }
+          },
+          "source_spec_sha256": "9def1fcd6d52fec66a1693f9788aa6c8ecc816b0d947869c860ab24b73e3b1a1",
+          "status": "PASS",
+          "target": "1/3",
+          "target_binding": "source one-stage trajectory_policy_value; fixed eta; numeric_policy.psi_policy_value",
+          "target_definition": "sum_x p(x) sum_a eta(a|x) sum_y q(y|x,a)*y; one-stage source recursion reduces exactly to this mean",
+          "trajectories": [
+            {
+              "candidate": "-4/3",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ]
+              ],
+              "probability": "1/6",
+              "scores": [
+                "2",
+                "0"
+              ]
+            },
+            {
+              "candidate": "2/3",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "2"
+                ]
+              ],
+              "probability": "1/12",
+              "scores": [
+                "-1",
+                "0"
+              ]
+            },
+            {
+              "candidate": "-4/3",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ]
+              ],
+              "probability": "1/36",
+              "scores": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "candidate": "-1/3",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "5",
+                  "2"
+                ]
+              ],
+              "probability": "1/18",
+              "scores": [
+                "1",
+                "-1/2"
+              ]
+            },
+            {
+              "candidate": "2/3",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ]
+              ],
+              "probability": "1/36",
+              "scores": [
+                "-1",
+                "0"
+              ]
+            },
+            {
+              "candidate": "8/3",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "2",
+                  "2"
+                ]
+              ],
+              "probability": "1/72",
+              "scores": [
+                "-4",
+                "0"
+              ]
+            },
+            {
+              "candidate": "2/3",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ]
+              ],
+              "probability": "1/24",
+              "scores": [
+                "-2",
+                "1"
+              ]
+            },
+            {
+              "candidate": "5/3",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "5",
+                  "2"
+                ]
+              ],
+              "probability": "1/12",
+              "scores": [
+                "-2",
+                "-1/2"
+              ]
+            },
+            {
+              "candidate": "-4/3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ]
+              ],
+              "probability": "1/12",
+              "scores": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "candidate": "2/3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "2"
+                ]
+              ],
+              "probability": "1/24",
+              "scores": [
+                "-2",
+                "1"
+              ]
+            },
+            {
+              "candidate": "-4/3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ]
+              ],
+              "probability": "1/72",
+              "scores": [
+                "0",
+                "2"
+              ]
+            },
+            {
+              "candidate": "-1/3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "5",
+                  "2"
+                ]
+              ],
+              "probability": "1/36",
+              "scores": [
+                "0",
+                "1/2"
+              ]
+            },
+            {
+              "candidate": "-1/3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "2"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ]
+              ],
+              "probability": "1/18",
+              "scores": [
+                "1",
+                "-1/2"
+              ]
+            },
+            {
+              "candidate": "5/3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "2"
+                ],
+                [
+                  "0",
+                  "2",
+                  "2"
+                ]
+              ],
+              "probability": "1/36",
+              "scores": [
+                "-2",
+                "-1/2"
+              ]
+            },
+            {
+              "candidate": "-1/3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "2"
+                ],
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ]
+              ],
+              "probability": "1/12",
+              "scores": [
+                "0",
+                "1/2"
+              ]
+            },
+            {
+              "candidate": "2/3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "2"
+                ],
+                [
+                  "0",
+                  "5",
+                  "2"
+                ]
+              ],
+              "probability": "1/6",
+              "scores": [
+                "0",
+                "-1"
+              ]
+            }
+          ],
+          "universal_geometry_established": false,
+          "variance": "10/9"
+        },
+        "name": "left"
+      },
+      {
+        "experiment": {
+          "basis": [
+            {
+              "cell": [
+                "0",
+                "2",
+                "-1"
+              ],
+              "kind": "outcome",
+              "local_radius": "1/4",
+              "reference": "2",
+              "target_action": "-1/2",
+              "u": [
+                "0"
+              ],
+              "v": [
+                "1",
+                "-2",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "cell": [
+                "0",
+                "5",
+                "-1"
+              ],
+              "kind": "outcome",
+              "local_radius": "1/2",
+              "reference": "2",
+              "target_action": "-3/4",
+              "u": [
+                "0"
+              ],
+              "v": [
+                "0",
+                "0",
+                "1",
+                "-1/2"
+              ]
+            }
+          ],
+          "basis_order": "context nonreference cells, then context/action/outcome nonreference cells; declared level order",
+          "candidate_mean": "0",
+          "ci_validity_established": false,
+          "clt_established": false,
+          "coefficients": [
+            "-1/4",
+            "-3/2"
+          ],
+          "compiled_dependencies_authenticated": false,
+          "design_validity_established": false,
+          "execution_budget": {
+            "max_basis": 8,
+            "max_gram_work": 4096,
+            "max_leaves": 64
+          },
+          "finite_experiment_canonical_gradient_established": false,
+          "finite_experiment_representation_established": true,
+          "formally_verified": false,
+          "gram": [
+            [
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "1/2"
+            ]
+          ],
+          "identification": "full_rank",
+          "law": {
+            "coords": [
+              "X",
+              "A",
+              "Y"
+            ],
+            "label": "four-cell shared kernel",
+            "probs": [
+              "1/3",
+              "1/6",
+              "1/6",
+              "1/3"
+            ],
+            "support": [
+              [
+                "0",
+                "2",
+                "-1"
+              ],
+              [
+                "0",
+                "2",
+                "2"
+              ],
+              [
+                "0",
+                "5",
+                "-1"
+              ],
+              [
+                "0",
+                "5",
+                "2"
+              ]
+            ]
+          },
+          "law_sha256": "49b8c0ff0142ffad21e7e6d8808964d801cc4256b38243b02d79a52815fdd591",
+          "likelihood": "product_t p(x_t)*pi_t(a_t|history,x_t)*q(y_t|x_t,a_t)",
+          "model": "full-support shared p(X), q(Y|X,A); fixed known predictable policy",
+          "nominal_dimension": 2,
+          "pairing_residuals": [
+            "0",
+            "0"
+          ],
+          "path": "p_e=p*(1+e*u), q_e=q*(1+e*v), abs(e)<local_radius; eta/pi/horizon fixed",
+          "qmd_established": false,
+          "rank": 2,
+          "redundancy": "none",
+          "resource_policy": "recorded caps must cover actual work; replay enforces caller caps independently, allows different adequate caps, and returns caller-budget provenance",
+          "sampling_design": {
+            "filtration": [
+              "past",
+              "current"
+            ],
+            "history": [
+              "past_X",
+              "past_A",
+              "past_Y"
+            ],
+            "horizon": {
+              "kind": "fixed",
+              "value": 2
+            },
+            "kind": "adaptive",
+            "observation_unit": "round",
+            "policy": {
+              "definition": {
+                "behavior": [
+                  {
+                    "history": [],
+                    "probabilities": [
+                      "1/2",
+                      "1/2"
+                    ],
+                    "round": 1,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        -1
+                      ]
+                    ],
+                    "probabilities": [
+                      "3/4",
+                      "1/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        2
+                      ]
+                    ],
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        -1
+                      ]
+                    ],
+                    "probabilities": [
+                      "3/4",
+                      "1/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        2
+                      ]
+                    ],
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  }
+                ],
+                "kind": "finite_history_v1",
+                "levels": {
+                  "action": [
+                    2,
+                    5
+                  ],
+                  "context": [
+                    0
+                  ],
+                  "outcome": [
+                    -1,
+                    2
+                  ]
+                },
+                "nuisance": [
+                  {
+                    "history": [],
+                    "round": 1,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        -1
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        2
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        -1
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        2
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  }
+                ],
+                "regime": {
+                  "contexts": "fresh_iid",
+                  "outcomes": "stable_conditional"
+                },
+                "roles": {
+                  "action": "A",
+                  "context": "X",
+                  "outcome": "Y"
+                },
+                "target_policy": {
+                  "id": "eta",
+                  "rows": [
+                    {
+                      "probabilities": [
+                        "1/4",
+                        "3/4"
+                      ],
+                      "x": 0
+                    }
+                  ]
+                }
+              },
+              "kind": "adaptive",
+              "predictable": true
+            },
+            "positivity": {
+              "declared": true,
+              "lower_bound": "1/4"
+            },
+            "propensity": {
+              "knowledge": "known",
+              "recorded": true
+            },
+            "reveal_order": [
+              "X",
+              "A",
+              "Y"
+            ],
+            "stationarity": "stationary",
+            "stopping": {
+              "kind": "fixed_horizon"
+            }
+          },
+          "sampling_design_sha256": "5a6ee23850285fdbdbd19082271336ceae9dc3b3b3873a6a50969dab5c8bd230",
+          "schema": "finite_shared_kernel_experiment_v1",
+          "scope": "exact full-basis finite-experiment score/target/Gram representation checks; finite-model spanning argument is not a formal certificate",
+          "score": "sum_t (u(x_t)+v(x_t,a_t,y_t)); no policy score",
+          "sequential_efficiency_established": false,
+          "shared_kernels": {
+            "cell_order": [
+              [
+                "0",
+                "2",
+                "-1"
+              ],
+              [
+                "0",
+                "2",
+                "2"
+              ],
+              [
+                "0",
+                "5",
+                "-1"
+              ],
+              [
+                "0",
+                "5",
+                "2"
+              ]
+            ],
+            "context_order": [
+              "0"
+            ],
+            "p": [
+              "1"
+            ],
+            "q": [
+              "2/3",
+              "1/3",
+              "1/3",
+              "2/3"
+            ],
+            "sharing": "one p and one conditional q reused at every round/history"
+          },
+          "shared_kernels_sha256": "bf958b86900d98f82c2842943fca236985bafdca707fccc219ebe8ba5dc06088",
+          "source_spec": {
+            "estimand": {
+              "kind": "trajectory_policy_value",
+              "policy": "eta",
+              "stages": [
+                [
+                  "X",
+                  "A",
+                  "Y"
+                ]
+              ],
+              "state_measure": "counting"
+            },
+            "model": {
+              "assumptions": [],
+              "kind": "nonparametric",
+              "observation": [
+                "X",
+                "A",
+                "Y"
+              ]
+            },
+            "sampling_design": {
+              "filtration": [
+                "past",
+                "current"
+              ],
+              "history": [
+                "past_X",
+                "past_A",
+                "past_Y"
+              ],
+              "horizon": {
+                "kind": "fixed",
+                "value": 2
+              },
+              "kind": "adaptive",
+              "observation_unit": "round",
+              "policy": {
+                "definition": {
+                  "behavior": [
+                    {
+                      "history": [],
+                      "probabilities": [
+                        "1/2",
+                        "1/2"
+                      ],
+                      "round": 1,
+                      "x": 0
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          2,
+                          -1
+                        ]
+                      ],
+                      "probabilities": [
+                        "3/4",
+                        "1/4"
+                      ],
+                      "round": 2,
+                      "x": 0
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          2,
+                          2
+                        ]
+                      ],
+                      "probabilities": [
+                        "1/4",
+                        "3/4"
+                      ],
+                      "round": 2,
+                      "x": 0
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          5,
+                          -1
+                        ]
+                      ],
+                      "probabilities": [
+                        "3/4",
+                        "1/4"
+                      ],
+                      "round": 2,
+                      "x": 0
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          5,
+                          2
+                        ]
+                      ],
+                      "probabilities": [
+                        "1/4",
+                        "3/4"
+                      ],
+                      "round": 2,
+                      "x": 0
+                    }
+                  ],
+                  "kind": "finite_history_v1",
+                  "levels": {
+                    "action": [
+                      2,
+                      5
+                    ],
+                    "context": [
+                      0
+                    ],
+                    "outcome": [
+                      -1,
+                      2
+                    ]
+                  },
+                  "nuisance": [
+                    {
+                      "history": [],
+                      "round": 1,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          2,
+                          -1
+                        ]
+                      ],
+                      "round": 2,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          2,
+                          2
+                        ]
+                      ],
+                      "round": 2,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          5,
+                          -1
+                        ]
+                      ],
+                      "round": 2,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    },
+                    {
+                      "history": [
+                        [
+                          0,
+                          5,
+                          2
+                        ]
+                      ],
+                      "round": 2,
+                      "values": [
+                        {
+                          "a": 2,
+                          "value": "0",
+                          "x": 0
+                        },
+                        {
+                          "a": 5,
+                          "value": "0",
+                          "x": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "regime": {
+                    "contexts": "fresh_iid",
+                    "outcomes": "stable_conditional"
+                  },
+                  "roles": {
+                    "action": "A",
+                    "context": "X",
+                    "outcome": "Y"
+                  },
+                  "target_policy": {
+                    "id": "eta",
+                    "rows": [
+                      {
+                        "probabilities": [
+                          "1/4",
+                          "3/4"
+                        ],
+                        "x": 0
+                      }
+                    ]
+                  }
+                },
+                "kind": "adaptive",
+                "predictable": true
+              },
+              "positivity": {
+                "declared": true,
+                "lower_bound": "1/4"
+              },
+              "propensity": {
+                "knowledge": "known",
+                "recorded": true
+              },
+              "reveal_order": [
+                "X",
+                "A",
+                "Y"
+              ],
+              "stationarity": "stationary",
+              "stopping": {
+                "kind": "fixed_horizon"
+              }
+            }
+          },
+          "source_spec_sha256": "1d94102bc76c08dcd6235c752118d39db1faefa9c978adcfcff0642e94d40c6d",
+          "status": "PASS",
+          "target": "3/4",
+          "target_binding": "source one-stage trajectory_policy_value; fixed eta; numeric_policy.psi_policy_value",
+          "target_definition": "sum_x p(x) sum_a eta(a|x) sum_y q(y|x,a)*y; one-stage source recursion reduces exactly to this mean",
+          "trajectories": [
+            {
+              "candidate": "-1/2",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ]
+              ],
+              "probability": "1/6",
+              "scores": [
+                "2",
+                "0"
+              ]
+            },
+            {
+              "candidate": "1/4",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "2"
+                ]
+              ],
+              "probability": "1/12",
+              "scores": [
+                "-1",
+                "0"
+              ]
+            },
+            {
+              "candidate": "-7/4",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ]
+              ],
+              "probability": "1/36",
+              "scores": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "candidate": "1/2",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "5",
+                  "2"
+                ]
+              ],
+              "probability": "1/18",
+              "scores": [
+                "1",
+                "-1/2"
+              ]
+            },
+            {
+              "candidate": "1/4",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ]
+              ],
+              "probability": "1/36",
+              "scores": [
+                "-1",
+                "0"
+              ]
+            },
+            {
+              "candidate": "1",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "2",
+                  "2"
+                ]
+              ],
+              "probability": "1/72",
+              "scores": [
+                "-4",
+                "0"
+              ]
+            },
+            {
+              "candidate": "-1",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ]
+              ],
+              "probability": "1/24",
+              "scores": [
+                "-2",
+                "1"
+              ]
+            },
+            {
+              "candidate": "5/4",
+              "history": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "5",
+                  "2"
+                ]
+              ],
+              "probability": "1/12",
+              "scores": [
+                "-2",
+                "-1/2"
+              ]
+            },
+            {
+              "candidate": "-7/4",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ]
+              ],
+              "probability": "1/12",
+              "scores": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "candidate": "-1",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "2"
+                ]
+              ],
+              "probability": "1/24",
+              "scores": [
+                "-2",
+                "1"
+              ]
+            },
+            {
+              "candidate": "-3",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ]
+              ],
+              "probability": "1/72",
+              "scores": [
+                "0",
+                "2"
+              ]
+            },
+            {
+              "candidate": "-3/4",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "5",
+                  "2"
+                ]
+              ],
+              "probability": "1/36",
+              "scores": [
+                "0",
+                "1/2"
+              ]
+            },
+            {
+              "candidate": "1/2",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "2"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ]
+              ],
+              "probability": "1/18",
+              "scores": [
+                "1",
+                "-1/2"
+              ]
+            },
+            {
+              "candidate": "5/4",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "2"
+                ],
+                [
+                  "0",
+                  "2",
+                  "2"
+                ]
+              ],
+              "probability": "1/36",
+              "scores": [
+                "-2",
+                "-1/2"
+              ]
+            },
+            {
+              "candidate": "-3/4",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "2"
+                ],
+                [
+                  "0",
+                  "5",
+                  "-1"
+                ]
+              ],
+              "probability": "1/12",
+              "scores": [
+                "0",
+                "1/2"
+              ]
+            },
+            {
+              "candidate": "3/2",
+              "history": [
+                [
+                  "0",
+                  "5",
+                  "2"
+                ],
+                [
+                  "0",
+                  "5",
+                  "2"
+                ]
+              ],
+              "probability": "1/6",
+              "scores": [
+                "0",
+                "-1"
+              ]
+            }
+          ],
+          "universal_geometry_established": false,
+          "variance": "5/4"
+        },
+        "name": "right"
+      }
+    ],
+    "design_validity_established": false,
+    "experiment": "shared p(X), q(Y|X,A); product_t p*pi_t(past,X)*q; fixed known pi, eta and horizon",
+    "expression": {
+      "args": [
+        {
+          "base": {
+            "name": "left",
+            "op": "ref"
+          },
+          "op": "pow",
+          "power": 2
+        },
+        {
+          "name": "right",
+          "op": "ref"
+        }
+      ],
+      "op": "div"
+    },
+    "finite_experiment_representation_established": true,
+    "formal_verification": {
+      "conditional_score_span_artifact": "not generated (autoeif.sampling_predictable.predictable_score_artifact)",
+      "conditional_score_span_status": "NOT_RUN",
+      "reason": "Lean does not prove that the declared score span is the full tangent of the predictable experiment; a conditional certificate relative to the declared score span can be generated but is not run here",
+      "status": "FORMAL_VERIFICATION_UNSUPPORTED"
+    },
+    "formally_verified": false,
+    "iid_eif_established": false,
+    "nonzero_denominator_values": [
+      "3/4"
+    ],
+    "partials": [
+      "8/9",
+      "-16/81"
+    ],
+    "representation": {
+      "candidate": [
+        "-88/81",
+        "44/81",
+        "-68/81",
+        "-32/81",
+        "44/81",
+        "176/81",
+        "64/81",
+        "100/81",
+        "-68/81",
+        "64/81",
+        "-16/27",
+        "-4/27",
+        "-32/81",
+        "100/81",
+        "-4/27",
+        "8/27"
+      ],
+      "candidate_mean": "0",
+      "coefficients": [
+        "-44/81",
+        "-8/27"
+      ],
+      "pairing_residuals": [
+        "0",
+        "0"
+      ],
+      "target_actions": [
+        "-88/81",
+        "-4/27"
+      ],
+      "variance": "4160/6561"
+    },
+    "retained_derivative": [
+      "-256/243",
+      "8/243",
+      "-80/81",
+      "-8/81",
+      "-4/27",
+      "28/9",
+      "68/81",
+      "92/81",
+      "-160/243",
+      "104/243",
+      "-16/27",
+      "8/27",
+      "-76/81",
+      "188/81",
+      "4/81",
+      "28/81"
+    ],
+    "retained_derivative_construction": "inverse-probability-weighted history average with zero nuisance, composed through the chain-rule partials (AutoEIF's symbolic step; not proved in Lean); computed independently of the Gram solve",
+    "retained_derivative_mean": "0",
+    "retained_derivative_pairing_residuals": [
+      "0",
+      "0"
+    ],
+    "schema": "predictable_policy_composition_v1",
+    "scope": "exact finite-experiment score-span representation relative to the composed target actions",
+    "sequential_efficiency_established": false,
+    "status": "PASS",
+    "symbolic_steps": "AutoEIF's symbolic steps (not proved in Lean): exact arithmetic and SymPy chain-rule differentiation",
+    "target": "4/27",
+    "verification_status": "NUMERICALLY_VERIFIED_ONLY"
+  },
+  "family": "predictable_functional",
+  "formal": {
+    "accepted": true,
+    "artifact_contract": {
+      "candidate_binding": [
+        "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 16 → ↥(L2ZeroMean P)) (k : Fin 1), candidate P z k = AutoEIF.FiniteScoreLift.combination ((![![(-88 / 81 : ℝ), (44 / 81 : ℝ), (-68 / 81 : ℝ), (-32 / 81 : ℝ), (44 / 81 : ℝ), (176 / 81 : ℝ), (64 / 81 : ℝ), (100 / 81 : ℝ), (-68 / 81 : ℝ), (64 / 81 : ℝ), (-16 / 27 : ℝ), (-4 / 27 : ℝ), (-32 / 81 : ℝ), (100 / 81 : ℝ), (-4 / 27 : ℝ), (8 / 27 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z",
+        "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 16 → ↥(L2ZeroMean P)) (k : Fin 1), retained P z k = AutoEIF.FiniteScoreLift.combination ((![![(-256 / 243 : ℝ), (8 / 243 : ℝ), (-80 / 81 : ℝ), (-8 / 81 : ℝ), (-4 / 27 : ℝ), (28 / 9 : ℝ), (68 / 81 : ℝ), (92 / 81 : ℝ), (-160 / 243 : ℝ), (104 / 243 : ℝ), (-16 / 27 : ℝ), (8 / 27 : ℝ), (-76 / 81 : ℝ), (188 / 81 : ℝ), (4 / 81 : ℝ), (28 / 81 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z",
+        "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 16 → ↥(L2ZeroMean P)), scoreSpan P z = AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)",
+        "noiseCovariance = (![![(5 / 36 : ℝ), (-1 / 72 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ), (-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 72 : ℝ), (-1 / 36 : ℝ)], ![(-1 / 72 : ℝ), (11 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (35 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 648 : ℝ), (17 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (35 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (71 / 5184 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (-1 / 5184 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ)], ![(-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (23 / 576 : ℝ), (-1 / 288 : ℝ), (-1 / 288 : ℝ), (-1 / 576 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (11 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (11 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (-1 / 576 : ℝ), (-1 / 288 : ℝ), (-1 / 288 : ℝ), (23 / 576 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ)], ![(-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 5184 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (71 / 5184 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (35 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 648 : ℝ), (-1 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (17 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (35 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (11 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 36 : ℝ), (-1 / 72 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ), (-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 72 : ℝ), (5 / 36 : ℝ)]] : Fin 16 → Fin 16 → ℝ)",
+        "scoreCoefficients = (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)",
+        "candidateCoefficients = (![![(-88 / 81 : ℝ), (44 / 81 : ℝ), (-68 / 81 : ℝ), (-32 / 81 : ℝ), (44 / 81 : ℝ), (176 / 81 : ℝ), (64 / 81 : ℝ), (100 / 81 : ℝ), (-68 / 81 : ℝ), (64 / 81 : ℝ), (-16 / 27 : ℝ), (-4 / 27 : ℝ), (-32 / 81 : ℝ), (100 / 81 : ℝ), (-4 / 27 : ℝ), (8 / 27 : ℝ)]] : Fin 1 → Fin 16 → ℝ)",
+        "retainedCoefficients = (![![(-256 / 243 : ℝ), (8 / 243 : ℝ), (-80 / 81 : ℝ), (-8 / 81 : ℝ), (-4 / 27 : ℝ), (28 / 9 : ℝ), (68 / 81 : ℝ), (92 / 81 : ℝ), (-160 / 243 : ℝ), (104 / 243 : ℝ), (-16 / 27 : ℝ), (8 / 27 : ℝ), (-76 / 81 : ℝ), (188 / 81 : ℝ), (4 / 81 : ℝ), (28 / 81 : ℝ)]] : Fin 1 → Fin 16 → ℝ)",
+        "spanWeights = (![![(-44 / 81 : ℝ), (-8 / 27 : ℝ)]] : Fin 1 → Fin 2 → ℝ)",
+        "meanCenter = (![(1 / 6 : ℝ), (1 / 12 : ℝ), (1 / 36 : ℝ), (1 / 18 : ℝ), (1 / 36 : ℝ), (1 / 72 : ℝ), (1 / 24 : ℝ), (1 / 12 : ℝ), (1 / 12 : ℝ), (1 / 24 : ℝ), (1 / 72 : ℝ), (1 / 36 : ℝ), (1 / 18 : ℝ), (1 / 36 : ℝ), (1 / 12 : ℝ), (1 / 6 : ℝ)] : Fin 16 → ℝ)",
+        "observationNames = (![\"Trajectory0\", \"Trajectory1\", \"Trajectory2\", \"Trajectory3\", \"Trajectory4\", \"Trajectory5\", \"Trajectory6\", \"Trajectory7\", \"Trajectory8\", \"Trajectory9\", \"Trajectory10\", \"Trajectory11\", \"Trajectory12\", \"Trajectory13\", \"Trajectory14\", \"Trajectory15\"] : Fin 16 → String)",
+        "sourceBinding = \"2b7a82bd886cd0c90929a293fc838b5eebfce71e18eeaccdbeb184c6dedd2f07\"",
+        "modelBinding = \"ab48a0fdd6a630cf651d6e2f67bf79058914665df8793382d9e63602c22ddfed\"",
+        "pointBinding = \"5708b72bc84a83052bcdaffe6e5ae599d86d0d927a4e407d1ea7c4a2cf3c9226\"",
+        "contractBinding = \"d6c729607747db72b2603c8b32458ebab36e14d01f89b369431021dabe2f042c\""
+      ],
+      "expected_type": "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 16 → ↥(L2ZeroMean P)) (hCov : ∀ i j, ⟪z i, z j⟫_ℝ = (![![(5 / 36 : ℝ), (-1 / 72 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ), (-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 72 : ℝ), (-1 / 36 : ℝ)], ![(-1 / 72 : ℝ), (11 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (35 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 648 : ℝ), (17 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (35 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (71 / 5184 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (-1 / 5184 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ)], ![(-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (23 / 576 : ℝ), (-1 / 288 : ℝ), (-1 / 288 : ℝ), (-1 / 576 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (11 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (11 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (-1 / 576 : ℝ), (-1 / 288 : ℝ), (-1 / 288 : ℝ), (23 / 576 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ)], ![(-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 5184 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (71 / 5184 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (35 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 648 : ℝ), (-1 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (17 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (35 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (11 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 36 : ℝ), (-1 / 72 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ), (-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 72 : ℝ), (5 / 36 : ℝ)]] : Fin 16 → Fin 16 → ℝ) i j),\n  (∀ k : Fin 1, _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction P (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)) (AutoEIF.FiniteScoreLift.derivative (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)) ((fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-256 / 243 : ℝ), (8 / 243 : ℝ), (-80 / 81 : ℝ), (-8 / 81 : ℝ), (-4 / 27 : ℝ), (28 / 9 : ℝ), (68 / 81 : ℝ), (92 / 81 : ℝ), (-160 / 243 : ℝ), (104 / 243 : ℝ), (-16 / 27 : ℝ), (8 / 27 : ℝ), (-76 / 81 : ℝ), (188 / 81 : ℝ), (4 / 81 : ℝ), (28 / 81 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z) k)) ((fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-88 / 81 : ℝ), (44 / 81 : ℝ), (-68 / 81 : ℝ), (-32 / 81 : ℝ), (44 / 81 : ℝ), (176 / 81 : ℝ), (64 / 81 : ℝ), (100 / 81 : ℝ), (-68 / 81 : ℝ), (64 / 81 : ℝ), (-16 / 27 : ℝ), (-4 / 27 : ℝ), (-32 / 81 : ℝ), (100 / 81 : ℝ), (-4 / 27 : ℝ), (8 / 27 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z) k)) ∧\n  (∀ a : Fin 1 → ℝ, _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction P (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)) (AutoEIF.FiniteScoreLift.derivative (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)) (AutoEIF.FiniteScoreLift.combination a (fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-256 / 243 : ℝ), (8 / 243 : ℝ), (-80 / 81 : ℝ), (-8 / 81 : ℝ), (-4 / 27 : ℝ), (28 / 9 : ℝ), (68 / 81 : ℝ), (92 / 81 : ℝ), (-160 / 243 : ℝ), (104 / 243 : ℝ), (-16 / 27 : ℝ), (8 / 27 : ℝ), (-76 / 81 : ℝ), (188 / 81 : ℝ), (4 / 81 : ℝ), (28 / 81 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z))) (AutoEIF.FiniteScoreLift.combination a (fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-88 / 81 : ℝ), (44 / 81 : ℝ), (-68 / 81 : ℝ), (-32 / 81 : ℝ), (44 / 81 : ℝ), (176 / 81 : ℝ), (64 / 81 : ℝ), (100 / 81 : ℝ), (-68 / 81 : ℝ), (64 / 81 : ℝ), (-16 / 27 : ℝ), (-4 / 27 : ℝ), (-32 / 81 : ℝ), (100 / 81 : ℝ), (-4 / 27 : ℝ), (8 / 27 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z)))",
+      "prelude_pins": [
+        {
+          "block_sha256": "b8e39a0b716cffdb3687ad15e52bb1ee430facca07441636a7fb8ed2e90c56f0",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen AsymptoticStatistics.Core.Pathwise\nopen scoped InnerProductSpace ENNReal BigOperators",
+          "context_sha256": "c92fe0d5b3016b1bafed1b6a68997b2aef4fe1f5b3852706e7e8ed8942379fd5",
+          "file_sha256": "cdceab3a54ace6529ccd1f4a25414b5bfacad8408f94a38d08a7ce1271e6a7df",
+          "length": 11768,
+          "offset": 227,
+          "source": "lean/proofs/Projection.lean",
+          "text": "",
+          "transform": "projection"
+        },
+        {
+          "block_sha256": "2f91f7840e5cca280cac7b79172585bd2975b6f4626cef28a56b757c1cc2795d",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen AsymptoticStatistics.Core.Pathwise\nopen scoped InnerProductSpace ENNReal BigOperators",
+          "context_sha256": "c92fe0d5b3016b1bafed1b6a68997b2aef4fe1f5b3852706e7e8ed8942379fd5",
+          "file_sha256": "39d5fb9bfa18e029aee2ccdae6caf10494e6dcd4e90cc16365f693b31c818789",
+          "length": 5352,
+          "offset": 11996,
+          "source": "lean/proofs/FiniteScoreLift.lean",
+          "text": "",
+          "transform": "strip_imports_and_axiom_prints"
+        }
+      ],
+      "route": "finite_score_span_lift",
+      "source_sha256": "f8e571fc537920fd278efc2a1f0d104ab68b842da2c9752f2567c7bbd836b42a",
+      "statement_names": [],
+      "theorem": "AutoEIF.GeneratedFiniteScore.autoeif_certificate"
+    },
+    "assumptions": [
+      "The ordered observation residuals are centered L² variables on one common probability law P.",
+      "Their actual inner products equal the bound covariance matrix; this may be singular.",
+      "The tangent is DECLARED to be the span of the bound score combinations. Statistical-model attainability/QMD and identification with the full tangent are not kernel-proved.",
+      "Source differentiation and normalization of the actual affine IR to centered coefficients are compiler operations, not proved in Lean. Source/model/point, candidate, retained derivative and coordinate order have separate external bindings. The generic constructor binds caller-declared identity strings; source-record consistency requires an independently replaying adapter."
+    ],
+    "checks": {
+      "allowed_axioms": true,
+      "candidate_bound": true,
+      "contained": true,
+      "kernel_status": true,
+      "retained_derivative_bound": true,
+      "statement_bound": true
+    },
+    "compiled_dependencies_authenticated": false,
+    "declared_artifact_scope": {
+      "axiom_audit": "FAIL",
+      "candidate_membership": "PROVED",
+      "candidate_representation": "PROVED",
+      "certified_eif_relative_to_compiled_derivative": false,
+      "contract_version": 3,
+      "functional_derivative_lean": "NONE",
+      "lean_typechecked": false,
+      "notes": [
+        "Conditional finite score-span certificate for every component and every fixed linear contrast on one shared experiment."
+      ],
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "UNSUPPORTED",
+      "tangent_connection": "DECLARED",
+      "undischarged": [
+        "NO KERNEL-CHECKED TYPED WITNESS. Nothing ties the headline theorem to a declared statement, so nothing establishes WHICH proposition was proved — even if the file compiled with a clean axiom audit. Every Lean row is therefore at its weakest value, whatever the route intended.",
+        "The axiom audit did not pass. Either a declaration rests on something outside Lean's three standard axioms, or no audit ran — and an audit that never ran is not a pass.",
+        "No independent numerical check ran, so the compiled symbolic step carries no falsification evidence on this run.",
+        "T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.",
+        "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove Ψ → DΨ on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation.",
+        "No retained-derivative binding was recorded for this certificate, so nothing ties its derivative to the one AutoEIF compiled and no claim relative to the compiled derivative is made."
+      ]
+    },
+    "runner": {
+      "artifact_path": "<path>",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "candidate_bound": true,
+      "certificate_sha256": "fa159a03907e305e88cd64cdcd05764a904e7649d880612c910fc20db287696b",
+      "contained": true,
+      "containment": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+      "derivative_bound": true,
+      "expected_type": "∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (z : Fin 16 → ↥(L2ZeroMean P)) (hCov : ∀ i j, ⟪z i, z j⟫_ℝ = (![![(5 / 36 : ℝ), (-1 / 72 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ), (-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 72 : ℝ), (-1 / 36 : ℝ)], ![(-1 / 72 : ℝ), (11 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (35 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 648 : ℝ), (17 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (35 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (71 / 5184 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (-1 / 5184 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ)], ![(-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (23 / 576 : ℝ), (-1 / 288 : ℝ), (-1 / 288 : ℝ), (-1 / 576 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (11 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (11 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (-1 / 576 : ℝ), (-1 / 288 : ℝ), (-1 / 288 : ℝ), (23 / 576 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ)], ![(-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 5184 : ℝ), (-1 / 1728 : ℝ), (-1 / 864 : ℝ), (-1 / 864 : ℝ), (-1 / 1728 : ℝ), (71 / 5184 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (35 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 648 : ℝ), (-1 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (17 / 324 : ℝ), (-1 / 648 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ)], ![(-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (-1 / 1296 : ℝ), (-1 / 2592 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 2592 : ℝ), (-1 / 1296 : ℝ), (-1 / 648 : ℝ), (35 / 1296 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ)], ![(-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 864 : ℝ), (-1 / 288 : ℝ), (-1 / 144 : ℝ), (-1 / 144 : ℝ), (-1 / 288 : ℝ), (-1 / 864 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (11 / 144 : ℝ), (-1 / 72 : ℝ)], ![(-1 / 36 : ℝ), (-1 / 72 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 432 : ℝ), (-1 / 144 : ℝ), (-1 / 72 : ℝ), (-1 / 72 : ℝ), (-1 / 144 : ℝ), (-1 / 432 : ℝ), (-1 / 216 : ℝ), (-1 / 108 : ℝ), (-1 / 216 : ℝ), (-1 / 72 : ℝ), (5 / 36 : ℝ)]] : Fin 16 → Fin 16 → ℝ) i j),\n  (∀ k : Fin 1, _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction P (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)) (AutoEIF.FiniteScoreLift.derivative (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)) ((fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-256 / 243 : ℝ), (8 / 243 : ℝ), (-80 / 81 : ℝ), (-8 / 81 : ℝ), (-4 / 27 : ℝ), (28 / 9 : ℝ), (68 / 81 : ℝ), (92 / 81 : ℝ), (-160 / 243 : ℝ), (104 / 243 : ℝ), (-16 / 27 : ℝ), (8 / 27 : ℝ), (-76 / 81 : ℝ), (188 / 81 : ℝ), (4 / 81 : ℝ), (28 / 81 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z) k)) ((fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-88 / 81 : ℝ), (44 / 81 : ℝ), (-68 / 81 : ℝ), (-32 / 81 : ℝ), (44 / 81 : ℝ), (176 / 81 : ℝ), (64 / 81 : ℝ), (100 / 81 : ℝ), (-68 / 81 : ℝ), (64 / 81 : ℝ), (-16 / 27 : ℝ), (-4 / 27 : ℝ), (-32 / 81 : ℝ), (100 / 81 : ℝ), (-4 / 27 : ℝ), (8 / 27 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z) k)) ∧\n  (∀ a : Fin 1 → ℝ, _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction P (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)) (AutoEIF.FiniteScoreLift.derivative (AutoEIF.FiniteScoreLift.tangent z (![![(2 : ℝ), (-1 : ℝ), (1 : ℝ), (1 : ℝ), (-1 : ℝ), (-4 : ℝ), (-2 : ℝ), (-2 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-2 : ℝ), (0 : ℝ), (0 : ℝ)], ![(0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (0 : ℝ), (0 : ℝ), (1 : ℝ), (-1 / 2 : ℝ), (1 : ℝ), (1 : ℝ), (2 : ℝ), (1 / 2 : ℝ), (-1 / 2 : ℝ), (-1 / 2 : ℝ), (1 / 2 : ℝ), (-1 : ℝ)]] : Fin 2 → Fin 16 → ℝ)) (AutoEIF.FiniteScoreLift.combination a (fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-256 / 243 : ℝ), (8 / 243 : ℝ), (-80 / 81 : ℝ), (-8 / 81 : ℝ), (-4 / 27 : ℝ), (28 / 9 : ℝ), (68 / 81 : ℝ), (92 / 81 : ℝ), (-160 / 243 : ℝ), (104 / 243 : ℝ), (-16 / 27 : ℝ), (8 / 27 : ℝ), (-76 / 81 : ℝ), (188 / 81 : ℝ), (4 / 81 : ℝ), (28 / 81 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z))) (AutoEIF.FiniteScoreLift.combination a (fun k : Fin 1 => AutoEIF.FiniteScoreLift.combination ((![![(-88 / 81 : ℝ), (44 / 81 : ℝ), (-68 / 81 : ℝ), (-32 / 81 : ℝ), (44 / 81 : ℝ), (176 / 81 : ℝ), (64 / 81 : ℝ), (100 / 81 : ℝ), (-68 / 81 : ℝ), (64 / 81 : ℝ), (-16 / 27 : ℝ), (-4 / 27 : ℝ), (-32 / 81 : ℝ), (100 / 81 : ℝ), (-4 / 27 : ℝ), (8 / 27 : ℝ)]] : Fin 1 → Fin 16 → ℝ) k) z)))",
+      "lean_toolchain": "leanprover/lean4:v4.29.1",
+      "missing_modules": [],
+      "prelude_pins": [
+        {
+          "block_sha256": "b8e39a0b716cffdb3687ad15e52bb1ee430facca07441636a7fb8ed2e90c56f0",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen AsymptoticStatistics.Core.Pathwise\nopen scoped InnerProductSpace ENNReal BigOperators",
+          "context_sha256": "c92fe0d5b3016b1bafed1b6a68997b2aef4fe1f5b3852706e7e8ed8942379fd5",
+          "file_sha256": "cdceab3a54ace6529ccd1f4a25414b5bfacad8408f94a38d08a7ce1271e6a7df",
+          "length": 11768,
+          "offset": 227,
+          "source": "lean/proofs/Projection.lean",
+          "text": "",
+          "transform": "projection"
+        },
+        {
+          "block_sha256": "2f91f7840e5cca280cac7b79172585bd2975b6f4626cef28a56b757c1cc2795d",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nopen MeasureTheory\nopen AsymptoticStatistics.Core\nopen AsymptoticStatistics.Core.Hilbert\nopen AsymptoticStatistics.Core.Pathwise\nopen scoped InnerProductSpace ENNReal BigOperators",
+          "context_sha256": "c92fe0d5b3016b1bafed1b6a68997b2aef4fe1f5b3852706e7e8ed8942379fd5",
+          "file_sha256": "39d5fb9bfa18e029aee2ccdae6caf10494e6dcd4e90cc16365f693b31c818789",
+          "length": 5352,
+          "offset": 11996,
+          "source": "lean/proofs/FiniteScoreLift.lean",
+          "text": "",
+          "transform": "strip_imports_and_axiom_prints"
+        }
+      ],
+      "prelude_reference": {
+        "cache": "none",
+        "compile_seconds": 193.5,
+        "constants": {
+          "AutoEIF.FiniteScoreLift.combination": [
+            "prelude",
+            "8719527693834833110"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative": [
+            "prelude",
+            "7817350996808022127"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_1": [
+            "prelude",
+            "15787611572815578866"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_2": [
+            "prelude",
+            "7470265567623893822"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_3": [
+            "prelude",
+            "13599976571926079546"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_4": [
+            "prelude",
+            "13566722230754627040"
+          ],
+          "AutoEIF.FiniteScoreLift.derivative._proof_5": [
+            "prelude",
+            "16978935844810796905"
+          ],
+          "AutoEIF.FiniteScoreLift.tangent": [
+            "prelude",
+            "16820812285858542734"
+          ],
+          "AutoEIF.FiniteScoreLift.tangent._proof_1": [
+            "prelude",
+            "16258048868820015554"
+          ],
+          "AutoEIF.GeneratedFiniteScore.candidate": [
+            "generated",
+            "4274547797"
+          ],
+          "AutoEIF.GeneratedFiniteScore.candidateCoefficients": [
+            "generated",
+            "254604605"
+          ],
+          "AutoEIF.GeneratedFiniteScore.contractBinding": [
+            "generated",
+            "3265150928"
+          ],
+          "AutoEIF.GeneratedFiniteScore.meanCenter": [
+            "generated",
+            "2056505916"
+          ],
+          "AutoEIF.GeneratedFiniteScore.modelBinding": [
+            "generated",
+            "3265150928"
+          ],
+          "AutoEIF.GeneratedFiniteScore.noiseCovariance": [
+            "generated",
+            "2922344369"
+          ],
+          "AutoEIF.GeneratedFiniteScore.observationNames": [
+            "generated",
+            "1632513118"
+          ],
+          "AutoEIF.GeneratedFiniteScore.pointBinding": [
+            "generated",
+            "3265150928"
+          ],
+          "AutoEIF.GeneratedFiniteScore.retained": [
+            "generated",
+            "4274547797"
+          ],
+          "AutoEIF.GeneratedFiniteScore.retainedCoefficients": [
+            "generated",
+            "254604605"
+          ],
+          "AutoEIF.GeneratedFiniteScore.scoreCoefficients": [
+            "generated",
+            "1374659964"
+          ],
+          "AutoEIF.GeneratedFiniteScore.scoreSpan": [
+            "generated",
+            "913327828"
+          ],
+          "AutoEIF.GeneratedFiniteScore.sourceBinding": [
+            "generated",
+            "3265150928"
+          ],
+          "AutoEIF.GeneratedFiniteScore.spanWeights": [
+            "generated",
+            "2648283172"
+          ],
+          "AutoEIF.Projection.smulC._proof_1": [
+            "prelude",
+            "6490460050339096127"
+          ],
+          "AutoEIF.Projection.smulC._proof_2": [
+            "prelude",
+            "3224057989514285276"
+          ]
+        },
+        "generated_names": [
+          "AutoEIF.GeneratedFiniteScore.candidate",
+          "AutoEIF.GeneratedFiniteScore.retained",
+          "AutoEIF.GeneratedFiniteScore.scoreSpan",
+          "AutoEIF.GeneratedFiniteScore.noiseCovariance",
+          "AutoEIF.GeneratedFiniteScore.scoreCoefficients",
+          "AutoEIF.GeneratedFiniteScore.candidateCoefficients",
+          "AutoEIF.GeneratedFiniteScore.retainedCoefficients",
+          "AutoEIF.GeneratedFiniteScore.spanWeights",
+          "AutoEIF.GeneratedFiniteScore.meanCenter",
+          "AutoEIF.GeneratedFiniteScore.observationNames",
+          "AutoEIF.GeneratedFiniteScore.sourceBinding",
+          "AutoEIF.GeneratedFiniteScore.modelBinding",
+          "AutoEIF.GeneratedFiniteScore.pointBinding",
+          "AutoEIF.GeneratedFiniteScore.contractBinding",
+          "AutoEIF.GeneratedFiniteScore.hRepr_memLp"
+        ],
+        "headline_type": "definitional",
+        "module": "AutoEIFCert",
+        "olean_sha256": "fcc66751e120138213f2d1a6473ebfc3dfd2849b8937c28e465a94987e456d42",
+        "pins": [
+          "lean/proofs/Projection.lean",
+          "lean/proofs/FiniteScoreLift.lean"
+        ],
+        "source_sha256": "669018aaeebf7ff18d099b183bc65c200d6f0aedaa57006d29deb68317eb0c39",
+        "statements": {
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check": "2958378177",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind0": "1935240389",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind1": "2213227852",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind10": "1511717707",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind11": "1426647861",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind12": "685829083",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind13": "2046246146",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind2": "734827366",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind3": "2291007496",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind4": "3630551625",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind5": "3446362396",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind6": "244893191",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind7": "2679679234",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind8": "1301310170",
+          "AutoEIF.GeneratedFiniteScore.__autoeif_expected_check_bind9": "56583853"
+        }
+      },
+      "reason": "",
+      "returncode": 0,
+      "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+      "status": "VERIFIED",
+      "stderr_tail": "",
+      "theorem": "AutoEIF.GeneratedFiniteScore.autoeif_certificate",
+      "type_checked": true
+    },
+    "scope": {
+      "axiom_audit": "PASS",
+      "candidate_membership": "PROVED",
+      "candidate_representation": "PROVED",
+      "certification_basis": "COMPILED_DERIVATIVE",
+      "certified_eif_relative_to_compiled_derivative": true,
+      "contract_version": 3,
+      "functional_derivative_lean": "NONE",
+      "lean_typechecked": true,
+      "notes": [
+        "Conditional finite score-span certificate for every component and every fixed linear contrast on one shared experiment.",
+        "The compiled-derivative-relative claim uses the independently retained native IR and the DECLARED score tangent. It does not establish that this tangent is the full statistical-model tangent."
+      ],
+      "retained_derivative_binding": "BOUND",
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "PASS",
+      "tangent_connection": "DECLARED",
+      "undischarged": [
+        "T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.",
+        "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove Ψ → DΨ on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+      ]
+    },
+    "status": "CONDITIONAL_CERTIFICATE"
+  },
+  "reason": "",
+  "record_sha256": "b6a192ab899daf3a70e58b39ee10d3a5f69e0fd40f92081d9748042fa0c6793f",
+  "request": {
+    "budget": {
+      "max_basis": 8,
+      "max_gram_work": 4096,
+      "max_leaves": 64
+    },
+    "components": [
+      {
+        "name": "left",
+        "problem": {
+          "estimand": {
+            "kind": "trajectory_policy_value",
+            "policy": "eta",
+            "stages": [
+              [
+                "X",
+                "A",
+                "Y"
+              ]
+            ],
+            "state_measure": "counting"
+          },
+          "model": {
+            "kind": "nonparametric",
+            "observation": [
+              "X",
+              "A",
+              "Y"
+            ]
+          },
+          "sampling_design": {
+            "filtration": [
+              "past",
+              "current"
+            ],
+            "history": [
+              "past_X",
+              "past_A",
+              "past_Y"
+            ],
+            "horizon": {
+              "kind": "fixed",
+              "value": 2
+            },
+            "kind": "adaptive",
+            "observation_unit": "round",
+            "policy": {
+              "definition": {
+                "behavior": [
+                  {
+                    "history": [],
+                    "probabilities": [
+                      "1/2",
+                      "1/2"
+                    ],
+                    "round": 1,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        -1
+                      ]
+                    ],
+                    "probabilities": [
+                      "3/4",
+                      "1/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        2
+                      ]
+                    ],
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        -1
+                      ]
+                    ],
+                    "probabilities": [
+                      "3/4",
+                      "1/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        2
+                      ]
+                    ],
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  }
+                ],
+                "kind": "finite_history_v1",
+                "levels": {
+                  "action": [
+                    2,
+                    5
+                  ],
+                  "context": [
+                    0
+                  ],
+                  "outcome": [
+                    -1,
+                    2
+                  ]
+                },
+                "nuisance": [
+                  {
+                    "history": [],
+                    "round": 1,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        -1
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        2
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        -1
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        2
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  }
+                ],
+                "regime": {
+                  "contexts": "fresh_iid",
+                  "outcomes": "stable_conditional"
+                },
+                "roles": {
+                  "action": "A",
+                  "context": "X",
+                  "outcome": "Y"
+                },
+                "target_policy": {
+                  "id": "eta",
+                  "rows": [
+                    {
+                      "probabilities": [
+                        "2/3",
+                        "1/3"
+                      ],
+                      "x": 0
+                    }
+                  ]
+                }
+              },
+              "kind": "adaptive",
+              "predictable": true
+            },
+            "positivity": {
+              "declared": true,
+              "lower_bound": "1/4"
+            },
+            "propensity": {
+              "knowledge": "known",
+              "recorded": true
+            },
+            "reveal_order": [
+              "X",
+              "A",
+              "Y"
+            ],
+            "stationarity": "stationary",
+            "stopping": {
+              "kind": "fixed_horizon"
+            }
+          }
+        }
+      },
+      {
+        "name": "right",
+        "problem": {
+          "estimand": {
+            "kind": "trajectory_policy_value",
+            "policy": "eta",
+            "stages": [
+              [
+                "X",
+                "A",
+                "Y"
+              ]
+            ],
+            "state_measure": "counting"
+          },
+          "model": {
+            "kind": "nonparametric",
+            "observation": [
+              "X",
+              "A",
+              "Y"
+            ]
+          },
+          "sampling_design": {
+            "filtration": [
+              "past",
+              "current"
+            ],
+            "history": [
+              "past_X",
+              "past_A",
+              "past_Y"
+            ],
+            "horizon": {
+              "kind": "fixed",
+              "value": 2
+            },
+            "kind": "adaptive",
+            "observation_unit": "round",
+            "policy": {
+              "definition": {
+                "behavior": [
+                  {
+                    "history": [],
+                    "probabilities": [
+                      "1/2",
+                      "1/2"
+                    ],
+                    "round": 1,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        -1
+                      ]
+                    ],
+                    "probabilities": [
+                      "3/4",
+                      "1/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        2
+                      ]
+                    ],
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        -1
+                      ]
+                    ],
+                    "probabilities": [
+                      "3/4",
+                      "1/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        2
+                      ]
+                    ],
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "round": 2,
+                    "x": 0
+                  }
+                ],
+                "kind": "finite_history_v1",
+                "levels": {
+                  "action": [
+                    2,
+                    5
+                  ],
+                  "context": [
+                    0
+                  ],
+                  "outcome": [
+                    -1,
+                    2
+                  ]
+                },
+                "nuisance": [
+                  {
+                    "history": [],
+                    "round": 1,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        -1
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        2,
+                        2
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        -1
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  },
+                  {
+                    "history": [
+                      [
+                        0,
+                        5,
+                        2
+                      ]
+                    ],
+                    "round": 2,
+                    "values": [
+                      {
+                        "a": 2,
+                        "value": "0",
+                        "x": 0
+                      },
+                      {
+                        "a": 5,
+                        "value": "0",
+                        "x": 0
+                      }
+                    ]
+                  }
+                ],
+                "regime": {
+                  "contexts": "fresh_iid",
+                  "outcomes": "stable_conditional"
+                },
+                "roles": {
+                  "action": "A",
+                  "context": "X",
+                  "outcome": "Y"
+                },
+                "target_policy": {
+                  "id": "eta",
+                  "rows": [
+                    {
+                      "probabilities": [
+                        "1/4",
+                        "3/4"
+                      ],
+                      "x": 0
+                    }
+                  ]
+                }
+              },
+              "kind": "adaptive",
+              "predictable": true
+            },
+            "positivity": {
+              "declared": true,
+              "lower_bound": "1/4"
+            },
+            "propensity": {
+              "knowledge": "known",
+              "recorded": true
+            },
+            "reveal_order": [
+              "X",
+              "A",
+              "Y"
+            ],
+            "stationarity": "stationary",
+            "stopping": {
+              "kind": "fixed_horizon"
+            }
+          }
+        }
+      }
+    ],
+    "expression": {
+      "args": [
+        {
+          "base": {
+            "name": "left",
+            "op": "ref"
+          },
+          "op": "pow",
+          "power": 2
+        },
+        {
+          "name": "right",
+          "op": "ref"
+        }
+      ],
+      "op": "div"
+    },
+    "family": "predictable_functional",
+    "law": {
+      "coords": [
+        "X",
+        "A",
+        "Y"
+      ],
+      "label": "four-cell shared kernel",
+      "probs": [
+        "1/3",
+        "1/6",
+        "1/6",
+        "1/3"
+      ],
+      "support": [
+        [
+          0,
+          2,
+          -1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          5,
+          -1
+        ],
+        [
+          0,
+          5,
+          2
+        ]
+      ]
+    },
+    "version": 1
+  },
+  "request_sha256": "3313e6810648fde215e4b8c220f50b993a21d6119ab66d08a3bc60c1529c4db0",
+  "schema": "autoeif_system_request_report_v1",
+  "scope": {
+    "ci_validity_established": false,
+    "clt_established": false,
+    "finite_horizon_experiment": true,
+    "sequential_asymptotic_efficiency_established": false,
+    "statistical_model_tangent_kernel_proved": false,
+    "tangent_connection": "DECLARED"
+  },
+  "status": "CONDITIONAL_CERTIFICATE",
+  "trust": {
+    "compiled_dependencies_authenticated": false,
+    "hashes_authenticate_certificates": false,
+    "symbolic_target_differentiation": "COMPILED_NOT_PROVED_IN_LEAN"
+  }
+}

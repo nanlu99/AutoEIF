@@ -1,0 +1,7 @@
+{
+ "case": "E04_transported_mediation",
+ "violated_check": "from_dict|estimand.program: undefined target reference _",
+ "src": "E04_transported_mediation__b6b506607776734d1174",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: estimand.program: undefined target reference 'Y'"
+}

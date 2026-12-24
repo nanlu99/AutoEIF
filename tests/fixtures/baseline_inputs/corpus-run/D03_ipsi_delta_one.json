@@ -1,0 +1,752 @@
+{
+  "benchmark_id": "D03_ipsi_delta_one",
+  "family": "D",
+  "short_name": "IPSI at delta = 1 (degenerate check)",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "easy",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790412051.9050915,
+  "finished_at": 1790412070.4144003,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "PASS_REFERENCE_MATCH",
+  "equivalence_level": "A",
+  "comparison_status": "EXACT_REFERENCE_FORM",
+  "numerical_status": "PASS",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 18.5092661222443,
+  "derivation_seconds": 0.18798867985606194,
+  "raw_output": "(-A_star*f_A_X(0, X_star)*f_A_X(1, X_star)*mu0d1(X_star) + A_star*f_A_X(0, X_star)*f_A_X(1, X_star)*mu1d1(X_star) + Y_star*f_A_X(0, X_star)*f_X(X_star)*pid1(X_star)*KroneckerDelta(1, A_star) - Y_star*f_A_X(1, X_star)*f_X(X_star)*pid1(X_star)*KroneckerDelta(0, A_star) + Y_star*f_A_X(1, X_star)*f_X(X_star)*KroneckerDelta(0, A_star) + Expectation(mu0d1(X)*pid1(X))*f_A_X(0, X_star)*f_A_X(1, X_star) - Expectation(mu1d1(X)*pid1(X))*f_A_X(0, X_star)*f_A_X(1, X_star) - Expectation(mu0d1(X))*f_A_X(0, X_star)*f_A_X(1, X_star) + f_A_X(0, X_star)*f_A_X(1, X_star)*mu0d1(X_star) - f_A_X(0, X_star)*f_X(X_star)*mu1d1(X_star)*pid1(X_star)*KroneckerDelta(1, A_star) + f_A_X(1, X_star)*f_X(X_star)*mu0d1(X_star)*pid1(X_star)*KroneckerDelta(0, A_star) - f_A_X(1, X_star)*f_X(X_star)*mu0d1(X_star)*KroneckerDelta(0, A_star))/(f_A_X(0, X_star)*f_A_X(1, X_star))",
+  "normalized_output": "(-A_star*f_A_X(0, X_star)*f_A_X(1, X_star)*mu0d1(X_star) + A_star*f_A_X(0, X_star)*f_A_X(1, X_star)*mu1d1(X_star) + Y_star*f_A_X(0, X_star)*f_X(X_star)*pid1(X_star)*KroneckerDelta(1, A_star) - Y_star*f_A_X(1, X_star)*f_X(X_star)*pid1(X_star)*KroneckerDelta(0, A_star) + Y_star*f_A_X(1, X_star)*f_X(X_star)*KroneckerDelta(0, A_star) + Expectation(mu0d1(X)*pid1(X))*f_A_X(0, X_star)*f_A_X(1, X_star) - Expectation(mu1d1(X)*pid1(X))*f_A_X(0, X_star)*f_A_X(1, X_star) - Expectation(mu0d1(X))*f_A_X(0, X_star)*f_A_X(1, X_star) + f_A_X(0, X_star)*f_A_X(1, X_star)*mu0d1(X_star) - f_A_X(0, X_star)*f_X(X_star)*mu1d1(X_star)*pid1(X_star)*KroneckerDelta(1, A_star) + f_A_X(1, X_star)*f_X(X_star)*mu0d1(X_star)*pid1(X_star)*KroneckerDelta(0, A_star) - f_A_X(1, X_star)*f_X(X_star)*mu0d1(X_star)*KroneckerDelta(0, A_star))/(f_A_X(0, X_star)*f_A_X(1, X_star))",
+  "latex_output": "\\frac{- {A^{\\ast}} f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{A X}{\\left(1,{X^{\\ast}} \\right)} \\operatorname{mu0d1}{\\left({X^{\\ast}} \\right)} + {A^{\\ast}} f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{A X}{\\left(1,{X^{\\ast}} \\right)} \\operatorname{mu1d1}{\\left({X^{\\ast}} \\right)} + {Y^{\\ast}} f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{X}{\\left({X^{\\ast}} \\right)} \\operatorname{pid}_{1}{\\left({X^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} - {Y^{\\ast}} f_{A X}{\\left(1,{X^{\\ast}} \\right)} f_{X}{\\left({X^{\\ast}} \\right)} \\operatorname{pid}_{1}{\\left({X^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} + {Y^{\\ast}} f_{A X}{\\left(1,{X^{\\ast}} \\right)} f_{X}{\\left({X^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} + \\mathbb{E}\\!\\left[\\operatorname{mu0d1}{\\left(X \\right)} \\operatorname{pid}_{1}{\\left(X \\right)}\\right] f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{A X}{\\left(1,{X^{\\ast}} \\right)} - \\mathbb{E}\\!\\left[\\operatorname{mu1d1}{\\left(X \\right)} \\operatorname{pid}_{1}{\\left(X \\right)}\\right] f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{A X}{\\left(1,{X^{\\ast}} \\right)} - \\mathbb{E}\\!\\left[\\operatorname{mu0d1}{\\left(X \\right)}\\right] f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{A X}{\\left(1,{X^{\\ast}} \\right)} + f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{A X}{\\left(1,{X^{\\ast}} \\right)} \\operatorname{mu0d1}{\\left({X^{\\ast}} \\right)} - f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{X}{\\left({X^{\\ast}} \\right)} \\operatorname{mu1d1}{\\left({X^{\\ast}} \\right)} \\operatorname{pid}_{1}{\\left({X^{\\ast}} \\right)} \\delta_{1 {A^{\\ast}}} + f_{A X}{\\left(1,{X^{\\ast}} \\right)} f_{X}{\\left({X^{\\ast}} \\right)} \\operatorname{mu0d1}{\\left({X^{\\ast}} \\right)} \\operatorname{pid}_{1}{\\left({X^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}} - f_{A X}{\\left(1,{X^{\\ast}} \\right)} f_{X}{\\left({X^{\\ast}} \\right)} \\operatorname{mu0d1}{\\left({X^{\\ast}} \\right)} \\delta_{0 {A^{\\ast}}}}{f_{A X}{\\left(0,{X^{\\ast}} \\right)} f_{A X}{\\left(1,{X^{\\ast}} \\right)}}",
+  "expression_size": {
+    "ops": 101,
+    "nodes": 154,
+    "chars": 847
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 0.3692,
+    "peak_ops": 441,
+    "biggest_reduction_pass": "refold",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": -1,
+        "nodes": -1,
+        "chars": 110
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0022,
+        "ok": true,
+        "error": "",
+        "ops_delta": -33,
+        "ops": 32,
+        "nodes": 130,
+        "chars": 426
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 0.0017,
+        "ok": true,
+        "error": "",
+        "ops_delta": -179,
+        "ops": 211,
+        "nodes": 681,
+        "chars": 2235
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": -230,
+        "ops": 441,
+        "nodes": 1560,
+        "chars": 5639
+      },
+      {
+        "pass": "refold",
+        "seconds": 0.0172,
+        "ok": true,
+        "error": "",
+        "ops_delta": 356,
+        "ops": 85,
+        "nodes": 172,
+        "chars": 797
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 0.0141,
+        "ok": true,
+        "error": "",
+        "ops_delta": -16,
+        "ops": 101,
+        "nodes": 154,
+        "chars": 847
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 0.0131,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 101,
+        "nodes": 154,
+        "chars": 847
+      }
+    ]
+  },
+  "comparison": {
+    "status": "EXACT_REFERENCE_FORM",
+    "level": "A",
+    "difference": "0",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "both already centred",
+    "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+  },
+  "numerical": {
+    "laws": [
+      {
+        "law": "law0",
+        "psi": "89818/83175",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.6523557384458786,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0,
+              "at": {}
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.6523557384458786,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.14832424950959575,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": -0.05167674785880368,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0,
+              "at": {}
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0
+        }
+      },
+      {
+        "law": "law1",
+        "psi": "752743/764300",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.6968785114550776,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0,
+              "at": {}
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.6968785114550776,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": 0.07454922940077033,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": 0.06556774946641256,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0,
+              "at": {}
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0
+        }
+      },
+      {
+        "law": "law2",
+        "psi": "7719/8720",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.7280380307844457,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0,
+              "at": {}
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.7280380307844457,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.03077627093678983,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": 0.2189310243245518,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0,
+              "at": {}
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0
+        }
+      },
+      {
+        "law": "law3",
+        "psi": "401033/477200",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.6441781397308202,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0,
+              "at": {}
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.6441781397308202,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.13722782388218788,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": -0.10544148836131274,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0,
+              "at": {}
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 0.0,
+              "at": {}
+            }
+          ],
+          "converging": true,
+          "final_error": 0.0
+        }
+      }
+    ],
+    "reference_selfcheck": "PASS",
+    "status": "PASS",
+    "max_abs_difference": 0.0,
+    "unmapped_atoms": []
+  },
+  "reference_selfcheck": "PASS",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "X and Y are declared continuous to AutoEIF but the checking law is finite, so AutoEIF's density atoms f_X and f_A_X are evaluated as pmf values. The output is homogeneous of degree 2 in those atoms and they enter only through the ratio f_A_X(a,x)/f_X(x) = P(A=a|X=x), which the pmf reproduces exactly, so no approximation is introduced.",
+    "symbolic equality by algebra alone"
+  ],
+  "adjudication": {
+    "formula_agreement": "EXACT_REFERENCE_FORM",
+    "numerical_evidence": "PASS",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:41:10+00:00"
+  }
+}

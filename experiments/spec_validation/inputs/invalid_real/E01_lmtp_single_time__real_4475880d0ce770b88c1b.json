@@ -1,0 +1,66 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_mean",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "L",
+  "levels": [
+   0,
+   1,
+   2
+  ],
+  "covariate_levels": {
+   "0": {
+    "0": 0,
+    "1": 1,
+    "2": 2
+   },
+   "1": {
+    "0": 1,
+    "1": 1,
+    "2": 2
+   },
+   "2": {
+    "0": 1,
+    "1": 1,
+    "2": 2
+   }
+  },
+  "policy": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L",
+   "A",
+   "Y"
+  ],
+  "assumptions": [
+   "E_P[Y^2] < ∞",
+   "For every P-almost every L and every a ∈ {0, 1}, 0 < P(A = a | L = l) ≤ P(A = a + 1 | L = l)"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] < ∞"
+   },
+   {
+    "kind": "other",
+    "text": "Support condition: there is a constant c > 0 such that, for P-almost every L and each a ∈ {0, 1}, if P(A = a | L = l) > 0 then P(A = a + 1 | L = l) ≥ c."
+   }
+  ]
+ }
+}

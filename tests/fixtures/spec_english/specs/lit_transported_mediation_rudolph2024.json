@@ -1,0 +1,24 @@
+{
+  "estimand": {
+    "active": 1,
+    "control": 0,
+    "covariate": "W",
+    "intermediate": "Z",
+    "kind": "transported_mediation",
+    "mediator": "M",
+    "outcome": "Y",
+    "population": "S",
+    "treatment": "A"
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": [
+      "S",
+      "W",
+      "A",
+      "Z",
+      "M",
+      "Y"
+    ]
+  }
+}

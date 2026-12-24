@@ -1,0 +1,74 @@
+{
+ "case": "A11_potential_outcome_mean",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A11_potential_outcome_mean#sys",
+  "ir": "(* (+ (* (const -1/1) (indicator (obs X) 1/1) (nuisance m1 (obs Z))) (* (const -1/1) (nuisance pi1 (obs Z)) (param psi_1)) (* (indicator (obs X) 1/1) (obs Y)) (* (nuisance m1 (obs Z)) (nuisance pi1 (obs Z)))) (^ (nuisance pi1 (obs Z)) -1))",
+  "ir_sha": "579e9edcf6df9a5a512d7cdbbbfff1f462b6dcc7dc78fde26f4809b46e2f29f7",
+  "run_candidate_sha": "579e9edcf6df9a5a512d7cdbbbfff1f462b6dcc7dc78fde26f4809b46e2f29f7",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{Y_{star} \\delta_{1 X_{star}} - \\psi_{1} \\pi_{1}{\\left(Z_{star} \\right)} + m_{1}{\\left(Z_{star} \\right)} \\pi_{1}{\\left(Z_{star} \\right)} - m_{1}{\\left(Z_{star} \\right)} \\delta_{1 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}}",
+  "sstr": "(Y_star*KroneckerDelta(1, X_star) - psi_1*pi1(Z_star) + m1(Z_star)*pi1(Z_star) - m1(Z_star)*KroneckerDelta(1, X_star))/pi1(Z_star)",
+  "text_sha256": "5312305daaf177ef3136086b71975301b598fe58b2becebf1850034fb5b1779b",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A11_potential_outcome_mean#ctl:ipw_only",
+   "key": "b22ba53e8cea83b094d9",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (^ (nuisance pi1 (obs Z)) -1) (indicator (obs X) 1/1) (obs Y)) (* (const -1/1) (param psi_1)))",
+   "ir_sha": "1fb41ff5c68c6c6b054c70e9c2ff0a7ab6d715635dd3e1763f6e980eb47213d1",
+   "latex": "\\frac{Y_{star} \\delta_{1 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}} - \\psi_{1}",
+   "sstr": "Y_star*KroneckerDelta(1, X_star)/pi1(Z_star) - psi_1",
+   "text_sha256": "046a019ef139da50274e2e3c3e3c2c83613531120dfea85e9584ee440dfdf23d"
+  },
+  {
+   "cand_id": "A11_potential_outcome_mean#ctl:outcome_regression_only",
+   "key": "ca3fa2ce2f140a3bed7e",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (const -1/1) (param psi_1)) (nuisance m1 (obs Z)))",
+   "ir_sha": "cace00492607ca2c41648590d9161009344919231cfd4c3ddd725dd25a83a94b",
+   "latex": "- \\psi_{1} + m_{1}{\\left(Z_{star} \\right)}",
+   "sstr": "-psi_1 + m1(Z_star)",
+   "text_sha256": "5eb2aeaaad1e77f8e70cd2ec77bc4b684bbd9baa2e3ebb11a322ad5bf812b0e8"
+  },
+  {
+   "cand_id": "A11_potential_outcome_mean#ctl:uncentered_aipw",
+   "key": "07af25212f49696d4413",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance m1 (obs Z))) (obs Y)) (^ (nuisance pi1 (obs Z)) -1) (indicator (obs X) 1/1)) (nuisance m1 (obs Z)))",
+   "ir_sha": "2c78067745af696528aeaf7a1ef2c7b5b5646d3d37505dc15be80c3d944fd84d",
+   "latex": "\\frac{\\left(Y_{star} - m_{1}{\\left(Z_{star} \\right)}\\right) \\delta_{1 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}} + m_{1}{\\left(Z_{star} \\right)}",
+   "sstr": "(Y_star - m1(Z_star))*KroneckerDelta(1, X_star)/pi1(Z_star) + m1(Z_star)",
+   "text_sha256": "84867f137c4f68e6b18fdb51203e4cdcc44f4d3334a8a7d66d056f162ff5d433"
+  },
+  {
+   "cand_id": "A11_potential_outcome_mean#ctl:wrong_arm",
+   "key": "bad311c44e73c4c6cc8b",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance m1 (obs Z))) (obs Y)) (^ (+ (* (const -1/1) (nuisance pi1 (obs Z))) (const 1/1)) -1) (indicator (obs X) 1/1)) (* (const -1/1) (param psi_1)) (nuisance m1 (obs Z)))",
+   "ir_sha": "4287f1ac2a76bdc68084359cb2955d1fc701085d12c61dc535ba34f2a28d1d2a",
+   "latex": "- \\psi_{1} + m_{1}{\\left(Z_{star} \\right)} + \\frac{\\left(Y_{star} - m_{1}{\\left(Z_{star} \\right)}\\right) \\delta_{1 X_{star}}}{1 - \\pi_{1}{\\left(Z_{star} \\right)}}",
+   "sstr": "-psi_1 + m1(Z_star) + (Y_star - m1(Z_star))*KroneckerDelta(1, X_star)/(1 - pi1(Z_star))",
+   "text_sha256": "781db7b167b6f3119fb410b0820c5eca1bc2a89de5034da655f4f04857a395fa"
+  },
+  {
+   "cand_id": "A11_potential_outcome_mean#ctl:potential_outcome_form",
+   "key": null,
+   "status": "not_expressible"
+  }
+ ]
+}

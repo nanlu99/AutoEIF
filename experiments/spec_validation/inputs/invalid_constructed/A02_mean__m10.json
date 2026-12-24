@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "Y is square-integrable under P."
+  ]
+ }
+}

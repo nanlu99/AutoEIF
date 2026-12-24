@@ -1,0 +1,85 @@
+{
+  "autoeif_commit": "5f6197415661e830df6e764c3219367f781a082a",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "bundle_layout_version": 1,
+  "candidate_bound": true,
+  "candidate_sha256": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "certificate_sha256": "63844f9883199b2b4e275818cfc1fd5ea2f87653fd8afedfbf6c8bbdc5ca45ec",
+  "certificate_type_checked": true,
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "containment_mechanism": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+  "derivative_bound": true,
+  "elaboration_contained": true,
+  "estimand": "Ψ(P) = ∫ E_P[Y | R=1, X] p_0(X) dcounting(X)  (fixed reference population G_0)",
+  "files": {
+    "AuditDriver.lean": "6e16e5ec2d7f2e6d94933d2769b3fe9f9ffde86d8e81f76da38974b831c85112",
+    "PINNED_BUILD_REQUIRED.txt": "7aba6aeda418cf3a36557ec5d2c79770ad86c2960347bd6ada408739fd5378c7",
+    "axioms.txt": "a18070bf034f5ff6ded76ec66aa3e938bd803c088877dea733786649b1ee984b",
+    "candidate.json": "6d088797a0a1740b7915899d111c3b3970cca4c221776c977df6e0a54046a657",
+    "canonical_ir.txt": "be95eb825d10f8396a240a60603d71d6b3d95ce3eeca335d0dde7b6cbc51f6e9",
+    "certificate.lean": "63844f9883199b2b4e275818cfc1fd5ea2f87653fd8afedfbf6c8bbdc5ca45ec",
+    "estimator.py": "8a4e94df6aa8eb907ed821bd933ae6a49ae636625329495a942e1ba6b8ab60f9",
+    "lean/AutoEIFCertificate_2eb68de47451.lean": "63844f9883199b2b4e275818cfc1fd5ea2f87653fd8afedfbf6c8bbdc5ca45ec",
+    "report.json": "a875c7223d82e1907053e7e3a7b880226de958351a3569dc32bcbb5a6b97aaec",
+    "report.md": "83614191a5b7fbea0b54cae09da0de945d10b5187bf6901eaac573ef4d563299",
+    "spec.json": "07b577eec2577802c079b0f4d18fbec11f547999442447505d928891ed9f1f28",
+    "verify_bundle.sh": "bca23c2fd57f7a466ff2cd2b0dd48478912c0fc5b378c9923d7b7ec73931a449"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.29.1",
+  "mathlib_rev": "5e932f97dd25",
+  "model": "nonparametric model on observation (X, R, Y); T = L²₀(P) (full; locally nonparametric model)",
+  "proof_route": "expression_target_derivative_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "functional_derivative_statement_bound": true,
+    "lean_typechecked": true,
+    "notes": [
+      "The headline ends in StatLean's own vocabulary: the declared finite-table source is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models.",
+      "Hypotheses of that theorem: the outcome is POINTWISE BOUNDED, |Y| <= K (stronger than square-integrability); the covariate and the selection event are measurable; every positive-weight row of the reference table has non-zero selected mass under P. The theorem is about the LITERAL declared reference table, not an arbitrary reference law.",
+      "Finite fixed-reference SELECTED-mean source certificate: these declared conclusions require the normal successful kernel/reference/axiom audit before being reported. The actual candidate and the separately retained compiled derivative are rendered independently and reconciled with the analytic core's selected-event gradient. Raw counting-density IR is not covered, and no claim is made about every QMD path.",
+      "What this does NOT establish: nothing about the CONTINUOUS (Lebesgue-reference) instance of this parameter, which this module refuses; no efficiency or tangent-completeness claim beyond the declared full tangent space; and no identification result.",
+      "The counting-measure denotation of the registered reference density, selected density and regression symbols is a reading of the frozen specification. A derivation that registered those heads with a different meaning is outside this route's admitted grammar and is refused rather than reinterpreted.",
+      "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L²₀(P)); no Lean theorem connects T to the model.",
+      "Ψ → DΨ is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+    ]
+  },
+  "requires_pinned_build": [
+    "StatLean.AsymptoticStatistics.Core.NondominatedPathwise"
+  ],
+  "scope_contract_version": 3,
+  "spec_sha256": "07b577eec2577802c079b0f4d18fbec11f547999442447505d928891ed9f1f28",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "target_derivative_request": {
+    "fallback": false,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "option": "--prove-target-derivative",
+    "path_class": "the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope)",
+    "reported_result": "JOINED_THEOREM",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "OBTAINED"
+  },
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "type_witness_theorem": "AutoEIF.Generated.autoeif_certificate_binds_declared_statement",
+  "verdict": "FORMALLY_VERIFIED",
+  "verification_command": "bash verify_bundle.sh ."
+}

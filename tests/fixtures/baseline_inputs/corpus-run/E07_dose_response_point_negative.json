@@ -1,0 +1,153 @@
+{
+  "benchmark_id": "E07_dose_response_point_negative",
+  "family": "E",
+  "short_name": "Point dose-response of a continuous treatment - NOT pathwise differentiable",
+  "expected_behavior": "REFUSE_NOT_PATHWISE_DIFFERENTIABLE",
+  "difficulty": "frontier",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790412053.814862,
+  "finished_at": 1790412055.3176184,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "TANGENT_UNVERIFIED",
+  "equivalence_level": "NA",
+  "comparison_status": "NOT_ATTEMPTED",
+  "numerical_status": "NOT_ATTEMPTED",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 1.5027341903187335,
+  "derivation_seconds": 1.151120529975742,
+  "raw_output": "((-f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) + f_A_L(c, 0)*f_A_L(c, 1)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) - f_A_L(c, 1)*f_L(0)*DiracDelta(A_star - c)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + (-f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) + f_A_L(c, 0)*f_A_L(c, 1)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) - f_A_L(c, 0)*f_L(1)*DiracDelta(A_star - c)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + f_A_L(c, 0)*f_L(1)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(1, L_star) - f_A_L(c, 1)*Expectation(Y, Eq(A, c), Eq(L, 1))) + f_A_L(c, 1)*f_L(0)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(0, L_star) - f_A_L(c, 0)*Expectation(Y, Eq(A, c), Eq(L, 0))))/(f_A_L(c, 0)*f_A_L(c, 1))",
+  "normalized_output": "((-f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) + f_A_L(c, 0)*f_A_L(c, 1)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(0) - f_A_L(c, 1)*f_L(0)*DiracDelta(A_star - c)*KroneckerDelta(0, L_star))*Expectation(Y, Eq(A, c), Eq(L, 0)) + (-f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) + f_A_L(c, 0)*f_A_L(c, 1)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + (f_A_L(c, 0)*f_A_L(c, 1)*f_L(1) - f_A_L(c, 0)*f_L(1)*DiracDelta(A_star - c)*KroneckerDelta(1, L_star))*Expectation(Y, Eq(A, c), Eq(L, 1)) + f_A_L(c, 0)*f_L(1)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(1, L_star) - f_A_L(c, 1)*Expectation(Y, Eq(A, c), Eq(L, 1))) + f_A_L(c, 1)*f_L(0)*(Y_star*DiracDelta(A_star - c)*KroneckerDelta(0, L_star) - f_A_L(c, 0)*Expectation(Y, Eq(A, c), Eq(L, 0))))/(f_A_L(c, 0)*f_A_L(c, 1))",
+  "latex_output": "\\text{(NOT an EIF: This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function.)}\\\\\n\\text{(condition: [unverified] This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function. Whether the target parameter admits an EIF at all is a separate question this check does not decide.)}\\\\\n\\text{(condition: [unverified] DiracDelta(A\\_star - c) survives in the returned expression over continuous coordinate(s) ['A', 'c']; the expression is not in L2(P))}\\\\\n\\frac{\\left(- f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} + f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} \\delta_{0 {L^{\\ast}}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right] + \\left(f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} - f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} \\delta\\left({A^{\\ast}} - c\\right) \\delta_{0 {L^{\\ast}}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right] + \\left(- f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(1 \\right)} + f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} \\delta_{1 {L^{\\ast}}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right] + \\left(f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(1 \\right)} - f_{A L}{\\left(c,0 \\right)} f_{L}{\\left(1 \\right)} \\delta\\left({A^{\\ast}} - c\\right) \\delta_{1 {L^{\\ast}}}\\right) \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right] + f_{A L}{\\left(c,0 \\right)} f_{L}{\\left(1 \\right)} \\left({Y^{\\ast}} \\delta\\left({A^{\\ast}} - c\\right) \\delta_{1 {L^{\\ast}}} - f_{A L}{\\left(c,1 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 1\\right]\\right) + f_{A L}{\\left(c,1 \\right)} f_{L}{\\left(0 \\right)} \\left({Y^{\\ast}} \\delta\\left({A^{\\ast}} - c\\right) \\delta_{0 {L^{\\ast}}} - f_{A L}{\\left(c,0 \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = c,\\,L = 0\\right]\\right)}{f_{A L}{\\left(c,0 \\right)} f_{A L}{\\left(c,1 \\right)}}",
+  "expression_size": {
+    "ops": 93,
+    "nodes": 204,
+    "chars": 807
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 0.1998,
+    "peak_ops": 118,
+    "biggest_reduction_pass": "sift",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": 19,
+        "nodes": 73,
+        "chars": 303
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 19,
+        "nodes": 73,
+        "chars": 303
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 0.0037,
+        "ok": true,
+        "error": "",
+        "ops_delta": -99,
+        "ops": 118,
+        "nodes": 357,
+        "chars": 1475
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0001,
+        "ok": true,
+        "error": "",
+        "ops_delta": 19,
+        "ops": 99,
+        "nodes": 301,
+        "chars": 1308
+      },
+      {
+        "pass": "refold",
+        "seconds": 0.0042,
+        "ok": true,
+        "error": "",
+        "ops_delta": 6,
+        "ops": 93,
+        "nodes": 303,
+        "chars": 1302
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 0.0726,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 93,
+        "nodes": 204,
+        "chars": 807
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 0.0642,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 93,
+        "nodes": 204,
+        "chars": 807
+      }
+    ]
+  },
+  "comparison": {},
+  "numerical": {},
+  "reference_selfcheck": "NOT_ATTEMPTED",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [
+    "[unverified] This expression contains a Dirac delta in a continuous coordinate that is not integrated out, so it is not an element of L2(P) and must NOT be presented as an efficient influence function. Whether the target parameter admits an EIF at all is a separate question this check does not decide.",
+    "[unverified] DiracDelta(A_star - c) survives in the returned expression over continuous coordinate(s) ['A', 'c']; the expression is not in L2(P)"
+  ],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "a formula was returned for a parameter with no valid pathwise argument; an obstruction was established ['SINGULAR_TERM']"
+  ],
+  "adjudication": {
+    "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+    "obstruction_evidence": "{\"computation_failed\": [], \"declined\": \"\", \"discharged_conditions\": [], \"engine_verdict\": \"\", \"established_obstructions\": [\"SINGULAR_TERM\"], \"has_established_obstruction\": true, \"has_justification_gap\": false, \"has_open_condition\": false, \"has_typed_mathematical_reason\": true, \"justification_gaps\": [], \"open_conditions\": [], \"regularity_status\": \"SINGULAR_TERM_SURVIVES\", \"undecided\": [], \"unsupported_capability\": []}",
+    "numerical_evidence": "NOT_ATTEMPTED",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [
+      "SINGULAR_TERM"
+    ],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:40:55+00:00"
+  }
+}

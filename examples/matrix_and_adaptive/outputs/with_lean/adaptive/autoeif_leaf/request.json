@@ -1,0 +1,618 @@
+{
+  "budget": {
+    "max_basis": 8,
+    "max_gram_work": 4096,
+    "max_leaves": 64
+  },
+  "components": [
+    {
+      "name": "left",
+      "problem": {
+        "estimand": {
+          "kind": "trajectory_policy_value",
+          "policy": "eta",
+          "stages": [
+            [
+              "X",
+              "A",
+              "Y"
+            ]
+          ],
+          "state_measure": "counting"
+        },
+        "model": {
+          "kind": "nonparametric",
+          "observation": [
+            "X",
+            "A",
+            "Y"
+          ]
+        },
+        "sampling_design": {
+          "filtration": [
+            "past",
+            "current"
+          ],
+          "history": [
+            "past_X",
+            "past_A",
+            "past_Y"
+          ],
+          "horizon": {
+            "kind": "fixed",
+            "value": 2
+          },
+          "kind": "adaptive",
+          "observation_unit": "round",
+          "policy": {
+            "definition": {
+              "behavior": [
+                {
+                  "history": [],
+                  "probabilities": [
+                    "1/2",
+                    "1/2"
+                  ],
+                  "round": 1,
+                  "x": 0
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      2,
+                      -1
+                    ]
+                  ],
+                  "probabilities": [
+                    "3/4",
+                    "1/4"
+                  ],
+                  "round": 2,
+                  "x": 0
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      2,
+                      2
+                    ]
+                  ],
+                  "probabilities": [
+                    "1/4",
+                    "3/4"
+                  ],
+                  "round": 2,
+                  "x": 0
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      5,
+                      -1
+                    ]
+                  ],
+                  "probabilities": [
+                    "3/4",
+                    "1/4"
+                  ],
+                  "round": 2,
+                  "x": 0
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      5,
+                      2
+                    ]
+                  ],
+                  "probabilities": [
+                    "1/4",
+                    "3/4"
+                  ],
+                  "round": 2,
+                  "x": 0
+                }
+              ],
+              "kind": "finite_history_v1",
+              "levels": {
+                "action": [
+                  2,
+                  5
+                ],
+                "context": [
+                  0
+                ],
+                "outcome": [
+                  -1,
+                  2
+                ]
+              },
+              "nuisance": [
+                {
+                  "history": [],
+                  "round": 1,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      2,
+                      -1
+                    ]
+                  ],
+                  "round": 2,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      2,
+                      2
+                    ]
+                  ],
+                  "round": 2,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      5,
+                      -1
+                    ]
+                  ],
+                  "round": 2,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      5,
+                      2
+                    ]
+                  ],
+                  "round": 2,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                }
+              ],
+              "regime": {
+                "contexts": "fresh_iid",
+                "outcomes": "stable_conditional"
+              },
+              "roles": {
+                "action": "A",
+                "context": "X",
+                "outcome": "Y"
+              },
+              "target_policy": {
+                "id": "eta",
+                "rows": [
+                  {
+                    "probabilities": [
+                      "2/3",
+                      "1/3"
+                    ],
+                    "x": 0
+                  }
+                ]
+              }
+            },
+            "kind": "adaptive",
+            "predictable": true
+          },
+          "positivity": {
+            "declared": true,
+            "lower_bound": "1/4"
+          },
+          "propensity": {
+            "knowledge": "known",
+            "recorded": true
+          },
+          "reveal_order": [
+            "X",
+            "A",
+            "Y"
+          ],
+          "stationarity": "stationary",
+          "stopping": {
+            "kind": "fixed_horizon"
+          }
+        }
+      }
+    },
+    {
+      "name": "right",
+      "problem": {
+        "estimand": {
+          "kind": "trajectory_policy_value",
+          "policy": "eta",
+          "stages": [
+            [
+              "X",
+              "A",
+              "Y"
+            ]
+          ],
+          "state_measure": "counting"
+        },
+        "model": {
+          "kind": "nonparametric",
+          "observation": [
+            "X",
+            "A",
+            "Y"
+          ]
+        },
+        "sampling_design": {
+          "filtration": [
+            "past",
+            "current"
+          ],
+          "history": [
+            "past_X",
+            "past_A",
+            "past_Y"
+          ],
+          "horizon": {
+            "kind": "fixed",
+            "value": 2
+          },
+          "kind": "adaptive",
+          "observation_unit": "round",
+          "policy": {
+            "definition": {
+              "behavior": [
+                {
+                  "history": [],
+                  "probabilities": [
+                    "1/2",
+                    "1/2"
+                  ],
+                  "round": 1,
+                  "x": 0
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      2,
+                      -1
+                    ]
+                  ],
+                  "probabilities": [
+                    "3/4",
+                    "1/4"
+                  ],
+                  "round": 2,
+                  "x": 0
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      2,
+                      2
+                    ]
+                  ],
+                  "probabilities": [
+                    "1/4",
+                    "3/4"
+                  ],
+                  "round": 2,
+                  "x": 0
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      5,
+                      -1
+                    ]
+                  ],
+                  "probabilities": [
+                    "3/4",
+                    "1/4"
+                  ],
+                  "round": 2,
+                  "x": 0
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      5,
+                      2
+                    ]
+                  ],
+                  "probabilities": [
+                    "1/4",
+                    "3/4"
+                  ],
+                  "round": 2,
+                  "x": 0
+                }
+              ],
+              "kind": "finite_history_v1",
+              "levels": {
+                "action": [
+                  2,
+                  5
+                ],
+                "context": [
+                  0
+                ],
+                "outcome": [
+                  -1,
+                  2
+                ]
+              },
+              "nuisance": [
+                {
+                  "history": [],
+                  "round": 1,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      2,
+                      -1
+                    ]
+                  ],
+                  "round": 2,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      2,
+                      2
+                    ]
+                  ],
+                  "round": 2,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      5,
+                      -1
+                    ]
+                  ],
+                  "round": 2,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                },
+                {
+                  "history": [
+                    [
+                      0,
+                      5,
+                      2
+                    ]
+                  ],
+                  "round": 2,
+                  "values": [
+                    {
+                      "a": 2,
+                      "value": "0",
+                      "x": 0
+                    },
+                    {
+                      "a": 5,
+                      "value": "0",
+                      "x": 0
+                    }
+                  ]
+                }
+              ],
+              "regime": {
+                "contexts": "fresh_iid",
+                "outcomes": "stable_conditional"
+              },
+              "roles": {
+                "action": "A",
+                "context": "X",
+                "outcome": "Y"
+              },
+              "target_policy": {
+                "id": "eta",
+                "rows": [
+                  {
+                    "probabilities": [
+                      "1/4",
+                      "3/4"
+                    ],
+                    "x": 0
+                  }
+                ]
+              }
+            },
+            "kind": "adaptive",
+            "predictable": true
+          },
+          "positivity": {
+            "declared": true,
+            "lower_bound": "1/4"
+          },
+          "propensity": {
+            "knowledge": "known",
+            "recorded": true
+          },
+          "reveal_order": [
+            "X",
+            "A",
+            "Y"
+          ],
+          "stationarity": "stationary",
+          "stopping": {
+            "kind": "fixed_horizon"
+          }
+        }
+      }
+    }
+  ],
+  "expression": {
+    "args": [
+      {
+        "base": {
+          "name": "left",
+          "op": "ref"
+        },
+        "op": "pow",
+        "power": 2
+      },
+      {
+        "name": "right",
+        "op": "ref"
+      }
+    ],
+    "op": "div"
+  },
+  "family": "predictable_functional",
+  "law": {
+    "coords": [
+      "X",
+      "A",
+      "Y"
+    ],
+    "label": "four-cell shared kernel",
+    "probs": [
+      "1/3",
+      "1/6",
+      "1/6",
+      "1/3"
+    ],
+    "support": [
+      [
+        0,
+        2,
+        -1
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        5,
+        -1
+      ],
+      [
+        0,
+        5,
+        2
+      ]
+    ]
+  },
+  "version": 1
+}

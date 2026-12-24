@@ -1,0 +1,286 @@
+{
+ "case": "A15_score_span_mean",
+ "correct": {
+  "cand_id": "A15_score_span_mean#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 128.70613861083984,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "representer_spanned_tangent",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "candidate_ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+   "warnings": [],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "IN_TANGENT",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050"
+ },
+ "wrong": {
+  "A15_score_span_mean#ctl:inverse_variance_scaled": {
+   "outcome": "rejected_numerical",
+   "seconds": 32.87570571899414,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "representer_spanned_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "cafa82eec56fee101419665179d7f3dc577d791e83282a8642e3324af0080b2a",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification FAILED: law 'uniform', score 'Y_centred', path 'affine': d\u03a8/dt = 0.33333333 but \u222b\u03c6\u00b7s dP = 1; error 6.667e-01 does not shrink with the step size; law 'uniform', score 'Y_centred', path 'exp_tilt': d\u03a8/dt = 0.3333333 but \u222b\u03c6\u00b7s dP = 1; error 6.667e-01 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "3 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[uniform] score dir Y_centred: dPsi/dt=0.666667 vs <phi,s>=1.000000 (err 3.333e-01, errors ['3.33e-01', '3.33e-01', '3.33e-01', '3.33e-01'])",
+     "[skewed] score dir Y_centred: dPsi/dt=0.555556 vs <phi,s>=1.000000 (err 4.444e-01, errors ['4.44e-01', '4.44e-01', '4.44e-01', '4.44e-01'])",
+     "[near-degenerate] score dir Y_centred: dPsi/dt=0.024532 vs <phi,s>=1.000000 (err 9.755e-01, errors ['9.75e-01', '9.75e-01', '9.75e-01', '9.75e-01'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.9754680913635918,
+     "max_relative_error": 0.9754680913635918
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "cafa82eec56fee101419665179d7f3dc577d791e83282a8642e3324af0080b2a",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "cafa82eec56fee101419665179d7f3dc577d791e83282a8642e3324af0080b2a",
+   "reused_pool_run": false
+  },
+  "A15_score_span_mean#ctl:variance_scaled": {
+   "outcome": "rejected_numerical",
+   "seconds": 33.159083127975464,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "representer_spanned_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "dbffb9c1291a0a3a1905a45c09cff94c1188d8e228252cd8111af4dc5cadf229",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification FAILED: law 'uniform', score 'Y_centred', path 'affine': d\u03a8/dt = 0.33333333 but \u222b\u03c6\u00b7s dP = 0.11111111; error 2.222e-01 does not shrink with the step size; law 'uniform', score 'Y_centred', path 'exp_tilt': d\u03a8/dt = 0.3333333 but \u222b\u03c6\u00b7s dP = 0.11111111; error 2.222e-01 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "3 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[uniform] score dir Y_centred: dPsi/dt=0.666667 vs <phi,s>=0.444444 (err 2.222e-01, errors ['2.22e-01', '2.22e-01', '2.22e-01', '2.22e-01'])",
+     "[skewed] score dir Y_centred: dPsi/dt=0.555556 vs <phi,s>=0.308642 (err 2.469e-01, errors ['2.47e-01', '2.47e-01', '2.47e-01', '2.47e-01'])",
+     "[near-degenerate] score dir Y_centred: dPsi/dt=0.024532 vs <phi,s>=0.000602 (err 2.393e-02, errors ['2.39e-02', '2.39e-02', '2.39e-02', '2.39e-02'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.24691358024691357,
+     "max_relative_error": 39.76323676323676
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "dbffb9c1291a0a3a1905a45c09cff94c1188d8e228252cd8111af4dc5cadf229",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "dbffb9c1291a0a3a1905a45c09cff94c1188d8e228252cd8111af4dc5cadf229",
+   "reused_pool_run": false
+  },
+  "A15_score_span_mean#ctl:uncentered_Y": {
+   "outcome": "rejected_numerical",
+   "seconds": 34.192875146865845,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "representer_spanned_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "260beeba496bea0467cfc6ca3f666f3bfc3f96378ae6d9f16ab305f0aa2c60e7",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification FAILED: law 'smooth-unimodal': E_P[\u03c6] = 7.695e-02 \u2260 0; law 'tilted': E_P[\u03c6] = 2.000e-01 \u2260 0",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION, TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "3 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [
+     "[uniform] E_P[phi] = 1.000e+00 != 0",
+     "[skewed] E_P[phi] = 1.333e+00 != 0",
+     "[near-degenerate] E_P[phi] = 1.485e-02 != 0"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 1.3333333333333333,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION",
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION",
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "260beeba496bea0467cfc6ca3f666f3bfc3f96378ae6d9f16ab305f0aa2c60e7",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "260beeba496bea0467cfc6ca3f666f3bfc3f96378ae6d9f16ab305f0aa2c60e7",
+   "reused_pool_run": false
+  },
+  "A15_score_span_mean#ctl:zero_function": {
+   "outcome": "rejected_numerical",
+   "seconds": 30.50828528404236,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "representer_spanned_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification FAILED: law 'uniform', score 'Y_centred', path 'affine': d\u03a8/dt = 0.33333333 but \u222b\u03c6\u00b7s dP = 0; error 3.333e-01 does not shrink with the step size; law 'uniform', score 'Y_centred', path 'exp_tilt': d\u03a8/dt = 0.3333333 but \u222b\u03c6\u00b7s dP = 0; error 3.333e-01 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "3 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[uniform] score dir Y_centred: dPsi/dt=0.666667 vs <phi,s>=0.000000 (err 6.667e-01, errors ['6.67e-01', '6.67e-01', '6.67e-01', '6.67e-01'])",
+     "[skewed] score dir Y_centred: dPsi/dt=0.555556 vs <phi,s>=0.000000 (err 5.556e-01, errors ['5.56e-01', '5.56e-01', '5.56e-01', '5.56e-01'])",
+     "[near-degenerate] score dir Y_centred: dPsi/dt=0.024532 vs <phi,s>=0.000000 (err 2.453e-02, errors ['2.45e-02', '2.45e-02', '2.45e-02', '2.45e-02'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.6666666666666666,
+     "max_relative_error": 0.6666666666666666
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

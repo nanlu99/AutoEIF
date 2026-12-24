@@ -1,0 +1,17 @@
+{
+ "estimand": {
+  "kind": "incremental_propensity_mean",
+  "outcome": "Y 1",
+  "treatment": "A",
+  "covariate": "X",
+  "delta": "delta"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y 1",
+   "A",
+   "X"
+  ]
+ }
+}

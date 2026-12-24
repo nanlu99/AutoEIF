@@ -1,0 +1,37 @@
+{
+ "estimand": {
+  "kind": "transported_mediation",
+  "covariate": "W",
+  "treatment": "A",
+  "mediator": "M",
+  "outcome": "SY",
+  "population": "source",
+  "active": 1,
+  "control": 0
+ },
+ "model": {
+  "kind": "nonparametric",
+  "assumptions": [
+   "The observations are i.i.d. draws from P.",
+   "E_P[S Y^2] < ∞ and P(S = 0) > 0.",
+   "P(A = a | W, S = 0) ≥ c almost surely on {S = 0} for a ∈ {a', a^*}, and P(S = 1 | W, A = a', Z, M) ≥ c almost surely on {A = a'}."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[S Y^2] < ∞ and P(S = 0) > 0."
+   }
+  ],
+  "observation": [
+   "S",
+   "W",
+   "A",
+   "Z",
+   "M",
+   "SY"
+  ]
+ }
+}

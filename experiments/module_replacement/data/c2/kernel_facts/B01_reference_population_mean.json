@@ -1,0 +1,63 @@
+{
+ "case": "B01_reference_population_mean",
+ "kind": "fixed_reference_selected_mean",
+ "model": "nonparametric",
+ "observation": [
+  "X",
+  "R",
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.3261721134185791,
+ "raw": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+ "raw_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), Function('p_0')(Symbol('X_star', real=True)), KroneckerDelta(Integer(1), Symbol('R_star', real=True))), Mul(Integer(-1), Function('p_0')(Symbol('X_star', real=True)), Function('y')(Symbol('X_star', real=True)), KroneckerDelta(Integer(1), Symbol('R_star', real=True)))), Pow(Function('f_X_R')(Symbol('X_star', real=True), Integer(1)), Integer(-1)))",
+ "compiled": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+ "compiled_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), Function('p_0')(Symbol('X_star', real=True)), KroneckerDelta(Integer(1), Symbol('R_star', real=True))), Mul(Integer(-1), Function('p_0')(Symbol('X_star', real=True)), Function('y')(Symbol('X_star', real=True)), KroneckerDelta(Integer(1), Symbol('R_star', real=True)))), Pow(Function('f_X_R')(Symbol('X_star', real=True), Integer(1)), Integer(-1)))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "p_0",
+  "y"
+ ],
+ "param_names": [],
+ "nuisances": [
+  {
+   "name": "y",
+   "expr": "Expectation(target=RV(name='Y', continuous=True), given=(Eq(R, 1), X), over=())",
+   "params": []
+  }
+ ],
+ "density_bindings": {
+  "f_X": {
+   "coordinates": [
+    "X"
+   ],
+   "modality": [
+    "continuous"
+   ],
+   "integrated_out": [
+    "R",
+    "Y"
+   ],
+   "role": "rv_marginal_of_joint"
+  },
+  "f_X_R": {
+   "coordinates": [
+    "X",
+    "R"
+   ],
+   "modality": [
+    "continuous",
+    "discrete"
+   ],
+   "integrated_out": [
+    "Y"
+   ],
+   "role": "partial_marginal_of_joint"
+  }
+ },
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": [
+  "[unverified] this functional integrates a P-dependent nuisance against the fixed weight(s) p_0. Along the literal point-mass path used to justify this engine, a point mass moves the nuisance only on a null set of that fixed measure, so the point-mass derivative need not equal the pathwise derivative (Luedtke, Carone & van der Laan 2015, p. 876). The formula may still be the correct EIF -- it is the JUSTIFICATION that this engine does not supply here."
+ ]
+}

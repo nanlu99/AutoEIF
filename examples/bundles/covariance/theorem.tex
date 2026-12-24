@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+% `fancyvrb` provides the \begin{Verbatim}[...] environment that
+% `report_pdf._verbatim` emits.
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{parskip}
+
+% Fonts: the first available of each list; see autoeif.report_pdf.
+\IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{\IfFontExistsTF{DejaVuSerif.ttf}{\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]}{\IfFontExistsTF{FreeSerif.otf}{\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]}{}}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.85]}{\IfFontExistsTF{DejaVuSansMono.ttf}{\setmonofont{DejaVuSansMono.ttf}[BoldFont=DejaVuSansMono-Bold.ttf,Scale=0.85]}{\IfFontExistsTF{FreeMono.otf}{\setmonofont{FreeMono.otf}[BoldFont=FreeMonoBold.otf,Scale=0.85]}{}}}
+\IfFontExistsTF{DejaVu Sans}{\newfontfamily\AEIFfbA{DejaVu Sans}}{\let\AEIFfbA\relax}
+\IfFontExistsTF{DejaVuSans.ttf}{\newfontfamily\AEIFfbB{DejaVuSans.ttf}}{\let\AEIFfbB\relax}
+\IfFontExistsTF{DejaVu Sans Mono}{\newfontfamily\AEIFfbC{DejaVu Sans Mono}}{\let\AEIFfbC\relax}
+\IfFontExistsTF{FreeSerif.otf}{\newfontfamily\AEIFfbD{FreeSerif.otf}}{\let\AEIFfbD\relax}
+\IfFontExistsTF{latinmodern-math.otf}{\newfontfamily\AEIFfbE{latinmodern-math.otf}}{\let\AEIFfbE\relax}
+\tracinglostchars=1
+\newif\ifAEIFdone
+\newif\ifAEIFneed
+\protected\def\AEIFviafont#1#2{\ifAEIFdone\else\begingroup#1%
+  \iffontchar\font#2\relax\symbol{#2}\global\AEIFdonetrue\fi\endgroup\fi}
+\protected\def\AEIFglyph#1#2{\global\AEIFdonefalse
+  \iffontchar\font#1\relax\symbol{#1}\global\AEIFdonetrue\fi
+  \ifAEIFdone\else\if\relax\detokenize{#2}\relax\else#2\global\AEIFdonetrue\fi\fi
+  \AEIFviafont\AEIFfbA{#1}\AEIFviafont\AEIFfbB{#1}\AEIFviafont\AEIFfbC{#1}\AEIFviafont\AEIFfbD{#1}\AEIFviafont\AEIFfbE{#1}%
+  \ifAEIFdone\else\symbol{#1}\fi}
+\protected\def\AEIFdeclare#1#2{\begingroup\global\AEIFneedfalse
+  {\normalfont\iffontchar\font#1\relax\else\global\AEIFneedtrue\fi}%
+  {\ttfamily\iffontchar\font#1\relax\else\global\AEIFneedtrue\fi}%
+  \ifAEIFneed\global\catcode#1=\active\lccode`\~=#1\relax
+    \lowercase{\endgroup\protected\gdef~}{\AEIFglyph{#1}{#2}}%
+  \else\endgroup\fi}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{assumptionblock}{Setup}
+
+\newcommand{\Ltwo}{L^2_0(P)}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\EIF}{\mathrm{EIF}}
+
+\setcounter{secnumdepth}{0}
+
+\AtBeginDocument{%
+\AEIFdeclare{178}{\textsuperscript{2}}%
+\AEIFdeclare{936}{\ensuremath{\Psi}}%
+\AEIFdeclare{937}{\ensuremath{\Omega}}%
+\AEIFdeclare{969}{\ensuremath{\omega}}%
+\AEIFdeclare{7504}{\textsuperscript{m}}%
+\AEIFdeclare{8320}{\textsubscript{0}}%
+\AEIFdeclare{8477}{\ensuremath{\mathbb{R}}}%
+\AEIFdeclare{8594}{\ensuremath{\to}}%
+\AEIFdeclare{8613}{}%
+\AEIFdeclare{8614}{\ensuremath{\mapsto}}%
+\AEIFdeclare{8629}{}%
+\AEIFdeclare{8704}{\ensuremath{\forall}}%
+\AEIFdeclare{8706}{\ensuremath{\partial}}%
+\AEIFdeclare{8734}{\ensuremath{\infty}}%
+\AEIFdeclare{8743}{\ensuremath{\wedge}}%
+\AEIFdeclare{8747}{\ensuremath{\int}}%
+\AEIFdeclare{8804}{\ensuremath{\leq}}%
+\AEIFdeclare{8868}{\ensuremath{\top}}%
+\AEIFdeclare{10216}{\ensuremath{\langle}}%
+\AEIFdeclare{10217}{\ensuremath{\rangle}}%
+}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The efficient influence function}\\[6pt]
+{\large Ψ(P) = Cov\_P(Y, Z)}
+\end{center}
+\vspace{6pt}
+\section{Setup}
+\noindent Let $O \sim P$ be a single observation, and let $\mathcal{M}$ be the model below. Write $T \subseteq \Ltwo$ for the tangent space of $\mathcal{M}$ at $P$, and $\langle u, v\rangle = \int u v \dd P$ for the $L^2(P)$ inner product.
+\begin{description}
+\item[Estimand] Ψ(P) = Cov\_P(Y, Z)
+\item[Model] nonparametric model on observation (Y, Z); T = L²₀(P) (full; locally nonparametric model)
+\end{description}
+\noindent The following are assumed throughout:
+\begin{description}\setlength\itemsep{2pt}
+\item[(A1)] Observations are i.i.d. draws from P.
+\item[(A2)] P is a probability measure on the observation space.
+\item[(A3)] The model is locally nonparametric: the tangent space is all of $L^2_0(P)$.
+\item[(A4)] The representer h of the estimand's derivative is square-integrable under P (MemLp h 2 P); this is what makes g ↦ ∫ h$\cdot$g dP a bounded linear functional on the tangent space.
+\item[(A5)] For this estimand h(O) = Y$\cdot$Z - Y$\cdot$E[Z] - Z$\cdot$E[Y] + 2$\cdot$E[Y]$\cdot$E[Z] - E[Y$\cdot$Z], where Y, Z denote the coordinates of O and E[$\cdot$] is the expectation under P; so the hypothesis is E\_P[(Y$\cdot$Z - Y$\cdot$E[Z] - Z$\cdot$E[Y] + 2$\cdot$E[Y]$\cdot$E[Z] - E[Y$\cdot$Z])²] < ∞.
+\item[(A6)] The kernel \texttt{(Z ω)} is P-integrable (side condition of linearity of the integral; it constrains the model, not the candidate).
+\item[(A7)] The kernel \texttt{(Y ω)} is P-integrable (side condition of linearity of the integral; it constrains the model, not the candidate).
+\item[(A8)] The kernel \texttt{((Y ω) * (Z ω))} is P-integrable (side condition of linearity of the integral; it constrains the model, not the candidate).
+\item[(A9)] Target-derivative clause: for every bounded measurable score g with ∫ g dP = 0 and bound M, with the moment integrands of the target and of its derivative, and their products with g, P-integrable, the path dP\_t = (1 + t g) dP is a probability measure dominated by P for |t| < 1/M. This covers that path class, not all QMD paths.
+\end{description}
+\noindent These are model and regularity conditions. None of them asserts the conclusion.
+\section{Result}
+\begin{theorem}
+Under (A1), (A2), (A3), (A4), (A5), (A6), (A7), (A8), (A9), the efficient influence function of $\Psi$ over $\mathcal{M}$ at $P$, relative to the bounded-score affine paths $dP_t = (1 + t g)\,dP$, is
+\begin{equation*}
+\varphi(O) \;=\; {Y^{\ast}} {Z^{\ast}} - {Y^{\ast}} \mathbb{E}\!\left[Z\right] - {Z^{\ast}} \mathbb{E}\!\left[Y\right] + 2 \mathbb{E}\!\left[Y\right] \mathbb{E}\!\left[Z\right] - \mathbb{E}\!\left[Y Z\right]
+\end{equation*}
+that is, $\varphi \in T$ and $\dot\Psi_P(g) = \langle \varphi, g\rangle$ for every $g \in T$.
+\end{theorem}
+\begin{proof}
+By definition $\varphi$ is the efficient influence function when it represents the pathwise derivative on the tangent space, $\dot\Psi_P(g) = \langle \varphi, g\rangle$ for all $g \in T$, and additionally lies in $T$. Both were established for this candidate; the route-specific argument is recorded with the certificate.
+\end{proof}
+\par\vspace{4pt}
+\par\noindent Target-derivative proof (-{}-prove-target-derivative, on by default in the CLI): obtained. The headline theorem of this certificate proves in Lean, from the declared target $\Psi$ itself, that $\varphi$ is the efficient influence function of $\Psi$ relative to the bounded-score affine paths dP\_t = (1 + t g) dP, whose scores are dense in L2\_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope). Scope: functional\_derivative\_lean = PROVED\_BOUNDED\_SCORE\_PATH\_CLASS, proof route expression\_target\_derivative\_full\_tangent. The claim is about that path class and no other (not other paths with the same score, not unbounded-score paths, not general QMD paths, not an efficiency bound); the proof scope (row functional\_derivative\_lean) states what it does not cover. -{}-require-end-to-end accepts this scope for a nonparametric model.
+\section{What was checked by machine}
+\noindent The proof above summarises the argument; its machine-checked form is the Lean certificate. This section says which parts a machine checked, and the next one which it did not.
+\vspace{4pt}\noindent\textbf{The statement Lean accepted.} Re-elaborated outside the certificate, in an environment rebuilt from the pinned imports, so the file cannot supply its own verdict:
+\begin{Verbatim}[fontsize=\footnotesize]
+∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (Y Z : Ω → ℝ)
+    (hh : MemLp (hRepr P Y Z) 2 P) (hk0 : Integrable (fun ω => (Z ω)) P) (hk1 : Integrable (fun ω => (Y  ↵
+        ω)) P) (hk2 : Integrable (fun ω => ((Y ω) * (Z ω))) P),
+  Pathwise.IsEfficientInfluenceFunction
+    P (⊤ : Submodule ℝ ↥(L2ZeroMean P))
+    (deriv P Y Z hh (⊤ : Submodule ℝ ↥(L2ZeroMean P)))
+    (candidate P Y Z hh hk0 hk1 hk2).toL2ZeroMean ∧
+  (∀ (g : ↥(⊤ : Submodule ℝ ↥(L2ZeroMean P))) (s : Ω → ℝ)
+    (hrep : (((g : ↥(L2ZeroMean P)) : Lp ℝ 2 P) : Ω → ℝ) =ᵐ[P] s)
+    (cM : ℝ) (hpositive : 0 < cM) (hbound : ∀ ω, |s ω| ≤ cM)
+    (hmeas : Measurable s) (hintegrable : Integrable s P)
+    (hzero : ∫ ω, s ω ∂P = 0)
+    (dK0 : Integrable (fun ω => ((Y ω) * (Z ω))) P)
+    (dKs0 : Integrable (fun ω => ((Y ω) * (Z ω)) * s ω) P)
+    (dK1 : Integrable (fun ω => (Y ω)) P)
+    (dKs1 : Integrable (fun ω => (Y ω) * s ω) P)
+    (dK2 : Integrable (fun ω => (Z ω)) P)
+    (dKs2 : Integrable (fun ω => (Z ω) * s ω) P),
+    AutoEIF.PsiDeriv.affinePath P s 0 = P ∧ 0 < 1 / cM ∧
+    (∀ t : ℝ, |t| < 1 / cM →
+      IsProbabilityMeasure (AutoEIF.PsiDeriv.affinePath P s t) ∧
+      Measure.AbsolutelyContinuous (AutoEIF.PsiDeriv.affinePath P s t) P) ∧
+    HasDerivAt (fun t => (∫ ω, (Y ω - (∫ ω', Y ω' ∂(AutoEIF.PsiDeriv.affinePath P s t))) * (Z ω - (∫ ω', ↵
+         Z ω' ∂(AutoEIF.PsiDeriv.affinePath P s t))) ∂(AutoEIF.PsiDeriv.affinePath P s t)))
+      (deriv P Y Z hh (⊤ : Submodule ℝ ↥(L2ZeroMean P)) g) 0) ∧
+  (∀ (dK0 : Integrable (fun ω => ((Y ω) * (Z ω))) P) (dK1 : Integrable (fun ω => (Y ω)) P) (dK2 : Integr ↵
+      able (fun ω => (Z ω)) P),
+    Nonempty (AsymptoticStatistics.Core.NondominatedPathwise.NondominatedPathwiseDifferentiableAt P (Aut ↵
+        oEIF.BoundedScorePath.boundedScoreCone P)
+      (fun Q : Measure Ω => (∫ ω, (Y ω - (∫ ω', Y ω' ∂(Q))) * (Z ω - (∫ ω', Z ω' ∂(Q))) ∂(Q)))) ∧
+    AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boundedScoreCon ↵
+        e P) = ⊤ ∧
+    ∀ (hpd : AsymptoticStatistics.Core.NondominatedPathwise.NondominatedPathwiseDifferentiableAt P (Auto ↵
+        EIF.BoundedScorePath.boundedScoreCone P)
+      (fun Q : Measure Ω => (∫ ω, (Y ω - (∫ ω', Y ω' ∂(Q))) * (Z ω - (∫ ω', Z ω' ∂(Q))) ∂(Q)))),
+      Pathwise.IsEfficientInfluenceFunction P (AsymptoticStatistics.Core.NondominatedTangent.tangentSpac ↵
+          e (AutoEIF.BoundedScorePath.boundedScoreCone P))
+        hpd.derivative (candidate P Y Z hh hk0 hk1 hk2).toL2ZeroMean ∧
+      ∀ (v : ↥(AsymptoticStatistics.Core.NondominatedTangent.tangentSpace (AutoEIF.BoundedScorePath.boun ↵
+          dedScoreCone P))),
+        hpd.derivative v = (deriv P Y Z hh (⊤ : Submodule ℝ ↥(L2ZeroMean P))) ⟨(v : ↥(L2ZeroMean P)), Su ↵
+            bmodule.mem_top⟩)
+\end{Verbatim}
+\vspace{2pt}\noindent\textbf{Link by link.}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{The candidate represents the derivative on $T$, and lies in $T$} --- \texttt{candidate\_representation = PROVED}, \texttt{candidate\_membership = PROVED}. This is the part of the theorem the kernel establishes.
+\item \textbf{The derivative $\Psi \to \dot\Psi_P$ was also machine-checked, relative to the bounded-score affine paths} (\texttt{PROVED\_BOUNDED\_SCORE\_PATH\_CLASS}): the externally bound Lean theorem proves, from $\Psi$ itself, that $\Psi$ is pathwise differentiable at $P$ relative to the submodels $dP_t = (1 + t g)\,dP$ with bounded mean-zero $g$ (van der Vaart, \S 25.3, with the submodels of Example 25.16), whose scores are dense in $L^2_0(P)$, and that $\varphi$ is the efficient influence function of that pathwise derivative, under the regularity hypotheses the theorem lists. Not covered: other paths with the same score (e.g.\ exponential tilts), unbounded-score paths, general quadratic-mean-differentiable paths and restricted models; nothing is claimed about an efficiency bound.
+\item \textbf{The tangent space was not derived by proof} (\texttt{tangent\_connection = STRUCTURAL}). $T$ follows from the model declaration; the compiler concludes it and no theorem is claimed for it.
+\end{itemize}
+\vspace{4pt}\noindent Checked with Lean \texttt{leanprover/lean4:v4.29.1} against StatLean \texttt{0e16c01ad98b}, resting on no axioms beyond the standard (\texttt{propext, Classical.choice, Quot.sound}) and using no \texttt{sorry}. Both the candidate and the derivative are additionally pinned by structural equations elaborated outside the artifact, so the statement is about the formulas printed here and not merely about definitions the file chose. A proof bundle (\texttt{derive-report --bundle}) ships the certificate and a script that re-checks it without trusting this document (\texttt{certificate.lean}, \texttt{verify\_bundle.sh}).
+\section{Proof scope: not proved by this certificate}
+\noindent The theorem above is exactly as strong as its proof, and no stronger. Each item states what the certificate leaves unproved:
+\begin{itemize}\setlength\itemsep{3pt}
+\item Tangent space: concluded from the model declaration (a locally nonparametric model has T = $L^2_0(P)$); no Lean theorem connects T to the model.
+\item $\Psi$ → D$\Psi$ is proved in Lean only relative to the bounded-score affine paths dP\_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED\_DECLARED\_MODEL); nothing is claimed about an efficiency bound.
+\end{itemize}
+\noindent Along the bounded-score affine paths $dP_t = (1 + t g)\,dP$ the derivative $\Psi \to \dot\Psi_P$ was machine-checked from $\Psi$ itself; the item on \texttt{functional\_derivative\_lean} above states which paths that leaves out. The rendering of the estimand into the Lean $\Psi$ is not machine-checked; it is quoted in the certificate so it can be read and compared.
+\end{document}

@@ -1,0 +1,748 @@
+diff --git a/src/autoeif/pipeline.py b/src/autoeif/pipeline.py
+index 08624d1..03a02be 100644
+--- a/src/autoeif/pipeline.py
++++ b/src/autoeif/pipeline.py
+@@ -1730,6 +1730,12 @@ def run(
+     record = adjudicate(spec)
+     stopped = record.verdict in STOPPING_VERDICTS
+     limitation = "" if stopped else candidate_route_limitation(record, spec.model.full_data)
++    from . import spec as _spec_module
++
++    _m1_hook = _spec_module._M1_ABLATION    # experiment-only "M1 replaced" recorder; None in every normal run
++    if _m1_hook is not None and (stopped or limitation):
++        _m1_hook.skipped.append(("adjudication", f"{record.verdict}: {record.structural_reason or limitation}"))
++        stopped, limitation = False, ""
+     if stopped or limitation:
+         if record.verdict == Verdict.WITNESS_REPLAY_FAILED:
+             error = record.structural_reason
+diff --git a/src/autoeif/spec.py b/src/autoeif/spec.py
+index 9a8efc4..b5aefd9 100644
+--- a/src/autoeif/spec.py
++++ b/src/autoeif/spec.py
+@@ -62,6 +62,24 @@ class SpecError(ValueError):
+     """The specification is malformed or requests an unsupported construct."""
+ 
+ 
++#: EXPERIMENT-ONLY hook for the "M1 replaced" experiment (``experiments/m1_llm``). It is ``None`` in
++#: every normal run -- no CLI flag, environment variable, public API or spec field sets it -- and
++#: then :func:`_legality` raises exactly as a plain ``raise SpecError`` did. When an experiment
++#: installs a recorder here, the specification's *legality* checks (values, supports, cross-field
++#: and model-consistency rules that are not needed to build the typed object) record their message
++#: and let construction continue; the *structural* checks (JSON shape, field types, identifiers,
++#: exact rationals, unknown/missing fields) always raise, because without them no typed problem exists.
++_M1_ABLATION = None
++
++
++def _legality(message: str) -> None:
++    """``raise SpecError(message)``, unless the experiment-only M1 hook is installed (then record it)."""
++    hook = _M1_ABLATION
++    if hook is None:
++        raise SpecError(message)
++    hook.skipped.append(("from_dict", message))
++
++
+ def decode_spec_json(text: str) -> Any:
+     """Decode public data without silently choosing one conflicting declaration.
+ 
+@@ -592,10 +610,10 @@ def _declared_support(d: Mapping, field: str, role: str, required: Tuple[Fractio
+                         f"the declared support of the {role} coordinate")
+     levels = tuple(_rational(v, f"estimand.{field}[]") for v in raw)
+     if len(set(levels)) != len(levels):
+-        raise SpecError(f"'estimand.{field}' repeats a level")
++        _legality(f"'estimand.{field}' repeats a level")
+     missing = [str(v) for v in required if v not in levels]
+     if missing:
+-        raise SpecError(f"'estimand.{field}' is the support of the {role} coordinate and must "
++        _legality(f"'estimand.{field}' is the support of the {role} coordinate and must "
+                         f"contain every level the estimand uses; missing {missing}")
+     return levels
+ 
+@@ -878,7 +896,7 @@ class EstimandSpec:
+             params["of"] = _ident(d.get("of"), "estimand.of")
+             params["other"] = _ident(d.get("other"), "estimand.other")
+             if params["of"] == params["other"]:
+-                raise SpecError(
++                _legality(
+                     "'estimand.of' and 'estimand.other' must differ; for "
+                     "Cov(Y,Y) use estimand kind 'variance'"
+                 )
+@@ -905,9 +923,9 @@ class EstimandSpec:
+                 )
+             cond = tuple(_ident(c, "estimand.given[]") for c in given)
+             if len(set(cond)) != len(cond):
+-                raise SpecError("'estimand.given' contains duplicates")
++                _legality("'estimand.given' contains duplicates")
+             if params["of"] in cond:
+-                raise SpecError(
++                _legality(
+                     "'estimand.of' may not also appear in 'estimand.given'; "
+                     "E[Y | Y] is not a statistical functional"
+                 )
+@@ -924,9 +942,9 @@ class EstimandSpec:
+                 )
+             cond = tuple(_ident(c, "estimand.given[]") for c in given)
+             if len(set(cond)) != len(cond):
+-                raise SpecError("'estimand.given' contains duplicates")
++                _legality("'estimand.given' contains duplicates")
+             if params["of"] in cond:
+-                raise SpecError(
++                _legality(
+                     "'estimand.of' may not also appear in 'estimand.given'; "
+                     "E[(Y − E[Y | Y])²] is identically zero"
+                 )
+@@ -953,7 +971,7 @@ class EstimandSpec:
+             treated = _rational(levels[0], "estimand.levels[0]")
+             control = _rational(levels[1], "estimand.levels[1]")
+             if treated == control:
+-                raise SpecError(
++                _legality(
+                     "'estimand.levels' are identical, so the contrast is "
+                     "identically zero; that is not an average treatment effect"
+                 )
+@@ -973,7 +991,7 @@ class EstimandSpec:
+             first = _rational(levels[0], "estimand.levels[0]")
+             second = _rational(levels[1], "estimand.levels[1]")
+             if first == second:
+-                raise SpecError(
++                _legality(
+                     "'estimand.levels' are identical; the maximum of an arm "
+                     "with itself is that arm's mean, not a rule's value")
+             params["levels"] = (first, second)
+@@ -982,7 +1000,7 @@ class EstimandSpec:
+                 raise SpecError("'estimand.hypotheses' must be a list of names")
+             unknown_h = sorted(set(hyps) - set(OPTIMAL_RULE_HYPOTHESES))
+             if unknown_h:
+-                raise SpecError(
++                _legality(
+                     f"unknown 'estimand.hypotheses' {unknown_h}; the closed set is "
+                     f"{list(OPTIMAL_RULE_HYPOTHESES)}. A hypothesis is a declared "
+                     f"name with a fixed formal statement, never free text")
+@@ -998,7 +1016,7 @@ class EstimandSpec:
+             else:
+                 delta = _rational(raw_delta, "estimand.delta")
+                 if delta <= 0:
+-                    raise SpecError(
++                    _legality(
+                         "'estimand.delta' must be positive: it multiplies the odds "
+                         "of treatment, and δ ≤ 0 is not an odds ratio")
+                 params["delta"] = delta
+@@ -1011,14 +1029,14 @@ class EstimandSpec:
+                 raise SpecError("'estimand.stages' must be a list of [covariate, treatment] "
+                                 "pairs, in time order")
+             if len(raw_stages) != 2:
+-                raise SpecError(
++                _legality(
+                     f"'estimand.stages' has {len(raw_stages)} stage(s); this kind is the "
+                     f"TWO-stage intervention (one stage is 'incremental_propensity_mean')")
+             stages = tuple((_ident(c, "estimand.stages[][0]"), _ident(a, "estimand.stages[][1]"))
+                            for c, a in raw_stages)
+             stage_names = [params["outcome"]] + [n for st in stages for n in st]
+             if len(set(stage_names)) != len(stage_names):
+-                raise SpecError("'estimand.stages' and 'estimand.outcome' must name distinct "
++                _legality("'estimand.stages' and 'estimand.outcome' must name distinct "
+                                 "coordinates")
+             params["stages"] = stages
+             raw_delta = d.get("delta")
+@@ -1028,7 +1046,7 @@ class EstimandSpec:
+             else:
+                 delta = _rational(raw_delta, "estimand.delta")
+                 if delta <= 0:
+-                    raise SpecError(
++                    _legality(
+                         "'estimand.delta' must be positive: it multiplies the odds "
+                         "of treatment, and δ ≤ 0 is not an odds ratio")
+                 params["delta"] = delta
+@@ -1041,14 +1059,14 @@ class EstimandSpec:
+                 raise SpecError("'estimand.stages' must be a list of [covariate, treatment] "
+                                 "pairs, in time order")
+             if len(raw_stages) != 2:
+-                raise SpecError(
++                _legality(
+                     f"'estimand.stages' has {len(raw_stages)} stage(s); this kind is the "
+                     f"TWO-stage policy (one stage is 'modified_treatment_policy_mean')")
+             stages = tuple((_ident(c, "estimand.stages[][0]"), _ident(a, "estimand.stages[][1]"))
+                            for c, a in raw_stages)
+             stage_names = [params["outcome"]] + [n for st in stages for n in st]
+             if len(set(stage_names)) != len(stage_names):
+-                raise SpecError("'estimand.stages' and 'estimand.outcome' must name distinct "
++                _legality("'estimand.stages' and 'estimand.outcome' must name distinct "
+                                 "coordinates")
+             raw_pol = d.get("policy")
+             if not isinstance(raw_pol, (list, tuple)) or len(raw_pol) != 2:
+@@ -1063,13 +1081,13 @@ class EstimandSpec:
+                     key = (_rational(a, "estimand.policy[][][0]"),
+                            _rational(lv, "estimand.policy[][][1]"))
+                     if key in cells:
+-                        raise SpecError(f"stage {t}'s policy maps the cell {key} twice")
++                        _legality(f"stage {t}'s policy maps the cell {key} twice")
+                     cells[key] = _rational(img, "estimand.policy[][][2]")
+                 if set(cells) != {(a, lv) for a in (0, 1) for lv in (0, 1)}:
+-                    raise SpecError(f"stage {t}'s policy must map every cell of {{0,1}}² "
++                    _legality(f"stage {t}'s policy must map every cell of {{0,1}}² "
+                                     f"exactly once")
+                 if any(v not in (0, 1) for v in cells.values()):
+-                    raise SpecError(f"stage {t}'s policy maps outside the binary support")
++                    _legality(f"stage {t}'s policy maps outside the binary support")
+                 tables.append(tuple(sorted(cells.items())))
+             params["stages"] = stages
+             params["policy"] = tuple(tables)
+@@ -1078,7 +1096,7 @@ class EstimandSpec:
+                 params[role] = _ident(d.get(role), f"estimand.{role}")
+             roles = [params[k] for k in ("outcome", "treatment", "mediator", "covariate")]
+             if len(set(roles)) != 4:
+-                raise SpecError("'estimand.outcome', 'treatment', 'mediator' and "
++                _legality("'estimand.outcome', 'treatment', 'mediator' and "
+                                 "'covariate' must name four distinct coordinates")
+             raw_eps = d.get("epsilon")
+             if isinstance(raw_eps, str) and raw_eps.isidentifier():
+@@ -1087,7 +1105,7 @@ class EstimandSpec:
+             else:
+                 eps = _rational(raw_eps, "estimand.epsilon")
+                 if eps <= 0:
+-                    raise SpecError("'estimand.epsilon' must be positive: it is exp(δ), "
++                    _legality("'estimand.epsilon' must be positive: it is exp(δ), "
+                                     "the tilt's odds multiplier")
+                 params["epsilon"] = eps
+                 params["epsilon_symbolic"] = False
+@@ -1097,18 +1115,18 @@ class EstimandSpec:
+             for role in tm_roles:
+                 params[role] = _ident(d.get(role), f"estimand.{role}")
+             if len({params[r] for r in tm_roles}) != len(tm_roles):
+-                raise SpecError("'estimand.population', 'covariate', 'treatment', "
++                _legality("'estimand.population', 'covariate', 'treatment', "
+                                 "'intermediate', 'mediator' and 'outcome' must name six "
+                                 "distinct coordinates")
+             arms = []
+             for arm_key in ("active", "control"):
+                 lv = _rational(d.get(arm_key), f"estimand.{arm_key}")
+                 if lv not in (0, 1):
+-                    raise SpecError(f"'estimand.{arm_key}' must be 0 or 1: the treatment "
++                    _legality(f"'estimand.{arm_key}' must be 0 or 1: the treatment "
+                                     f"is binary")
+                 arms.append(int(lv))
+             if arms[0] == arms[1]:
+-                raise SpecError("'estimand.active' (a') and 'estimand.control' (a*) must "
++                _legality("'estimand.active' (a') and 'estimand.control' (a*) must "
+                                 "be the two different levels")
+             params["active"], params["control"] = arms
+         elif kind == "modified_treatment_policy_mean":
+@@ -1121,7 +1139,7 @@ class EstimandSpec:
+                     raise SpecError(f"'estimand.{field}' must be a non-empty list of levels")
+                 out = tuple(_rational(v, f"estimand.{field}[]") for v in raw)
+                 if len(set(out)) != len(out):
+-                    raise SpecError(f"'estimand.{field}' repeats a level")
++                    _legality(f"'estimand.{field}' repeats a level")
+                 return out
+             levels = _levels(d.get("levels"), "levels")
+             cov_levels = _levels(d.get("covariate_levels"), "covariate_levels")
+@@ -1133,12 +1151,12 @@ class EstimandSpec:
+             for a, b in raw_pol:
+                 a_, b_ = _rational(a, "estimand.policy[][0]"), _rational(b, "estimand.policy[][1]")
+                 if a_ in pol:
+-                    raise SpecError(f"'estimand.policy' maps level {a_} twice")
++                    _legality(f"'estimand.policy' maps level {a_} twice")
+                 pol[a_] = b_
+             if set(pol) != set(levels):
+-                raise SpecError("'estimand.policy' must map every declared level exactly once")
++                _legality("'estimand.policy' must map every declared level exactly once")
+             if any(b not in levels for b in pol.values()):
+-                raise SpecError("'estimand.policy' maps a level outside the declared support; "
++                _legality("'estimand.policy' maps a level outside the declared support; "
+                                 "the policy must map the support into itself")
+             params["levels"] = levels
+             params["covariate_levels"] = cov_levels
+@@ -1148,18 +1166,18 @@ class EstimandSpec:
+                 params[role] = _ident(d.get(role), f"estimand.{role}")
+             cox_roles = {params["time"], params["event"], params["covariate"]}
+             if len(cox_roles) != 3:
+-                raise SpecError("'estimand.time', 'estimand.event' and 'estimand.covariate' "
++                _legality("'estimand.time', 'estimand.event' and 'estimand.covariate' "
+                                 "must name three distinct coordinates")
+             params["parameter"] = _ident(d.get("parameter", "w"), "estimand.parameter")
+             if params["parameter"] in cox_roles:
+-                raise SpecError("'estimand.parameter' names a coordinate; the hazard "
++                _legality("'estimand.parameter' names a coordinate; the hazard "
+                                 "ratio w is a scalar, not an observed variable")
+             # The scale of the REPORTED target. Absent means the hazard ratio w; only
+             # the non-default value is stored, so a spec without the field serialises
+             # and hashes without it.
+             scale = d.get("scale", "hazard_ratio")
+             if scale not in ("hazard_ratio", "log"):
+-                raise SpecError(f"'estimand.scale' must be 'hazard_ratio' (the target is the "
++                _legality(f"'estimand.scale' must be 'hazard_ratio' (the target is the "
+                                 f"hazard ratio w = exp(β)) or 'log' (the target is the Cox "
+                                 f"coefficient β = log w); got {scale!r}")
+             if scale == "log":
+@@ -1169,22 +1187,22 @@ class EstimandSpec:
+             # names would make the derivation fail without a reason).
+             taken = sorted((cox_roles | {params["parameter"]}) & COX_BUILDER_NAMES)
+             if taken:
+-                raise SpecError(f"{taken} are the Cox builder's own symbols (the risk-set "
++                _legality(f"{taken} are the Cox builder's own symbols (the risk-set "
+                                 f"level and the closure's held levels); rename them")
+         elif kind == "cox_ph_score_operator":
+             for role in ("time", "event", "covariate"):
+                 params[role] = _ident(d.get(role), f"estimand.{role}")
+             ph_roles = {params["time"], params["event"], params["covariate"]}
+             if len(ph_roles) != 3:
+-                raise SpecError("'estimand.time', 'estimand.event' and 'estimand.covariate' "
++                _legality("'estimand.time', 'estimand.event' and 'estimand.covariate' "
+                                 "must name three distinct coordinates")
+             params["parameter"] = _ident(d.get("parameter", "theta"), "estimand.parameter")
+             if params["parameter"] in ph_roles:
+-                raise SpecError("'estimand.parameter' names a coordinate; the regression "
++                _legality("'estimand.parameter' names a coordinate; the regression "
+                                 "coefficient θ is a scalar, not an observed variable")
+             taken = sorted((ph_roles | {params["parameter"]}) & COX_OPERATOR_BUILDER_NAMES)
+             if taken:
+-                raise SpecError(f"{taken} are the Cox score operator's own symbols (its "
++                _legality(f"{taken} are the Cox score operator's own symbols (its "
+                                 f"variable s, the cumulative hazard and its increment, the "
+                                 f"risk-set moments); rename them")
+         elif kind == "shifted_policy_mean":
+@@ -1192,12 +1210,12 @@ class EstimandSpec:
+                 params[role] = _ident(d.get(role), f"estimand.{role}")
+             spm_roles = {params["outcome"], params["treatment"], params["covariate"]}
+             if len(spm_roles) != 3:
+-                raise SpecError("'estimand.outcome', 'estimand.treatment' and "
++                _legality("'estimand.outcome', 'estimand.treatment' and "
+                                 "'estimand.covariate' must name three distinct coordinates")
+             raw_delta = d.get("delta")
+             if isinstance(raw_delta, str) and raw_delta.isidentifier():
+                 if raw_delta in spm_roles:
+-                    raise SpecError("'estimand.delta' names a coordinate; the shift is "
++                    _legality("'estimand.delta' names a coordinate; the shift is "
+                                     "a scalar, not an observed variable")
+                 params["delta"] = raw_delta
+                 params["delta_symbolic"] = True
+@@ -1211,7 +1229,7 @@ class EstimandSpec:
+                 params[role] = _ident(d.get(role), f"estimand.{role}")
+             sdr_roles = (params["outcome"], params["treatment"], params["covariate"])
+             if len(set(sdr_roles)) != 3:
+-                raise SpecError("'estimand.outcome', 'estimand.treatment' and "
++                _legality("'estimand.outcome', 'estimand.treatment' and "
+                                 "'estimand.covariate' must name three distinct coordinates")
+             taken = sorted(set(sdr_roles) & DOSE_BUILDER_NAMES)
+             if taken:
+@@ -1223,12 +1241,12 @@ class EstimandSpec:
+             sdr_a, sdr_l = params["treatment"], params["covariate"]
+             clash = sorted(set(sdr_roles) & {f"{sdr_a}_{sdr_l}", f"{sdr_l}_{sdr_a}"})
+             if clash:
+-                raise SpecError(f"the coordinate name(s) {clash} spell the joint density "
++                _legality(f"the coordinate name(s) {clash} spell the joint density "
+                                 f"head of ({sdr_a}, {sdr_l}): its marginal density f_<name> "
+                                 f"would be the same symbol as the joint density; rename it")
+             intervention = d.get("intervention_density", "marginal")
+             if intervention != "marginal":
+-                raise SpecError(
++                _legality(
+                     f"'estimand.intervention_density' = {intervention!r} is not this "
+                     f"estimand: Kennedy et al.'s ψ redraws the treatment from its OWN "
+                     f"marginal density ϖ under the same law P ('marginal' is the only "
+@@ -1243,27 +1261,27 @@ class EstimandSpec:
+                 raise SpecError("'estimand.stages' must be a non-empty list of [state, "
+                                 "action, reward] triples, in time order")
+             if len(raw_stages) > max(POLICY_VALUE_STAGES):
+-                raise SpecError("'estimand.stages': " + POLICY_VALUE_MANY_STAGES_REFUSAL
++                _legality("'estimand.stages': " + POLICY_VALUE_MANY_STAGES_REFUSAL
+                                 .format(n=len(raw_stages)))
+             if not all(isinstance(st, (list, tuple)) and len(st) == 3 for st in raw_stages):
+                 raise SpecError("'estimand.stages' must be a list of [state, action, "
+                                 "reward] triples, in time order")
+             if any(st[2] is not None for st in raw_stages[:-1]) or raw_stages[-1][2] is None:
+-                raise SpecError("'estimand.stages': " + POLICY_VALUE_INTERMEDIATE_REWARD_REFUSAL)
++                _legality("'estimand.stages': " + POLICY_VALUE_INTERMEDIATE_REWARD_REFUSAL)
+             pv_stages = tuple((_ident(st[0], "estimand.stages[][0]"),
+                                _ident(st[1], "estimand.stages[][1]"),
+                                None if st[2] is None else _ident(st[2], "estimand.stages[][2]"))
+                               for st in raw_stages)
+             pv_names = [n for st in pv_stages for n in st if n is not None]
+             if len(set(pv_names)) != len(pv_names):
+-                raise SpecError("'estimand.stages' must name distinct coordinates (a "
++                _legality("'estimand.stages' must name distinct coordinates (a "
+                                 "state, an action and a reward per stage)")
+             # The builder integrates each coordinate out under the dummy <name>prime
+             # (`mdp._estimand._prime_for`): a coordinate spelled like another one's
+             # dummy would be captured by that integral.
+             primed = sorted(n for n in pv_names if any(n == f"{m}prime" for m in pv_names))
+             if primed:
+-                raise SpecError(f"{primed} spell the policy-value builder's own integration "
++                _legality(f"{primed} spell the policy-value builder's own integration "
+                                 f"variables (<coordinate>prime); rename them")
+             pv_policy = _ident(d.get("policy", "pi_e"), "estimand.policy")
+             # The derivation names the marginal density of every history prefix
+@@ -1273,7 +1291,7 @@ class EstimandSpec:
+             prefixes = ["_".join(pv_traj[:k]) for k in range(1, len(pv_traj) + 1)]
+             heads = {"f"} | {f"f_{h}" for h in prefixes} | {f"f_{n}" for n in pv_names}
+             if pv_policy in pv_names or pv_policy in heads:
+-                raise SpecError(f"'estimand.policy' = {pv_policy!r} names a coordinate or a "
++                _legality(f"'estimand.policy' = {pv_policy!r} names a coordinate or a "
+                                 f"density head of the derivation; the evaluation policy is "
+                                 f"a fixed function of (action, state)")
+             # A coordinate spelled like a joint head's suffix (``S0_A0``) would make
+@@ -1283,12 +1301,12 @@ class EstimandSpec:
+             clash = sorted(set(pv_names) & (set(prefixes[1:])
+                                             | {f"{pv_traj[1]}_{pv_traj[0]}"}))
+             if clash:
+-                raise SpecError(f"the coordinate name(s) {clash} spell a joint density "
++                _legality(f"the coordinate name(s) {clash} spell a joint density "
+                                 f"head of the history: its marginal density f_<name> "
+                                 f"would be the same symbol; rename it")
+             state_measure = d.get("state_measure", "lebesgue")
+             if state_measure not in ("lebesgue", "counting"):
+-                raise SpecError(f"'estimand.state_measure' must be 'lebesgue' (a "
++                _legality(f"'estimand.state_measure' must be 'lebesgue' (a "
+                                 f"continuous state) or 'counting' (a discrete state), not "
+                                 f"{state_measure!r}")
+             params["stages"] = pv_stages
+@@ -1300,7 +1318,7 @@ class EstimandSpec:
+                                     ("next_state", "S_next")):
+                 dp_roles[dp_key] = _ident(d.get(dp_key, default), f"estimand.{dp_key}")
+             if len(set(dp_roles.values())) != 4:
+-                raise SpecError("'discounted_policy_value' names four distinct coordinates: "
++                _legality("'discounted_policy_value' names four distinct coordinates: "
+                                 "the state, the action, the reward and the next state")
+             dp_policy = _ident(d.get("policy", "pi_e"), "estimand.policy")
+             dp_initial = _ident(d.get("initial_law", "nu0"), "estimand.initial_law")
+@@ -1316,20 +1334,20 @@ class EstimandSpec:
+             else:
+                 gamma_val = _rational(raw_gamma, "estimand.gamma")
+                 if gamma_val == 1:
+-                    raise SpecError("'estimand.gamma' = 1: " + DISCOUNTED_GAMMA_ONE_REFUSAL)
++                    _legality("'estimand.gamma' = 1: " + DISCOUNTED_GAMMA_ONE_REFUSAL)
+                 if not (0 <= gamma_val < 1):
+-                    raise SpecError(f"'estimand.gamma' = {gamma_val} is outside the "
++                    _legality(f"'estimand.gamma' = {gamma_val} is outside the "
+                                     f"discounted domain [0, 1) (Kallus and Uehara p. 5)")
+             normalisation = d.get("normalisation", "one_minus_gamma")
+             if normalisation != "one_minus_gamma":
+-                raise SpecError(
++                _legality(
+                     f"'estimand.normalisation' = {normalisation!r}: this kind is Kallus and "
+                     f"Uehara's NORMALISED value (p. 5, c_T(γ) = (Σ_t γ^t)^(-1) → 1 − γ); "
+                     f"another normalisation is a different target, not certified as this "
+                     f"kind (the DSL derives any fixed normalisation)")
+             state_measure = d.get("state_measure", "lebesgue")
+             if state_measure not in ("lebesgue", "counting"):
+-                raise SpecError(f"'estimand.state_measure' must be 'lebesgue' (a "
++                _legality(f"'estimand.state_measure' must be 'lebesgue' (a "
+                                 f"continuous state) or 'counting' (a discrete state), not "
+                                 f"{state_measure!r}")
+             dp_s, dp_a = dp_roles["state"], dp_roles["action"]
+@@ -1339,7 +1357,7 @@ class EstimandSpec:
+                                                                  if gamma_name else [])
+             clash = sorted(set(named) & reserved)
+             if clash or len(set(named)) != len(named):
+-                raise SpecError(
++                _legality(
+                     f"'discounted_policy_value': {clash or 'repeated names'} -- the "
+                     f"coordinates, the policy, the initial law and the discount need distinct "
+                     f"names, none of them a name the derivation introduces "
+@@ -1377,14 +1395,14 @@ class EstimandSpec:
+             # worth refusing here too so it cannot become reachable by a later
+             # loosening of the polynomial grammar.
+             if not params["denominator"]:
+-                raise SpecError(
++                _legality(
+                     "'estimand.denominator' has no terms, so Ψ is undefined"
+                 )
+         elif kind == "estimating_equation":
+             params["parameter"] = _ident(d.get("parameter"), "estimand.parameter")
+             params["score"] = _score_terms(d.get("score"))
+             if not score_depends_on_parameter(params["score"]):
+-                raise SpecError(
++                _legality(
+                     "'estimand.score' does not involve the parameter at all, so "
+                     "E_P[U(O, θ)] = 0 does not define θ; give some term a "
+                     "'parameter_power' >= 1 or a threshold that moves with it"
+@@ -1400,7 +1418,7 @@ class EstimandSpec:
+             lo = _rational(bracket[0], "estimand.bracket[0]")
+             hi = _rational(bracket[1], "estimand.bracket[1]")
+             if not lo < hi:
+-                raise SpecError("'estimand.bracket' must satisfy lo < hi")
++                _legality("'estimand.bracket' must satisfy lo < hi")
+             params["bracket"] = (lo, hi)
+         elif kind == "fixed_reference_selected_mean":
+             params["outcome"] = _ident(d.get("outcome"), "estimand.outcome")
+@@ -1420,14 +1438,14 @@ class EstimandSpec:
+             names = (params["reference_density"], params["selected_density"],
+                      params["regression"])
+             if len(set(names)) != len(names):
+-                raise SpecError(
++                _legality(
+                     "'estimand.reference_density', 'estimand.selected_density' "
+                     "and 'estimand.regression' must be three distinct symbols; "
+                     f"got {list(names)}")
+             clash = sorted(set(names) & {params["outcome"], params["indicator"],
+                                          params["covariate"]})
+             if clash:
+-                raise SpecError(
++                _legality(
+                     f"{clash} name(s) are used both as an observation "
+                     f"coordinate and as a function symbol")
+             # WHICH DOMINATING MEASURE p_0 is a density with respect to. This is
+@@ -1438,7 +1456,7 @@ class EstimandSpec:
+             # ambiguous between the two.
+             rm = d.get("reference_measure", "lebesgue")
+             if rm not in ("lebesgue", "counting"):
+-                raise SpecError(
++                _legality(
+                     "'estimand.reference_measure' must be 'lebesgue' (continuous "
+                     f"covariate) or 'counting' (discrete covariate); got {rm!r}")
+             params["reference_measure"] = rm
+@@ -1464,7 +1482,7 @@ class EstimandSpec:
+             rl = d.get("reference_law")
+             if rl is not None:
+                 if rm != "counting":
+-                    raise SpecError(
++                    _legality(
+                         "'estimand.reference_law' is a probability table, so it "
+                         "needs 'reference_measure': 'counting'; a Lebesgue "
+                         "reference density cannot be declared as a table")
+@@ -1480,9 +1498,9 @@ class EstimandSpec:
+                 ws = [_rational(v, "estimand.reference_law.weights")
+                       for v in rl["weights"]]
+                 if len(set(pts)) != len(pts):
+-                    raise SpecError("'estimand.reference_law.points' must be distinct")
++                    _legality("'estimand.reference_law.points' must be distinct")
+                 if any(w < 0 for w in ws) or sum(ws) != 1:
+-                    raise SpecError(
++                    _legality(
+                         "'estimand.reference_law.weights' must be non-negative "
+                         f"and sum to exactly 1; they sum to {sum(ws)}")
+                 params["reference_law"] = tuple(zip(pts, ws))
+@@ -1503,35 +1521,35 @@ class EstimandSpec:
+         if unknown:
+             raise SpecError(f"unknown estimand fields: {sorted(unknown)}")
+         if "scale" in d and kind != "cox_score_root":
+-            raise SpecError(
++            _legality(
+                 f"'estimand.scale' belongs to the 'cox_score_root' kind only; {kind!r} does "
+                 f"not read it, so it would be silently ignored")
+         # In the shared allow-list above, but read by one kind only: anywhere else it
+         # would be silently ignored.
+         if "treatment_levels" in d and kind not in DECLARED_SUPPORT_KINDS["treatment_levels"]:
+-            raise SpecError(
++            _legality(
+                 f"'estimand.treatment_levels' belongs to the 'potential_outcome_mean' and "
+                 f"'ate' kinds only; {kind!r} does not read it, so it would be silently "
+                 f"ignored")
+         if "indicator_levels" in d and kind not in DECLARED_SUPPORT_KINDS["indicator_levels"]:
+-            raise SpecError(
++            _legality(
+                 f"'estimand.indicator_levels' belongs to the 'mar_mean' kind only; "
+                 f"{kind!r} does not read it, so it would be silently ignored")
+         if "intervention_density" in d and kind != "stochastic_dose_response":
+-            raise SpecError(
++            _legality(
+                 f"'estimand.intervention_density' belongs to the "
+                 f"'stochastic_dose_response' kind only; {kind!r} does not read it, so "
+                 f"it would be silently ignored")
+         if "state_measure" in d and kind not in ("trajectory_policy_value",
+                                                    "discounted_policy_value"):
+-            raise SpecError(
++            _legality(
+                 f"'estimand.state_measure' belongs to the 'trajectory_policy_value' kind "
+                 f"(and the 'discounted_policy_value' kind) only; {kind!r} does not read it, "
+                 f"so it would be silently ignored")
+         for only in ("state", "action", "reward", "next_state", "initial_law", "gamma",
+                      "normalisation"):
+             if only in d and kind != "discounted_policy_value":
+-                raise SpecError(
++                _legality(
+                     f"'estimand.{only}' belongs to the 'discounted_policy_value' kind only; "
+                     f"{kind!r} does not read it, so it would be silently ignored")
+         return EstimandSpec(kind=kind, params=params)
+@@ -2069,7 +2087,7 @@ def _factors(value, coords: Tuple[str, ...]) -> Tuple:
+             raise SpecError(f"unknown fields in {where}: {sorted(unknown)}")
+         of = _ident(f.get("of"), f"{where}.of")
+         if of not in coords:
+-            raise SpecError(
++            _legality(
+                 f"{where}.of={of!r} is not among model.observation "
+                 f"{sorted(coords)}"
+             )
+@@ -2080,9 +2098,9 @@ def _factors(value, coords: Tuple[str, ...]) -> Tuple:
+             raise SpecError(f"{where}.given must be a list of coordinate names")
+         given_t = tuple(_ident(c, f"{where}.given[]") for c in given)
+         if len(set(given_t)) != len(given_t):
+-            raise SpecError(f"{where}.given contains duplicates")
++            _legality(f"{where}.given contains duplicates")
+         if of in given_t:
+-            raise SpecError(f"{where} conditions p({of} | …) on {of} itself")
++            _legality(f"{where} conditions p({of} | …) on {of} itself")
+         status = f.get("status", "unrestricted")
+         if status not in _FACTOR_STATUSES:
+             raise SpecError(
+@@ -2260,7 +2278,7 @@ def _structured_assumptions(value, coords: Tuple[str, ...], model_kind: str,
+             if ftype == "coord":
+                 parsed = _ident(raw, fw)
+                 if parsed not in coords:
+-                    raise SpecError(f"{fw}={parsed!r} is not among model.observation "
++                    _legality(f"{fw}={parsed!r} is not among model.observation "
+                                     f"{sorted(coords)}")
+             elif ftype == "coords":
+                 raw = [raw] if isinstance(raw, str) else raw
+@@ -2268,19 +2286,19 @@ def _structured_assumptions(value, coords: Tuple[str, ...], model_kind: str,
+                     raise SpecError(f"{fw} must be a list of coordinate names")
+                 parsed = tuple(_ident(c, f"{fw}[]") for c in raw)
+                 if len(set(parsed)) != len(parsed):
+-                    raise SpecError(f"{fw} contains duplicates")
++                    _legality(f"{fw} contains duplicates")
+                 if required and not parsed:
+                     raise SpecError(f"{fw} must name at least one coordinate")
+                 missing = [c for c in parsed if c not in coords]
+                 if missing:
+-                    raise SpecError(f"{fw} names {missing}, not among "
++                    _legality(f"{fw} names {missing}, not among "
+                                     f"model.observation {sorted(coords)}")
+             elif ftype == "levels":
+                 if not isinstance(raw, (list, tuple)) or not raw:
+                     raise SpecError(f"{fw} must be a non-empty list of exact numbers")
+                 parsed = tuple(_rational(v, f"{fw}[]") for v in raw)
+                 if len(set(parsed)) != len(parsed):
+-                    raise SpecError(f"{fw} contains duplicates")
++                    _legality(f"{fw} contains duplicates")
+             else:
+                 if not isinstance(raw, str) or not raw.strip():
+                     raise SpecError(f"{fw} must be a non-empty string")
+@@ -2292,7 +2310,7 @@ def _structured_assumptions(value, coords: Tuple[str, ...], model_kind: str,
+                              declared_independence=declared_independence,
+                              observation=coords)
+         if sa in out:
+-            raise SpecError(f"{where} repeats an earlier structured assumption")
++            _legality(f"{where} repeats an earlier structured assumption")
+         out.append(sa)
+     return tuple(out)
+ 
+@@ -2306,7 +2324,7 @@ def _check_roles(sa: StructuredAssumption, where: str) -> None:
+     for role, names in groups:
+         for n in names:
+             if n in seen:
+-                raise SpecError(f"{where} ({sa.kind}) uses {n!r} both as "
++                _legality(f"{where} ({sa.kind}) uses {n!r} both as "
+                                 f"'{seen[n]}' and as '{role}'")
+             seen[n] = role
+     if sa.kind == "other":
+@@ -2391,7 +2409,7 @@ def _check_conditional_independence(sa: StructuredAssumption, where: str, model_
+             + (f" | {', '.join(given)}" if given else ""))
+     parent_sets = _declared_parent_sets(model_kind, factors, observation)
+     if parent_sets is None:
+-        raise SpecError(
++        _legality(
+             f"{where} declares the conditional independence {text}, but model kind "
+             f"{model_kind!r} compiles its tangent space from no factor parent sets, so the "
+             f"independence would be recorded and then ignored by the tangent space. "
+@@ -2400,7 +2418,7 @@ def _check_conditional_independence(sa: StructuredAssumption, where: str, model_
+     parents = dict(parent_sets)
+     if not _d_separated(parents, left, right, given):
+         listing = "; ".join(f"p({v} | {', '.join(pa) or '∅'})" for v, pa in parent_sets)
+-        raise SpecError(
++        _legality(
+             f"{where} declares the conditional independence {text}, which the declared "
+             f"factorisation does not imply: its factor parent sets ({listing}) do not "
+             f"d-separate {', '.join(left)} from {', '.join(right)} given "
+@@ -2409,7 +2427,7 @@ def _check_conditional_independence(sa: StructuredAssumption, where: str, model_
+             f"factorisation that implies it (each factor conditioning only on its parents, "
+             f"with model.conditional_independence 'declared'), or remove the entry")
+     if model_kind == "factorized" and not declared_independence:
+-        raise SpecError(
++        _legality(
+             f"{where} declares the conditional independence {text}, which the factor parent "
+             f"sets imply only through factors that condition on a strict subset of the "
+             f"coordinates before them; that is itself a conditional-independence "
+@@ -2424,20 +2442,20 @@ def _check_against_model(sa: StructuredAssumption, where: str, model_kind: str,
+     if sa.kind == "known_component":
+         of, given = sa.get("of"), frozenset(sa.get("given", ()))
+         if model_kind != "factorized":
+-            raise SpecError(
++            _legality(
+                 f"{where} declares p({of} | …) known, but model kind {model_kind!r} "
+                 f"leaves it unrestricted; declare model kind 'factorized' with that "
+                 f"factor's status 'known'")
+         match = [dict(f) for f in factors if dict(f)["of"] == of]
+         if not match or frozenset(match[0]["given"]) != given:
+-            raise SpecError(f"{where} declares a factor p({of} | "
++            _legality(f"{where} declares a factor p({of} | "
+                             f"{', '.join(sorted(given)) or '∅'}) that model.factors "
+                             f"does not contain")
+         if match[0]["status"] != "known":
+-            raise SpecError(f"{where} declares p({of} | …) known, but model.factors "
++            _legality(f"{where} declares p({of} | …) known, but model.factors "
+                             f"declares it {match[0]['status']!r}")
+     if sa.kind == "conditional_independence" and model_kind == "nonparametric":
+-        raise SpecError(
++        _legality(
+             f"{where} restricts the observed-data law by a conditional "
+             f"independence, which the locally nonparametric model does not "
+             f"contain; declare a 'factorized' model with "
+@@ -2493,23 +2511,23 @@ class ModelSpec:
+             raise SpecError("'model.observation' must be a non-empty list of coordinate names")
+         coords = tuple(_ident(c, "model.observation[]") for c in obs)
+         if len(set(coords)) != len(coords):
+-            raise SpecError("'model.observation' contains duplicate coordinate names")
++            _legality("'model.observation' contains duplicate coordinate names")
+         factors = d.get("factors")
+         if kind == "factorized":
+             factors = _factors(factors, coords)
+         elif factors is not None:
+-            raise SpecError(
++            _legality(
+                 f"'model.factors' is only meaningful for kind 'factorized', "
+                 f"not {kind!r}"
+             )
+         ci = d.get("conditional_independence")
+         if ci is not None:
+             if kind != "factorized":
+-                raise SpecError(
++                _legality(
+                     f"'model.conditional_independence' is only meaningful for kind "
+                     f"'factorized', not {kind!r}")
+             if ci != "declared":
+-                raise SpecError(
++                _legality(
+                     "'model.conditional_independence' must be \"declared\": it states "
+                     "that a factor conditioning on a strict subset of the coordinates "
+                     "before it is a conditional independence of the model, not a typo")
+@@ -2532,20 +2550,20 @@ class ModelSpec:
+                 # A repeated generator makes `det G`
+                 # identically zero, so the Lean hypothesis `det G ≠ 0` would be
+                 # UNSATISFIABLE and the certificate would compile vacuously.
+-                raise SpecError(
++                _legality(
+                     "'model.generator.of' repeats a coordinate; a repeated "
+                     "generator makes the Gram matrix singular, so the "
+                     "projection has no unique solution"
+                 )
+             missing = [c for c in gens if c not in coords]
+             if missing:
+-                raise SpecError(
++                _legality(
+                     f"model.generator.of={missing!r} is not among "
+                     f"model.observation {sorted(coords)}"
+                 )
+             generator = {"of": gens[0] if len(gens) == 1 else gens}
+         elif generator is not None:
+-            raise SpecError(
++            _legality(
+                 f"'model.generator' is only meaningful for kind 'score_span', "
+                 f"not {kind!r}"
+             )
+@@ -2576,7 +2594,7 @@ class ModelSpec:
+             except (KeyError, ValueError, TypeError) as exc:
+                 raise SpecError(f"Gaussian model declaration: {exc}") from exc
+             if tuple(name for name, _ in gaussian.entry_layout) != coords:
+-                raise SpecError("Gaussian observation order must equal its row-major entry layout")
++                _legality("Gaussian observation order must equal its row-major entry layout")
+         if unknown:
+             raise SpecError(f"unknown model fields: {sorted(unknown)}")
+         structured: Tuple = ()
+@@ -2588,7 +2606,7 @@ class ModelSpec:
+         full_data = None
+         if "full_data" in d:
+             if kind != "nonparametric":
+-                raise SpecError(
++                _legality(
+                     "'model.full_data' requires model kind 'nonparametric': the "
+                     "full-data restrictions are the model, and the observed-data model is "
+                     f"their image under the observation mechanism (got {kind!r})")

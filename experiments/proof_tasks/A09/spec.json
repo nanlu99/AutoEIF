@@ -1,0 +1,19 @@
+{
+  "_comment": "The 1/3-quantile of Y as a Z-estimand: q solves E_P[1{Y <= q} - 1/3] = 0. The influence function is (tau - 1{Y <= q}) / f_Y(q), where f_Y(q) is the marginal density at the quantile -- a functional of P, computed from the law by the continuous verifier. The exact discrete layer declares itself inapplicable: on a finitely supported law the functional is not pathwise differentiable, so there is nothing for it to test. The scalar estimating-equation threshold route certifies it relative to the compiled derivative -L/A, with A bound to the slope of E_P[U(t,O)] at q by hypothesis; the implicit-function step itself is not proved.",
+  "estimand": {
+    "kind": "estimating_equation",
+    "parameter": "q",
+    "bracket": [-2, 2],
+    "score": [
+      {"indicators": [{"of": "Y", "op": "<=", "at": "parameter"}]},
+      {"coeff": "-1/3"}
+    ]
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y"],
+    "assumptions": [
+      "The distribution of Y has a density that is continuous and strictly positive at its 1/3-quantile."
+    ]
+  }
+}

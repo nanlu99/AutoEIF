@@ -1,0 +1,24 @@
+{
+ "case": "A16_factorized_known_propensity",
+ "kind": "mean",
+ "model": "factorized",
+ "observation": [
+  "X",
+  "A",
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.2513580322265625,
+ "raw": "Y_star - Expectation(Y)",
+ "raw_srepr": "Add(Symbol('Y_star', real=True), Mul(Integer(-1), Expectation(Symbol('Y', real=True))))",
+ "compiled": "Y_star - Expectation(Y)",
+ "compiled_srepr": "Add(Symbol('Y_star', real=True), Mul(Integer(-1), Expectation(Symbol('Y', real=True))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

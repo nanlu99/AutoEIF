@@ -1,0 +1,42 @@
+**Conclusion.** The EIF is regular and exists. Because g₀ is known and fixed, it is not estimated, so no term from the covariate distribution appears.
+
+**1. EIF**
+
+$$\tilde\varphi_P(O)=\sum_{x\in\mathcal X} g_0(x)\,\frac{R\,\mathbf 1\{X=x\}}{\pi(x)}\,\big(Y-\mu(x)\big)=\frac{g_0(X)}{\pi(X)}\,R\,\big(Y-\mu(X)\big),$$
+
+where this is already centered: E[φ̃] = 0.
+
+**2. Nuisance quantities and notation**
+
+- μ(x) = E_P[Y | R=1, X=x].
+- π(x) = P(R=1 | X=x) > 0.
+- g₀ is the known pmf on 𝒳, and τ(P) = Σₓ μ(x) g₀(x).
+- Note that p(x) = P(X=x) does not appear in the EIF.
+
+**3. Conditions**
+
+The result holds for every P in the model: p(x) > 0, π(x) > 0, and E[RY²] < ∞. Thus μ(x) is well defined and the EIF has finite variance, since
+
+Var = Σₓ p(x) π(x) g₀(x)² σ²(x) / π(x)² = Σₓ g₀(x)² σ²(x)/(p(x)π(x)),
+
+with σ²(x) = Var(Y | R=1, X=x). Positivity is part of the model, so there is no exceptional regime. The positivity conditions are open constraints on a nonparametric model, so the tangent space is saturated (all of L₂⁰(P)). The efficiency bound is the variance above. Positivity is needed for finiteness: if π(x) → 0 or p(x) → 0 the bound blows up, but those limits are outside the model.
+
+No analytical regularity condition beyond the second-moment assumption is needed, because X is discrete and the functional is a finite sum of smooth functionals.
+
+**4. Justification**
+
+Factor the likelihood as p(x) · π(x)^r (1−π(x))^{1−r} · [f(y | x, R=1)]^r. The functional depends only on the factor f(y | x, R=1) through μ(x). It does not depend on p or π, and g₀ is fixed.
+
+Take a regular parametric submodel P_t with score s(O) = s_X + s_R + R s_Y, where E[s_Y | X, R=1] = 0. Then
+
+d/dt τ(P_t) = Σₓ g₀(x) E[Y s_Y(Y,x) | R=1, X=x].
+
+Now write E[Y s_Y | R=1, X=x] = E[(Y−μ(x)) s_Y | R=1, X=x]. Since E[R 1{X=x}] = p(x)π(x), this equals
+
+E[ R 1{X=x}(Y−μ(x)) s(O) ] / (p(x)π(x)).
+
+The cross terms with s_X and s_R vanish: conditional on (X,R=1), E[Y−μ(x)] = 0, and s_X, s_R are functions of (X,R) only.
+
+Hence the pathwise derivative equals E[φ̃(O) s(O)] with φ̃ as given. φ̃ is a mean-zero, square-integrable function in the tangent space L₂⁰(P). The model is locally saturated, so φ̃ is the unique gradient and therefore the efficient influence function.
+
+The estimator τ̂ = Σₓ g₀(x) · (mean of Y among selected units with X=x) is asymptotically linear with this influence function, so it attains the bound.

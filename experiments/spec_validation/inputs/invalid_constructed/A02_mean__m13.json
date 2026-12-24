@@ -1,0 +1,17 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "Y is square-integrable under P."
+  ]
+ },
+ "spec_version": 2
+}

@@ -1,0 +1,331 @@
+--- runs/A16/Statement.lean (statement given to the prover)
++++ A16/Statement.lean (emitted by `autoeif proof-task emit`)
+@@ -1,6 +1,6 @@
+ /-
+-  FROZEN STATEMENT FILE — case A16_factorized_known_propensity (end-to-end LLM-proof test).
+-  Assembled by gen/assemble.py. Do not edit outside the prover region.
+-
+-  PART 1  default AutoEIF certificate, verbatim (sha256 of the artifact: c8eb73145aab673550c2b8d4f82abad36ac417e837516bb4399544bc4b1c46db);
++  FROZEN STATEMENT FILE — target-derivative proof task, kind `factorized_known_mechanism_mean`.
++  Only the PROVER REGION may be edited.
++
++  PART 1  default AutoEIF certificate, verbatim (sha256 of the artifact: 58de89ddbb82e2cd6a93c766d0203043a53e618b6d44a7a8534606c371f2cd65);
+           its own import lines were
+@@ -37,5 +37,4 @@
+   than transcribed, so the two were produced together by one generator
+-  in one run. That is a statement about how this file was made, not a
+-  check performed on it: this comment is a comment, and the kernel
+-  never reads it.
++  in one run. This records how the file was made; it is a comment and
++  the kernel never reads it.
+ 
+@@ -46,3 +45,3 @@
+ /-
+-M4: THE PROJECTED CERTIFICATE FOR A FINITE DECLARED SPAN.
++THE PROJECTED CERTIFICATE FOR A FINITE DECLARED SPAN.
+ 
+@@ -51,6 +50,5 @@
+ AutoEIF computes that projection symbolically (`project_symbolic.py`) by
+-Cramer's rule on the Gram system, but before this file the only formal route
+-for a restricted model was the degenerate one where the candidate happened to
+-BE the single declared generator. `E[Y]` on `span{Z − E[Z]}` got a symbolic
+-answer and no certificate.
++Cramer's rule on the Gram system; this file is what a certificate of that
++projection rests on, including when the candidate is not itself a declared
++generator (`E[Y]` on `span{Z − E[Z]}`).
+ 
+@@ -75,3 +73,3 @@
+ (`x / 0 = 0`), so a "projection" onto a degenerate span could otherwise be
+-waved through. Here it cannot be — a singular Gram makes the normal equations
++accepted. Here it cannot be: a singular Gram makes the normal equations
+ unprovable, not automatically true.
+@@ -81,3 +79,3 @@
+ generators before generation (see `project_symbolic.project_symbolic`), and why
+-the hypothesis is surfaced in the report rather than buried.
++the hypothesis is shown in the report.
+ -/
+@@ -269,3 +267,3 @@
+ the generated file, where the normal equations `hNE` are actual goals to
+-discharge. The separation is deliberate. If the Gram system were singular the
++discharge. If the Gram system were singular the
+ coefficients would not solve it, `hNE` would not be provable, and no certificate
+@@ -346,6 +344,5 @@
+ keeping the blocks whose factor is left free and dropping the blocks whose
+-factor is declared known. Until now that decomposition was *checked* — the
+-compiled projection was tested for idempotence, self-adjointness and
+-block-orthogonality on each law (`autoeif.projection.tangent_diagnostics`) —
+-and the compiled tangent honestly reported `TANGENT_UNVERIFIED`.
++factor is declared known. Numerically the decomposition is *checked*: the
++compiled projection is tested for idempotence, self-adjointness and
++block-orthogonality on each law (`autoeif.projection.tangent_diagnostics`).
+ 
+@@ -367,3 +364,3 @@
+ 
+-WHAT THIS FILE DOES *NOT* ESTABLISH — read this before citing it.
++SCOPE AND LIMITS.
+ 
+@@ -376,5 +373,6 @@
+     scores", and the second is what a `tangent_connection = "proved"` scope
+-    would require. So `formal/scope.py`'s `proved` value is still unreached,
+-    and a genuinely restricted compiled tangent still reports
+-    `TANGENT_UNVERIFIED`.
++    would require. A restricted compiled tangent without such a theorem
++    reports `TANGENT_UNVERIFIED`; `tangent_connection = PROVED` is recorded
++    only for models whose attainability is proved in Lean
++    (`src/autoeif/formal/scope.py`, `src/autoeif/formal/request_declarations.py`).
+   * `norm_zero_of_mem_span_other_blocks` covers FINITE sums drawn from the
+@@ -382,3 +380,6 @@
+     about the closed span, and closedness of the block sum is not proved here.
+-  * Nothing here is wired into a generated certificate.
++  * Generated projection certificates inline this file
++    (`src/autoeif/formal/retained_projection_codegen.py`,
++    `src/autoeif/formal/dag_projection_codegen.py`); it does not close the
++    score-attainability gap above.
+ 
+@@ -386,3 +387,3 @@
+ hypotheses no nonzero object satisfies compiles, reports clean axioms, and says
+-nothing — this project shipped exactly that once (see `PsiDeriv.lean`'s header).
++nothing (compare `PsiDeriv.forall_t_pos_forces_zero`).
+ `block_projection_memBlock` constructs a block element from an ARBITRARY `f`,
+@@ -449,4 +450,4 @@
+ 
+-Guide §7, implementation step 2: condition the product of an earlier-block
+-function and a later-block score on the earlier sigma-algebra. -/
++Proof: condition the product of an earlier-block function and a later-block
++score on the earlier sigma-algebra. -/
+ theorem blocks_orthogonal
+@@ -510,4 +511,3 @@
+ `f − E[f]`. This is the theorem behind
+-`autoeif.model_compiler.FactorizedTangent.is_full`, which until now asserted it
+-as a remark. -/
++`autoeif.model_compiler.FactorizedTangent.is_full`. -/
+ theorem block_sum_eq_centred [IsProbabilityMeasure P]
+@@ -629,3 +629,3 @@
+ NOT implied by `f` failing to be a.e. constant. Nothing in this file discharges
+-it; it has to be supplied per model and per law, which is the honest position.
++it; it has to be supplied per model and per law.
+ -/
+@@ -688,4 +688,5 @@
+ 
+-This prelude fragment is assembled after Projection.lean and
+-FactorizedTangent.lean, with their imports hoisted, by the accompanying test.
++Generated certificates inline this prelude fragment after Projection.lean and
++FactorizedTangent.lean (`src/autoeif/formal/retained_projection_codegen.py`),
++with their imports hoisted.
+ It reuses those declarations rather than duplicating their foundations.
+@@ -696,3 +697,3 @@
+ square-integrable, conditionally centered directions in those retained blocks,
+-not merely the span of the particular projections of h. We prove membership,
++not merely the span of the particular projections of h. This file proves membership,
+ the normal equations, residual orthogonality, and an EIF corollary relative to
+@@ -706,3 +707,3 @@
+ relationship to a target derivative remains an external binding obligation.
+-No formal route or model status is changed by this library increment.
++This file is a library of lemmas; it sets no route or model status.
+ -/
+@@ -725,3 +726,17 @@
+ 
+-/-- A conditional block is square-integrable and mean zero, by the existing
++/-- A constant plus an integrable function: its conditional expectation is the constant
++plus the function's, almost surely (`condExp_add`, `condExp_const`). It lets a candidate
++that writes `E[Y | F_j]` stand for the retained block's `E[Y - E Y | F_j]` of the centred
++representer, up to a null set. The σ-algebra is `F j` (not a bare variable) so that no
++class-typed local shadows the ambient instance. -/
++theorem condExp_const_add_ae (F : ℕ → MeasurableSpace Ω) (j : ℕ) (hF : F j ≤ m₀) (K : ℝ)
++    {f : Ω → ℝ} (hf : Integrable f P) :
++    P[fun ω => K + f ω | F j] =ᵐ[P] fun ω => K + (P[f | F j]) ω := by
++  have e : (fun ω => K + f ω) = (fun _ => K) + f := rfl
++  rw [e]
++  refine (condExp_add (integrable_const K) hf (F j)).trans ?_
++  rw [condExp_const hF]
++  exact Filter.EventuallyEq.rfl
++
++/-- A conditional block is square-integrable and mean zero, by the
+ block theorem and the integral law for conditional expectation. -/
+@@ -936,4 +951,3 @@
+ `coefficient × kernel` terms. Every hypothesis is an integrability side
+-condition of linearity; none mentions the candidate, so this step cannot
+-smuggle in the conclusion. -/
++condition of linearity; none mentions the candidate. -/
+ theorem linint0 (P : Measure Ω) [IsProbabilityMeasure P]
+@@ -961,3 +975,7 @@
+ 
+-theorem candidate_raw_eq (P : Measure Ω) [IsProbabilityMeasure P] (c0 c1 c2 : Ω → ℝ)
++/-- AutoEIF's candidate IS the retained projection of the derivative, ALMOST SURELY.
++Pointwise when the candidate is written in the projection's own arrangement; otherwise
++(`E[Y | F_j]` where the projection has `E[Y - E Y | F_j]`) through the almost-sure
++linearity of conditional expectation: a constant plus an integrable function. -/
++theorem candidate_raw_ae_eq (P : Measure Ω) [IsProbabilityMeasure P] (c0 c1 c2 : Ω → ℝ)
+     (hh : MemLp (hRepr P c0 c1 c2) 2 P) (hk0 : Integrable (fun ω => (c2 ω)) P)
+@@ -967,17 +985,58 @@
+     (htop : filtration c0 c1 c2 3 = m₀) :
+-    (fun ω => ((((∫ ω', (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) ∂P) * (-1 : ℝ)) + ((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => (c1 ω')) inferInstance)]) ω)) + ((((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => ((c0 ω'), (c1 ω'))) inferInstance)]) ω) * (-1 : ℝ)) + ((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => ((c0 ω'), (c1 ω'), (c2 ω'))) inferInstance)]) ω)))) = (AutoEIF.RetainedBlockProjection.retainedCandidate (filtration c0 c1 c2) hmono hle retainedIndices (hCandidate P c0 c1 c2 hh hk0)).raw := by
+-  -- Fold the independently rendered derivative before simplifying arithmetic
+-  -- beneath opaque integrals/conditional expectations. This preserves one
+-  -- function atom on both sides regardless of the order of its summands.
+-  have hrepr : (fun ω => (((∫ ω', (c2 ω') ∂P) * (-1 : ℝ)) + (c2 ω))) = hRepr P c0 c1 c2 := rfl
+-  funext ω
+-  -- An empty retained projection has no derivative occurrence to fold.
+-  try simp only [hrepr]
+-  dsimp only [AutoEIF.RetainedBlockProjection.retainedCandidate,
+-    AutoEIF.RetainedBlockProjection.blockCandidate, hCandidate]
+-  simp [AutoEIF.RetainedBlockProjection.retainedCandidate,
+-    AutoEIF.RetainedBlockProjection.blockCandidate, filtration,
+-    retainedIndices, hCandidate, condExp_bot]
+-  all_goals
+-    ring
++    (fun ω => ((((∫ ω', (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) ∂P) * (-1 : ℝ)) + ((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => (c1 ω')) inferInstance)]) ω)) + ((((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => ((c0 ω'), (c1 ω'))) inferInstance)]) ω) * (-1 : ℝ)) + ((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => ((c0 ω'), (c1 ω'), (c2 ω'))) inferInstance)]) ω)))) =ᵐ[P] (AutoEIF.RetainedBlockProjection.retainedCandidate (filtration c0 c1 c2) hmono hle retainedIndices (hCandidate P c0 c1 c2 hh hk0)).raw := by
++  first
++  | (
++    have hp : (fun ω => ((((∫ ω', (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) ∂P) * (-1 : ℝ)) + ((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => (c1 ω')) inferInstance)]) ω)) + ((((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => ((c0 ω'), (c1 ω'))) inferInstance)]) ω) * (-1 : ℝ)) + ((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => ((c0 ω'), (c1 ω'), (c2 ω'))) inferInstance)]) ω)))) = (AutoEIF.RetainedBlockProjection.retainedCandidate (filtration c0 c1 c2) hmono hle retainedIndices (hCandidate P c0 c1 c2 hh hk0)).raw := by
++      -- Fold the independently rendered derivative before simplifying arithmetic
++      -- beneath opaque integrals/conditional expectations. This preserves one
++      -- function atom on both sides regardless of the order of its summands.
++      have hrepr : (fun ω => (((∫ ω', (c2 ω') ∂P) * (-1 : ℝ)) + (c2 ω))) = hRepr P c0 c1 c2 := rfl
++      funext ω
++      -- An empty retained projection has no derivative occurrence to fold.
++      try simp only [hrepr]
++      dsimp only [AutoEIF.RetainedBlockProjection.retainedCandidate,
++        AutoEIF.RetainedBlockProjection.blockCandidate, hCandidate]
++      simp [AutoEIF.RetainedBlockProjection.retainedCandidate,
++        AutoEIF.RetainedBlockProjection.blockCandidate, filtration,
++        retainedIndices, hCandidate, condExp_bot]
++      all_goals
++        ring1
++    exact Filter.Eventually.of_forall (congrFun hp)
++    )
++  | (
++    have hInt : ∫ ω, hRepr P c0 c1 c2 ω ∂P = 0 := (hCandidate P c0 c1 c2 hh hk0).mean_zero
++    have hform : hRepr P c0 c1 c2 = fun ω => ((∫ ω', (c2 ω') ∂P) * (-1 : ℝ)) + (c2 ω) := by
++      funext ω
++      simp only [hRepr]
++      try ring1
++    have hrepr : (fun ω => (((∫ ω', (c2 ω') ∂P) * (-1 : ℝ)) + (c2 ω))) = hRepr P c0 c1 c2 := rfl
++    have h1 : P[hRepr P c0 c1 c2 | filtration c0 c1 c2 1] =ᵐ[P]
++        fun ω => ((∫ ω', (c2 ω') ∂P) * (-1 : ℝ)) + (P[fun ω' => (c2 ω') | filtration c0 c1 c2 1]) ω := by
++      rw [hform]
++      exact AutoEIF.RetainedBlockProjection.condExp_const_add_ae (P := P)
++        (filtration c0 c1 c2) 1 (hle 1) (((∫ ω', (c2 ω') ∂P) * (-1 : ℝ))) hk0
++    have F1 : filtration c0 c1 c2 1 = (MeasurableSpace.comap (fun ω => (c1 ω)) inferInstance) := by simp [filtration]
++    have h2 : P[hRepr P c0 c1 c2 | filtration c0 c1 c2 2] =ᵐ[P]
++        fun ω => ((∫ ω', (c2 ω') ∂P) * (-1 : ℝ)) + (P[fun ω' => (c2 ω') | filtration c0 c1 c2 2]) ω := by
++      rw [hform]
++      exact AutoEIF.RetainedBlockProjection.condExp_const_add_ae (P := P)
++        (filtration c0 c1 c2) 2 (hle 2) (((∫ ω', (c2 ω') ∂P) * (-1 : ℝ))) hk0
++    have F2 : filtration c0 c1 c2 2 = (MeasurableSpace.comap (fun ω => ((c0 ω), (c1 ω))) inferInstance) := by simp [filtration]
++    have e3 : P[hRepr P c0 c1 c2 | filtration c0 c1 c2 3] = hRepr P c0 c1 c2 := by
++      rw [htop]
++      exact condExp_of_stronglyMeasurable le_rfl hMeas (hh.integrable (by norm_num))
++    have F3 : filtration c0 c1 c2 3 = (MeasurableSpace.comap (fun ω => ((c0 ω), (c1 ω), (c2 ω))) inferInstance) := by simp [filtration]
++    filter_upwards [h1, h2] with ω e1' e2'
++    rw [F1] at e1'
++    rw [F2] at e2'
++    rw [F3] at e3
++    try simp only [hrepr]
++    dsimp only [AutoEIF.RetainedBlockProjection.retainedCandidate,
++      AutoEIF.RetainedBlockProjection.blockCandidate, hCandidate]
++    simp [AutoEIF.RetainedBlockProjection.retainedCandidate,
++      AutoEIF.RetainedBlockProjection.blockCandidate, filtration,
++      retainedIndices, hCandidate, condExp_bot]
++    simp only [e1', e2', e3, hInt]
++    first | (simp only [hRepr]; ring1) | (simp only [hRepr]; done) | ring1
++    )
+ 
+@@ -990,8 +1049,5 @@
+   raw := fun ω => ((((∫ ω', (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) ∂P) * (-1 : ℝ)) + ((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => (c1 ω')) inferInstance)]) ω)) + ((((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => ((c0 ω'), (c1 ω'))) inferInstance)]) ω) * (-1 : ℝ)) + ((P[fun ω' => (((∫ ω'', (c2 ω'') ∂P) * (-1 : ℝ)) + (c2 ω')) | (MeasurableSpace.comap (fun ω' => ((c0 ω'), (c1 ω'), (c2 ω'))) inferInstance)]) ω)))
+-  memLp2 := by
+-    rw [candidate_raw_eq P c0 c1 c2 hh hk0 hMeas hmono hle htop]
+-    exact (AutoEIF.RetainedBlockProjection.retainedCandidate (filtration c0 c1 c2) hmono hle retainedIndices (hCandidate P c0 c1 c2 hh hk0)).memLp2
+-  mean_zero := by
+-    rw [candidate_raw_eq P c0 c1 c2 hh hk0 hMeas hmono hle htop]
+-    exact (AutoEIF.RetainedBlockProjection.retainedCandidate (filtration c0 c1 c2) hmono hle retainedIndices (hCandidate P c0 c1 c2 hh hk0)).mean_zero
++  memLp2 := (AutoEIF.RetainedBlockProjection.retainedCandidate (filtration c0 c1 c2) hmono hle retainedIndices (hCandidate P c0 c1 c2 hh hk0)).memLp2.ae_eq (candidate_raw_ae_eq P c0 c1 c2 hh hk0 hMeas hmono hle htop).symm
++  mean_zero := (integral_congr_ae (candidate_raw_ae_eq P c0 c1 c2 hh hk0 hMeas hmono hle htop)).trans
++    (AutoEIF.RetainedBlockProjection.retainedCandidate (filtration c0 c1 c2) hmono hle retainedIndices (hCandidate P c0 c1 c2 hh hk0)).mean_zero
+ 
+@@ -1013,4 +1069,3 @@
+   have heq : (candidate P c0 c1 c2 hh hk0 hMeas hmono hle htop).toL2ZeroMean = (AutoEIF.RetainedBlockProjection.retainedCandidate (filtration c0 c1 c2) hmono hle retainedIndices (hCandidate P c0 c1 c2 hh hk0)).toL2ZeroMean := by
+-    apply CandidateIF.toL2ZeroMean_eq_of_aeEq
+-    exact Filter.Eventually.of_forall (congrFun (candidate_raw_eq P c0 c1 c2 hh hk0 hMeas hmono hle htop))
++    exact CandidateIF.toL2ZeroMean_eq_of_aeEq (candidate_raw_ae_eq P c0 c1 c2 hh hk0 hMeas hmono hle htop)
+   rw [heq]
+@@ -1033,8 +1088,11 @@
+ do not establish *which* proposition. This declaration elaborates only if
+-`AutoEIF.Generated.autoeif_certificate` has exactly the type the proof route declared it would prove, which
+-is what binds this certificate to the declared functional, tangent space,
+-derivative and candidate.
+-
+-It is part of the artifact rather than a check performed outside it, so anyone
+-re-checking this file with `lean` re-checks the binding too. -/
++`AutoEIF.Generated.autoeif_certificate` has exactly the type the proof route declared it would prove: the
++declared functional, tangent space, derivative and candidate.
++
++This copy lets anyone re-checking this file with `lean` re-check the binding. It
++is generated together with the theorem, so it is not the check the verdict rests
++on: AutoEIF's audit re-elaborates the same declared type outside this file, in
++an environment rebuilt from the pinned imports where this file's own syntax and
++elaborator extensions are not active, and accepts the certificate only if that
++elaboration succeeds. -/
+ theorem AutoEIF.Generated.autoeif_certificate_binds_declared_statement :
+@@ -1064,3 +1122,3 @@
+ Verbatim, so this certificate is self-contained: a reader re-checking
+-it needs only `lean` and the pinned StatLean, not this worktree. -/
++it needs only `lean` and the pinned StatLean, not an AutoEIF checkout. -/
+ namespace AutoEIF.PsiDeriv
+@@ -1081,3 +1139,3 @@
+ 
+-/-! ## Why the global-positivity hypothesis was vacuous -/
++/-! ## Why a global-positivity hypothesis is vacuous -/
+ 
+@@ -1085,5 +1143,5 @@
+ 
+-Kept as a theorem, not a comment: it is the precise reason the earlier version
+-of `psiMean_hasDerivAt` established nothing, and a regression test asserts this
+-declaration still exists. -/
++Stated as a theorem, not a comment: it is the precise reason a derivative
++theorem with that hypothesis establishes nothing, and a test asserts that this
++declaration exists. -/
+ theorem forall_t_pos_forces_zero (s : Ω → ℝ)
+@@ -1156,4 +1214,4 @@
+ base-point factors into honest baseline moments. A generated proof that could
+-not perform this step would have to *assume* the baseline value, which is the
+-frozen-mean error §5.3 of the remediation guide names explicitly. -/
++not perform this step would have to *assume* the baseline value, that is, freeze
++a moment at the baseline instead of differentiating it along the path. -/
+ theorem psiMean_affinePath_zero (P : Measure Ω) (Y s : Ω → ℝ) :
+@@ -1232,5 +1290,5 @@
+ never meet — and a bridge that never reaches the headline is decorative: deleting
+-it leaves the headline provable. Measured, on a generated `mean` certificate,
+-before this existed: with the entire `psiFun` block removed the file still
+-compiled and still reported only the three standard axioms.
++it leaves the headline provable. Without this lemma, a generated `mean`
++certificate with the entire `psiFun` block removed still compiles and still
++reports only the three standard axioms.
+ 
+@@ -1270,3 +1328,3 @@
+ 
+-* PART 1 — the default AutoEIF certificate of case `A16_factorized_known_propensity`
++* PART 1 — the default AutoEIF certificate of the specification
+   (route `retained_chain_projection_geometry`), theorem
+@@ -1276,3 +1334,3 @@
+ * PART 2 — the bounded-affine-path prelude `AutoEIF.PsiDeriv` (`lean/proofs/PsiDeriv.lean`), as the
+-  code generator already inlines it into the opt-in joined certificates.
++  code generator inlines it into the joined certificates.
+ 
+@@ -1736,4 +1794,4 @@
+ 
+-with EXACTLY the types shown in the stub (the frozen tail re-checks the types). A theorem you
+-cannot prove must stay in the file with its `sorry`. See PROVER_BRIEF.md. -/
++with EXACTLY the types shown in the stub (the frozen tail re-checks the types). All three must be
++proved: a file that still contains `sorry` is not accepted. See PROVER_BRIEF.md. -/
+ -- ===== BEGIN PROVER REGION (frozen above this line; do not edit this line) =====
+@@ -1783,3 +1841,3 @@
+ 
+-/-- **JOINED CERTIFICATE (end to end), case A16_factorized_known_propensity.**
++/-- **JOINED CERTIFICATE (end to end).**
+ 
+@@ -1817,3 +1875,3 @@
+ #print axioms _root_.AutoEIF.Final.declared_tangent_eq_path_tangent
+--- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the independently reviewed statement) =====
++-- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the statement template) =====
+ namespace AutoEIF.Generated

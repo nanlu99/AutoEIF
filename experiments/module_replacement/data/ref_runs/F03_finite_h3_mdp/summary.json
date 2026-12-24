@@ -1,0 +1,96 @@
+{
+ "spec_file": "ref_specs/F03_finite_h3_mdp.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "trajectory_policy_value",
+   "stages": [
+    [
+     "S0",
+     "A0",
+     null
+    ],
+    [
+     "S1",
+     "A1",
+     null
+    ],
+    [
+     "S2",
+     "A2",
+     "R"
+    ]
+   ],
+   "policy": "pi_e",
+   "state_measure": "lebesgue"
+  },
+  "model": {
+   "kind": "mdp",
+   "observation": [
+    "S0",
+    "A0",
+    "S1",
+    "A1",
+    "S2",
+    "A2",
+    "R"
+   ]
+  }
+ },
+ "seconds": 558.6988036632538,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "trajectory_policy_value",
+ "candidate_sha": "a89f474f397fdb63335901ab6bbc4552f6dae904535b1795432b54a9067c39cc",
+ "derivative_sha": "7c623506f805988fb528268dc82f28717ec964e2d7968c6618c901a13ca90e18",
+ "candidate_sympy": "(R_star - Expectation(R, A0_star, A1_star, A2_star, S0_star, S1_star, S2_star))*Expectation(f_S0(S0)*f_S0_A0_S1(S0, A0, S1)*f_S0_A0_S1_A1_S2(S0, A0, S1, A1, S2)*pi_e(A0, S0)*pi_e(A1, S1)*pi_e(A2, S2)/(f_S0_A0(S0, A0)*f_S0_A0_S1_A1(S0, A0, S1, A1)*f_S0_A0_S1_A1_S2_A2(S0, A0, S1, A1, S2, A2)), A2_star, S2_star) + (-Expectation(R*f_S0_A0_S1(S0, A0, S1)*f_S0_A0_S1_A1_S2(S0, A0, S1, A1, S2)*pi_e(A1, S1)*pi_e(A2, S2)/(f_S0_A0_S1_A1(S0, A0, S1, A1)*f_S0_A0_S1_A1_S2_A2(S0, A0, S1, A1, S2, A2)), A0_star, S0_star) + Expectation(Expectation(R*pi_e(A2, S2)/f_S0_A0_S1_A1_S2_A2(S0, A0, S1, A1, S2, A2), A0, A1, S0, S1, S2)*f_S0_A0_S1_A1_S2(S0, A0, S1, A1, S2)*pi_e(A1, S1)/f_S0_A0_S1_A1(S0, A0, S1, A1), A0_star, S0_star, S1_star)*f_S0_A0_S1(S0_star, A0_star, S1_star))*f_S0(S0_star)*pi_e(A0_star, S0_star)/f_S0_A0(S0_star, A0_star) + (-Expectation(Expectation(R*pi_e(A2, S2)/f_S0_A0_S1_A1_S2_A2(S0, A0, S1, A1, S2, A2), A0, A1, S0, S1, S2)*f_S0_A0_S1_A1_S2(S0, A0, S1, A1, S2), A0_star, A1_star, S0_star, S1_star) + Expectation(R*pi_e(A2, S2)/f_S0_A0_S1_A1_S2_A2(S0, A0, S1, A1, S2, A2), A0_star, A1_star, S0_star, S1_star, S2_star)*f_S0_A0_S1_A1_S2(S0_star, A0_star, S1_star, A1_star, S2_star))*Expectation(f_S0(S0)*f_S0_A0_S1(S0, A0, S1)*pi_e(A0, S0)*pi_e(A1, S1)/(f_S0_A0(S0, A0)*f_S0_A0_S1_A1(S0, A0, S1, A1)), A1_star, S1_star) - Expectation(R*f_S0(S0)*f_S0_A0_S1(S0, A0, S1)*f_S0_A0_S1_A1_S2(S0, A0, S1, A1, S2)*pi_e(A0, S0)*pi_e(A1, S1)*pi_e(A2, S2)/(f_S0_A0(S0, A0)*f_S0_A0_S1_A1(S0, A0, S1, A1)*f_S0_A0_S1_A1_S2_A2(S0, A0, S1, A1, S2, A2))) + Expectation(R*f_S0_A0_S1(S0, A0, S1)*f_S0_A0_S1_A1_S2(S0, A0, S1, A1, S2)*pi_e(A0, S0)*pi_e(A1, S1)*pi_e(A2, S2)/(f_S0_A0(S0, A0)*f_S0_A0_S1_A1(S0, A0, S1, A1)*f_S0_A0_S1_A1_S2_A2(S0, A0, S1, A1, S2, A2)), S0_star)*f_S0(S0_star)",
+ "candidate_latex": "\\left(R_{star} - \\mathbb{E}\\!\\left[R \\;\\middle|\\; A_{0 star},\\,A_{1 star},\\,A_{2 star},\\,S_{0 star},\\,S_{1 star},\\,S_{2 star}\\right]\\right) \\mathbb{E}\\!\\left[\\frac{f_{S0}{\\left(S_{0} \\right)} f_{S0 A0 S1}{\\left(S_{0},A_{0},S_{1} \\right)} f_{S0 A0 S1 A1 S2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2} \\right)} \\pi_{e}{\\left(A_{0},S_{0} \\right)} \\pi_{e}{\\left(A_{1},S_{1} \\right)} \\pi_{e}{\\left(A_{2},S_{2} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0},A_{0},S_{1},A_{1} \\right)} f_{S0 A0 S1 A1 S2 A2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2},A_{2} \\right)}} \\;\\middle|\\; A_{2 star},\\,S_{2 star}\\right] + \\frac{\\left(- \\mathbb{E}\\!\\left[\\frac{R f_{S0 A0 S1}{\\left(S_{0},A_{0},S_{1} \\right)} f_{S0 A0 S1 A1 S2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2} \\right)} \\pi_{e}{\\left(A_{1},S_{1} \\right)} \\pi_{e}{\\left(A_{2},S_{2} \\right)}}{f_{S0 A0 S1 A1}{\\left(S_{0},A_{0},S_{1},A_{1} \\right)} f_{S0 A0 S1 A1 S2 A2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2},A_{2} \\right)}} \\;\\middle|\\; A_{0 star},\\,S_{0 star}\\right] + \\mathbb{E}\\!\\left[\\frac{\\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{2},S_{2} \\right)}}{f_{S0 A0 S1 A1 S2 A2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2},A_{2} \\right)}} \\;\\middle|\\; A_{0},\\,A_{1},\\,S_{0},\\,S_{1},\\,S_{2}\\right] f_{S0 A0 S1 A1 S2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2} \\right)} \\pi_{e}{\\left(A_{1},S_{1} \\right)}}{f_{S0 A0 S1 A1}{\\left(S_{0},A_{0},S_{1},A_{1} \\right)}} \\;\\middle|\\; A_{0 star},\\,S_{0 star},\\,S_{1 star}\\right] f_{S0 A0 S1}{\\left(S_{0 star},A_{0 star},S_{1 star} \\right)}\\right) f_{S0}{\\left(S_{0 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)}}{f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)}} + \\left(- \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{2},S_{2} \\right)}}{f_{S0 A0 S1 A1 S2 A2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2},A_{2} \\right)}} \\;\\middle|\\; A_{0},\\,A_{1},\\,S_{0},\\,S_{1},\\,S_{2}\\right] f_{S0 A0 S1 A1 S2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2} \\right)} \\;\\middle|\\; A_{0 star},\\,A_{1 star},\\,S_{0 star},\\,S_{1 star}\\right] + \\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{2},S_{2} \\right)}}{f_{S0 A0 S1 A1 S2 A2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2},A_{2} \\right)}} \\;\\middle|\\; A_{0 star},\\,A_{1 star},\\,S_{0 star},\\,S_{1 star},\\,S_{2 star}\\right] f_{S0 A0 S1 A1 S2}{\\left(S_{0 star},A_{0 star},S_{1 star},A_{1 star},S_{2 star} \\right)}\\right) \\mathbb{E}\\!\\left[\\frac{f_{S0}{\\left(S_{0} \\right)} f_{S0 A0 S1}{\\left(S_{0},A_{0},S_{1} \\right)} \\pi_{e}{\\left(A_{0},S_{0} \\right)} \\pi_{e}{\\left(A_{1},S_{1} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0},A_{0},S_{1},A_{1} \\right)}} \\;\\middle|\\; A_{1 star},\\,S_{1 star}\\right] - \\mathbb{E}\\!\\left[\\frac{R f_{S0}{\\left(S_{0} \\right)} f_{S0 A0 S1}{\\left(S_{0},A_{0},S_{1} \\right)} f_{S0 A0 S1 A1 S2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2} \\right)} \\pi_{e}{\\left(A_{0},S_{0} \\right)} \\pi_{e}{\\left(A_{1},S_{1} \\right)} \\pi_{e}{\\left(A_{2},S_{2} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0},A_{0},S_{1},A_{1} \\right)} f_{S0 A0 S1 A1 S2 A2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2},A_{2} \\right)}}\\right] + \\mathbb{E}\\!\\left[\\frac{R f_{S0 A0 S1}{\\left(S_{0},A_{0},S_{1} \\right)} f_{S0 A0 S1 A1 S2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2} \\right)} \\pi_{e}{\\left(A_{0},S_{0} \\right)} \\pi_{e}{\\left(A_{1},S_{1} \\right)} \\pi_{e}{\\left(A_{2},S_{2} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0},A_{0},S_{1},A_{1} \\right)} f_{S0 A0 S1 A1 S2 A2}{\\left(S_{0},A_{0},S_{1},A_{1},S_{2},A_{2} \\right)}} \\;\\middle|\\; S_{0 star}\\right] f_{S0}{\\left(S_{0 star} \\right)}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "THE REPORTED EIF IS A PROJECTION. The derivation returns the nonparametric influence function, which for this restricted model is not the efficient one; it has been replaced by its projection onto the model's tangent space (per-stage projection onto the Markov model's tangent space T_M2 (Kallus and Uehara 2020, Theorem 3 and Remark 6): the stage weights \u03bb\u2081 = \u03b7\u2080\u03b7\u2081 and \u03bb\u2082 = \u03b7\u2080\u03b7\u2081\u03b7\u2082 replaced by \u03bc\u2081 = E[\u03bb\u2081 | S1, A1] and \u03bc\u2082 = E[\u03bb\u2082 | S2, A2]). The expression that was derived is recorded under 'projected_from_canonical_ir'."
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "PROVED",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative (one derivation for both of Kallus and Uehara's models), whose representer is built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The candidate is the PROJECTION of the compiled representer onto T_M2 (\u03bb_1, \u03bb_2 replaced by \u03bc_1 = E[\u03bb_1 | S1, A1], \u03bc_2 = E[\u03bb_2 | S2, A2]); Lean proves it lies in T_M2 (`cand3_mem`) and that the projected-away residual (\u03bb_1 \u2212 \u03bc_1)(v2 \u2212 q1) + (\u03bb_2 \u2212 \u03bc_2)(R \u2212 q2) is orthogonal to T_M2 (`resid_perp`, from `stage_resid_perp` at t = 1, 2, DERIVED from the M2 clauses, never assumed), hence it represents the derivative there: candidate_isEIF_of_membership on T_M2.",
+   "Tangent connection PROVED for the tangent set of bounded block tilts: each is the score of a QMD path of laws satisfying the M2 clauses, and the tangent space they generate is the closure of T_M2 (the attainability section, inlined). NOT claimed: the maximal tangent set of M2, and that the tilted laws keep the density, overlap and reward-bound hypotheses (they keep the M2 clauses).",
+   "The law hypotheses are the M2 clauses (JMLR p. 3) and Kallus and Uehara's Assumption 1 (\u03b7-clause per stage) and Assumption 2 as printed; the \u03bc-clause, every bound and every L\u00b2 are derived. Theorem 3 does not assume Assumptions 1 and 2 (\"Again, we do not assume Assumptions 1 and 2 in the above\", JMLR p. 11); the certificate assumes them.",
+   "The Markov hypotheses are exactly M2's clauses in event form; the step new at three stages, that the compiled stage-2 value is a function of the current state almost surely, is derived (`v2_markov`, via the importance-ratio identity `ImportanceRatio.condExp_ratio_eq`, Tonelli over the s-finite reference measures).",
+   "The candidate is bound almost surely (the derivation's centring atom is the prelude's target by pointwise algebra); CandidateIF.toL2ZeroMean_eq_of_aeEq makes that exactly enough.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant, which defines the same functional on mean-zero scores (binding: EQUAL_MOD_CONSTANT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms f_S0_A0, f_S0_A0_S1, f_S0_A0_S1_A1, f_S0_A0_S1_A1_S2, f_S0_A0_S1_A1_S2_A2, pi_e identified BY NAME within the typed kind's builder vocabulary (no definition check for this route)."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

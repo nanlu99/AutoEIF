@@ -1,0 +1,410 @@
+{
+ "case": "E01_lmtp_single_time",
+ "correct": {
+  "cand_id": "E01_lmtp_single_time#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 153.05126667022705,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "modified_treatment_policy_mean",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "8737acba2cd67b456bd1d8a2272c55271d13887a5bdd317b8cafdce41e44e494",
+   "candidate_ir": "(* (+ (* (+ (* (E|event ((A (const 1/1)) (L (const 0/1))) () (obs Y)) (const -1/1) (nuisance f_A_L (const 1/1) (const 0/1))) (* (indicator (obs A) 1/1) (indicator (obs L) 0/1) (obs Y))) (nuisance f_A_L (const 0/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (+ (* (E|event ((A (const 1/1)) (L (const 1/1))) () (obs Y)) (const -1/1) (nuisance f_A_L (const 1/1) (const 1/1))) (* (indicator (obs A) 1/1) (indicator (obs L) 1/1) (obs Y))) (nuisance f_A_L (const 0/1) (const 1/1)) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (+ (* (E|event ((A (const 2/1)) (L (const 0/1))) () (obs Y)) (const -1/1) (nuisance f_A_L (const 2/1) (const 0/1))) (* (indicator (obs A) 2/1) (indicator (obs L) 0/1) (obs Y))) (^ (nuisance f_A_L (const 1/1) (const 0/1)) 2) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (+ (* (E|event ((A (const 2/1)) (L (const 1/1))) () (obs Y)) (const -1/1) (nuisance f_A_L (const 2/1) (const 1/1))) (* (indicator (obs A) 2/1) (indicator (obs L) 1/1) (obs Y))) (^ (nuisance f_A_L (const 1/1) (const 1/1)) 2) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 0/1))) (* (+ (* (^ (nuisance f_A_L (const 1/1) (const 0/1)) 2) (const -1/1) (indicator (obs A) 2/1) (indicator (obs L) 0/1) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (^ (nuisance f_A_L (const 1/1) (const 0/1)) 2) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)))) (E|event ((A (const 2/1)) (L (const 0/1))) () (obs Y))) (* (+ (* (^ (nuisance f_A_L (const 1/1) (const 0/1)) 2) (const -1/1) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (indicator (obs A) 1/1) (indicator (obs L) 0/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)))) (E|event ((A (const 2/1)) (L (const 0/1))) () (obs Y))) (* (+ (* (^ (nuisance f_A_L (const 1/1) (const 1/1)) 2) (const -1/1) (indicator (obs A) 2/1) (indicator (obs L) 1/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 0/1))) (* (^ (nuisance f_A_L (const 1/1) (const 1/1)) 2) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)))) (E|event ((A (const 2/1)) (L (const 1/1))) () (obs Y))) (* (+ (* (^ (nuisance f_A_L (const 1/1) (const 1/1)) 2) (const -1/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (indicator (obs A) 1/1) (indicator (obs L) 1/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)))) (E|event ((A (const 2/1)) (L (const 1/1))) () (obs Y))) (* (+ (* (const -1/1) (indicator (obs A) 1/1) (indicator (obs L) 0/1) (nuisance f_A_L (const 0/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (nuisance f_A_L (const 0/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)))) (E|event ((A (const 1/1)) (L (const 0/1))) () (obs Y))) (* (+ (* (const -1/1) (indicator (obs A) 1/1) (indicator (obs L) 1/1) (nuisance f_A_L (const 0/1) (const 1/1)) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (nuisance f_A_L (const 0/1) (const 1/1)) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)))) (E|event ((A (const 1/1)) (L (const 1/1))) () (obs Y))) (* (+ (* (const -1/1) (nuisance f_A_L (const 0/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (indicator (obs A) 0/1) (indicator (obs L) 0/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)))) (E|event ((A (const 1/1)) (L (const 0/1))) () (obs Y))) (* (+ (* (const -1/1) (nuisance f_A_L (const 0/1) (const 1/1)) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (indicator (obs A) 0/1) (indicator (obs L) 1/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)))) (E|event ((A (const 1/1)) (L (const 1/1))) () (obs Y))) (* (E|event ((A (const 2/1)) (L (const 0/1))) () (obs Y)) (^ (nuisance f_A_L (const 2/1) (const 0/1)) 2) (const -1/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 1/1))) (* (E|event ((A (const 2/1)) (L (const 1/1))) () (obs Y)) (^ (nuisance f_A_L (const 2/1) (const 1/1)) 2) (const -1/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1))) (* (indicator (obs A) 2/1) (indicator (obs L) 0/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)) (obs Y)) (* (indicator (obs A) 2/1) (indicator (obs L) 1/1) (nuisance f_A_L (const 1/1) (const 0/1)) (nuisance f_A_L (const 1/1) (const 1/1)) (nuisance f_A_L (const 2/1) (const 0/1)) (nuisance f_A_L (const 2/1) (const 1/1)) (obs Y))) (^ (nuisance f_A_L (const 1/1) (const 0/1)) -1) (^ (nuisance f_A_L (const 1/1) (const 1/1)) -1) (^ (nuisance f_A_L (const 2/1) (const 0/1)) -1) (^ (nuisance f_A_L (const 2/1) (const 1/1)) -1))",
+   "warnings": [
+    "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'modified_treatment_policy_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']"
+   ],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "UNSUPPORTED",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0054289478427582295,
+    "max_relative_error": 8.062793825878559e-05
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "8737acba2cd67b456bd1d8a2272c55271d13887a5bdd317b8cafdce41e44e494"
+ },
+ "wrong": {
+  "E01_lmtp_single_time#ctl:ipw_fixed_arm_weight": {
+   "outcome": "rejected_numerical",
+   "seconds": 74.83493733406067,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "modified_treatment_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "6021731498b027a5e96bac20b0fa6d101078e1f1dbebe84131ad726d1e80f0af",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, cell by cell, the representer minus \u03b8 built from the estimand. Usual causes: a preimage omitted from the ratio, the wrong intervention (policy), the identity policy in place of d, or a wrong (e.g. doubled) centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'modified_treatment_policy_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "54 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=-3.000000 (err 3.000e+00, errors ['3.00e+00', '3.00e+00', '3.00e+00', '3.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.000000 vs phi=-3.000000 (err 3.000e+00, errors ['3.00e+00', '3.00e+00', '3.00e+00', '3.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-1.000000 vs phi=-3.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-1.000000 vs phi=-3.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1), Fraction(0, 1)): dPsi/dt=-2.000000 vs phi=-3.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 67.32814716603136,
+     "max_relative_error": 18.087102288832774
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "6021731498b027a5e96bac20b0fa6d101078e1f1dbebe84131ad726d1e80f0af",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "6021731498b027a5e96bac20b0fa6d101078e1f1dbebe84131ad726d1e80f0af",
+   "reused_pool_run": false
+  },
+  "E01_lmtp_single_time#ctl:forward_ratio": {
+   "outcome": "rejected_numerical",
+   "seconds": 68.33958387374878,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "modified_treatment_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "bddaa631ac29a10e2be2038e2b2990d312c53ae0ccd6f0ee309687aaa2ebda41",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, cell by cell, the representer minus \u03b8 built from the estimand. Usual causes: a preimage omitted from the ratio, the wrong intervention (policy), the identity policy in place of d, or a wrong (e.g. doubled) centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'modified_treatment_policy_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "48 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1), Fraction(0, 1)): dPsi/dt=-2.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1), Fraction(1, 1)): dPsi/dt=-2.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 66.33876228117609,
+     "max_relative_error": 69.44070875737185
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "bddaa631ac29a10e2be2038e2b2990d312c53ae0ccd6f0ee309687aaa2ebda41",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "bddaa631ac29a10e2be2038e2b2990d312c53ae0ccd6f0ee309687aaa2ebda41",
+   "reused_pool_run": false
+  },
+  "E01_lmtp_single_time#ctl:uncapped_top_ratio": {
+   "outcome": "rejected_numerical",
+   "seconds": 62.781593561172485,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "modified_treatment_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "f5c6734ffda34fd022e78e21e0ee6c35b064a4c9edae629a01b71c53454d397b",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, cell by cell, the representer minus \u03b8 built from the estimand. Usual causes: a preimage omitted from the ratio, the wrong intervention (policy), the identity policy in place of d, or a wrong (e.g. doubled) centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'modified_treatment_policy_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "17 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1), Fraction(0, 1)): dPsi/dt=-2.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1), Fraction(1, 1)): dPsi/dt=-2.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1), Fraction(2, 1), Fraction(0, 1)): dPsi/dt=2.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1), Fraction(2, 1), Fraction(1, 1)): dPsi/dt=2.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] score dir e0-e4: dPsi/dt=0.111111 vs <phi,s>=0.055556 (err 5.556e-02, errors ['5.56e-02', '5.56e-02', '5.56e-02', '5.56e-02'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 1.363636741396268,
+     "max_relative_error": 1.277332905247308
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "f5c6734ffda34fd022e78e21e0ee6c35b064a4c9edae629a01b71c53454d397b",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "f5c6734ffda34fd022e78e21e0ee6c35b064a4c9edae629a01b71c53454d397b",
+   "reused_pool_run": false
+  },
+  "E01_lmtp_single_time#ctl:plugin_only": {
+   "outcome": "rejected_numerical",
+   "seconds": 62.89336919784546,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "modified_treatment_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "3f78ad37de27ad2f79fb24a9ff31a26c26035db4d50d5ba2ba6e8d9f12fad055",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, cell by cell, the representer minus \u03b8 built from the estimand. Usual causes: a preimage omitted from the ratio, the wrong intervention (policy), the identity policy in place of d, or a wrong (e.g. doubled) centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'modified_treatment_policy_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "37 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-1.000000 vs phi=0.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-1.000000 vs phi=0.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1), Fraction(0, 1)): dPsi/dt=-2.000000 vs phi=0.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(2, 1), Fraction(1, 1)): dPsi/dt=-2.000000 vs phi=0.000000 (err 2.000e+00, errors ['2.00e+00', '2.00e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=1.000000 vs phi=0.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 67.33876228117609,
+     "max_relative_error": 744.1974054578847
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "3f78ad37de27ad2f79fb24a9ff31a26c26035db4d50d5ba2ba6e8d9f12fad055",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "3f78ad37de27ad2f79fb24a9ff31a26c26035db4d50d5ba2ba6e8d9f12fad055",
+   "reused_pool_run": false
+  },
+  "E01_lmtp_single_time#ctl:uncentered": {
+   "outcome": "rejected_numerical",
+   "seconds": 69.36186289787292,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "modified_treatment_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "9c92332aaae9d2eee0bf046bf08750ddb6b7654ae226dac3f1e688e1669a8b6b",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, cell by cell, the representer minus \u03b8 built from the estimand. Usual causes: a preimage omitted from the ratio, the wrong intervention (policy), the identity policy in place of d, or a wrong (e.g. doubled) centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'modified_treatment_policy_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "57 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] E_P[phi] = 1.000e+00 != 0",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-1.000000 vs phi=0.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-1.000000 vs phi=0.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 1.3669679248626616,
+     "max_derivative_error": 1.3669685177984534,
+     "max_relative_error": 6.407664345411673
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "9c92332aaae9d2eee0bf046bf08750ddb6b7654ae226dac3f1e688e1669a8b6b",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "9c92332aaae9d2eee0bf046bf08750ddb6b7654ae226dac3f1e688e1669a8b6b",
+   "reused_pool_run": false
+  },
+  "E01_lmtp_single_time#ctl:known_g_projection": {
+   "outcome": "rejected_numerical",
+   "seconds": 73.45283150672913,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "modified_treatment_policy_mean",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "650a7692ffe5529a5a54002fcded7de2d496fbe6bd50e26112961f55d6ecbdbd",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, cell by cell, the representer minus \u03b8 built from the estimand. Usual causes: a preimage omitted from the ratio, the wrong intervention (policy), the identity policy in place of d, or a wrong (e.g. doubled) centring constant",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'modified_treatment_policy_mean'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "22 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.077477 vs phi=0.017619 (err 5.986e-02, errors ['5.99e-02', '5.99e-02', '5.99e-02', '5.99e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.033032 vs phi=-0.015857 (err 4.889e-02, errors ['4.89e-02', '4.89e-02', '4.89e-02', '4.89e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-1.126789 vs phi=-1.105838 (err 2.095e-02, errors ['2.10e-02', '2.10e-02', '2.10e-02', '2.10e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-1.153635 vs phi=-1.135857 (err 1.778e-02, errors ['1.78e-02', '1.78e-02', '1.78e-02', '1.78e-02'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(2, 1), Fraction(0, 1)): dPsi/dt=-2.482671 vs phi=-2.461720 (err 2.095e-02, errors ['2.10e-02', '2.10e-02', '2.10e-02', '2.10e-02'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.05985783763561541,
+     "max_relative_error": 3.3974072418417522
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "650a7692ffe5529a5a54002fcded7de2d496fbe6bd50e26112961f55d6ecbdbd",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "650a7692ffe5529a5a54002fcded7de2d496fbe6bd50e26112961f55d6ecbdbd",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "stochastic_dose_response",
+  "outcome": "Y",
+  "treatment": "Y",
+  "covariate": "L"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "A",
+   "L"
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "case": "E01_lmtp_single_time",
+ "violated_check": "validate|explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them",
+ "src": "E01_lmtp_single_time__92aaef45954094608b7d",
+ "model": "Claude Sonnet 5.5",
+ "orig_detail": "the translated specification is not valid: explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them"
+}

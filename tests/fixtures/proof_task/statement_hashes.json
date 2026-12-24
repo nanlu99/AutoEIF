@@ -1,0 +1,18 @@
+{
+  "incremental_propensity_mean": {
+    "statement_sha256": "4059b41a5903003a881e456cdbd3d862a30ec0d91cfd5f93ad65f9bd02235127",
+    "proof_sha256": "decfa341fdbeb91f24c3a129b34d422ce57d206ac15198a0949b457fd9461268"
+  },
+  "modified_treatment_policy_mean": {
+    "statement_sha256": "be6d381a39165f87af1a90f05abcd2491fcc3a3807161f9fa77dfcf2f81a285a",
+    "proof_sha256": "94a78eafccc309a94ff31c09b7ea2308ea6ee15d99d2a31da75260c1ce8a560c"
+  },
+  "quantile_threshold": {
+    "statement_sha256": "cb056656a55da7eadde078c11b2177ac728d2afcafd31802db7c151b4f11dfe5",
+    "proof_sha256": "b5e82faf0f3917e1c1dae05b5ba08ed0d01384b8d92e35a2e8f3dc36f9ed07c3"
+  },
+  "factorized_known_mechanism_mean": {
+    "statement_sha256": "34e9a273da1a226e1fa3f624887d7ee576a60bd1132e8f5be66392ad78f25699",
+    "proof_sha256": "ec600dea4ca89e17bcf40a2a3edfc96235ec923bb5d7479319e96e43b7a3459f"
+  }
+}

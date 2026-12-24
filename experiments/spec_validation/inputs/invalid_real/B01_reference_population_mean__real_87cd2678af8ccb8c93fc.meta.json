@@ -1,0 +1,7 @@
+{
+ "case": "B01_reference_population_mean",
+ "violated_check": "from_dict|model.structured_assumptions_ declares p(X | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+ "src": "B01_reference_population_mean__87cd2678af8ccb8c93fc",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[0] declares p(X | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'"
+}

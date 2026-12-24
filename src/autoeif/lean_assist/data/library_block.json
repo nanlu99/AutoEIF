@@ -1,0 +1,9 @@
+{
+  "name": "AffinePathChain",
+  "version": "1",
+  "lean_proofs_file": "AffinePathChain.lean",
+  "transform": "affine_path_chain_library",
+  "block_sha256": "e592e88383580a58b1b513830eb983099a18f1bf34034640ef796c147a2a384c",
+  "signatures_file": "AffinePathChain.signatures.txt",
+  "usage_file": "library_usage.txt"
+}

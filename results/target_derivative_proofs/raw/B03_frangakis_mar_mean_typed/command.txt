@@ -1,0 +1,1 @@
+python -m autoeif derive-report --spec experiments/module_replacement/data/ref_specs/B03_frangakis_mar_mean_typed.json --out-dir out --bundle --require-end-to-end --prove-target-derivative

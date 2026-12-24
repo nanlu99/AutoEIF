@@ -1,0 +1,24 @@
+% Sources cited by MORE THAN ONE benchmark family.
+%
+% Families own their own refs_<X>.bib so that a family can be edited in
+% isolation. A source cited by two families lives here.
+%
+% The merge checker refuses a key defined differently in two places, so a
+% provenance caveat is never dropped silently.
+
+@book{vandervaart1998,
+  author    = {van der Vaart, A. W.},
+  title     = {Asymptotic Statistics},
+  series    = {Cambridge Series in Statistical and Probabilistic Mathematics},
+  publisher = {Cambridge University Press},
+  address   = {Cambridge},
+  year      = {1998},
+  doi       = {10.1017/CBO9780511802256},
+  note      = {Cited by two families, at different locations. Family A uses
+               Ch.~25 (semiparametric models; the influence function of a linear
+               functional is the centred integrand) and Ch.~21 (quantiles).
+               Family C uses the Cox-model example under right censoring, which
+               is cited as Sec.~25.12.1 (autoeif CoxScoreOperator.cite). That
+               section number is an attribution and was not confirmed against
+               the book; both citations are recorded ATTRIBUTED_UNVERIFIED.}
+}

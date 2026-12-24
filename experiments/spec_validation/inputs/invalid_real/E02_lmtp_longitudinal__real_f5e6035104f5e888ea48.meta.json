@@ -1,0 +1,7 @@
+{
+ "case": "E02_lmtp_longitudinal",
+ "violated_check": "from_dict|_ must be two tables, one per stage",
+ "src": "E02_lmtp_longitudinal__f5e6035104f5e888ea48",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'estimand.policy' must be two tables, one per stage"
+}

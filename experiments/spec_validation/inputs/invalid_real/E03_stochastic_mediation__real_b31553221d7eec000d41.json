@@ -1,0 +1,133 @@
+{
+ "estimand": {
+  "kind": "expression",
+  "program": {
+   "version": 1,
+   "definitions": {},
+   "body": {
+    "op": "expectation",
+    "body": {
+     "op": "add",
+     "args": [
+      {
+       "op": "mul",
+       "args": [
+        {
+         "op": "ref",
+         "name": "Q_wz"
+        },
+        {
+         "op": "ref",
+         "name": "G_0w"
+        }
+       ]
+      },
+      {
+       "op": "mul",
+       "args": [
+        {
+         "op": "ref",
+         "name": "Q_wz"
+        },
+        {
+         "op": "ref",
+         "name": "G_1w"
+        }
+       ]
+      }
+     ]
+    },
+    "over": [
+     "Z",
+     "W"
+    ],
+    "law": "P"
+   },
+   "laws": {
+    "Q_w": {
+     "kind": "fixed_conditional_finite",
+     "of": "Y",
+     "given": [
+      "Z",
+      "W"
+     ],
+     "support": [
+      [
+       {
+        "A": 0,
+        "Z": "Z",
+        "W": "W"
+       }
+      ],
+      [
+       {
+        "A": 1,
+        "Z": "Z",
+        "W": "W"
+       }
+      ]
+     ],
+     "weights": [
+      "1/2",
+      "1/2"
+     ]
+    },
+    "G_w": {
+     "kind": "fixed_conditional_finite",
+     "of": "A",
+     "given": [
+      "W"
+     ],
+     "support": [
+      [
+       {
+        "A": 0,
+        "W": "W"
+       }
+      ],
+      [
+       {
+        "A": 1,
+        "W": "W"
+       }
+      ]
+     ],
+     "weights": [
+      "1/2",
+      "1/2"
+     ]
+    }
+   }
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "W",
+   "A",
+   "Z",
+   "Y"
+  ],
+  "assumptions": [
+   "The law of O is unrestricted (nonparametric), except for the following conditions, which are part of the model: E[Y^2] < \\infty, and there is a constant c > 0 such that P(A = a \\mid W, Z) \\ge c almost surely for a = 0, 1."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "treatment": "A",
+    "given": [
+     "W",
+     "Z"
+    ],
+    "levels": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "E[Y^2] < \\infty."
+   }
+  ]
+ }
+}

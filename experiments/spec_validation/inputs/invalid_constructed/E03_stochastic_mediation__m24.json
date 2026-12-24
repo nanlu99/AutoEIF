@@ -1,0 +1,20 @@
+{
+ "estimand": {
+  "kind": "stochastic_mediation_tilt",
+  "outcome": "Y",
+  "treatment": "A",
+  "mediator": "Z",
+  "covariate": "W",
+  "epsilon": "epsilon"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "A",
+   "Z",
+   "W"
+  ]
+ },
+ "spec_version": 2
+}

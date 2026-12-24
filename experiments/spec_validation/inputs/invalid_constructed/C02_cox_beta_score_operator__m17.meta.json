@@ -1,0 +1,6 @@
+{
+ "case": "C02_cox_beta_score_operator",
+ "violated_check": "from_dict|_, _ and _ must name three distinct coordinates",
+ "intended": "wrong_role",
+ "desc": "estimand.event := Y (same coordinate in two roles)"
+}

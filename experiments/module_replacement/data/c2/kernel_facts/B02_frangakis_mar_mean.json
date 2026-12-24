@@ -1,0 +1,46 @@
+{
+ "case": "B02_frangakis_mar_mean",
+ "kind": "mar_mean",
+ "model": "nonparametric",
+ "observation": [
+  "X",
+  "R",
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.367950439453125,
+ "raw": "(Y_star*KroneckerDelta(1, R_star) - psi_plug*pi(X_star) + mu1(X_star)*pi(X_star) - mu1(X_star)*KroneckerDelta(1, R_star))/pi(X_star)",
+ "raw_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), KroneckerDelta(Integer(1), Symbol('R_star', real=True))), Mul(Integer(-1), Symbol('psi_plug', real=True), Function('pi')(Symbol('X_star', real=True))), Mul(Function('mu1')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Function('mu1')(Symbol('X_star', real=True)), KroneckerDelta(Integer(1), Symbol('R_star', real=True)))), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(-1)))",
+ "compiled": "(Y_star*KroneckerDelta(1, R_star) - psi_plug*pi(X_star) + mu1(X_star)*pi(X_star) - mu1(X_star)*KroneckerDelta(1, R_star))/pi(X_star)",
+ "compiled_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), KroneckerDelta(Integer(1), Symbol('R_star', real=True))), Mul(Integer(-1), Symbol('psi_plug', real=True), Function('pi')(Symbol('X_star', real=True))), Mul(Function('mu1')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Function('mu1')(Symbol('X_star', real=True)), KroneckerDelta(Integer(1), Symbol('R_star', real=True)))), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(-1)))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "fZ",
+  "mu1",
+  "pi"
+ ],
+ "param_names": [
+  "psi_plug"
+ ],
+ "nuisances": [
+  {
+   "name": "mu1",
+   "expr": "Expectation(target=RV(name='Y', continuous=True), given=(Eq(R, 1), X), over=())",
+   "params": []
+  },
+  {
+   "name": "pi",
+   "expr": "Prob(event=Eq(R, 1), given=(X,))",
+   "params": []
+  },
+  {
+   "name": "fZ",
+   "expr": "('marginal', (RV(name='X', continuous=True),))",
+   "params": []
+  }
+ ],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

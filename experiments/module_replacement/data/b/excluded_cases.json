@@ -1,0 +1,3 @@
+{
+ "C01_cox_beta_ift": "NOT BRIDGED: the reference problem of C01 is the beta-scale spec (cox_score_root, scale log), the same target as the reference solution; the atoms Lam_T, K_T and exp(X*beta) (beta_cox) have no IR form (the kernel carries the compensator as ONE nuisance kappa(T, X)), so no atom-wise bridge exists"
+}

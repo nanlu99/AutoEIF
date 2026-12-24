@@ -1,0 +1,88 @@
+{
+  "autoeif_commit": "5f6197415661e830df6e764c3219367f781a082a",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "bundle_layout_version": 1,
+  "candidate_bound": true,
+  "candidate_sha256": "baf18057666fa52225c108042fa8ce76787cd896d7161ee5d3730ee1deea03da",
+  "certificate_sha256": "e89a2567ec07171cf3575950db0c5fa68c39c2a5873ecafe966a321b9253aef7",
+  "certificate_type_checked": true,
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "containment_mechanism": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+  "derivative_bound": true,
+  "elaboration_contained": true,
+  "estimand": "Ψ(P) = Var_P(Y) = E_P[(Y − E_P[Y])²]",
+  "files": {
+    "AuditDriver.lean": "6e16e5ec2d7f2e6d94933d2769b3fe9f9ffde86d8e81f76da38974b831c85112",
+    "PINNED_BUILD_REQUIRED.txt": "7aba6aeda418cf3a36557ec5d2c79770ad86c2960347bd6ada408739fd5378c7",
+    "axioms.txt": "a18070bf034f5ff6ded76ec66aa3e938bd803c088877dea733786649b1ee984b",
+    "candidate.json": "d1289d2eea148e7f30a90ec67ee2e2293deedff2aba3dff99abab02c4de2cba4",
+    "canonical_ir.txt": "5d60f95399086811ddc7a1bd132df11ecc8643e524501b65063ae9f3950e9b00",
+    "certificate.lean": "e89a2567ec07171cf3575950db0c5fa68c39c2a5873ecafe966a321b9253aef7",
+    "estimator.py": "512e916304ae5dcc40dc9d0ac3ca32d68300e1da380161a61cd7f07c6ce0b49d",
+    "lean/AutoEIFCertificate_baf18057666f.lean": "e89a2567ec07171cf3575950db0c5fa68c39c2a5873ecafe966a321b9253aef7",
+    "report.json": "62bd179f4687a0ad3b7539f4c753228d8594291460c40d29124291045f7363c8",
+    "report.md": "3b4fb68f2e345697d42c7b944e6260ee5148a7125d33291d0c5bf3ebe6cb54a8",
+    "report.pdf": "a27b374caa89df684986a99dee1accceb9cfc5239eddb0da8370504251538019",
+    "report.tex": "d2cf5245b4eb0a930da0a248420cedd0839a2e83c9f6a32078378323e79da00f",
+    "spec.json": "80b6a1ac1ade3dc74083eed5debc4bb18a82811a1d2697848c353f646b5f5021",
+    "theorem.pdf": "342b206d29a4a1eefb8727ed9aad9e37397fac55feb7d44d0fcaf6c99542d857",
+    "theorem.tex": "f51ef349e2775a5f623d6b8c1b1cb63eb4ea8d48c1e14748cfc15167b230e759",
+    "verify_bundle.sh": "bca23c2fd57f7a466ff2cd2b0dd48478912c0fc5b378c9923d7b7ec73931a449"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.29.1",
+  "mathlib_rev": "5e932f97dd25",
+  "model": "nonparametric model on observation (Y); T = L²₀(P) (full; locally nonparametric model)",
+  "proof_route": "expression_target_derivative_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "functional_derivative_statement_bound": true,
+    "lean_typechecked": true,
+    "notes": [
+      "The externally bound headline ends in StatLean's own vocabulary: the input target is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP (NondominatedPathwiseDifferentiableAt on the bounded-score cone; van der Vaart 25.3 with the submodels of Example 25.16), whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models; not PROVED_DECLARED_MODEL.",
+      "Hypotheses of that theorem (none involves the score): the compiled representer is in L2(P); every moment integrand of the target and of its derivative is P-integrable; every denominator of the target is non-zero at P; for an iterated mean, the conditioning coordinate is measurable. The outcome need not be bounded.",
+      "The externally bound headline additionally proves the input target's derivative along every bounded measurable mean-zero affine score path in the stated moment domain. Its radius 1/M is positive; at zero the path equals P and throughout that neighbourhood it is a probability measure dominated by P. This clause alone is one named path class, not all QMD paths or PROVED_DECLARED_MODEL.",
+      "The candidate's L2 membership and centering are proved from the separately bound compiled representer's L2 regularity and the explicit moment-integrability hypotheses. No candidate-correctness hypothesis is assumed. The compiled derivative itself is AutoEIF's symbolic calculation (symbolic_derivative = TRUSTED_COMPILER); the headline proves Ψ → DΨ in Lean only for the stated path class.",
+      "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L²₀(P)); no Lean theorem connects T to the model.",
+      "Ψ → DΨ is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+    ]
+  },
+  "requires_pinned_build": [
+    "StatLean.AsymptoticStatistics.Core.NondominatedPathwise"
+  ],
+  "scope_contract_version": 3,
+  "spec_sha256": "80b6a1ac1ade3dc74083eed5debc4bb18a82811a1d2697848c353f646b5f5021",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "target_derivative_request": {
+    "fallback": false,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "option": "--prove-target-derivative",
+    "path_class": "the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope)",
+    "reported_result": "JOINED_THEOREM",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "OBTAINED"
+  },
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "type_witness_theorem": "AutoEIF.Generated.autoeif_certificate_binds_declared_statement",
+  "verdict": "FORMALLY_VERIFIED",
+  "verification_command": "bash verify_bundle.sh ."
+}

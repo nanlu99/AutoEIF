@@ -1,0 +1,7 @@
+{
+ "case": "A12_ate",
+ "violated_check": "from_dict|_ must be a number, got list",
+ "src": "A12_ate__11ce8a6ca2987cc663a6",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.level' must be a number, got list"
+}

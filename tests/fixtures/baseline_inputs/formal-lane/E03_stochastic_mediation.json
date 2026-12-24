@@ -1,0 +1,100 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:43:17+00:00",
+  "tree_digest": "2580e6ae1a7b1431"
+ },
+ "benchmark_id": "E03_stochastic_mediation",
+ "comparison_status": "SYMBOLICALLY_EQUIVALENT_AFTER_REFOLD",
+ "declared_entry_surface": "dsl",
+ "entry_surface": "dsl",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "B",
+ "error": "",
+ "expression_size": {
+  "chars": 59932,
+  "nodes": 12489,
+  "ops": 6725
+ },
+ "family": "E",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "63002734be69d27b7f0e2174f93f4800ba2d2720479aaf215fd5ae5ceadebb84",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "closure rule binary: the declared binary coordinates take values in {0, 1}; definition of a conditional pmf (which sums to one over {0, 1})",
+     "closure rule leaf: definition of a registered conditional mean",
+     "closure rule tower: tower property: E[T k(B) | C] = E[E[T | B, C] k(B) | C] for a registered N := E[T | B, C] (integrability)",
+     "closure rule bayes: Bayes' rule for a binary conditioning coordinate V: E[h(B) | V = v, C] = E[h(B) P(V = v | B, C) | C] / P(V = v | C) (P(V = v | C) > 0)",
+     "closure rule linear: linearity of conditional expectation (integrability)",
+     "closure rule recognise: definition of a registered conditional mean / of the target",
+     "binary normal form over the exposure"
+    ]
+   },
+   "checks": [
+    "structure: outcome Y (continuous); exposure A, mediator Z, covariate W (discrete); \u03b5 = epsilon",
+    "functional: compiler.lower(DSL) == compiler.lower(the production stochastic-mediation target) for exactly one of six role assignments, up to bound-variable names and expansion"
+   ],
+   "spec": {
+    "estimand": {
+     "covariate": "W",
+     "epsilon": "epsilon",
+     "kind": "stochastic_mediation_tilt",
+     "mediator": "Z",
+     "outcome": "Y",
+     "treatment": "A"
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "Y",
+      "A",
+      "Z",
+      "W"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": "UNSUPPORTED",
+   "finite": "PASS"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "stochastic_mediation_tilt",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "(Y_star*epsilon**2*f_A_W(0, W_star)*f_A_W(1, W_star)**2*f_A_Z_W(0, Z_star, W_star)**2*KroneckerDelta(1, A_star) + Y_star...",
+ "raw_output_chars": 59932,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_EQUIVALENT_FORM"
+}

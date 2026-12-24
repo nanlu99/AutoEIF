@@ -1,0 +1,26 @@
+quantity,count
+"replies, all seven models",35
+"replies, five stronger models",25
+"certified, all seven models",0
+stronger models: Lean failed (lean stage),24
+stronger models: could not be decoded,1
+stronger models: verbatim copy of h,15
+stronger models: equal to the system's phi (verbatim or not),22
+"stronger models: equal to phi, not verbatim",7
+stronger models: not decidable by this script,3
+stronger models: no phi / parse error,0
+stronger models: shown not equivalent,0
+  Claude Haiku 5.5: verbatim copy of h,3
+  Claude Haiku 5.5: equal to phi (verbatim or not),5
+  Claude Sonnet 5.5: verbatim copy of h,5
+  Claude Sonnet 5.5: equal to phi (verbatim or not),5
+  OpenAI gpt-6-luna: verbatim copy of h,1
+  OpenAI gpt-6-luna: equal to phi (verbatim or not),2
+  DeepSeek deepseek-flash: verbatim copy of h,3
+  DeepSeek deepseek-flash: equal to phi (verbatim or not),5
+  Qwen3.8-27B: verbatim copy of h,3
+  Qwen3.8-27B: equal to phi (verbatim or not),5
+Llama models (10 replies): equal to phi,0
+Llama models (10 replies): verbatim copy of h,0
+Llama models (10 replies): not decidable / no phi / parse error / not equivalent,10
+h equals the system's phi after the substitutions (1 = yes),1

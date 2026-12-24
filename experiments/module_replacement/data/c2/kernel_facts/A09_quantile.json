@@ -1,0 +1,24 @@
+{
+ "case": "A09_quantile",
+ "kind": "estimating_equation",
+ "model": "nonparametric",
+ "observation": [
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.20186185836791992,
+ "raw": "(1 - 3*Heaviside(-Y_star + q, 1))/(3*f_Y(q))",
+ "raw_srepr": "Mul(Rational(1, 3), Add(Integer(1), Mul(Integer(-1), Integer(3), Heaviside(Add(Mul(Integer(-1), Symbol('Y_star', real=True)), Symbol('q', real=True)), Integer(1)))), Pow(Function('f_Y')(Symbol('q', real=True)), Integer(-1)))",
+ "compiled": "(1 - 3*Heaviside(-Y_star + q, 1))/(3*f_Y(q))",
+ "compiled_srepr": "Mul(Rational(1, 3), Add(Integer(1), Mul(Integer(-1), Integer(3), Heaviside(Add(Mul(Integer(-1), Symbol('Y_star', real=True)), Symbol('q', real=True)), Integer(1)))), Pow(Function('f_Y')(Symbol('q', real=True)), Integer(-1)))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [
+  "q"
+ ],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

@@ -1,0 +1,48 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "G_0",
+  "reference_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "Marginal X is absolutely continuous w.r.t. Lebesgue measure.",
+   "G_0 is dominated by the marginal X law under P.",
+   "P(R = 1 | X) >= c > 0 for G_0-a.e. x.",
+   "E[R Y^2] is finite."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "other",
+    "text": "Marginal X is absolutely continuous w.r.t. Lebesgue measure."
+   },
+   {
+    "kind": "other",
+    "text": "G_0 is dominated by the marginal X law under P."
+   },
+   {
+    "kind": "positivity",
+    "treatment": "R",
+    "given": [
+     "X"
+    ],
+    "levels": [
+     1
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "E[R Y^2] is finite."
+   }
+  ]
+ }
+}

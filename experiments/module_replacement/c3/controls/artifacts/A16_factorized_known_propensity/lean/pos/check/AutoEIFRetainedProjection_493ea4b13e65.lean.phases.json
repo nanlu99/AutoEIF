@@ -1,0 +1,1 @@
+{"audit_axioms": 4.392, "audit_base_import": 25.729, "audit_binds": 0.785, "audit_driver_wall": 77.975, "audit_refcheck": 0.72, "audit_replay_import_cert": 31.222, "audit_replay_kernel": 1.497, "audit_replay_prepare": 0.002, "lean_audit": 78.247, "lean_certificate_compile": 30.134, "lean_prechecks": 0.368, "lean_reference_build": 26.689, "lean_total": 135.47}

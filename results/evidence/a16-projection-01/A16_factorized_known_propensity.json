@@ -1,0 +1,683 @@
+{
+  "lane": "formal",
+  "benchmark_id": "A16_factorized_known_propensity",
+  "family": "A",
+  "short_name": "Known propensity block (restricted tangent)",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "medium",
+  "declared_entry_surface": "typed_spec",
+  "started_at": 1798071057.0755973,
+  "finished_at": 1798071264.7145834,
+  "run_id": "20261224T001424-42064",
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "PASS_REFERENCE_MATCH",
+  "equivalence_level": "A",
+  "comparison_status": "EXACT_REFERENCE_FORM",
+  "numerical_status": "PASS",
+  "formal_status": "FORMALLY_VERIFIED",
+  "entry_surface": "typed_spec",
+  "runtime_seconds": 207.63889330800157,
+  "derivation_seconds": 207.12898167199455,
+  "raw_output": "-Expectation(Y - Expectation(Y)) + Expectation(Y - Expectation(Y), X_star) - Expectation(Y - Expectation(Y), A_star, X_star) + Expectation(Y - Expectation(Y), A_star, X_star, Y_star)",
+  "normalized_output": "-Expectation(Y - Expectation(Y)) + Expectation(Y - Expectation(Y), X_star) - Expectation(Y - Expectation(Y), A_star, X_star) + Expectation(Y - Expectation(Y), A_star, X_star, Y_star)",
+  "latex_output": "- \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right]\\right] + \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; X_{star}\\right] - \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; A_{star},\\,X_{star}\\right] + \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; A_{star},\\,X_{star},\\,Y_{star}\\right]",
+  "expression_size": {
+    "ops": 15,
+    "nodes": 39,
+    "chars": 182
+  },
+  "profile": {},
+  "comparison": {
+    "status": "EXACT_REFERENCE_FORM",
+    "level": "A",
+    "difference": "0",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "both already centred",
+    "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+  },
+  "numerical": {
+    "laws": [
+      {
+        "law": "law0",
+        "psi": "54691/54550",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.6019336081669552,
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "method": "exact_rational_first_variation",
+          "exact": true,
+          "passed": true,
+          "scope": "declared finite law and legal supplied directions; trusted arithmetic",
+          "checks": [
+            {
+              "score_index": 0,
+              "derivative": "-24863141/2380562000",
+              "reference_E_phi_s": "-24863141/2380562000",
+              "residual": "0"
+            },
+            {
+              "score_index": 1,
+              "derivative": "24863141/2380562000",
+              "reference_E_phi_s": "24863141/2380562000",
+              "residual": "0"
+            },
+            {
+              "score_index": 2,
+              "derivative": "-36567531/343119500",
+              "reference_E_phi_s": "-36567531/343119500",
+              "residual": "0"
+            },
+            {
+              "score_index": 3,
+              "derivative": "-1034047/686239000",
+              "reference_E_phi_s": "-1034047/686239000",
+              "residual": "0"
+            },
+            {
+              "score_index": 4,
+              "derivative": "74169109/686239000",
+              "reference_E_phi_s": "74169109/686239000",
+              "residual": "0"
+            },
+            {
+              "score_index": 5,
+              "derivative": "-7009752/170659675",
+              "reference_E_phi_s": "-7009752/170659675",
+              "residual": "0"
+            },
+            {
+              "score_index": 6,
+              "derivative": "4098306/170659675",
+              "reference_E_phi_s": "4098306/170659675",
+              "residual": "0"
+            },
+            {
+              "score_index": 7,
+              "derivative": "2911446/170659675",
+              "reference_E_phi_s": "2911446/170659675",
+              "residual": "0"
+            },
+            {
+              "score_index": 8,
+              "derivative": "-329963011/3839719950",
+              "reference_E_phi_s": "-329963011/3839719950",
+              "residual": "0"
+            },
+            {
+              "score_index": 9,
+              "derivative": "-2244109/85327110",
+              "reference_E_phi_s": "-2244109/85327110",
+              "residual": "0"
+            },
+            {
+              "score_index": 10,
+              "derivative": "215473958/1919859975",
+              "reference_E_phi_s": "215473958/1919859975",
+              "residual": "0"
+            },
+            {
+              "score_index": 11,
+              "derivative": "-21487227/257966950",
+              "reference_E_phi_s": "-21487227/257966950",
+              "residual": "0"
+            },
+            {
+              "score_index": 12,
+              "derivative": "65149191/1805768650",
+              "reference_E_phi_s": "65149191/1805768650",
+              "residual": "0"
+            },
+            {
+              "score_index": 13,
+              "derivative": "42630699/902884325",
+              "reference_E_phi_s": "42630699/902884325",
+              "residual": "0"
+            }
+          ]
+        },
+        "reference_path_coverage": "CHECKED",
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0"
+      },
+      {
+        "law": "law1",
+        "psi": "17366/14875",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.6849564990822703,
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "method": "exact_rational_first_variation",
+          "exact": true,
+          "passed": true,
+          "scope": "declared finite law and legal supplied directions; trusted arithmetic",
+          "checks": [
+            {
+              "score_index": 0,
+              "derivative": "-8902787/663796875",
+              "reference_E_phi_s": "-8902787/663796875",
+              "residual": "0"
+            },
+            {
+              "score_index": 1,
+              "derivative": "8902787/663796875",
+              "reference_E_phi_s": "8902787/663796875",
+              "residual": "0"
+            },
+            {
+              "score_index": 2,
+              "derivative": "-1199176613/13579447000",
+              "reference_E_phi_s": "-1199176613/13579447000",
+              "residual": "0"
+            },
+            {
+              "score_index": 3,
+              "derivative": "-86586173/4073834100",
+              "reference_E_phi_s": "-86586173/4073834100",
+              "residual": "0"
+            },
+            {
+              "score_index": 4,
+              "derivative": "637627367/5819763000",
+              "reference_E_phi_s": "637627367/5819763000",
+              "residual": "0"
+            },
+            {
+              "score_index": 5,
+              "derivative": "-5315432009/41409501000",
+              "reference_E_phi_s": "-5315432009/41409501000",
+              "residual": "0"
+            },
+            {
+              "score_index": 6,
+              "derivative": "-6135427/1035237525",
+              "reference_E_phi_s": "-6135427/1035237525",
+              "residual": "0"
+            },
+            {
+              "score_index": 7,
+              "derivative": "1853616363/13803167000",
+              "reference_E_phi_s": "1853616363/13803167000",
+              "residual": "0"
+            },
+            {
+              "score_index": 8,
+              "derivative": "-84320727/5581457000",
+              "reference_E_phi_s": "-84320727/5581457000",
+              "residual": "0"
+            },
+            {
+              "score_index": 9,
+              "derivative": "-7289183/334887420",
+              "reference_E_phi_s": "-7289183/334887420",
+              "residual": "0"
+            },
+            {
+              "score_index": 10,
+              "derivative": "617421331/16744371000",
+              "reference_E_phi_s": "617421331/16744371000",
+              "residual": "0"
+            },
+            {
+              "score_index": 11,
+              "derivative": "-48027221/559937000",
+              "reference_E_phi_s": "-48027221/559937000",
+              "residual": "0"
+            },
+            {
+              "score_index": 12,
+              "derivative": "-58609/475946450",
+              "reference_E_phi_s": "-58609/475946450",
+              "residual": "0"
+            },
+            {
+              "score_index": 13,
+              "derivative": "116804991/1359847000",
+              "reference_E_phi_s": "116804991/1359847000",
+              "residual": "0"
+            }
+          ]
+        },
+        "reference_path_coverage": "CHECKED",
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0"
+      },
+      {
+        "law": "law2",
+        "psi": "114397/104950",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.6892650241285276,
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "method": "exact_rational_first_variation",
+          "exact": true,
+          "passed": true,
+          "scope": "declared finite law and legal supplied directions; trusted arithmetic",
+          "checks": [
+            {
+              "score_index": 0,
+              "derivative": "-674765417/5507251250",
+              "reference_E_phi_s": "-674765417/5507251250",
+              "residual": "0"
+            },
+            {
+              "score_index": 1,
+              "derivative": "674765417/5507251250",
+              "reference_E_phi_s": "674765417/5507251250",
+              "residual": "0"
+            },
+            {
+              "score_index": 2,
+              "derivative": "-4969379247/48379011400",
+              "reference_E_phi_s": "-4969379247/48379011400",
+              "residual": "0"
+            },
+            {
+              "score_index": 3,
+              "derivative": "-772257/241895057",
+              "reference_E_phi_s": "-772257/241895057",
+              "residual": "0"
+            },
+            {
+              "score_index": 4,
+              "derivative": "5123830647/48379011400",
+              "reference_E_phi_s": "5123830647/48379011400",
+              "residual": "0"
+            },
+            {
+              "score_index": 5,
+              "derivative": "-4529051851/47708171000",
+              "reference_E_phi_s": "-4529051851/47708171000",
+              "residual": "0"
+            },
+            {
+              "score_index": 6,
+              "derivative": "149275337/5963521375",
+              "reference_E_phi_s": "149275337/5963521375",
+              "residual": "0"
+            },
+            {
+              "score_index": 7,
+              "derivative": "666969831/9541634200",
+              "reference_E_phi_s": "666969831/9541634200",
+              "residual": "0"
+            },
+            {
+              "score_index": 8,
+              "derivative": "-2680651549/53864118200",
+              "reference_E_phi_s": "-2680651549/53864118200",
+              "residual": "0"
+            },
+            {
+              "score_index": 9,
+              "derivative": "-117180823/2693205910",
+              "reference_E_phi_s": "-117180823/2693205910",
+              "residual": "0"
+            },
+            {
+              "score_index": 10,
+              "derivative": "5024268009/53864118200",
+              "reference_E_phi_s": "5024268009/53864118200",
+              "residual": "0"
+            },
+            {
+              "score_index": 11,
+              "derivative": "-280365503/5256147880",
+              "reference_E_phi_s": "-280365503/5256147880",
+              "residual": "0"
+            },
+            {
+              "score_index": 12,
+              "derivative": "-3637283/657018485",
+              "reference_E_phi_s": "-3637283/657018485",
+              "residual": "0"
+            },
+            {
+              "score_index": 13,
+              "derivative": "309463767/5256147880",
+              "reference_E_phi_s": "309463767/5256147880",
+              "residual": "0"
+            }
+          ]
+        },
+        "reference_path_coverage": "CHECKED",
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0"
+      }
+    ],
+    "reference_selfcheck": "PASS",
+    "status": "PASS",
+    "max_abs_difference": 0.0,
+    "unmapped_atoms": []
+  },
+  "reference_selfcheck": "PASS",
+  "autoeif_verdict": "FORMALLY_VERIFIED",
+  "autoeif_route": "retained_chain_projection_geometry",
+  "tangent_status": "{'status': 'TANGENT_UNVERIFIED', 'describe': 'T = T_X \u2295 T_Y \u228a L\u00b2\u2080(P); block(s) A removed as known \u2014 p(X) unrestricted; p(A | X) known; p(Y | X, A) unrestricted', 'is_full': False, 'formal_entry_point': 'candidate_isEIF_of_membership', 'membership': 'IN_TANGENT', 'max_membership_residual': '0', 'projection_laws': 'OK', 'laws': ['uniform', 'skewed', 'near-degenerate'], 'obligations': ['The candidate must lie IN the tangent space T. A restricted model admits many influence functions and only the one inside T is efficient, so this is a separate obligation from representing the derivative.', 'The blocks T_j are mutually orthogonal: this is proved in Lean (lean/proofs/FactorizedTangent.lean, `blocks_orthogonal`, with the telescoping identity `block_sum_eq_centred`; not part of the generated certificate). Not proved: that every element of a retained block is the score of a submodel of the declared factorisation (score attainability), and that the block sum is closed. That is why the compiled tangent space is reported as TANGENT_UNVERIFIED.', 'p(A | X) is known exactly. If it were in fact estimated, the true tangent space would be larger and this bound would be optimistic.'], 'excluded_directions_checked': 3, 'failures': [], 'warnings': []}",
+  "restricted_efficiency_status": "PASS",
+  "dependency_contract": {
+    "schema": 2,
+    "available": true,
+    "reason": "",
+    "varies_with_P": true,
+    "sources": [
+      "law:P"
+    ],
+    "by_head": [
+      [
+        "f",
+        "law"
+      ]
+    ],
+    "density_bindings": {},
+    "conditions": [],
+    "unresolved_obligations": [],
+    "assumptions": [],
+    "target": {
+      "kind": "Estimand",
+      "expression": "Expectation(target=Y, given=(), over=())",
+      "sha256": "b407a23a219317924eb1cf0d0c5e3f41e226e6353d5819c0d042a8ec6c2b1bc9"
+    },
+    "nuisances": [],
+    "integration_variables": [
+      "A",
+      "X",
+      "Y"
+    ],
+    "free_symbols": [],
+    "held_arguments": [],
+    "trace": [
+      {
+        "stage": "lowered_input",
+        "sha256": "aee3f5ac3f2965bd37f965a92cbfae9437a9632dc12a45810f07135178c7f610"
+      },
+      {
+        "stage": "sifted_derivative_before_refold",
+        "sha256": "d50621b3ef89ced4dbe0f8c71e064fa41c3aa81072507c51e7938f70896ccb5d"
+      },
+      {
+        "stage": "returned_expression",
+        "sha256": "eda69ca11370d92f2ff160dbfefce55a57581cc724e4d467bbee00941b3fa355"
+      }
+    ],
+    "contract_sha256": "ffea4889dade0c956d261b06a37d3dc70ead3593854144f38c9f808eafff767c"
+  },
+  "assumptions": [
+    "Observations are i.i.d. draws from P.",
+    "The treatment mechanism p(A | X) is known exactly, not estimated.",
+    "P is a probability measure; the separately bound compiled derivative is L\u00b2 and strongly measurable. Its centering is proved, not assumed.",
+    "The bound coordinate-generated filtration is monotone, lies below the ambient sigma algebra, and its final coordinate sigma algebra equals the ambient one.",
+    "Assumed tangent geometry: the model's tangent space is the declared span of exactly the unrestricted chain-score blocks, omitting known factors. Lean proves membership and representation on this span; model-score attainability and its closure are not Lean-proved.",
+    "The kernel `(c2 \u03c9)` is P-integrable (side condition of linearity of the integral; it constrains the model, not the candidate)."
+  ],
+  "warnings": [
+    "THE REPORTED EIF IS A PROJECTION. The derivation returns the nonparametric influence function, which for this restricted model is not the efficient one; it has been replaced by its projection onto the model's tangent space (conditional-expectation sum over retained unrestricted factor blocks; a projection only for square-integrable inputs at laws of the declared model). The expression that was derived is recorded under 'projected_from_canonical_ir'.",
+    "continuous numerical verification not attempted: the continuous layer has no score directions for tangent kind 'factorized': its directions are defined by an L\u00b2(P) projection that is implemented only for finitely supported laws. The discrete layer covers this model."
+  ],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "restricted model: the point-mass path leaves the model, so a numerical pass here is evidence for 'a gradient', not for 'the efficient influence function'",
+    "symbolic equality by algebra alone"
+  ],
+  "adjudication": {
+    "formula_agreement": "EXACT_REFERENCE_FORM",
+    "numerical_evidence": "PASS",
+    "formal_certification": "FORMALLY_VERIFIED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "formal": {
+    "verdict": "FORMALLY_VERIFIED",
+    "route": "retained_chain_projection_geometry",
+    "route_unsupported_reason": "",
+    "not_completed_reason": "",
+    "candidate_sha": "493ea4b13e654d31f3cb9a61e9dad774495db2d36394ffaf7441c5a15679656d",
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "The treatment mechanism p(A | X) is known exactly, not estimated.",
+      "P is a probability measure; the separately bound compiled derivative is L\u00b2 and strongly measurable. Its centering is proved, not assumed.",
+      "The bound coordinate-generated filtration is monotone, lies below the ambient sigma algebra, and its final coordinate sigma algebra equals the ambient one.",
+      "Assumed tangent geometry: the model's tangent space is the declared span of exactly the unrestricted chain-score blocks, omitting known factors. Lean proves membership and representation on this span; model-score attainability and its closure are not Lean-proved.",
+      "The kernel `(c2 \u03c9)` is P-integrable (side condition of linearity of the integral; it constrains the model, not the candidate)."
+    ],
+    "pipeline_numerical": {
+      "finite": "PASS",
+      "continuous": "UNSUPPORTED"
+    },
+    "lean": {
+      "status": "VERIFIED",
+      "theorem": "AutoEIF.Generated.autoeif_certificate",
+      "artifact_path": "benchmarks/literature_eif/results/_artifacts/A16_factorized_known_propensity/AutoEIFRetainedProjection_493ea4b13e65.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "expected_type": "\u2200 {\u03a9 : Type*} [m\u2080 : MeasurableSpace \u03a9] (P : Measure \u03a9) [IsProbabilityMeasure P] (c0 c1 c2 : \u03a9 \u2192 \u211d)\n    (hh : MemLp (hRepr P c0 c1 c2) 2 P) (hk0 : Integrable (fun \u03c9 => (c2 \u03c9)) P)\n    (hMeas : StronglyMeasurable (hRepr P c0 c1 c2))\n    (hmono : Monotone (filtration c0 c1 c2))\n    (hle : \u2200 j, filtration c0 c1 c2 j \u2264 m\u2080)\n    (htop : filtration c0 c1 c2 3 = m\u2080),\n  _root_.AsymptoticStatistics.Core.Pathwise.IsEfficientInfluenceFunction\n    P (tangent P c0 c1 c2)\n    (deriv P c0 c1 c2 hh (tangent P c0 c1 c2))\n    (candidate P c0 c1 c2 hh hk0 hMeas hmono hle htop).toL2ZeroMean",
+      "type_checked": true,
+      "candidate_bound": true,
+      "derivative_bound": true,
+      "contained": true,
+      "containment": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+      "certificate_sha256": "58de89ddbb82e2cd6a93c766d0203043a53e618b6d44a7a8534606c371f2cd65",
+      "returncode": 0,
+      "reason": "",
+      "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+      "lean_toolchain": "leanprover/lean4:v4.29.1",
+      "missing_modules": [],
+      "prelude_pins": [
+        {
+          "source": "lean/proofs/Projection.lean",
+          "transform": "strip_imports_and_axiom_prints",
+          "file_sha256": "cdceab3a54ace6529ccd1f4a25414b5bfacad8408f94a38d08a7ce1271e6a7df",
+          "block_sha256": "d2e95d8ab1ae379296cc50c768d86129abdebc6a597dda72b2b465b5ae8598b2",
+          "offset": 1487,
+          "length": 13589,
+          "context_sha256": "4f7f969b42bcd2516f1805cf2e13dff6f7134824e4165dfd6118063aa3fb6707",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
+          "text": ""
+        },
+        {
+          "source": "lean/proofs/FactorizedTangent.lean",
+          "transform": "strip_imports_and_axiom_prints",
+          "file_sha256": "b42deebfdf64f99d0331b23cf44e3f8ee52c66f3e1d71dbc8de5d75fa9d703b9",
+          "block_sha256": "69f518643b6c2d27f0ec0f3bcd32d8f20019750d653b149364f2548f5f0e2d47",
+          "offset": 15078,
+          "length": 16940,
+          "context_sha256": "4f7f969b42bcd2516f1805cf2e13dff6f7134824e4165dfd6118063aa3fb6707",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
+          "text": ""
+        },
+        {
+          "source": "lean/proofs/RetainedBlockProjection.lean",
+          "transform": "strip_imports_and_axiom_prints",
+          "file_sha256": "0a5e84f3fd14f0ff5eb6aae20fdf555a208dd0c50d666fb1fb80e2c43cc77d5a",
+          "block_sha256": "7597238d57ebc1fdf05fcb25a2993b3696449bf1576f08b460a38861127972e1",
+          "offset": 32020,
+          "length": 12256,
+          "context_sha256": "4f7f969b42bcd2516f1805cf2e13dff6f7134824e4165dfd6118063aa3fb6707",
+          "context": "import StatLean.AsymptoticStatistics.Core.EIF\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\nimport Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
+          "text": ""
+        }
+      ],
+      "prelude_reference": {
+        "generated_names": [
+          "AutoEIF.Generated.candidate",
+          "AutoEIF.Generated.deriv",
+          "AutoEIF.Generated.hRepr",
+          "AutoEIF.Generated.filtration",
+          "AutoEIF.Generated.retainedIndices",
+          "AutoEIF.Generated.tangent",
+          "AutoEIF.Generated.hRepr_memLp"
+        ],
+        "module": "AutoEIFCert",
+        "source_sha256": "ceb9cc037f7cbffd5a17443701733c6c607f4e8daba0dd12107910701190ae36",
+        "pins": [
+          "lean/proofs/Projection.lean",
+          "lean/proofs/FactorizedTangent.lean",
+          "lean/proofs/RetainedBlockProjection.lean"
+        ],
+        "olean_sha256": "936c466ce3fbdf62c847b7532501b44d8fe324748a4cbf2ac13ed175e9faf324",
+        "cache": "none",
+        "compile_seconds": 79.3,
+        "statements": {
+          "AutoEIF.Generated.__autoeif_expected_check": "472660276",
+          "AutoEIF.Generated.__autoeif_expected_check_bind0": "756009",
+          "AutoEIF.Generated.__autoeif_expected_check_bind1": "4266280984",
+          "AutoEIF.Generated.__autoeif_expected_check_bind2": "2596894004",
+          "AutoEIF.Generated.__autoeif_expected_check_bind3": "2554361190",
+          "AutoEIF.Generated.__autoeif_expected_check_bind4": "593718686",
+          "AutoEIF.Generated.__autoeif_expected_check_bind5": "2538688501"
+        },
+        "headline_type": "syntactic",
+        "constants": {
+          "AutoEIF.RetainedBlockProjection.retainedGenerators": [
+            "prelude",
+            "5417397233814005738"
+          ],
+          "AutoEIF.FactorizedTangent.MemBlock": [
+            "prelude",
+            "1838555456711201866"
+          ],
+          "AutoEIF.FactorizedTangent.MemBlock.mk": [
+            "prelude",
+            "2745962255622255539"
+          ],
+          "AutoEIF.Projection.smulC._proof_1": [
+            "prelude",
+            "6490460050339096127"
+          ],
+          "AutoEIF.Projection.smulC._proof_2": [
+            "prelude",
+            "3224057989514285276"
+          ],
+          "AutoEIF.RetainedBlockProjection.retainedGenerators._proof_1": [
+            "prelude",
+            "16258048868820015554"
+          ],
+          "AutoEIF.Generated.tangent": [
+            "generated",
+            "1239058961"
+          ],
+          "AutoEIF.Generated.retainedIndices": [
+            "generated",
+            "1962363269"
+          ],
+          "AutoEIF.Generated.filtration": [
+            "generated",
+            "147799127"
+          ],
+          "AutoEIF.Generated.hRepr": [
+            "generated",
+            "678272463"
+          ],
+          "AutoEIF.Generated.deriv": [
+            "generated",
+            "1942687200"
+          ],
+          "AutoEIF.Generated.candidate": [
+            "generated",
+            "3178727198"
+          ]
+        }
+      },
+      "stderr_tail": ""
+    },
+    "phase_seconds": {
+      "codegen": 0.021,
+      "formal": 201.908,
+      "lean_prechecks": 0.577,
+      "lean_reference_build": 79.386,
+      "lean_certificate_compile": 37.591,
+      "audit_driver_wall": 84.229,
+      "audit_base_import": 30.569,
+      "audit_replay_import_cert": 31.855,
+      "audit_replay_prepare": 0.003,
+      "audit_replay_kernel": 1.678,
+      "audit_binds": 0.857,
+      "audit_refcheck": 0.751,
+      "audit_axioms": 5.085,
+      "lean_audit": 84.329,
+      "lean_total": 201.908
+    },
+    "scope": {
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "PASS",
+      "candidate_representation": "PROVED",
+      "tangent_connection": "DECLARED",
+      "candidate_membership": "PROVED",
+      "axiom_audit": "PASS",
+      "functional_derivative_lean": "NONE",
+      "retained_derivative_binding": "BOUND",
+      "lean_typechecked": true,
+      "notes": [
+        "EIF relative to the declared retained-block tangent geometry. The compiler's \u03a8 \u2192 D\u03a8 step is not proved in Lean here; model-score attainability is assumed rather than Lean-proved.",
+        "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+      ],
+      "certified_eif_relative_to_compiled_derivative": true,
+      "certification_basis": "COMPILED_DERIVATIVE",
+      "undischarged": [
+        "T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.",
+        "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+      ],
+      "contract_version": 3
+    },
+    "certified_eif_relative_to_compiled_derivative": true,
+    "candidate_bound": true,
+    "derivative_bound": true,
+    "retained_derivative_binding": {
+      "status": "LEAN_RENDERED",
+      "bound": true,
+      "route": "retained_chain_projection_geometry",
+      "reason": "the route renders hRepr from the retained derivative node",
+      "derivative_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+      "template_sha": "",
+      "template": "",
+      "difference": "",
+      "method": "direct IR-to-Lean rendering of the retained derivative as hRepr; no symbolic template comparison",
+      "trusted_symbolic_step": false,
+      "lean_proved": false,
+      "conditions": [],
+      "definitional_aliases": []
+    },
+    "retained_derivative_bound": true,
+    "bound_certificate": true,
+    "certified_eif_relative_to_estimand_template": false,
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "template_certificate": false,
+    "reason": ""
+  },
+  "phase_seconds": {
+    "derive": 207.12898167199455,
+    "contract": null,
+    "compare": 0.009465315961278975,
+    "numeric": 0.27570459397975355,
+    "normalise": 0.010578677989542484,
+    "profile": null
+  },
+  "raw_output_chars": 182,
+  "_shard_provenance": {
+    "commit": "5f6197415661e830df6e764c3219367f781a082a",
+    "commit_short": "5f6197415661",
+    "commit_source": "supplied",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-12-24T00:14:24+00:00"
+  }
+}

@@ -1,0 +1,65 @@
+[bundle verdict FORMALLY_VERIFIED; candidate 3239e0cb7634…]
+
+[proof scope] what the Lean certificate establishes
+  AutoEIF symbolically compiled the functional derivative (a formal symbolic
+  calculation, checked numerically). Lean/StatLean formally certified the
+  emitted candidate as the efficient influence function relative to that
+  compiled derivative and the tangent space the model declaration defines.
+  In addition, Lean proved from the input target Ψ itself that the candidate
+  φ is the efficient influence function of Ψ relative to the bounded-score
+  affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under
+  the certificate's hypotheses (each is a hypothesis of the Lean theorem and
+  is listed in words under Assumptions): the independently statement-bound
+  headline ends in StatLean's NondominatedPathwiseDifferentiableAt on the
+  bounded-score cone (van der Vaart 25.3, with the submodels of Example
+  25.16) and states that φ is the efficient influence function of that
+  pathwise derivative. Not covered: other paths with the same score (e.g.
+  exponential tilts), unbounded-score paths, general quadratic-mean-
+  differentiable paths, and restricted models; nothing is claimed about an
+  efficiency bound.
+  chain: Ψ→DΨ-core-step=TRUSTED_COMPILER  numeric=PASS  represents-dΨ=PROVED
+         T=STRUCTURAL  φ∈T=PROVED  axioms=PASS
+         Ψ→DΨ-in-Lean=PROVED_BOUNDED_SCORE_PATH_CLASS  statement-bound=True
+  open items, but the candidate IS certified relative to the compiled derivative:
+    - Tangent space: concluded from the model declaration (a locally
+      nonparametric model has T = L²₀(P)); no Lean theorem connects T to the
+      model.
+    - Ψ → DΨ is proved in Lean only relative to the bounded-score affine
+      paths dP_t = (1 + t g) dP. Not proved: differentiability along other
+      paths with the same score (e.g. exponential tilts), along unbounded-
+      score or general quadratic-mean-differentiable paths, in restricted
+      models, or along every path the declared model admits (that would be
+      PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound.
+    note: The headline ends in StatLean's own vocabulary: the declared
+          target is pathwise differentiable at P relative to the bounded-
+          score affine paths dP_t = (1 + t g) dP, whose scores are dense in
+          L2_0(P), and the candidate is the efficient influence function of
+          that pathwise derivative. Not covered: other paths with the same
+          score, unbounded-score paths, general QMD paths, restricted
+          models.
+    note: Hypotheses of that theorem, stronger than plain positivity: for
+          each selected arm, UNIFORM overlap E_P[1{arm} | Z] >= eps > 0
+          almost surely for some eps (not merely > 0); measurable indicator
+          and conditioning coordinates; the selected outcome 1{arm}*Y is
+          P-integrable; the retained derivative is in L2(P). The target is
+          the observed-data functional; identification is not part of the
+          theorem.
+    note: The proof connects the declared target (a conditional mean of the
+          selected arm) to the compiled derivative and the candidate shown
+          in this report, each rendered separately, by L1 calculus for
+          conditional ratios and an explicit L2-membership proof. Like every
+          certificate, it is accepted only if its headline type, its four
+          binding equations (target, derivative map, compiled derivative and
+          candidate), its prelude references and its axiom audit check.
+    note: The certificate's derivative (hRepr) is rendered directly from the
+          derivative AutoEIF compiled; no symbolic comparison is involved
+          (binding: LEAN_RENDERED). Side conditions: none.
+  exit 0: as --require-end-to-end demanded, Lean also proved from Ψ itself that
+          φ is the EIF of Ψ relative to the bounded-score affine paths
+          dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the
+          certificate's hypotheses. Other paths (same-score non-affine, unbounded-
+          score, general QMD) and restricted models are not covered.
+[target-derivative proof: obtained along the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope); functional_derivative_lean=PROVED_BOUNDED_SCORE_PATH_CLASS]
+[--require-end-to-end is not relaxed by --prove-target-derivative: the gate judged the scope value the joined theorem recorded; exit 0]
+
+[written: out/report.md, out/report.json, out/ (bundle: manifest.json, REPRODUCE.md, certificate.lean, verify_bundle.sh, SHA256SUMS, …)]

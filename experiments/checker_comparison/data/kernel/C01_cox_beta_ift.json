@@ -1,0 +1,49 @@
+{
+ "case": "C01_cox_beta_ift",
+ "correct": {
+  "cand_id": "C01_cox_beta_ift#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 193.390221118927,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "cox_score_root",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "cd83fcf0880ae69b721dd51ae7ad3ada31b22440ca85aa00e20368ac49f7f384",
+   "candidate_ir": "(* (+ (* (const -1/1) (nuisance S0 (obs T)) (nuisance kappa (obs T) (obs X))) (* (const -1/1) (nuisance S0 (obs T)) (obs Delta) (obs X)) (* (nuisance S1 (obs T)) (obs Delta))) (^ (E (+ (* (^ (nuisance S0 (obs T)) -1) (const -1/1) (nuisance S2 (obs T)) (obs Delta)) (* (^ (nuisance S0 (obs T)) -2) (^ (nuisance S1 (obs T)) 2) (obs Delta)))) -1) (^ (nuisance S0 (obs T)) -1))",
+   "warnings": [
+    "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'cox_score_root'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']"
+   ],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "UNSUPPORTED",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 2.5936075721093704e-40,
+    "max_derivative_error": 0.002422878763255823,
+    "max_relative_error": 5.4743346144238314e-05
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "cd83fcf0880ae69b721dd51ae7ad3ada31b22440ca85aa00e20368ac49f7f384"
+ },
+ "wrong": {},
+ "kernel_head": "release src/"
+}

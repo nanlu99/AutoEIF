@@ -1,0 +1,587 @@
+version: 1
+description: >
+  Family A - classical / calibration cases. These are not the scientific
+  contribution of the corpus; they exist so that a failure in families B-F is
+  interpretable. If A does not come out clean, nothing downstream should be
+  believed.
+
+  Most citations here are marked ATTRIBUTED_UNVERIFIED: the locations are the
+  standard ones and are known from the literature, but the textbook pages
+  themselves were not read. That flag is printed next to every
+  formula in the report and is never silently upgraded.
+
+_shared:
+  vdv: &vdv
+    bibkey: vandervaart1998
+    text: "A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998."
+    location: "Chapter 25 (Semiparametric Models), Sec. 25.3; the influence function of a linear functional Psi(P) = int h dP is the centred integrand h(O) - Psi(P)."
+    verification: ATTRIBUTED_UNVERIFIED
+  vdv_delta: &vdv_delta
+    bibkey: vandervaart1998
+    text: "A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998."
+    location: "Ch. 25 with the delta method of Ch. 3: a smooth function of functionals with influence functions has the corresponding linear combination as its influence function."
+    verification: ATTRIBUTED_UNVERIFIED
+  vdv_quantile: &vdv_quantile
+    bibkey: vandervaart1998
+    text: "A. W. van der Vaart, Asymptotic Statistics, Cambridge University Press, 1998."
+    location: "Ch. 21 (Quantiles), Lemma 21.3 / Ch. 25; the sample quantile is asymptotically linear with influence function -(1{Y <= q} - tau)/f(q), requiring f(q) > 0 and f continuous at q."
+    verification: ATTRIBUTED_UNVERIFIED
+  rrz: &rrz
+    bibkey: robins1994
+    text: "J. M. Robins, A. Rotnitzky and L. P. Zhao, Estimation of regression coefficients when some regressors are not always observed, JASA 89(427):846-866, 1994."
+    location: "The class of influence functions for a MAR/coarsened-data functional; the AIPW form R/pi(Z) (Y - mu(Z)) + mu(Z) - Psi is the efficient member under a nonparametric model for the full-data law."
+    verification: ATTRIBUTED_UNVERIFIED
+  hahn: &hahn
+    bibkey: hahn1998
+    text: "J. Hahn, On the role of the propensity score in efficient semiparametric estimation of average treatment effects, Econometrica 66(2):315-331, 1998."
+    location: "Theorem 1 / Theorem 2 - the semiparametric efficiency bound for the ATE and for each potential-outcome mean under unconfoundedness and overlap."
+    verification: ATTRIBUTED_UNVERIFIED
+  bkrw: &bkrw
+    bibkey: bickel1993
+    text: "P. J. Bickel, C. A. J. Klaassen, Y. Ritov and J. A. Wellner, Efficient and Adaptive Estimation for Semiparametric Models, Johns Hopkins University Press, 1993."
+    location: "Ch. 3: in a model whose tangent space T is a proper subspace of L^2_0(P), the canonical gradient is the projection onto T of any gradient; a gradient that does not lie in T is therefore NOT the efficient influence function."
+    verification: ATTRIBUTED_UNVERIFIED
+
+benchmarks:
+
+  - benchmark_id: A01_constant
+    short_name: Constant functional
+    source_type: textbook
+    source_citation: *vdv
+    source_location: "Ch. 25, Sec. 25.3 (degenerate case of a linear functional)"
+    observed_data: "O = Y, i.i.d. draws from P."
+    statistical_model: "Locally nonparametric: T(P) = L^2_0(P)."
+    estimand: "Psi(P) = c, a constant"
+    nuisance_functions: {}
+    reference_eif:
+      latex: "\\phi_P(O) = 0"
+      centered: true
+      machine_readable: CONSTANT
+      citation: *vdv
+      notation_map: {}
+    assumptions: ["Observations are i.i.d. draws from P."]
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [linear_functional]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/constant_functional.json
+    case_module: benchmarks.literature_eif.specs.A01_constant
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast, smoke]
+    notes: >
+      A constant does not vary with P, so its derivative - and hence its
+      influence function - is identically zero. Included because a system that
+      returns anything else here has a defect visible nowhere else in the corpus.
+
+  - benchmark_id: A02_mean
+    short_name: Mean E[Y]
+    source_type: textbook
+    source_citation: *vdv
+    source_location: "Ch. 25, Sec. 25.3"
+    observed_data: "O = Y, i.i.d. draws from P."
+    statistical_model: "Locally nonparametric: T(P) = L^2_0(P)."
+    estimand: "Psi(P) = E_P[Y]"
+    nuisance_functions:
+      "E_P[Y]": "the mean itself; the only population quantity the formula needs"
+    reference_eif:
+      latex: "\\phi_P(O) = Y - E_P[Y]"
+      centered: true
+      machine_readable: MEAN
+      citation: *vdv
+      notation_map:
+        "Y": "Y_star"
+        "E_P[Y]": "Expectation(Y)"
+    assumptions:
+      - "Observations are i.i.d. draws from P."
+      - "E_P[Y^2] < infinity, so the influence function is square-integrable."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [linear_functional]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/nonparametric_mean.json
+    case_module: benchmarks.literature_eif.specs.A02_mean
+    reference_module: benchmarks.literature_eif.references.A02_mean
+    proof_scope: "Lean route representer_full_tangent; measured FORMALLY_VERIFIED in a prior run."
+    tags: [fast, smoke]
+    notes: "The corpus's calibration anchor."
+
+  - benchmark_id: A03_second_moment
+    short_name: Second moment E[Y^2]
+    source_type: textbook
+    source_citation: *vdv
+    source_location: "Ch. 25, Sec. 25.3"
+    observed_data: "O = Y, i.i.d. draws from P."
+    statistical_model: "Locally nonparametric."
+    estimand: "Psi(P) = E_P[Y^2]"
+    nuisance_functions: {"E_P[Y^2]": "the second raw moment"}
+    reference_eif:
+      latex: "\\phi_P(O) = Y^2 - E_P[Y^2]"
+      centered: true
+      machine_readable: SECOND_MOMENT
+      citation: *vdv
+      notation_map: {"Y": "Y_star", "E_P[Y^2]": "Expectation(Y**2)"}
+    assumptions: ["i.i.d. draws", "E_P[Y^4] < infinity"]
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [linear_functional]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/second_moment.json
+    case_module: benchmarks.literature_eif.specs.A03_second_moment
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: "Still linear in P, so the centred-integrand rule applies unchanged."
+
+  - benchmark_id: A04_third_moment
+    short_name: Third moment E[Y^3]
+    source_type: textbook
+    source_citation: *vdv
+    source_location: "Ch. 25, Sec. 25.3"
+    observed_data: "O = Y, i.i.d. draws from P."
+    statistical_model: "Locally nonparametric."
+    estimand: "Psi(P) = E_P[Y^3]"
+    nuisance_functions: {"E_P[Y^3]": "the third raw moment"}
+    reference_eif:
+      latex: "\\phi_P(O) = Y^3 - E_P[Y^3]"
+      centered: true
+      machine_readable: THIRD_MOMENT
+      citation: *vdv
+      notation_map: {"Y": "Y_star", "E_P[Y^3]": "Expectation(Y**3)"}
+    assumptions: ["i.i.d. draws", "E_P[Y^6] < infinity"]
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [linear_functional]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: benchmarks/literature_eif/specs/json/third_moment.json
+    case_module: benchmarks.literature_eif.specs.A04_third_moment
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      Present to check that the linear-functional route is uniform in the power
+      rather than tuned to the two cases that already had tests.
+
+  - benchmark_id: A05_variance
+    short_name: Variance Var(Y)
+    source_type: textbook
+    source_citation: *vdv_delta
+    source_location: "Ch. 25 with the delta method of Ch. 3"
+    observed_data: "O = Y, i.i.d. draws from P."
+    statistical_model: "Locally nonparametric."
+    estimand: "Psi(P) = Var_P(Y) = E_P[Y^2] - (E_P[Y])^2"
+    nuisance_functions: {"E_P[Y]": "the mean", "E_P[Y^2]": "the second raw moment"}
+    reference_eif:
+      latex: "\\phi_P(O) = (Y - E_P[Y])^2 - \\mathrm{Var}_P(Y)"
+      centered: true
+      machine_readable: VARIANCE
+      citation: *vdv_delta
+      notation_map:
+        "Y": "Y_star"
+        "E_P[Y]": "Expectation(Y)"
+        "E_P[Y^2]": "Expectation(Y**2)"
+        "Var_P(Y)": "Expectation(Y**2 - 2*Y*Expectation(Y) + Expectation(Y)**2)"
+    assumptions: ["i.i.d. draws", "E_P[Y^4] < infinity"]
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [nonlinear_smooth_functional, linear_functional]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/variance.json
+    case_module: benchmarks.literature_eif.specs.A05_variance
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      The first genuinely nonlinear functional in the corpus, and the first
+      whose returned form is not the textbook one: AutoEIF leaves the centring
+      unfolded and emits a NESTED expectation atom
+      Expectation(Y**2 - 2*Y*Expectation(Y) + Expectation(Y)**2), which is
+      Var(Y) written out. Whether the comparison reaches level A or only B is
+      itself the measurement.
+
+  - benchmark_id: A06_covariance
+    short_name: Covariance Cov(Y,Z)
+    source_type: textbook
+    source_citation: *vdv_delta
+    source_location: "Ch. 25 with the delta method of Ch. 3"
+    observed_data: "O = (Y, Z), i.i.d. draws from P."
+    statistical_model: "Locally nonparametric."
+    estimand: "Psi(P) = Cov_P(Y, Z)"
+    nuisance_functions: {"E_P[Y]": "mean of Y", "E_P[Z]": "mean of Z", "E_P[YZ]": "cross moment"}
+    reference_eif:
+      latex: "\\phi_P(O) = (Y - E_P[Y])(Z - E_P[Z]) - \\mathrm{Cov}_P(Y,Z)"
+      centered: true
+      machine_readable: COVARIANCE
+      citation: *vdv_delta
+      notation_map:
+        "Y": "Y_star"
+        "Z": "Z_star"
+        "E_P[Y]": "Expectation(Y)"
+        "E_P[Z]": "Expectation(Z)"
+        "E_P[YZ]": "Expectation(Y*Z)"
+    assumptions: ["i.i.d. draws", "finite fourth moments"]
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [nonlinear_smooth_functional]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/covariance.json
+    case_module: benchmarks.literature_eif.specs.A06_covariance
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      Checked against a GENERAL joint law, deliberately. AutoEIF's own default
+      falsifier grid is a product grid, which zeroes every covariance and would
+      let a formula with a wrong cross term pass.
+
+  - benchmark_id: A07_ratio_of_means
+    short_name: Ratio E[Y]/E[Z]
+    source_type: textbook
+    source_citation: *vdv_delta
+    source_location: "Ch. 25 with the delta method of Ch. 3"
+    observed_data: "O = (Y, Z), i.i.d. draws from P."
+    statistical_model: "Locally nonparametric."
+    estimand: "Psi(P) = E_P[Y] / E_P[Z]"
+    nuisance_functions: {"E_P[Y]": "numerator mean", "E_P[Z]": "denominator mean"}
+    reference_eif:
+      latex: "\\phi_P(O) = \\frac{1}{E_P[Z]}\\left(Y - \\frac{E_P[Y]}{E_P[Z]} Z\\right)"
+      centered: true
+      machine_readable: RATIO_OF_MEANS
+      citation: *vdv_delta
+      notation_map:
+        "Y": "Y_star"
+        "Z": "Z_star"
+        "E_P[Y]": "Expectation(Y)"
+        "E_P[Z]": "Expectation(Z)"
+    assumptions:
+      - "i.i.d. draws"
+      - "E_P[Z] != 0 - a condition on the LAW, not on the model."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [ratio, nonlinear_smooth_functional, quotient_rule, zero_denominator_risk]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/ratio_of_means.json
+    case_module: benchmarks.literature_eif.specs.A07_ratio_of_means
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: "The laws keep Z away from zero on purpose; the failure of E[Z] != 0 belongs in its own deliberate negative case rather than being sampled here by accident."
+
+  - benchmark_id: A08_cdf_at_point
+    short_name: CDF at a fixed threshold
+    source_type: textbook
+    source_citation: *vdv
+    source_location: "Ch. 25, Sec. 25.3 (linear functional with indicator integrand)"
+    observed_data: "O = Y, i.i.d. draws from P."
+    statistical_model: "Locally nonparametric."
+    estimand: "Psi(P) = P(Y <= y0) = F(y0), with y0 = 1/2 fixed"
+    nuisance_functions: {"F(y0)": "the CDF value at the threshold"}
+    reference_eif:
+      latex: "\\phi_P(O) = \\mathbb{1}\\{Y \\le y_0\\} - F(y_0)"
+      centered: true
+      machine_readable: CDF_AT
+      citation: *vdv
+      notation_map:
+        "1{Y <= y0}": "Heaviside(1/2 - Y_star, 1)"
+        "F(y0)": "Expectation(Heaviside(1/2 - Y, 1))"
+    assumptions: ["i.i.d. draws", "y0 is fixed, not estimated"]
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [linear_functional, indicator_threshold]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/cdf_at_point.json
+    case_module: benchmarks.literature_eif.specs.A08_cdf_at_point
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      The threshold is closed on the left, so the value is unambiguous even at
+      an atom - which matters here because the benchmark law is discrete.
+
+  - benchmark_id: A09_quantile
+    short_name: Quantile (regular case)
+    source_type: textbook
+    source_citation: *vdv_quantile
+    source_location: "Ch. 21, Lemma 21.3; Ch. 25"
+    observed_data: "O = Y, i.i.d. draws from P."
+    statistical_model: "Locally nonparametric, restricted to laws with a density positive and continuous at the quantile."
+    estimand: "Psi(P) = F^{-1}(tau), the tau-quantile"
+    model_restrictions:
+      - "f(q_tau) > 0 and f continuous at q_tau - without this the parameter is not pathwise differentiable."
+    nuisance_functions:
+      "f(q)": "the density at the quantile - the formula's denominator"
+      "F": "the CDF"
+    reference_eif:
+      latex: "\\phi_P(O) = -\\frac{\\mathbb{1}\\{Y \\le q_\\tau\\} - \\tau}{f(q_\\tau)}"
+      centered: true
+      machine_readable: QUANTILE
+      citation: *vdv_quantile
+      notation_map: {}
+    assumptions:
+      - "i.i.d. draws"
+      - "f(q_tau) > 0"
+      - "f continuous at q_tau"
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [indicator_threshold, density_at_a_point, implicit_function_theorem, inverse_density_weight]
+    difficulty: medium
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/quantile_estimating_equation.json
+    case_module: benchmarks.literature_eif.specs.A09_quantile
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      The 1/3-quantile, stated as the estimating equation E[1{Y <= q} - 1/3] = 0
+      through the typed surface (the typed layer has a quantile and the IR a
+      density node). The numerical layer uses continuous laws with closed-form
+      quantile and density: a finitely supported law has no density, and
+      discretising would test a different, non-differentiable functional.
+
+  - benchmark_id: A10_mar_mean
+    short_name: MAR mean (AIPW)
+    source_type: classic_paper
+    source_citation: *rrz
+    source_location: "Robins, Rotnitzky & Zhao (1994), JASA 89(427):846-866"
+    observed_data: "O = (Z, R, RY): covariates always seen, outcome seen only when R = 1."
+    statistical_model: "Locally nonparametric on the observed-data law."
+    estimand: "Psi(P) = E_Z[E_P[Y | R=1, Z]]"
+    model_restrictions: []
+    nuisance_functions:
+      "pi(Z)": "P(R = 1 | Z), the propensity to be observed"
+      "mu(Z)": "E[Y | R = 1, Z], the outcome regression"
+    reference_eif:
+      latex: "\\phi_P(O) = \\frac{\\mathbb{1}\\{R=1\\}}{\\pi(Z)}\\{Y - \\mu(Z)\\} + \\mu(Z) - \\Psi(P)"
+      centered: true
+      machine_readable: MAR_MEAN
+      citation: *rrz
+      notation_map:
+        "1{R=1}": "KroneckerDelta(1, R_star)"
+        "pi(Z)": "pi(Z_star)"
+        "mu(Z)": "mu1(Z_star)"
+        "Psi(P)": "psi_plug"
+    assumptions:
+      - "i.i.d. draws"
+      - "Missing at random: Y is independent of R given Z."
+      - "Positivity: P(R = 1 | Z) is bounded away from 0."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [doubly_robust_structure, inverse_probability_weight, conditional_expectation_nesting, quotient_rule]
+    difficulty: easy
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/mar_mean_aipw.json
+    case_module: benchmarks.literature_eif.specs.A10_mar_mean
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: "The first case with real nuisance structure, and the calibration point for the whole doubly-robust family."
+
+  - benchmark_id: A11_potential_outcome_mean
+    short_name: Potential-outcome mean E[Y(1)]
+    source_type: classic_paper
+    source_citation: *hahn
+    source_location: "Hahn (1998), Econometrica 66(2):315-331, Thm 1/2"
+    observed_data: "O = (Z, X, Y) with X binary treatment."
+    statistical_model: "Locally nonparametric on the observed-data law."
+    estimand: "Psi_1(P) = E_Z[E_P[Y | X=1, Z]]"
+    nuisance_functions:
+      "pi_1(Z)": "P(X = 1 | Z), the propensity score"
+      "m_1(Z)": "E[Y | X = 1, Z], the outcome regression in the treated arm"
+    reference_eif:
+      latex: "\\phi_P(O) = \\frac{\\mathbb{1}\\{X=1\\}}{\\pi_1(Z)}\\{Y - m_1(Z)\\} + m_1(Z) - \\Psi_1(P)"
+      centered: true
+      machine_readable: POTENTIAL_OUTCOME_MEAN
+      citation: *hahn
+      notation_map:
+        "1{X=1}": "KroneckerDelta(1, X_star)"
+        "pi_1(Z)": "pi1(Z_star)"
+        "m_1(Z)": "m1(Z_star)"
+        "Psi_1(P)": "psi_1"
+    assumptions:
+      - "i.i.d. draws"
+      - "No unmeasured confounding: Y(a) is independent of X given Z."
+      - "Positivity: 0 < P(X = 1 | Z)."
+      - "Consistency: the observed Y equals Y(X)."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [doubly_robust_structure, inverse_probability_weight, conditional_expectation_nesting]
+    difficulty: easy
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/potential_outcome_mean.json
+    case_module: benchmarks.literature_eif.specs.A11_potential_outcome_mean
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      Identification is an assumption, not something AutoEIF establishes: the
+      EIF is a property of the observed-data functional E_Z[E[Y|X=1,Z]], and
+      that this equals E[Y(1)] rests on the declared assumptions.
+
+  - benchmark_id: A12_ate
+    short_name: Average treatment effect
+    source_type: classic_paper
+    source_citation: *hahn
+    source_location: "Hahn (1998), Econometrica 66(2):315-331, Thm 1/2"
+    observed_data: "O = (Z, X, Y) with X binary treatment."
+    statistical_model: "Locally nonparametric on the observed-data law."
+    estimand: "Psi(P) = E_Z[E[Y|X=1,Z]] - E_Z[E[Y|X=0,Z]]"
+    nuisance_functions:
+      "pi_a(Z)": "P(X = a | Z) for a in {0,1}"
+      "m_a(Z)": "E[Y | X = a, Z] for a in {0,1}"
+    reference_eif:
+      latex: "\\phi_P(O) = \\frac{\\mathbb{1}\\{X=1\\}}{\\pi_1(Z)}\\{Y-m_1(Z)\\} - \\frac{\\mathbb{1}\\{X=0\\}}{\\pi_0(Z)}\\{Y-m_0(Z)\\} + m_1(Z) - m_0(Z) - \\Psi(P)"
+      centered: true
+      machine_readable: ATE
+      citation: *hahn
+      notation_map:
+        "1{X=1}": "KroneckerDelta(1, X_star)"
+        "1{X=0}": "KroneckerDelta(0, X_star)"
+        "pi_1(Z)": "pi1(Z_star)"
+        "pi_0(Z)": "pi0(Z_star)"
+        "m_1(Z)": "m1(Z_star)"
+        "m_0(Z)": "m0(Z_star)"
+        "Psi_1(P)": "psi_1"
+        "Psi_0(P)": "psi_0"
+    assumptions:
+      - "i.i.d. draws"
+      - "No unmeasured confounding at both levels."
+      - "Positivity at both levels: 0 < P(X = a | Z) for a = 0, 1."
+      - "Consistency."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [doubly_robust_structure, inverse_probability_weight, conditional_expectation_nesting]
+    difficulty: easy
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/ate_aipw.json
+    case_module: benchmarks.literature_eif.specs.A12_ate
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      Carries TWO centring scalars, one per arm. They are different numbers and
+      collapsing them onto a single plug-in Psi would be wrong; the notation map
+      keeps them distinct.
+
+  - benchmark_id: A13_iterated_mean
+    short_name: Iterated mean E[E[Y|Z]]
+    source_type: textbook
+    source_citation: *vdv
+    source_location: "Ch. 25, Sec. 25.3"
+    observed_data: "O = (Y, Z), i.i.d. draws from P."
+    statistical_model: "Locally nonparametric."
+    estimand: "Psi(P) = E_P[E_P[Y | Z]]"
+    nuisance_functions: {"E_P[Y|Z]": "the regression, which the tower property removes"}
+    reference_eif:
+      latex: "\\phi_P(O) = Y - E_P[Y]"
+      centered: true
+      machine_readable: MEAN
+      citation: *vdv
+      notation_map: {"Y": "Y_star", "E_P[Y]": "Expectation(Y)"}
+    assumptions: ["i.i.d. draws", "E_P[Y^2] < infinity"]
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [iterated_expectation_tower, linear_functional]
+    difficulty: calibration
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/iterated_mean.json
+    case_module: benchmarks.literature_eif.specs.A13_iterated_mean
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      Equal to E[Y] under a nonparametric model, and stated separately because a
+      user may write it this way. The test is whether the tower property is
+      applied rather than a regression nuisance being carried into the answer.
+
+  - benchmark_id: A15_score_span_mean
+    short_name: Mean in a restricted score-span model
+    source_type: textbook
+    source_citation: *bkrw
+    source_location: "Bickel, Klaassen, Ritov & Wellner (1993), Ch. 3"
+    observed_data: "O = Y, i.i.d. draws from P."
+    statistical_model: "score_span: T = closure span{Y - E_P[Y]}, a PROPER subspace of L^2_0(P)."
+    estimand: "Psi(P) = E_P[Y]"
+    model_restrictions:
+      - "The tangent space is the closed span of the single declared centred generator."
+    nuisance_functions: {"E_P[Y]": "the mean"}
+    reference_eif:
+      latex: "\\phi_P(O) = Y - E_P[Y]"
+      centered: true
+      machine_readable: MEAN
+      citation: *bkrw
+      notation_map: {"Y": "Y_star", "E_P[Y]": "Expectation(Y)"}
+    assumptions:
+      - "i.i.d. draws"
+      - "The submodel's score is the centred coordinate Y - E_P[Y]."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [restricted_tangent_projection, linear_functional]
+    difficulty: medium
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/restricted_score_span_mean.json
+    case_module: benchmarks.literature_eif.specs.A15_score_span_mean
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    notes: >
+      A restricted model where the answer happens to be unchanged, because the
+      gradient Y - E[Y] already lies in the declared span so its projection is
+      itself. Its value to the corpus is the NUMERICAL layer: the point-mass
+      path leaves this model, so the harness refuses it and perturbs along the
+      in-model affine path instead. A pass here supports "a gradient in this
+      model", not "efficiency established by a point mass".
+
+  - benchmark_id: A16_factorized_known_propensity
+    short_name: Known propensity block (restricted tangent)
+    source_type: textbook
+    source_citation: *bkrw
+    source_location: "Bickel, Klaassen, Ritov & Wellner (1993), Ch. 3 - the canonical gradient is the projection onto T of any gradient."
+    observed_data: "O = (X, A, Y) with the chain factorisation p(x)p(a|x)p(y|x,a)."
+    statistical_model: "factorized, with the p(A|X) block declared KNOWN: T = T_X (+) T_Y, a PROPER subspace of L^2_0(P)."
+    estimand: "Psi(P) = E_P[Y]"
+    model_restrictions:
+      - "p(A | X) is known, so its score block is removed from the tangent space."
+    nuisance_functions:
+      "E_P[Y]": "the mean"
+      "E_P[Y | X]": "the conditional mean given the covariate"
+      "E_P[Y | X, A]": "the conditional mean given covariate and treatment"
+    reference_eif:
+      latex: "\\phi^*_P(O) = \\{Y - E_P[Y | X, A]\\} + \\{E_P[Y | X] - E_P[Y]\\}"
+      centered: true
+      machine_readable: FACTORIZED_KNOWN_PROPENSITY
+      citation: *bkrw
+      notation_map: {"Y": "Y_star", "E_P[Y | X] - E_P[Y]": "Expectation(Y - Expectation(Y), X_star)", "E_P[Y | X, A] - E_P[Y]": "Expectation(Y - Expectation(Y), A_star, X_star)"}
+      transcription_note: >
+        The canonical gradient is the projection onto T = T_X (+) T_{Y|X,A} of
+        the nonparametric gradient Y - E[Y] (BKRW Ch. 3); the projection is the
+        sum of its T_{Y|X,A} component Y - E[Y | X, A] and its T_X component
+        E[Y | X] - E[Y]. The formula is written out from that statement for
+        this model; the page of the book was not read.
+    assumptions:
+      - "i.i.d. draws"
+      - "The conditional law of A given X is known exactly."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features: [restricted_tangent_projection, linear_functional]
+    difficulty: medium
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/factorized_known_propensity.json
+    case_module: benchmarks.literature_eif.specs.A16_factorized_known_propensity
+    reference_module: benchmarks.literature_eif.references.A_classical
+    tags: [fast]
+    proof_scope: >
+      Formal route retained_chain_projection_geometry (typed surface; Lean in
+      the formal lane). The kernel-checked core certificate and target-derivative
+      proof hold along the selected in-model paths and are opt-in; the tangent
+      connection is DECLARED (the factors marked known are taken as known) and
+      maximality of the efficiency claim is not proved. See
+      docs/formal-verification.md.
+    notes: >
+      A positive, restricted-tangent case that REQUIRES the projection. The
+      unprojected gradient Y - E[Y] is a gradient but does NOT lie in
+      T = T_X (+) T_Y once the A-block is removed, so it is not the efficient
+      influence function; the canonical gradient is its projection onto T,
+      Y - E[Y | X, A] + E[Y | X] - E[Y]. With the default pipeline (projection
+      on) AutoEIF returns that projection, compared here with the published
+      form by the ordinary layers (the printed atoms are identified with the
+      reference's quantities; equality then follows by algebra) and checked
+      numerically along the scores of the model's own tangent space. The diagnostic with the
+      projection switched off, which keeps the unprojected gradient and ends
+      CANDIDATE_NOT_EFFICIENT_FOR_MODEL, is a negative control and not a corpus
+      row (specs/A16_factorized_known_propensity.py, CONTROL_PROJECTION_OFF;
+      experiments/projection_ablation).

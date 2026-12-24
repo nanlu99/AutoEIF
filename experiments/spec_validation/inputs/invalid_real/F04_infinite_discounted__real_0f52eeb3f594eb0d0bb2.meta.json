@@ -1,0 +1,7 @@
+{
+ "case": "F04_infinite_discounted",
+ "violated_check": "from_dict|unknown fields in model.factors_: _",
+ "src": "F04_infinite_discounted__0f52eeb3f594eb0d0bb2",
+ "model": "Claude Sonnet 5.5",
+ "orig_detail": "the translated specification is not valid: unknown fields in model.factors[0]: ['coordinate']"
+}

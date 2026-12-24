@@ -1,0 +1,82 @@
+{
+ "case": "D01_ipsi_single",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "D01_ipsi_single#sys",
+  "ir": "(* (+ (* (^ (nuisance pi (obs X)) 2) (^ (param delta) 2) (const -1/1) (param psi_plug)) (* (^ (nuisance pi (obs X)) 2) (^ (param delta) 2) (nuisance mu1 (obs X))) (* (^ (nuisance pi (obs X)) 2) (const -1/1) (nuisance mu0 (obs X)) (param delta)) (* (^ (nuisance pi (obs X)) 2) (const -1/1) (nuisance mu1 (obs X)) (param delta)) (* (^ (nuisance pi (obs X)) 2) (const -1/1) (param psi_plug)) (* (^ (nuisance pi (obs X)) 2) (const 2/1) (param delta) (param psi_plug)) (* (^ (nuisance pi (obs X)) 2) (nuisance mu0 (obs X))) (* (^ (param delta) 2) (const -1/1) (nuisance mu1 (obs X)) (nuisance pi (obs X)) (obs A)) (* (^ (param delta) 2) (nuisance pi (obs X)) (obs A) (obs Y)) (* (const -1/1) (nuisance mu0 (obs X)) (nuisance pi (obs X)) (obs A)) (* (const -1/1) (nuisance mu0 (obs X)) (nuisance pi (obs X))) (* (const -1/1) (nuisance mu0 (obs X)) (obs A) (param delta)) (* (const -1/1) (nuisance pi (obs X)) (obs Y)) (* (const -1/1) (obs A) (obs Y)) (* (const -1/1) (param psi_plug)) (* (const -2/1) (nuisance pi (obs X)) (obs A) (obs Y) (param delta)) (* (const -2/1) (nuisance pi (obs X)) (param delta) (param psi_plug)) (* (const 2/1) (nuisance pi (obs X)) (param psi_plug)) (* (nuisance mu0 (obs X)) (nuisance pi (obs X)) (obs A) (param delta)) (* (nuisance mu0 (obs X)) (nuisance pi (obs X)) (param delta)) (* (nuisance mu0 (obs X)) (obs A)) (* (nuisance mu1 (obs X)) (nuisance pi (obs X)) (obs A) (param delta)) (* (nuisance pi (obs X)) (obs A) (obs Y)) (* (nuisance pi (obs X)) (obs Y) (param delta)) (* (obs A) (obs Y) (param delta)) (obs Y)) (^ (+ (* (^ (nuisance pi (obs X)) 2) (^ (param delta) 2)) (* (^ (nuisance pi (obs X)) 2) (const -2/1) (param delta)) (* (const -2/1) (nuisance pi (obs X))) (* (const 2/1) (nuisance pi (obs X)) (param delta)) (^ (nuisance pi (obs X)) 2) (const 1/1)) -1))",
+  "ir_sha": "01f50185e954e6584753ed5e97d04e4165a6cd7700c530f68a7cdb7d0f189142",
+  "run_candidate_sha": "01f50185e954e6584753ed5e97d04e4165a6cd7700c530f68a7cdb7d0f189142",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{A_{star} Y_{star} \\delta^{2} \\pi{\\left(X_{star} \\right)} - 2 A_{star} Y_{star} \\delta \\pi{\\left(X_{star} \\right)} + A_{star} Y_{star} \\delta + A_{star} Y_{star} \\pi{\\left(X_{star} \\right)} - A_{star} Y_{star} - A_{star} \\delta^{2} \\mu_{1}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)} + A_{star} \\delta \\mu_{0}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)} - A_{star} \\delta \\mu_{0}{\\left(X_{star} \\right)} + A_{star} \\delta \\mu_{1}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)} - A_{star} \\mu_{0}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)} + A_{star} \\mu_{0}{\\left(X_{star} \\right)} + Y_{star} \\delta \\pi{\\left(X_{star} \\right)} - Y_{star} \\pi{\\left(X_{star} \\right)} + Y_{star} - \\delta^{2} \\psi_{plug} \\pi^{2}{\\left(X_{star} \\right)} + \\delta^{2} \\mu_{1}{\\left(X_{star} \\right)} \\pi^{2}{\\left(X_{star} \\right)} + 2 \\delta \\psi_{plug} \\pi^{2}{\\left(X_{star} \\right)} - 2 \\delta \\psi_{plug} \\pi{\\left(X_{star} \\right)} - \\delta \\mu_{0}{\\left(X_{star} \\right)} \\pi^{2}{\\left(X_{star} \\right)} + \\delta \\mu_{0}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)} - \\delta \\mu_{1}{\\left(X_{star} \\right)} \\pi^{2}{\\left(X_{star} \\right)} - \\psi_{plug} \\pi^{2}{\\left(X_{star} \\right)} + 2 \\psi_{plug} \\pi{\\left(X_{star} \\right)} - \\psi_{plug} + \\mu_{0}{\\left(X_{star} \\right)} \\pi^{2}{\\left(X_{star} \\right)} - \\mu_{0}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)}}{\\delta^{2} \\pi^{2}{\\left(X_{star} \\right)} - 2 \\delta \\pi^{2}{\\left(X_{star} \\right)} + 2 \\delta \\pi{\\left(X_{star} \\right)} + \\pi^{2}{\\left(X_{star} \\right)} - 2 \\pi{\\left(X_{star} \\right)} + 1}",
+  "sstr": "(A_star*Y_star*delta**2*pi(X_star) - 2*A_star*Y_star*delta*pi(X_star) + A_star*Y_star*delta + A_star*Y_star*pi(X_star) - A_star*Y_star - A_star*delta**2*mu1(X_star)*pi(X_star) + A_star*delta*mu0(X_star)*pi(X_star) - A_star*delta*mu0(X_star) + A_star*delta*mu1(X_star)*pi(X_star) - A_star*mu0(X_star)*pi(X_star) + A_star*mu0(X_star) + Y_star*delta*pi(X_star) - Y_star*pi(X_star) + Y_star - delta**2*psi_plug*pi(X_star)**2 + delta**2*mu1(X_star)*pi(X_star)**2 + 2*delta*psi_plug*pi(X_star)**2 - 2*delta*psi_plug*pi(X_star) - delta*mu0(X_star)*pi(X_star)**2 + delta*mu0(X_star)*pi(X_star) - delta*mu1(X_star)*pi(X_star)**2 - psi_plug*pi(X_star)**2 + 2*psi_plug*pi(X_star) - psi_plug + mu0(X_star)*pi(X_star)**2 - mu0(X_star)*pi(X_star))/(delta**2*pi(X_star)**2 - 2*delta*pi(X_star)**2 + 2*delta*pi(X_star) + pi(X_star)**2 - 2*pi(X_star) + 1)",
+  "text_sha256": "0cce5f1884ebe19ecbd09e25f4e96410dd7068181004b1e019fb0a9d08167196",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "D01_ipsi_single#ctl:D01_known_propensity",
+   "key": "ce7bde0cbf8cd3254530",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (+ (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (obs Y)) (+ (* (const -1/1) (obs A)) (const 1/1)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) -1)) (nuisance mu0 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1))) (* (+ (* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (obs A)) (nuisance mu1 (obs X))) (nuisance pi (obs X)) (param delta))) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -1)) (* (const -1/1) (param psi_plug)))",
+   "ir_sha": "2b1d900d565c15b570260a5813290927c4290d56957390e09ceb610ebab81b19",
+   "latex": "- \\psi_{plug} + \\frac{\\delta \\left(\\frac{A_{star} \\left(Y_{star} - \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\pi{\\left(X_{star} \\right)}} + \\mu_{1}{\\left(X_{star} \\right)}\\right) \\pi{\\left(X_{star} \\right)} + \\left(1 - \\pi{\\left(X_{star} \\right)}\\right) \\left(\\frac{\\left(1 - A_{star}\\right) \\left(Y_{star} - \\mu_{0}{\\left(X_{star} \\right)}\\right)}{1 - \\pi{\\left(X_{star} \\right)}} + \\mu_{0}{\\left(X_{star} \\right)}\\right)}{\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1}",
+   "sstr": "-psi_plug + (delta*(A_star*(Y_star - mu1(X_star))/pi(X_star) + mu1(X_star))*pi(X_star) + (1 - pi(X_star))*((1 - A_star)*(Y_star - mu0(X_star))/(1 - pi(X_star)) + mu0(X_star)))/(delta*pi(X_star) - pi(X_star) + 1)",
+   "text_sha256": "8e5a0b8dffcb31092820afd2221f5e935e98b00ef10a40cce293cde2dd6f18e6"
+  },
+  {
+   "cand_id": "D01_ipsi_single#ctl:D01_pi_term_power_one",
+   "key": "6421c01eb806f5bc919d",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (+ (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (obs Y)) (+ (* (const -1/1) (obs A)) (const 1/1)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) -1)) (nuisance mu0 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1))) (* (+ (* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (obs A)) (nuisance mu1 (obs X))) (nuisance pi (obs X)) (param delta))) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -1)) (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (nuisance mu1 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (obs A)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -1) (param delta)) (* (const -1/1) (param psi_plug)))",
+   "ir_sha": "8cc7f2df44e17943bd2635929cde390090033af99261e3c380adb7fc99cde11e",
+   "latex": "\\frac{\\delta \\left(A_{star} - \\pi{\\left(X_{star} \\right)}\\right) \\left(- \\mu_{0}{\\left(X_{star} \\right)} + \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1} - \\psi_{plug} + \\frac{\\delta \\left(\\frac{A_{star} \\left(Y_{star} - \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\pi{\\left(X_{star} \\right)}} + \\mu_{1}{\\left(X_{star} \\right)}\\right) \\pi{\\left(X_{star} \\right)} + \\left(1 - \\pi{\\left(X_{star} \\right)}\\right) \\left(\\frac{\\left(1 - A_{star}\\right) \\left(Y_{star} - \\mu_{0}{\\left(X_{star} \\right)}\\right)}{1 - \\pi{\\left(X_{star} \\right)}} + \\mu_{0}{\\left(X_{star} \\right)}\\right)}{\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1}",
+   "sstr": "delta*(A_star - pi(X_star))*(-mu0(X_star) + mu1(X_star))/(delta*pi(X_star) - pi(X_star) + 1) - psi_plug + (delta*(A_star*(Y_star - mu1(X_star))/pi(X_star) + mu1(X_star))*pi(X_star) + (1 - pi(X_star))*((1 - A_star)*(Y_star - mu0(X_star))/(1 - pi(X_star)) + mu0(X_star)))/(delta*pi(X_star) - pi(X_star) + 1)",
+   "text_sha256": "35ef9df6de26643612294469d00cd92b47ba43ede70e647e85714d0d3484fc16"
+  },
+  {
+   "cand_id": "D01_ipsi_single#ctl:D01_pi_term_sign",
+   "key": "21b560213038c8c26195",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (+ (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (obs Y)) (+ (* (const -1/1) (obs A)) (const 1/1)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) -1)) (nuisance mu0 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1))) (* (+ (* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (obs A)) (nuisance mu1 (obs X))) (nuisance pi (obs X)) (param delta))) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -1)) (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (nuisance mu1 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (obs A)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -2) (const -1/1) (param delta)) (* (const -1/1) (param psi_plug)))",
+   "ir_sha": "a9a1bc1f055883610636f98df04f06462d7664d985bacc18682cef40c8d503c0",
+   "latex": "- \\frac{\\delta \\left(A_{star} - \\pi{\\left(X_{star} \\right)}\\right) \\left(- \\mu_{0}{\\left(X_{star} \\right)} + \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\left(\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1\\right)^{2}} - \\psi_{plug} + \\frac{\\delta \\left(\\frac{A_{star} \\left(Y_{star} - \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\pi{\\left(X_{star} \\right)}} + \\mu_{1}{\\left(X_{star} \\right)}\\right) \\pi{\\left(X_{star} \\right)} + \\left(1 - \\pi{\\left(X_{star} \\right)}\\right) \\left(\\frac{\\left(1 - A_{star}\\right) \\left(Y_{star} - \\mu_{0}{\\left(X_{star} \\right)}\\right)}{1 - \\pi{\\left(X_{star} \\right)}} + \\mu_{0}{\\left(X_{star} \\right)}\\right)}{\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1}",
+   "sstr": "-delta*(A_star - pi(X_star))*(-mu0(X_star) + mu1(X_star))/(delta*pi(X_star) - pi(X_star) + 1)**2 - psi_plug + (delta*(A_star*(Y_star - mu1(X_star))/pi(X_star) + mu1(X_star))*pi(X_star) + (1 - pi(X_star))*((1 - A_star)*(Y_star - mu0(X_star))/(1 - pi(X_star)) + mu0(X_star)))/(delta*pi(X_star) - pi(X_star) + 1)",
+   "text_sha256": "c2d5969f80e2503d8f3ec2e66228013f482047972b9f577181e68bcf06f00b74"
+  },
+  {
+   "cand_id": "D01_ipsi_single#ctl:D01_fixed_mixture_aipw",
+   "key": "f8184ba5b2a8ee64ac98",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) (nuisance mu0 (obs X))) (* (nuisance mu1 (obs X)) (nuisance pi (obs X)) (param delta))) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -1)) (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (nuisance mu1 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (obs A)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -2) (param delta)) (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (obs Y)) (+ (* (const -1/1) (obs A)) (const 1/1)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) -1)) (* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (obs A)) (* (const -1/1) (param psi_plug)))",
+   "ir_sha": "195928d9c4cd1f73dbec976d6640e7d65a7c2bdb05d671436a075bb2707403cf",
+   "latex": "\\frac{A_{star} \\left(Y_{star} - \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\pi{\\left(X_{star} \\right)}} + \\frac{\\delta \\left(A_{star} - \\pi{\\left(X_{star} \\right)}\\right) \\left(- \\mu_{0}{\\left(X_{star} \\right)} + \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\left(\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1\\right)^{2}} - \\psi_{plug} + \\frac{\\left(1 - A_{star}\\right) \\left(Y_{star} - \\mu_{0}{\\left(X_{star} \\right)}\\right)}{1 - \\pi{\\left(X_{star} \\right)}} + \\frac{\\delta \\mu_{1}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)} + \\left(1 - \\pi{\\left(X_{star} \\right)}\\right) \\mu_{0}{\\left(X_{star} \\right)}}{\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1}",
+   "sstr": "A_star*(Y_star - mu1(X_star))/pi(X_star) + delta*(A_star - pi(X_star))*(-mu0(X_star) + mu1(X_star))/(delta*pi(X_star) - pi(X_star) + 1)**2 - psi_plug + (1 - A_star)*(Y_star - mu0(X_star))/(1 - pi(X_star)) + (delta*mu1(X_star)*pi(X_star) + (1 - pi(X_star))*mu0(X_star))/(delta*pi(X_star) - pi(X_star) + 1)",
+   "text_sha256": "d8338650d052bff78f3ca3d89a2327dae9967f6f8e75a4f2ad05b8fd5ef9e932"
+  },
+  {
+   "cand_id": "D01_ipsi_single#ctl:D01_uncentered",
+   "key": "586e54460f9776536a91",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (+ (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (obs Y)) (+ (* (const -1/1) (obs A)) (const 1/1)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) -1)) (nuisance mu0 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1))) (* (+ (* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (obs A)) (nuisance mu1 (obs X))) (nuisance pi (obs X)) (param delta))) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -1)) (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (nuisance mu1 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (obs A)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -2) (param delta)))",
+   "ir_sha": "8a62a9af2caec15e4bf4baf0c165ab73580d8224cfecf25267631b4000f6634f",
+   "latex": "\\frac{\\delta \\left(A_{star} - \\pi{\\left(X_{star} \\right)}\\right) \\left(- \\mu_{0}{\\left(X_{star} \\right)} + \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\left(\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1\\right)^{2}} + \\frac{\\delta \\left(\\frac{A_{star} \\left(Y_{star} - \\mu_{1}{\\left(X_{star} \\right)}\\right)}{\\pi{\\left(X_{star} \\right)}} + \\mu_{1}{\\left(X_{star} \\right)}\\right) \\pi{\\left(X_{star} \\right)} + \\left(1 - \\pi{\\left(X_{star} \\right)}\\right) \\left(\\frac{\\left(1 - A_{star}\\right) \\left(Y_{star} - \\mu_{0}{\\left(X_{star} \\right)}\\right)}{1 - \\pi{\\left(X_{star} \\right)}} + \\mu_{0}{\\left(X_{star} \\right)}\\right)}{\\delta \\pi{\\left(X_{star} \\right)} - \\pi{\\left(X_{star} \\right)} + 1}",
+   "sstr": "delta*(A_star - pi(X_star))*(-mu0(X_star) + mu1(X_star))/(delta*pi(X_star) - pi(X_star) + 1)**2 + (delta*(A_star*(Y_star - mu1(X_star))/pi(X_star) + mu1(X_star))*pi(X_star) + (1 - pi(X_star))*((1 - A_star)*(Y_star - mu0(X_star))/(1 - pi(X_star)) + mu0(X_star)))/(delta*pi(X_star) - pi(X_star) + 1)",
+   "text_sha256": "27f89e097bf45433a14204cb4b997480baa6d795ccbe4aa30810166d40327e21"
+  }
+ ]
+}

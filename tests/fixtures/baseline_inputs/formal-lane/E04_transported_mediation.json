@@ -1,0 +1,108 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:42:27+00:00",
+  "tree_digest": "2580e6ae1a7b1431"
+ },
+ "benchmark_id": "E04_transported_mediation",
+ "comparison_status": "EXACT_REFERENCE_FORM",
+ "declared_entry_surface": "dsl",
+ "entry_surface": "dsl",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "A",
+ "error": "",
+ "expression_size": {
+  "chars": 7310,
+  "nodes": 1450,
+  "ops": 529
+ },
+ "family": "E",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "4e413c9878b7d28d1eb05a3cea97b57395dbd17b3fb904d1d2f2471c6b12d5eb",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "closure rule leaf: definition of a registered conditional mean",
+     "closure rule recognise: definition of a registered conditional mean / of the target",
+     "closure rule held: definition of a registered conditional mean read at a HELD coordinate: E[h(V, x) | C] with x held (neither integrated nor conditioned on) is N(x, c) for N(x; C) := E[h(V, x) | C], x not among N's conditioning coordinates",
+     "closure rule population: definition of a population-specific conditional pmf: f_{S,C,V}(s0, c, v) = P(V = v | C = c, S = s0) f_{S,C}(s0, c), only at the definition's own level s0",
+     "closure rule selection: selection odds for a binary population indicator S: f_{S,C}(s1, c) = P(S = s1 | C = c) / P(S = s0 | C = c) f_{S,C}(s0, c) (P(S = s0 | C) > 0)",
+     "closure rule binary: the declared binary coordinates take values in {0, 1}; definition of a conditional pmf (which sums to one over {0, 1})",
+     "closure rule tower_named: tower property: E[H k(B) | C] = E[N(B) k(B) | C] for a registered N := E[H | B, C] with C exactly N's fixed levels (integrability)",
+     "closure rule bayes: Bayes' rule for a binary conditioning coordinate V: E[h(B) | V = v, C] = E[h(B) P(V = v | B, C) | C] / P(V = v | C) (P(V = v | C) > 0)",
+     "closure rule linear: linearity of conditional expectation (integrability)",
+     "binary normal form over the population and the treatment"
+    ]
+   },
+   "checks": [
+    "structure: outcome Y (continuous); population S, treatment A (the two coordinates held at fixed levels); covariate W, intermediate Z, mediator M (discrete); a' = 1, a* = 0",
+    "functional: compiler.lower(DSL) == compiler.lower(the production transported-mediation target) for exactly one of 24 role and arm assignments, up to bound-variable names and expansion"
+   ],
+   "spec": {
+    "estimand": {
+     "active": 1,
+     "control": 0,
+     "covariate": "W",
+     "intermediate": "Z",
+     "kind": "transported_mediation",
+     "mediator": "M",
+     "outcome": "Y",
+     "population": "S",
+     "treatment": "A"
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "S",
+      "W",
+      "A",
+      "Z",
+      "M",
+      "Y"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": "UNSUPPORTED",
+   "finite": "PASS"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "transported_mediation",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "(Y_star*f_S_A(0, 0)*f_S_W_A(0, W_star, 0)**2*f_S_W_A_M(0, W_star, 0, M_star)*f_S_W_A_Z(0, W_star, 1, Z_star)*KroneckerDe...",
+ "raw_output_chars": 7310,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_REFERENCE_MATCH"
+}

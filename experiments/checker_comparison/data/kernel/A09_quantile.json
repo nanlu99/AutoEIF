@@ -1,0 +1,218 @@
+{
+ "case": "A09_quantile",
+ "correct": {
+  "cand_id": "A09_quantile#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 130.175039768219,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "scalar_estimating_equation_threshold",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "02a211cd87143b917d83a5620ba43b67c69b6c0521692013d22d7c7f12a6bbc6",
+   "candidate_ir": "(* (+ (* (const -3/1) (step (+ (* (const -1/1) (obs Y)) (param q)))) (const 1/1)) (^ (density Y (param q)) -1) (const 1/3))",
+   "warnings": [
+    "the discrete (exact) numerical layer is inapplicable to this estimand: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is the applicable falsifier. The continuous layer is therefore the only independent falsification of the compiled derivative."
+   ],
+   "numerical_status": "UNSUPPORTED",
+   "numerical_detail": {
+    "reason": "the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is the applicable falsifier."
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "02a211cd87143b917d83a5620ba43b67c69b6c0521692013d22d7c7f12a6bbc6"
+ },
+ "wrong": {
+  "A09_quantile#ctl:sign_flipped_quantile": {
+   "outcome": "rejected_numerical",
+   "seconds": 31.118889093399048,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "scalar_estimating_equation_threshold",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "13f7486e7c427734a56818f09caaa492be4bee70f551775048fce38a45a41647",
+    "candidate_ir": "",
+    "warnings": [
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is the applicable falsifier. The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: law 'uniform', score 'Y', path 'affine': d\u03a8/dt = 0.44444437 but \u222b\u03c6\u00b7s dP = -0.44444444; error 8.889e-01 does not shrink with the step size; law 'uniform', score 'Y', path 'exp_tilt': d\u03a8/dt = 0.44444437 but \u222b\u03c6\u00b7s dP = -0.44444444; error 8.889e-01 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is the applicable falsifier."
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "13f7486e7c427734a56818f09caaa492be4bee70f551775048fce38a45a41647",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "13f7486e7c427734a56818f09caaa492be4bee70f551775048fce38a45a41647",
+   "reused_pool_run": false
+  },
+  "A09_quantile#ctl:missing_density": {
+   "outcome": "rejected_numerical",
+   "seconds": 33.01406288146973,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "scalar_estimating_equation_threshold",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "b9ea52901587d18adb1d7eb19db45843007f2112a60d9d50f4bb920d3731aeba",
+    "candidate_ir": "",
+    "warnings": [
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is the applicable falsifier. The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: law 'uniform', score 'Y', path 'affine': d\u03a8/dt = 0.44444437 but \u222b\u03c6\u00b7s dP = 0.22222222; error 2.222e-01 does not shrink with the step size; law 'uniform', score 'Y', path 'exp_tilt': d\u03a8/dt = 0.44444437 but \u222b\u03c6\u00b7s dP = 0.22222222; error 2.222e-01 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is the applicable falsifier."
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "b9ea52901587d18adb1d7eb19db45843007f2112a60d9d50f4bb920d3731aeba",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "b9ea52901587d18adb1d7eb19db45843007f2112a60d9d50f4bb920d3731aeba",
+   "reused_pool_run": false
+  },
+  "A09_quantile#ctl:uncentered_indicator_over_density": {
+   "outcome": "rejected_numerical",
+   "seconds": 34.58308529853821,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "scalar_estimating_equation_threshold",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "f448e16c211f5c54ab3a1a3217e184c709af43d7dbbdde4bcce1f5246190c8b1",
+    "candidate_ir": "",
+    "warnings": [
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is the applicable falsifier. The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: law 'uniform': E_P[\u03c6] = 6.667e-01 \u2260 0; law 'smooth-unimodal': E_P[\u03c6] = 5.400e-01 \u2260 0",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is the applicable falsifier."
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "f448e16c211f5c54ab3a1a3217e184c709af43d7dbbdde4bcce1f5246190c8b1",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "f448e16c211f5c54ab3a1a3217e184c709af43d7dbbdde4bcce1f5246190c8b1",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

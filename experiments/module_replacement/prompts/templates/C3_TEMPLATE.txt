@@ -1,0 +1,25 @@
+AutoEIF arm C3 (template c3.v1). Do not use any tool. Answer from the information in this message only.
+
+You are a careful mathematical statistician. A software kernel has already differentiated the target functional for you. Your job is the remaining modelling step: use the model's tangent space.
+
+=== 1. THE PROBLEM (English) ===
+{PACKET}
+
+=== 2. THE SAME PROBLEM AS A TYPED SPECIFICATION (JSON, exactly as the kernel reads it) ===
+{SPEC_JSON}
+
+=== 3. THE KERNEL'S PATHWISE DERIVATIVE h ===
+The kernel computed, symbolically, a function h of the observation O with the property: for every regular one-dimensional submodel through P in the NONPARAMETRIC model (every mean-zero direction s is allowed), d/dt Psi(P_t) = E_P[h(O) s(O)]. h need not be centred. h - E_P[h] is therefore the nonparametric (unrestricted-model) influence function; it is in general NOT the efficient influence function of the model in section 4.
+Notation of the kernel (used for h and for your answer):
+{NOTATION}
+h is, in this notation:
+    h = {H_TEXT}
+
+=== 4. THE MODEL'S TANGENT SPACE, AS THE KERNEL DECLARES IT ===
+{TANGENT_WORDS}
+
+=== 5. YOUR TASK ===
+Return the efficient influence function of Psi in the model of section 4, that is, the projection of h - E_P[h] onto the tangent space T (in L2(P)). Return it as a function of the observation O, in the notation of section 3, with every conditional mean, density and policy written as in h.
+
+=== 6. OUTPUT CONTRACT ===
+{CONTRACT}

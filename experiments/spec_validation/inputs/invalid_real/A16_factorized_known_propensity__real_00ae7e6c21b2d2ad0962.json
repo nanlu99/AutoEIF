@@ -1,0 +1,44 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "X",
+   "A",
+   "Y"
+  ],
+  "factors": [
+   {
+    "of": "X",
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "status": "known"
+   },
+   {
+    "of": "Y",
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "The conditional law of A given X is the known, fixed probability kernel π₀(· | X), the same for every P in the model.",
+   "E_P[Y²] < ∞."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "known_component",
+    "of": "A",
+    "given": [
+     "X"
+    ]
+   }
+  ]
+ }
+}

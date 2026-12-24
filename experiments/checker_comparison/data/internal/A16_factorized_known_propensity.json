@@ -1,0 +1,69 @@
+{
+ "case": "A16_factorized_known_propensity",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A16_factorized_known_propensity#sys",
+  "ir": "(+ (+ (* (E (+ (* (E (obs Y)) (const -1/1)) (obs Y))) (const -1/1)) (E| (X) (+ (* (E (obs Y)) (const -1/1)) (obs Y)))) (+ (* (E| (A X) (+ (* (E (obs Y)) (const -1/1)) (obs Y))) (const -1/1)) (E| (A X Y) (+ (* (E (obs Y)) (const -1/1)) (obs Y)))))",
+  "ir_sha": "493ea4b13e654d31f3cb9a61e9dad774495db2d36394ffaf7441c5a15679656d",
+  "run_candidate_sha": "493ea4b13e654d31f3cb9a61e9dad774495db2d36394ffaf7441c5a15679656d",
+  "same_as_run_candidate": true,
+  "latex": "- \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right]\\right] + \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; X_{star}\\right] - \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; A_{star},\\,X_{star}\\right] + \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; A_{star},\\,X_{star},\\,Y_{star}\\right]",
+  "sstr": "-Expectation(Y - Expectation(Y)) + Expectation(Y - Expectation(Y), X_star) - Expectation(Y - Expectation(Y), A_star, X_star) + Expectation(Y - Expectation(Y), A_star, X_star, Y_star)",
+  "text_sha256": "530e3156d810e9ed204d31276cf2c36f3e26b6494592cf16ae09ff212fb3a13b",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A16_factorized_known_propensity#ctl:nonparametric_gradient_Y_minus_psi",
+   "key": "4354c92d6a59825464f1",
+   "status": "bridged",
+   "kernel_outcome": "rejected_tangent",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+   "ir_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+   "sstr": "Y_star - Expectation(Y)",
+   "text_sha256": "30328362b7304300d60fe77c19bb2431d06f6d4c3b7dff1f4a3eea8388591081"
+  },
+  {
+   "cand_id": "A16_factorized_known_propensity#ctl:residual_only_Y_minus_mu",
+   "key": "cf161b85514951ee72c0",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E| (A X) (obs Y)) (const -1/1)) (obs Y))",
+   "ir_sha": "b5f989ed17796addfb04f0c1e05f190f7183a0798a8112186672cec82ef6b465",
+   "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,X_{star}\\right]",
+   "sstr": "Y_star - Expectation(Y, A_star, X_star)",
+   "text_sha256": "f68edc75f73d790fc3ea8cce64bd9f860369bf8366b80b5e1df1772e0a875fa2"
+  },
+  {
+   "cand_id": "A16_factorized_known_propensity#ctl:covariate_term_only",
+   "key": "ffdd0e9a30f72342342e",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (obs Y)) (const -1/1)) (E| (X) (obs Y)))",
+   "ir_sha": "1ababe6ad361f1084c1ff5c586eaeed939001d7f51d214544f33d0bba693c3ec",
+   "latex": "- \\mathbb{E}\\!\\left[Y\\right] + \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{star}\\right]",
+   "sstr": "-Expectation(Y) + Expectation(Y, X_star)",
+   "text_sha256": "a4df81849daccdbfed6238cd7936725d2261dbcc86394d3f86fd94747bc728d3"
+  },
+  {
+   "cand_id": "A16_factorized_known_propensity#ctl:uncentered",
+   "key": "f4667ae00a04a22846af",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E| (A X) (obs Y)) (const -1/1)) (E| (X) (obs Y)) (obs Y))",
+   "ir_sha": "9a25fad0dfe525c32d3165f410996ee67ed7390df23131101626faeffb410c2e",
+   "latex": "Y_{star} + \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{star}\\right] - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,X_{star}\\right]",
+   "sstr": "Y_star + Expectation(Y, X_star) - Expectation(Y, A_star, X_star)",
+   "text_sha256": "f53c4cb661cb637da9a3c3d516819f0ecb3d01d8040883c4806252f4431cf1a6"
+  }
+ ]
+}

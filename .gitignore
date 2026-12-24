@@ -1,0 +1,50 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.venv/
+.cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+docs/_build/
+.DS_Store
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.bbl
+*.blg
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+
+# Locally built pinned-StatLean oleans (large binaries, reproducible via lean/scripts/build_pinned.sh)
+lean/build/
+
+# The CLI writes here by default (--out-dir).
+autoeif-out/
+
+# Literature EIF benchmark: per-case intermediate artifacts and shards. The
+# merged, provenance-stamped baseline IS tracked.
+benchmarks/literature_eif/results/_artifacts/
+benchmarks/literature_eif/results/_formal/_artifacts/
+benchmarks/literature_eif/results/_shards/
+benchmarks/literature_eif/results/_formal/
+benchmarks/literature_eif/results/_runs/
+benchmarks/literature_eif/results/_formal_shards/
+
+# Lean phase timings written next to generated certificates (diagnostic only).
+# The phase records under experiments/module_replacement/c3/controls/artifacts/
+# and examples/matrix_and_adaptive/outputs/ are tracked: they are part of those
+# recorded runs (described in their READMEs; the control records are counted by
+# tests/test_experiment_evidence_complete.py, the example outputs are hashed in
+# outputs/SHA256SUMS.txt).
+examples/bundles/*/lean/*.phases.json

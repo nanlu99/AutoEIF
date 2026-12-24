@@ -1,0 +1,75 @@
+{
+ "case": "D01_ipsi_single",
+ "kind": "incremental_propensity_mean",
+ "model": "nonparametric",
+ "observation": [
+  "Y",
+  "A",
+  "X"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 1.3628151416778564,
+ "raw": "(A_star*Y_star*delta**2*pi(X_star) - 2*A_star*Y_star*delta*pi(X_star) + A_star*Y_star*delta + A_star*Y_star*pi(X_star) - A_star*Y_star - A_star*delta**2*mu1(X_star)*pi(X_star) + A_star*delta*mu0(X_star)*pi(X_star) - A_star*delta*mu0(X_star) + A_star*delta*mu1(X_star)*pi(X_star) - A_star*mu0(X_star)*pi(X_star) + A_star*mu0(X_star) + Y_star*delta*pi(X_star) - Y_star*pi(X_star) + Y_star - delta**2*psi_plug*pi(X_star)**2 + delta**2*mu1(X_star)*pi(X_star)**2 + 2*delta*psi_plug*pi(X_star)**2 - 2*delta*psi_plug*pi(X_star) - delta*mu0(X_star)*pi(X_star)**2 + delta*mu0(X_star)*pi(X_star) - delta*mu1(X_star)*pi(X_star)**2 - psi_plug*pi(X_star)**2 + 2*psi_plug*pi(X_star) - psi_plug + mu0(X_star)*pi(X_star)**2 - mu0(X_star)*pi(X_star))/(delta**2*pi(X_star)**2 - 2*delta*pi(X_star)**2 + 2*delta*pi(X_star) + pi(X_star)**2 - 2*pi(X_star) + 1)",
+ "raw_srepr": "Mul(Pow(Add(Mul(Pow(Symbol('delta', positive=True), Integer(2)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(-1), Integer(2), Symbol('delta', positive=True), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(2), Symbol('delta', positive=True), Function('pi')(Symbol('X_star', real=True))), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2)), Mul(Integer(-1), Integer(2), Function('pi')(Symbol('X_star', real=True))), Integer(1)), Integer(-1)), Add(Mul(Symbol('A_star', real=True), Symbol('Y_star', real=True), Pow(Symbol('delta', positive=True), Integer(2)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Integer(2), Symbol('A_star', real=True), Symbol('Y_star', real=True), Symbol('delta', positive=True), Function('pi')(Symbol('X_star', real=True))), Mul(Symbol('A_star', real=True), Symbol('Y_star', real=True), Symbol('delta', positive=True)), Mul(Symbol('A_star', real=True), Symbol('Y_star', real=True), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('A_star', real=True), Symbol('Y_star', real=True)), Mul(Integer(-1), Symbol('A_star', real=True), Pow(Symbol('delta', positive=True), Integer(2)), Function('mu1')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Symbol('A_star', real=True), Symbol('delta', positive=True), Function('mu0')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('A_star', real=True), Symbol('delta', positive=True), Function('mu0')(Symbol('X_star', real=True))), Mul(Symbol('A_star', real=True), Symbol('delta', positive=True), Function('mu1')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('A_star', real=True), Function('mu0')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Symbol('A_star', real=True), Function('mu0')(Symbol('X_star', real=True))), Mul(Symbol('Y_star', real=True), Symbol('delta', positive=True), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('Y_star', real=True), Function('pi')(Symbol('X_star', real=True))), Symbol('Y_star', real=True), Mul(Integer(-1), Pow(Symbol('delta', positive=True), Integer(2)), Symbol('psi_plug', real=True), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Pow(Symbol('delta', positive=True), Integer(2)), Function('mu1')(Symbol('X_star', real=True)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(2), Symbol('delta', positive=True), Symbol('psi_plug', real=True), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(-1), Integer(2), Symbol('delta', positive=True), Symbol('psi_plug', real=True), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('delta', positive=True), Function('mu0')(Symbol('X_star', real=True)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Symbol('delta', positive=True), Function('mu0')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('delta', positive=True), Function('mu1')(Symbol('X_star', real=True)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(-1), Symbol('psi_plug', real=True), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(2), Symbol('psi_plug', real=True), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('psi_plug', real=True)), Mul(Function('mu0')(Symbol('X_star', real=True)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(-1), Function('mu0')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True)))))",
+ "compiled": "(A_star*Y_star*delta**2*pi(X_star) - 2*A_star*Y_star*delta*pi(X_star) + A_star*Y_star*delta + A_star*Y_star*pi(X_star) - A_star*Y_star - A_star*delta**2*mu1(X_star)*pi(X_star) + A_star*delta*mu0(X_star)*pi(X_star) - A_star*delta*mu0(X_star) + A_star*delta*mu1(X_star)*pi(X_star) - A_star*mu0(X_star)*pi(X_star) + A_star*mu0(X_star) + Y_star*delta*pi(X_star) - Y_star*pi(X_star) + Y_star - delta**2*psi_plug*pi(X_star)**2 + delta**2*mu1(X_star)*pi(X_star)**2 + 2*delta*psi_plug*pi(X_star)**2 - 2*delta*psi_plug*pi(X_star) - delta*mu0(X_star)*pi(X_star)**2 + delta*mu0(X_star)*pi(X_star) - delta*mu1(X_star)*pi(X_star)**2 - psi_plug*pi(X_star)**2 + 2*psi_plug*pi(X_star) - psi_plug + mu0(X_star)*pi(X_star)**2 - mu0(X_star)*pi(X_star))/(delta**2*pi(X_star)**2 - 2*delta*pi(X_star)**2 + 2*delta*pi(X_star) + pi(X_star)**2 - 2*pi(X_star) + 1)",
+ "compiled_srepr": "Mul(Pow(Add(Mul(Pow(Symbol('delta', positive=True), Integer(2)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(-1), Integer(2), Symbol('delta', positive=True), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(2), Symbol('delta', positive=True), Function('pi')(Symbol('X_star', real=True))), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2)), Mul(Integer(-1), Integer(2), Function('pi')(Symbol('X_star', real=True))), Integer(1)), Integer(-1)), Add(Mul(Symbol('A_star', real=True), Symbol('Y_star', real=True), Pow(Symbol('delta', positive=True), Integer(2)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Integer(2), Symbol('A_star', real=True), Symbol('Y_star', real=True), Symbol('delta', positive=True), Function('pi')(Symbol('X_star', real=True))), Mul(Symbol('A_star', real=True), Symbol('Y_star', real=True), Symbol('delta', positive=True)), Mul(Symbol('A_star', real=True), Symbol('Y_star', real=True), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('A_star', real=True), Symbol('Y_star', real=True)), Mul(Integer(-1), Symbol('A_star', real=True), Pow(Symbol('delta', positive=True), Integer(2)), Function('mu1')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Symbol('A_star', real=True), Symbol('delta', positive=True), Function('mu0')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('A_star', real=True), Symbol('delta', positive=True), Function('mu0')(Symbol('X_star', real=True))), Mul(Symbol('A_star', real=True), Symbol('delta', positive=True), Function('mu1')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('A_star', real=True), Function('mu0')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Symbol('A_star', real=True), Function('mu0')(Symbol('X_star', real=True))), Mul(Symbol('Y_star', real=True), Symbol('delta', positive=True), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('Y_star', real=True), Function('pi')(Symbol('X_star', real=True))), Symbol('Y_star', real=True), Mul(Integer(-1), Pow(Symbol('delta', positive=True), Integer(2)), Symbol('psi_plug', real=True), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Pow(Symbol('delta', positive=True), Integer(2)), Function('mu1')(Symbol('X_star', real=True)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(2), Symbol('delta', positive=True), Symbol('psi_plug', real=True), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(-1), Integer(2), Symbol('delta', positive=True), Symbol('psi_plug', real=True), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('delta', positive=True), Function('mu0')(Symbol('X_star', real=True)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Symbol('delta', positive=True), Function('mu0')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('delta', positive=True), Function('mu1')(Symbol('X_star', real=True)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(-1), Symbol('psi_plug', real=True), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(2), Symbol('psi_plug', real=True), Function('pi')(Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('psi_plug', real=True)), Mul(Function('mu0')(Symbol('X_star', real=True)), Pow(Function('pi')(Symbol('X_star', real=True)), Integer(2))), Mul(Integer(-1), Function('mu0')(Symbol('X_star', real=True)), Function('pi')(Symbol('X_star', real=True)))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "mu0",
+  "mu1",
+  "pi"
+ ],
+ "param_names": [
+  "delta",
+  "psi_plug"
+ ],
+ "nuisances": [
+  {
+   "name": "pi",
+   "expr": "Expectation(target=RV(name='A', continuous=False), given=(X,), over=())",
+   "params": []
+  },
+  {
+   "name": "mu1",
+   "expr": "Expectation(target=RV(name='Y', continuous=True), given=(Eq(A, 1), X), over=())",
+   "params": []
+  },
+  {
+   "name": "mu0",
+   "expr": "Expectation(target=RV(name='Y', continuous=True), given=(Eq(A, 0), X), over=())",
+   "params": []
+  }
+ ],
+ "density_bindings": {
+  "f_X": {
+   "coordinates": [
+    "X"
+   ],
+   "modality": [
+    "continuous"
+   ],
+   "integrated_out": [
+    "Y",
+    "A"
+   ],
+   "role": "rv_marginal_of_joint"
+  },
+  "f_A_X": {
+   "coordinates": [
+    "A",
+    "X"
+   ],
+   "modality": [
+    "discrete",
+    "continuous"
+   ],
+   "integrated_out": [
+    "Y"
+   ],
+   "role": "partial_marginal_of_joint"
+  }
+ },
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

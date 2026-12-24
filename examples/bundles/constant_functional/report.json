@@ -1,0 +1,353 @@
+{
+  "adjudication": {
+    "adjudicator_version": "autoeif.adjudication.v1",
+    "certified": false,
+    "controls": {},
+    "identification": "OBSERVED_DATA_TARGET",
+    "mechanism": "NONE",
+    "model_sha256": "f78cafe1c542bb7a182c1f9353ffdd948b7402a77aadae4b72fe70e02b07aad4",
+    "open_conditions": [],
+    "request_sha256": "c734baff188791577146654267ec9e104dee0fe2c6425ed2809a437b8d2b95ca",
+    "scope": "NONE",
+    "search_complete": true,
+    "selected_by": "the declared model and the target; no candidate is read",
+    "structural_reason": "no full-data model is declared: the target is a functional of the observed-data law",
+    "target_sha256": "3d330d52b641be239a6057cbca43d60ac0bdad3eb29761b0bad133971b68dc33",
+    "theorem_reference": "",
+    "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+    "witness": {},
+    "witness_sha256": ""
+  },
+  "assumptions": [
+    "Observations are i.i.d. draws from P.",
+    "P is a probability measure on the observation space.",
+    "The model is locally nonparametric: the tangent space is all of L\u00b2\u2080(P)."
+  ],
+  "candidate": {
+    "canonical_ir": "(const 0/1)",
+    "latex": "0",
+    "replay_json": "{\"node\":{\"op\":\"const\",\"value\":\"0\"},\"sha256\":\"c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff\",\"version\":1}",
+    "sha256": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+    "sympy": "0"
+  },
+  "compiled_derivative": {
+    "canonical_ir": "(const 0/1)",
+    "sha256": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff"
+  },
+  "contract_binding": {
+    "candidate_ir_sha256": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+    "candidate_is_derived": true,
+    "contract_sha256": "e7e8235d4ae9470a924b6809cef711fe6c0b8fbc1ba65af44d9ae1e79f55d2f2",
+    "derived_candidate_ir_sha256": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+    "projected": false,
+    "returned_expression_sha256": "9937a9eb6b34cd5953bb3d90a0353df5266b6568f4040558fb75e05b051f598c"
+  },
+  "dependency_contract": {
+    "assumptions": [],
+    "available": true,
+    "by_head": [
+      [
+        "f",
+        "law"
+      ]
+    ],
+    "conditions": [],
+    "contract_sha256": "e7e8235d4ae9470a924b6809cef711fe6c0b8fbc1ba65af44d9ae1e79f55d2f2",
+    "density_bindings": {},
+    "free_symbols": [],
+    "held_arguments": [],
+    "integration_variables": [
+      "Y"
+    ],
+    "nuisances": [],
+    "reason": "",
+    "schema": 2,
+    "sources": [
+      "law:P"
+    ],
+    "target": {
+      "expression": "Expectation(target=1, given=(), over=())",
+      "kind": "Estimand",
+      "sha256": "7a58e7b4b6296d061bc34e5f97084c06249dba0a6833088245a1d2f5a63dbaaf"
+    },
+    "trace": [
+      {
+        "sha256": "e6ade4452243d4c711039e89f64986de8c25bc4b26f6b990c949eaa119241cb4",
+        "stage": "lowered_input"
+      },
+      {
+        "sha256": "d714fcd11a0389f76287571378aecf03328692e0ac07e4601d0f784304fe65b1",
+        "stage": "sifted_derivative_before_refold"
+      },
+      {
+        "sha256": "9937a9eb6b34cd5953bb3d90a0353df5266b6568f4040558fb75e05b051f598c",
+        "stage": "returned_expression"
+      }
+    ],
+    "unresolved_obligations": [],
+    "varies_with_P": true
+  },
+  "error": "",
+  "estimand": "\u03a8(P) = E_P[1]  (constant functional)",
+  "formal_not_completed_detail": "",
+  "formal_not_completed_reason": "",
+  "formal_unsupported_reason": "",
+  "formal_verification": {
+    "artifact_path": "examples/bundles/constant_functional/lean/AutoEIFCertificate_c763009b0d0f.lean",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "candidate_bound": true,
+    "certificate_sha256": "2f0771decf0738ace878620ad6fa17c72d914d593ef2f499216681cf7a4e7a67",
+    "contained": true,
+    "containment": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+    "derivative_bound": true,
+    "expected_type": "\u2200 {\u03a9 : Type*} [MeasurableSpace \u03a9] (P : Measure \u03a9) [IsProbabilityMeasure P],\n  Pathwise.IsEfficientInfluenceFunction\n    P (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))\n    (derivative_is_zero P (\u22a4 : Submodule \u211d \u21a5(L2ZeroMean P))).derivative\n    (candidate P).toL2ZeroMean",
+    "lean_toolchain": "leanprover/lean4:v4.29.1",
+    "missing_modules": [],
+    "prelude_pins": [],
+    "prelude_reference": {
+      "constants": {
+        "AutoEIF.Generated.candidate": [
+          "generated",
+          "9725193"
+        ],
+        "AutoEIF.Generated.derivative_is_zero": [
+          "generated",
+          "629502822"
+        ]
+      },
+      "generated_names": [
+        "AutoEIF.Generated.candidate",
+        "AutoEIF.Generated.derivative_is_zero",
+        "AutoEIF.Generated.hRepr_memLp"
+      ],
+      "headline_type": "syntactic",
+      "statements": {
+        "AutoEIF.Generated.__autoeif_expected_check": "4149793912",
+        "AutoEIF.Generated.__autoeif_expected_check_bind0": "1673094128",
+        "AutoEIF.Generated.__autoeif_expected_check_bind1": "777482181"
+      }
+    },
+    "proof_scope": {
+      "axiom_audit": "PASS",
+      "candidate_membership": "PROVED",
+      "candidate_representation": "PROVED",
+      "certification_basis": "COMPILED_DERIVATIVE",
+      "certified_eif_relative_to_compiled_derivative": true,
+      "contract_version": 3,
+      "functional_derivative_lean": "PROVED_DECLARED_MODEL",
+      "lean_typechecked": true,
+      "notes": [
+        "T = \u22a4 because the model was DECLARED locally nonparametric; that is the model's definition, not a theorem derived from a structural factorisation.",
+        "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled (binding: EQUAL). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them."
+      ],
+      "retained_derivative_binding": "BOUND",
+      "symbolic_derivative": "TRUSTED_COMPILER",
+      "symbolic_derivative_numeric_check": "PASS",
+      "tangent_connection": "STRUCTURAL",
+      "undischarged": [
+        "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model."
+      ]
+    },
+    "reason": "",
+    "returncode": 0,
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+    "status": "VERIFIED",
+    "stderr_tail": "",
+    "theorem": "AutoEIF.Generated.autoeif_certificate",
+    "type_checked": true
+  },
+  "model": "nonparametric model on observation (Y); T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+  "next_steps": {
+    "acceptance": "A model never decides acceptance; Lean does. A lean-assist result is an LLM-assisted result: its statement is model-written and confirmed by you (with `--confirm-statement`) or, with `--yes`, by nobody.",
+    "facts": {
+      "candidate_present": true,
+      "derivative_retained": true,
+      "model_kind": "nonparametric",
+      "refusal_code": "",
+      "refusal_module": "",
+      "route": true,
+      "verdict": "FORMALLY_VERIFIED",
+      "withheld": false
+    },
+    "llm_assistance": "off by default; every command below is run by you with your own provider file",
+    "options": [
+      {
+        "command": "autoeif derive-report --spec examples/specs/constant_functional.json --assist --assist-provider-config provider.json --simplify --out-dir out-simplify",
+        "id": "simplify",
+        "model_can": "propose a shorter candidate for the same problem; it is another candidate, checked by every ordinary check and by Lean",
+        "model_cannot": "change this result, its certificate or its exit code: a shorter form is shown second, and only if Lean certifies it",
+        "reason": "the result is certified; a model can propose a shorter equal form of the candidate",
+        "slot": "4",
+        "title": "A shorter form of the candidate"
+      }
+    ],
+    "situation": "certified"
+  },
+  "numerical_verification": {
+    "converged": true,
+    "exact_arithmetic": true,
+    "failures": [],
+    "laws": [
+      "uniform",
+      "skewed",
+      "near-degenerate"
+    ],
+    "max_derivative_error": 0.0,
+    "max_mean_zero_error": 0.0,
+    "max_relative_error": 0.0,
+    "n_directions": 15,
+    "paths": [
+      "point_mass",
+      "model_scores"
+    ],
+    "reason": "",
+    "status": "PASS",
+    "step_sizes": [
+      "1/1000",
+      "1/2000",
+      "1/4000",
+      "1/8000"
+    ],
+    "warnings": []
+  },
+  "numerical_verification_continuous": {
+    "converged": true,
+    "exact_arithmetic": false,
+    "failures": [],
+    "laws": [
+      "uniform",
+      "smooth-unimodal",
+      "tilted"
+    ],
+    "max_derivative_error": 0.0,
+    "max_mass_error": 0.0,
+    "max_mean_zero_error": 0.0,
+    "max_quadrature_drift": 0.0,
+    "max_relative_error": 0.0,
+    "n_directions": 24,
+    "n_invalid_paths": 0,
+    "paths": [
+      "affine",
+      "exp_tilt"
+    ],
+    "quadrature_nodes": [
+      24,
+      40
+    ],
+    "reason": "",
+    "roundoff_limited": false,
+    "status": "PASS",
+    "step_sizes": [
+      "0.01",
+      "0.005",
+      "0.0025",
+      "0.00125"
+    ],
+    "warnings": []
+  },
+  "open_conditions": [],
+  "projected_from_canonical_ir": "",
+  "projection": null,
+  "proof_route": "constant_functional_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_DECLARED_MODEL",
+    "lean_typechecked": true,
+    "notes": [
+      "T = \u22a4 because the model was DECLARED locally nonparametric; that is the model's definition, not a theorem derived from a structural factorisation.",
+      "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled (binding: EQUAL). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model."
+    ]
+  },
+  "report_schema_version": 1,
+  "retained_derivative_binding": {
+    "bound": true,
+    "conditions": [
+      "every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>",
+      "SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them"
+    ],
+    "definitional_aliases": [],
+    "derivative_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+    "difference": "0",
+    "lean_proved": false,
+    "method": "sympy.simplify(sympy.expand(to_sympy(retained) - to_sympy(template))); accepted iff zero, free of observation coordinates (<coord>_star), or the same constant on every cell of a declared binary support",
+    "reason": "",
+    "route": "constant_functional_full_tangent",
+    "status": "EQUAL",
+    "template": "autoeif.formal.retained_template_bridge:constant_template",
+    "template_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+    "trusted_symbolic_step": true
+  },
+  "sampling_design_scope": {
+    "clt_established": false,
+    "conditional_centering_established": false,
+    "confidence_interval_validity_established": false,
+    "declarations": {},
+    "design_declared": false,
+    "design_validity_established": false,
+    "iid_declared": false,
+    "policy_semantics_validated": false,
+    "scope": "population_only",
+    "sequential_efficiency_established": false,
+    "source_spec_sha256": "c734baff188791577146654267ec9e104dee0fe2c6425ed2809a437b8d2b95ca",
+    "unsupported_design": false,
+    "unsupported_inference": false,
+    "warnings": [
+      "Sampling declarations are not proved. Applicable population claims remain relative to the target, model, and verification evidence.",
+      "Sampling design is NOT_DECLARED; no iid guarantee is established."
+    ]
+  },
+  "tangent_verification": {
+    "describe": "T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+    "excluded_directions_checked": 0,
+    "failures": [],
+    "formal_entry_point": "candidate_isEIF_of_full_tangent",
+    "is_full": true,
+    "laws": [
+      "uniform",
+      "skewed",
+      "near-degenerate"
+    ],
+    "max_membership_residual": "0",
+    "membership": "NOT_APPLICABLE",
+    "obligations": [],
+    "projection_laws": "OK",
+    "status": "TANGENT_STRUCTURAL",
+    "warnings": []
+  },
+  "target_derivative_request": {
+    "attempt": {
+      "formal_status": null,
+      "proof_route": "",
+      "verdict": "NUMERICALLY_VERIFIED_ONLY"
+    },
+    "fallback": true,
+    "option": "--prove-target-derivative",
+    "reason": "this route covers only estimands written as an expression program (estimand kind 'constant' is not one)",
+    "reported_functional_derivative_lean": "PROVED_DECLARED_MODEL",
+    "reported_result": "DEFAULT_PIPELINE",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "NOT_OBTAINED"
+  },
+  "target_obstruction": {},
+  "verdict": "FORMALLY_VERIFIED",
+  "verdict_meaning": "The generated certificate was accepted by the Lean kernel against StatLean; no `sorry`, no `sorryAx`. Kernel acceptance is not by itself a claim that the candidate is the EIF of the declared estimand, and \u2014 where the route bound no statement \u2014 not even a claim about *which* proposition was proved. What this certificate establishes is stated link by link under **Proof scope** below.",
+  "warnings": []
+}

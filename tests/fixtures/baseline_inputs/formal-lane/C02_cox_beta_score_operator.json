@@ -1,0 +1,93 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:43:42+00:00",
+  "tree_digest": "2580e6ae1a7b1431"
+ },
+ "benchmark_id": "C02_cox_beta_score_operator",
+ "comparison_status": "EXACT_REFERENCE_FORM",
+ "declared_entry_surface": "dsl",
+ "entry_surface": "dsl",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "A",
+ "error": "",
+ "expression_size": {
+  "chars": 239,
+  "nodes": 73,
+  "ops": 31
+ },
+ "family": "C",
+ "formal": {
+  "bound_certificate": false,
+  "candidate_bound": true,
+  "candidate_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861",
+  "certification_basis": "ESTIMAND_TEMPLATE",
+  "certified_eif_relative_to_compiled_derivative": false,
+  "certified_eif_relative_to_estimand_template": true,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "none: the observation's coordinates starred and the integration variables renamed by position"
+    ]
+   },
+   "checks": [
+    "structure: an EfficientScoreEstimand whose nuisance score operator is exactly CoxScoreOperator (Lambda; L0, L1, L2), parameter theta its \u03b8, over the continuous time Y, the event indicator Delta and the covariate Z",
+    "operator: the declared \u03b8-score, B a, B*\u2113\u0307, (B*B)\u207b\u00b9, the efficient score and the efficient information equal the production builder's (cox_score_operator_target) for exactly one of six role assignments, up to bound-variable names",
+    "model: the declared tangent space is the score operator's range (baseline hazard); the case's statistical model is van der Vaart's Cox model (design decision 3), whose tangent space -- derived in Lean -- adds the covariate and censoring scores, orthogonal to the efficient score (effScore_cov, effScore_censRef), so the candidate is the same"
+   ],
+   "spec": {
+    "estimand": {
+     "covariate": "Z",
+     "event": "Delta",
+     "kind": "cox_ph_score_operator",
+     "parameter": "theta",
+     "time": "Y"
+    },
+    "model": {
+     "kind": "cox_proportional_hazards",
+     "observation": [
+      "Y",
+      "Delta",
+      "Z"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": "PASS",
+   "finite": "UNSUPPORTED"
+  },
+  "reason": "",
+  "retained_derivative_bound": false,
+  "route": "cox_score_operator",
+  "route_unsupported_reason": "",
+  "template_certificate": true,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "(Delta*Z - Delta*L1(Y, theta)/L0(Y, theta) + Integral((-Z*L0(_t, theta) + L1(_t, theta))*dLambda(_t)*exp(Z*theta)/L0(_t,...",
+ "raw_output_chars": 239,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_REFERENCE_MATCH"
+}

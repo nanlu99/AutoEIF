@@ -1,0 +1,93 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S_next",
+  "policy": "pi_e",
+  "initial_law": "nu_0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_next"
+  ],
+  "factors": [
+   {
+    "of": "S",
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "status": "unrestricted"
+   },
+   {
+    "of": "R",
+    "status": "unrestricted"
+   },
+   {
+    "of": "S_next",
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "The observed transitions are i.i.d. draws from P.",
+   "The observed-data law factorizes as p(S) pi^b(A | S) P_R(R | S, A) k(S_next | S, A), with all four factors unrestricted.",
+   "R and S_next are conditionally independent given S and A.",
+   "Positivity and base measure: p(s) > 0 for sigma_S-almost every s, and pi^b(a | s) > 0 for sigma_S times sigma_A-almost every (s, a).",
+   "Bounded rewards: 0 <= R <= R_max almost surely, for a known finite constant R_max.",
+   "Overlap: there is a finite constant C such that pi_e(a | s) <= C pi^b(a | s) for almost every (s, a), and (1 - gamma) sum_{t >= 0} gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B.",
+   "The evaluation policy pi_e, the initial distribution nu_0, and gamma = 1/2 are fixed, known, and independent of P.",
+   "The process used in the target uses the same time-invariant reward law P_R and transition law k as the observed transitions.",
+   "No stationarity or relation between the law of S under P and the initial distribution nu_0 is assumed."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "R"
+    ],
+    "right": [
+     "S_next"
+    ],
+    "given": [
+     "S",
+     "A"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "Positivity and base measure: p(s) > 0 for sigma_S-almost every s, and pi^b(a | s) > 0 for sigma_S times sigma_A-almost every (s, a)."
+   },
+   {
+    "kind": "other",
+    "text": "Bounded rewards: 0 <= R <= R_max almost surely, for a known finite constant R_max."
+   },
+   {
+    "kind": "other",
+    "text": "Overlap: there is a finite constant C such that pi_e(a | s) <= C pi^b(a | s) for almost every (s, a), and (1 - gamma) sum_{t >= 0} gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B."
+   },
+   {
+    "kind": "other",
+    "text": "The evaluation policy pi_e, the initial distribution nu_0, and gamma = 1/2 are fixed, known, and independent of P."
+   },
+   {
+    "kind": "other",
+    "text": "The process used in the target uses the same time-invariant reward law P_R and transition law k as the observed transitions."
+   },
+   {
+    "kind": "other",
+    "text": "No stationarity or relation between the law of S under P and the initial distribution nu_0 is assumed."
+   }
+  ]
+ }
+}

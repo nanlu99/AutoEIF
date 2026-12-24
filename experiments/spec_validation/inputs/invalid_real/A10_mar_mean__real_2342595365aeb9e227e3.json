@@ -1,0 +1,37 @@
+{
+ "estimand": {
+  "kind": "mar_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "Z"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E[R*Y^2] is finite.",
+   "Pr(R=1|Z) >= c for some constant c > 0."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E[R*Y^2] is finite."
+   },
+   {
+    "kind": "positivity",
+    "treatment": "R",
+    "given": [
+     "Z"
+    ]
+   }
+  ]
+ }
+}

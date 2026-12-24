@@ -1,0 +1,7 @@
+{
+ "case": "E08_stochastic_dose_response",
+ "violated_check": "from_dict|estimand.program: conditional expectation requires exactly these fields: body, given, law, op",
+ "src": "E08_stochastic_dose_response__21a5ad9ebb1c7a78eaf4",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: estimand.program: conditional expectation requires exactly these fields: body, given, law, op"
+}

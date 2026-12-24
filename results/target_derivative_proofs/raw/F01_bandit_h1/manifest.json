@@ -1,0 +1,86 @@
+{
+  "autoeif_commit": "5f6197415661e830df6e764c3219367f781a082a",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "bundle_layout_version": 1,
+  "candidate_bound": true,
+  "candidate_sha256": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+  "certificate_sha256": "85ecd3c80d39f8eefcac9ba8e5ca5eba7bc371e9e03c7405c8738ad503781fa8",
+  "certificate_type_checked": true,
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "containment_mechanism": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+  "derivative_bound": true,
+  "elaboration_contained": true,
+  "estimand": "ρ(P) = E_P[R · pi_e(A0, S0) · f_S0(S0) / f_S0,A0(S0, A0)] = E_{π^e}[R], π^e = pi_e FIXED and known, the behaviour policy π^b(A0 | S0) = f_S0,A0/f_S0 a functional of P, the initial-state law part of P; S0 with lebesgue reference measure, A0 discrete  (one-stage policy value; Kallus & Uehara 2020, Theorem 3 at T = 0)",
+  "files": {
+    "AuditDriver.lean": "6e16e5ec2d7f2e6d94933d2769b3fe9f9ffde86d8e81f76da38974b831c85112",
+    "PINNED_BUILD_REQUIRED.txt": "7aba6aeda418cf3a36557ec5d2c79770ad86c2960347bd6ada408739fd5378c7",
+    "axioms.txt": "a18070bf034f5ff6ded76ec66aa3e938bd803c088877dea733786649b1ee984b",
+    "candidate.json": "533acd06a84dba0785756e483fdced873e92598137999b125e44bcca1c407b86",
+    "canonical_ir.txt": "f6981a924883608f41a1d97d4baa7b83a09a7f0c6b717fc07150aba1ca5cd5db",
+    "certificate.lean": "85ecd3c80d39f8eefcac9ba8e5ca5eba7bc371e9e03c7405c8738ad503781fa8",
+    "estimator_error.txt": "6d90f29f33c5a86b3eac1eb44cfdc07c8a1d859840b383ce0ead9ea47cde5c7f",
+    "lean/AutoEIFCertificate_1e8dbf089fb2.lean": "85ecd3c80d39f8eefcac9ba8e5ca5eba7bc371e9e03c7405c8738ad503781fa8",
+    "report.json": "bfe4ffe4b48806509ba34cbf4cc816390eabffeab436ac2c334f2ecedaf5eaf2",
+    "report.md": "f3521f6163057e242cae25a1423419e11ea3a55100f0b4e0a14e21843bec313c",
+    "spec.json": "5f3589b7e20e0f510233581a20fed8cf39eafb5f6919636cf9e47d7de7353747",
+    "verify_bundle.sh": "bca23c2fd57f7a466ff2cd2b0dd48478912c0fc5b378c9923d7b7ec73931a449"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.29.1",
+  "mathlib_rev": "5e932f97dd25",
+  "model": "nonparametric model on observation (S0, A0, R); T = L²₀(P) (full; locally nonparametric model)",
+  "proof_route": "expression_target_derivative_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "functional_derivative_statement_bound": true,
+    "lean_typechecked": true,
+    "notes": [
+      "The headline ends in StatLean's own vocabulary: the rendered source is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models.",
+      "Hypotheses of that theorem: PolicyValueLaw, i.e. Kallus and Uehara's Assumption 1 (bounded density ratio) and Assumption 2 (bounded rewards); the history sigma-algebras are the coordinate comaps; the state and state-action laws are dominated by the reference measures; an integrable envelope for the weighted reward; a non-vanishing after-action reference density. No per-score premise remains: the sigma-finiteness of the tilted pushforwards and the positivity of the tilted coordinate density are proved for every bounded score.",
+      "The EIF clause is the one-stage policy-value route's (policy_value_codegen.body), with the same candidate and compiled-derivative bindings.",
+      "The SOURCE half: the rendered original source is proved equal to the library's one-stage source, and its derivative along the affine tilt is proved to be the pairing of the COMPILED representer with the score.",
+      "The coordinate-comap equalities hSsig/hSAsig are assumptions, not conclusions. PolicyValueLaw's history σ-algebras are abstract and are not required to be comaps, which is why these appear in the type.",
+      "Two stages are NOT covered: the differentiation theorem and the representer identity exist at horizon two, but the equivalence of the rendered two-stage source with the library's two-stage source is not proved.",
+      "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L²₀(P)); no Lean theorem connects T to the model.",
+      "Ψ → DΨ is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+    ]
+  },
+  "requires_pinned_build": [
+    "StatLean.AsymptoticStatistics.Core.NondominatedPathwise"
+  ],
+  "scope_contract_version": 3,
+  "spec_sha256": "5f3589b7e20e0f510233581a20fed8cf39eafb5f6919636cf9e47d7de7353747",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "target_derivative_request": {
+    "fallback": false,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "option": "--prove-target-derivative",
+    "path_class": "the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope)",
+    "reported_result": "JOINED_THEOREM",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "OBTAINED"
+  },
+  "theorem": "AutoEIF.Generated.autoeif_source_certificate",
+  "type_witness_theorem": "AutoEIF.Generated.autoeif_source_certificate_binds_declared_statement",
+  "verdict": "FORMALLY_VERIFIED",
+  "verification_command": "bash verify_bundle.sh ."
+}

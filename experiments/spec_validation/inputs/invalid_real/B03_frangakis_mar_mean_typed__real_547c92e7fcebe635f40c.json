@@ -1,0 +1,42 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "Z",
+  "reference_density": "p_0",
+  "selected_density": "f_X_R",
+  "regression": "y",
+  "reference_measure": "lebesgue",
+  "density_table_sha256": null
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "The conditional mean of Y given Z is well-defined (for example, E[R Y^2 | Z] is finite).",
+   "The observation indicator is bounded away from zero: P(R = 1 | Z) >= c > 0 almost surely."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "known_component",
+    "of": "R",
+    "given": [
+     "Z"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "The observation indicator is bounded away from zero: P(R = 1 | Z) >= c > 0 almost surely."
+   }
+  ]
+ }
+}

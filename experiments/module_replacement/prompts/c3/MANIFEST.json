@@ -1,0 +1,35 @@
+{
+ "template_sha256": "c1216e55151173f34984b279a6ca6372ddf4609c499bf26d188eafec55092e5e",
+ "cases": {
+  "A15_score_span_mean": {
+   "path": "P",
+   "prompt_sha256": "7b5eb65bb818fb737bd088568511cce0338f5c57d14e572a51f74efe864111e1",
+   "chars": 6120,
+   "public_id": "Q534"
+  },
+  "A16_factorized_known_propensity": {
+   "path": "P",
+   "prompt_sha256": "35fb1e774562cbb9df1bf9fbe886ad0dc14207c3d298e4d124f7ea7a44979a50",
+   "chars": 7004,
+   "public_id": "Q816"
+  },
+  "F02_finite_h2_mdp": {
+   "path": "B",
+   "prompt_sha256": "4fa293d12e4dd4c0d5d21810c232cc6e5c2d273db5b867c34c004288304a663e",
+   "chars": 8093,
+   "public_id": "Q288"
+  },
+  "F03_finite_h3_mdp": {
+   "path": "B",
+   "prompt_sha256": "bdeddafd7888cdc8e394b512e6d82026c7f99aad6b55259f7a277a817e77578e",
+   "chars": 10362,
+   "public_id": "Q113"
+  },
+  "F04_infinite_discounted": {
+   "path": "B",
+   "prompt_sha256": "19b521f78b5c42b00b73505e6c1fe02c08ccc17a272596abc90fb51676bb8cd2",
+   "chars": 8392,
+   "public_id": "Q889"
+  }
+ }
+}

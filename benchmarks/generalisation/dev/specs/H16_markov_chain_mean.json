@@ -1,0 +1,51 @@
+{
+  "_comment": [
+    "H16 (development item, typed encoding). chi_a = E[Y | A = a] with a = 1",
+    "under the Markov chain A -> M -> Y (Rotnitzky and Smucler 2020).",
+    "Estimand: E_P[Y | sigma(A)] averaged over the fixed singleton law A = 1 (the",
+    "typed event-selection convention). Model M(G): p(A) p(M | A) p(Y | M), every",
+    "factor unrestricted, the strict-subset parents of Y declared as a conditional",
+    "independence (Y independent of A given M). Coordinates are declared discrete",
+    "because the item's reference laws are finitely supported and the event",
+    "selection requires it. No EIF is supplied: the tangent space is derived by the",
+    "factorisation compiler from these parent sets."
+  ],
+  "estimand": {
+    "kind": "expression",
+    "program": {
+      "version": 1,
+      "definitions": {},
+      "laws": {
+        "selectA1": {"kind": "fixed_finite", "coordinates": ["A"],
+                     "support": [["1"]], "weights": ["1"]}
+      },
+      "body": {
+        "op": "expectation", "law": "selectA1", "over": ["A"],
+        "body": {"op": "conditional_expectation", "law": "P", "given": ["A"],
+                 "body": {"op": "coord", "name": "Y"}}
+      }
+    }
+  },
+  "model": {
+    "kind": "factorized",
+    "observation": ["A", "M", "Y"],
+    "conditional_independence": "declared",
+    "factors": [
+      {"of": "A", "given": [], "status": "unrestricted"},
+      {"of": "M", "given": ["A"], "status": "unrestricted"},
+      {"of": "Y", "given": ["M"], "status": "unrestricted"}
+    ],
+    "assumptions": [
+      "P is in M(G): the local Markov property relative to G = A -> M -> Y.",
+      "Positivity: P(A = 1) > 0."
+    ],
+    "structured_assumptions": [
+      {"kind": "iid"},
+      {"kind": "discrete", "of": "A"},
+      {"kind": "discrete", "of": "M"},
+      {"kind": "discrete", "of": "Y"},
+      {"kind": "positivity", "treatment": "A", "levels": [1]},
+      {"kind": "conditional_independence", "left": ["Y"], "right": ["A"], "given": ["M"]}
+    ]
+  }
+}
