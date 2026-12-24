@@ -1,0 +1,33 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "A",
+   "Y"
+  ],
+  "assumptions": [
+   "The marginal law of X is unrestricted.",
+   "The conditional law of A given X = x is a known, fixed probability kernel π₀(· | x).",
+   "The conditional law of Y given (X, A) is unrestricted.",
+   "E_P[Y^2] < ∞."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "A",
+    "given": [
+     "X"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] < ∞."
+   }
+  ]
+ }
+}

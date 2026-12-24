@@ -1,0 +1,40 @@
+{
+ "estimand": {
+  "kind": "expression",
+  "program": {
+   "version": 1,
+   "definitions": {},
+   "body": {
+    "op": "expectation",
+    "body": {
+     "op": "conditional_expectation",
+     "body": "Y",
+     "given": [
+      "Z"
+     ],
+     "law": "P"
+    },
+    "over": [
+     "Z"
+    ],
+    "law": "P"
+   }
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "Z"
+  ],
+  "assumptions": [
+   "E_P[Y^2] < ∞."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] < ∞."
+   }
+  ]
+ }
+}

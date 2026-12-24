@@ -1,0 +1,7 @@
+{
+ "case": "B07_reference_population_mean_discrete",
+ "violated_check": "from_dict|_ must be a non-empty string",
+ "src": "B07_reference_population_mean_discrete__acb8886a4e532ce16fc9",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'model.structured_assumptions[1].treatment' must be a non-empty string"
+}

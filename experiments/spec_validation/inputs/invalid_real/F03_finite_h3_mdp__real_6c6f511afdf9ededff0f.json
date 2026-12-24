@@ -1,0 +1,44 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value"
+ },
+ "model": {
+  "kind": "mdp",
+  "assumptions": [
+   "Bounded rewards: 0 ≤ R ≤ R_max almost surely, for a known constant R_max < ∞.",
+   "Overlap: there is a constant C < ∞ such that π^e_t(a | s) ≤ C π^b_t(a | s) for t = 0, 1, 2 and almost every (s, a) (with respect to the law of S_t times σ_A), where π^e is the evaluation policy defined below."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "boundedness",
+    "of": "R",
+    "lower": 0,
+    "upper": "R_max"
+   },
+   {
+    "kind": "overlap",
+    "relation": "≤",
+    "factor": "C"
+   }
+  ],
+  "evaluation_policy": {
+   "kind": "known",
+   "name": "π^e",
+   "parameters": [
+    {
+     "description": "evaluation policy π^e_t(· | s)",
+     "type": "density"
+    }
+   ]
+  },
+  "observation": [
+   "S_0",
+   "A_0",
+   "S_1",
+   "A_1",
+   "S_2",
+   "A_2",
+   "R"
+  ]
+ }
+}

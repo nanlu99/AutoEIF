@@ -1,0 +1,54 @@
+{
+ "case": "F01_bandit_h1",
+ "kind": "trajectory_policy_value",
+ "model": "nonparametric",
+ "observation": [
+  "S0",
+  "A0",
+  "R"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.2854890823364258,
+ "raw": "(R_star*f_S0(S0_star)*pi_e(A0_star, S0_star) - Expectation(Expectation(R*pi_e(A0, S0)/f_S0_A0(S0, A0), S0)*f_S0(S0))*f_S0_A0(S0_star, A0_star) + f_S0(S0_star)*f_S0_A0(S0_star, A0_star)*Expectation(R*pi_e(A0, S0_star)/f_S0_A0(S0_star, A0), Eq(S0, S0_star)) - f_S0(S0_star)*pi_e(A0_star, S0_star)*Expectation(R, Eq(S0, S0_star), Eq(A0, A0_star)))/f_S0_A0(S0_star, A0_star)",
+ "raw_srepr": "Mul(Pow(Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Integer(-1)), Add(Mul(Symbol('R_star', real=True), Function('f_S0')(Symbol('S0_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True))), Mul(Integer(-1), Expectation(Mul(Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0')(Symbol('S0', real=True), Symbol('A0', real=True)), Integer(-1)), Function('pi_e')(Symbol('A0', real=True), Symbol('S0', real=True))), Symbol('S0', real=True)), Function('f_S0')(Symbol('S0', real=True)))), Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True))), Mul(Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0', real=True)), Integer(-1)), Function('pi_e')(Symbol('A0', real=True), Symbol('S0_star', real=True))), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)))), Mul(Integer(-1), Function('f_S0')(Symbol('S0_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Expectation(Symbol('R', real=True), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True))))))",
+ "compiled": "(R_star*f_S0(S0_star)*pi_e(A0_star, S0_star) - Expectation(Expectation(R*pi_e(A0, S0)/f_S0_A0(S0, A0), S0)*f_S0(S0))*f_S0_A0(S0_star, A0_star) + f_S0(S0_star)*f_S0_A0(S0_star, A0_star)*Expectation(R*pi_e(A0, S0_star)/f_S0_A0(S0_star, A0), Eq(S0, S0_star)) - f_S0(S0_star)*pi_e(A0_star, S0_star)*Expectation(R, Eq(S0, S0_star), Eq(A0, A0_star)))/f_S0_A0(S0_star, A0_star)",
+ "compiled_srepr": "Mul(Pow(Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Integer(-1)), Add(Mul(Symbol('R_star', real=True), Function('f_S0')(Symbol('S0_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True))), Mul(Integer(-1), Expectation(Mul(Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0')(Symbol('S0', real=True), Symbol('A0', real=True)), Integer(-1)), Function('pi_e')(Symbol('A0', real=True), Symbol('S0', real=True))), Symbol('S0', real=True)), Function('f_S0')(Symbol('S0', real=True)))), Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True))), Mul(Function('f_S0')(Symbol('S0_star', real=True)), Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0_star', real=True)), Expectation(Mul(Symbol('R', real=True), Pow(Function('f_S0_A0')(Symbol('S0_star', real=True), Symbol('A0', real=True)), Integer(-1)), Function('pi_e')(Symbol('A0', real=True), Symbol('S0_star', real=True))), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)))), Mul(Integer(-1), Function('f_S0')(Symbol('S0_star', real=True)), Function('pi_e')(Symbol('A0_star', real=True), Symbol('S0_star', real=True)), Expectation(Symbol('R', real=True), Equality(Symbol('S0', real=True), Symbol('S0_star', real=True)), Equality(Symbol('A0', real=True), Symbol('A0_star', real=True))))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "pi_e"
+ ],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {
+  "f_S0_A0": {
+   "coordinates": [
+    "S0",
+    "A0"
+   ],
+   "modality": [
+    "continuous",
+    "discrete"
+   ],
+   "integrated_out": [
+    "R"
+   ],
+   "role": "partial_marginal_of_joint"
+  },
+  "f_S0": {
+   "coordinates": [
+    "S0"
+   ],
+   "modality": [
+    "continuous"
+   ],
+   "integrated_out": [
+    "A0",
+    "R"
+   ],
+   "role": "rv_marginal_of_joint"
+  }
+ },
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

@@ -1,0 +1,81 @@
+{
+ "estimand": {
+  "kind": "expression",
+  "program": {
+   "version": 1,
+   "definitions": {},
+   "body": {
+    "op": "sub",
+    "args": [
+     {
+      "op": "expectation",
+      "body": {
+       "op": "conditional_expectation",
+       "body": {
+        "op": "coord",
+        "name": "Y"
+       },
+       "given": [
+        "Z"
+       ],
+       "law": "P"
+      },
+      "over": [
+       "Z"
+      ],
+      "law": "P"
+     },
+     {
+      "op": "expectation",
+      "body": {
+       "op": "conditional_expectation",
+       "body": {
+        "op": "coord",
+        "name": "Y"
+       },
+       "given": [
+        "Z"
+       ],
+       "law": "P"
+      },
+      "over": [
+       "Z"
+      ],
+      "law": "P"
+     }
+    ]
+   },
+   "laws": {}
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "assumptions": [
+   "E[Y^2] < ∞.",
+   "The law of (Z,X,Y) is nonparametric, with 0 < P(X=1|Z) < 1 almost surely, P(X=1|Z) in [c,1-c]."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "treatment": "X",
+    "given": [
+     "Z"
+    ],
+    "levels": [
+     1,
+     0
+    ]
+   },
+   {
+    "kind": "known_component",
+    "of": "Y^2",
+    "given": []
+   }
+  ]
+ }
+}

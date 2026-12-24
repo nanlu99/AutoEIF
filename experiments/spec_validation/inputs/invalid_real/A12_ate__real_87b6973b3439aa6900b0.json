@@ -1,0 +1,75 @@
+{
+ "estimand": {
+  "_comment": "Functional from observed-data law, not causal effect.",
+  "kind": "polynomial_moment",
+  "terms": [
+   {
+    "coeff": 1,
+    "moments": [
+     {
+      "Y": 2,
+      "X": 1
+     },
+     {
+      "Z": 0
+     }
+    ]
+   },
+   {
+    "coeff": 1,
+    "moments": [
+     {
+      "Y": 1,
+      "X": 1
+     }
+    ]
+   },
+   {
+    "coeff": -1,
+    "moments": [
+     {
+      "Y": 2,
+      "X": 0
+     },
+     {
+      "Z": 0
+     }
+    ]
+   },
+   {
+    "coeff": -1,
+    "moments": [
+     {
+      "Y": 1,
+      "X": 0
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "assumptions": [
+   "E[Y^2] < ∞",
+   "Positivity: c ≤ P(X = 1 | Z) ≤ 1 - c almost surely for some c ∈ (0, 1/2)."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "treatment": "X",
+    "given": [
+     "Z"
+    ],
+    "levels": [
+     1,
+     0
+    ]
+   }
+  ]
+ }
+}

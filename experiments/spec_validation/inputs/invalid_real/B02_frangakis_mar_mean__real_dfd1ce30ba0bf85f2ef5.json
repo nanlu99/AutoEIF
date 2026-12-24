@@ -1,0 +1,45 @@
+{
+ "estimand": {
+  "kind": "mar_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. copies of D = (X, R, RY) from an unknown distribution F.",
+   "The marginal distribution of X is absolutely continuous with respect to Lebesgue measure, with density p.",
+   "E_F[R Y^2] is finite.",
+   "There is a constant c > 0 such that Pr_F(R = 1 | X) >= c almost surely."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "The marginal distribution of X is absolutely continuous with respect to Lebesgue measure, with density p."
+   },
+   {
+    "kind": "other",
+    "text": "E_F[R Y^2] is finite."
+   },
+   {
+    "kind": "other",
+    "text": "There is a constant c > 0 such that Pr_F(R = 1 | X) >= c almost surely."
+   }
+  ]
+ },
+ "notes": [
+  "Read as the observed-data functional E_F[E_F[Y | R=1, X]]. The integral of y(x)p(x)dx averages over the current covariate density p under F, not a fixed reference law, so this is mar_mean and not fixed_reference_selected_mean.",
+  "The vector X in R^d is treated as a single coordinate X. Y is the outcome coordinate, observed only when R = 1.",
+  "No missing-at-random or causal identification assumption was stated, so none is recorded. AutoEIF establishes no identification.",
+  "The positivity bound and the moment condition are recorded as free-text and other assumptions, not as typed positivity entries."
+ ]
+}

@@ -1,0 +1,4 @@
+DOC = """A07: ratio of means. Rules: observed atom -> the kernel's own idiom for that coordinate in its candidate for the reference problem; TARGET atom -> the kernel's own centring term / plug-in scalar; an atom with a defining identity in the reference module -> that identity; nuisance atom -> the kernel object with the same definition. psi (TARGET) by the module identity ratio_definition: muY/muZ."""
+BRIDGE = {"Y": "Y_star", "Z": "Z_star", "muY": "Expectation(Y)", "muZ": "Expectation(Z)",
+          "psi": "Expectation(Y)/Expectation(Z)"}
+NOT_EXPRESSIBLE = {}

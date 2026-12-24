@@ -1,0 +1,7 @@
+{
+ "case": "A06_covariance",
+ "violated_check": "from_dict|_ contains duplicate coordinate names",
+ "src": "A06_covariance__7dd1dac49b70cbe3ebfe",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'model.observation' contains duplicate coordinate names"
+}

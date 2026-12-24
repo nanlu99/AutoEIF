@@ -1,0 +1,6 @@
+{
+ "case": "F03_finite_h3_mdp",
+ "violated_check": "from_dict|unknown estimand fields: _",
+ "intended": "unknown_field",
+ "desc": "estimand.bogus added"
+}

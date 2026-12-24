@@ -1,0 +1,6 @@
+{
+ "case": "A01_constant",
+ "violated_check": "from_dict|_ must be a non-empty list of coordinate names",
+ "intended": "missing_required_field",
+ "desc": "model.observation deleted"
+}

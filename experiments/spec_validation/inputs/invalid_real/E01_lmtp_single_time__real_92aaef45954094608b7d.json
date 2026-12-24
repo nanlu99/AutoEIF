@@ -1,0 +1,66 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_mean",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "L",
+  "levels": [
+   0,
+   1,
+   2
+  ],
+  "covariate_levels": [
+   0,
+   1
+  ],
+  "policy": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L",
+   "A",
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^2] < infinity.",
+   "Support condition: there is c > 0 such that, for P-almost every l and each a in {0,1}, if P(A=a | L=l) > 0 then P(A=a+1 | L=l) >= c.",
+   "The intervention map d(0)=1, d(1)=2, d(2)=2 is fixed, known and does not depend on P."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "discrete",
+    "of": "A"
+   },
+   {
+    "kind": "discrete",
+    "of": "L"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] < infinity."
+   },
+   {
+    "kind": "other",
+    "text": "Support condition: there is c > 0 such that, for P-almost every l and each a in {0,1}, if P(A=a | L=l) > 0 then P(A=a+1 | L=l) >= c."
+   }
+  ]
+ }
+}

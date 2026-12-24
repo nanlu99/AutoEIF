@@ -1,0 +1,6 @@
+{
+ "case": "E03_stochastic_mediation",
+ "violated_check": "from_dict|_ must be positive: it is exp(\u03b4), the tilt's odds multiplier",
+ "intended": "out_of_range_parameter",
+ "desc": "estimand.epsilon := '-1'"
+}

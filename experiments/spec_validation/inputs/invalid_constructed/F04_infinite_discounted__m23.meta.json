@@ -1,0 +1,6 @@
+{
+ "case": "F04_infinite_discounted",
+ "violated_check": "from_dict|_ names four distinct coordinates: the state, the action, the reward and the next state",
+ "intended": "wrong_role",
+ "desc": "estimand.action := S (same coordinate in two roles)"
+}

@@ -1,0 +1,94 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S_next",
+  "policy": "pi_e",
+  "initial_law": "nu_0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_next"
+  ],
+  "factors": [
+   {
+    "of": "S",
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "status": "unrestricted"
+   },
+   {
+    "of": "R",
+    "status": "unrestricted"
+   },
+   {
+    "of": "S_next",
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "The n transitions are i.i.d. draws from P.",
+   "P factorises as p(S) pi_b(A|S) P_R(R|S,A) k(S_next|S,A), with all four factors unknown and unrestricted.",
+   "R and S_next are conditionally independent given S and A.",
+   "The law of S is not required to be stationary or to have any relation to nu_0.",
+   "p(S) > 0 for sigma_S-almost every s.",
+   "pi_b(A|S) > 0 for sigma_S tensor sigma_A-almost every (s, a).",
+   "0 <= R <= R_max almost surely, for a known finite constant R_max.",
+   "There is a finite constant C such that pi_e(a|s) <= C pi_b(a|s) for almost every (s, a) and (1-gamma) sum_{t>=0} gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B.",
+   "gamma is the fixed rational 1/2 and does not depend on P.",
+   "The evaluation policy pi_e and initial law nu_0 are fixed, known, and independent of P."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "R"
+    ],
+    "right": [
+     "S_next"
+    ],
+    "given": [
+     "S",
+     "A"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "p(S) > 0 for sigma_S-almost every s."
+   },
+   {
+    "kind": "other",
+    "text": "pi_b(A|S) > 0 for sigma_S tensor sigma_A-almost every (s, a)."
+   },
+   {
+    "kind": "other",
+    "text": "0 <= R <= R_max almost surely, for a known finite constant R_max."
+   },
+   {
+    "kind": "other",
+    "text": "There is a finite constant C such that pi_e(a|s) <= C pi_b(a|s) for almost every (s, a) and (1-gamma) sum_{t>=0} gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B."
+   },
+   {
+    "kind": "other",
+    "text": "The evaluation policy pi_e and initial law nu_0 are fixed, known, and independent of P."
+   },
+   {
+    "kind": "other",
+    "text": "gamma is the fixed rational 1/2 and does not depend on P."
+   }
+  ]
+ }
+}

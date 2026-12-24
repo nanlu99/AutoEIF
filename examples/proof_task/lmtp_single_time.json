@@ -1,0 +1,44 @@
+{
+  "_comment": [
+    "Single-time modified treatment policy mean: O = (L, A, Y) with A in {0,1,2}, L in {0,1},",
+    "policy d = [[0,1],[1,2],[2,2]], nonparametric model. One of the four kinds for which",
+    "`autoeif proof-task emit` writes the target-derivative theorem (docs/llm-assistance.md)."
+  ],
+  "estimand": {
+    "kind": "modified_treatment_policy_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "L",
+    "levels": [
+      0,
+      1,
+      2
+    ],
+    "covariate_levels": [
+      0,
+      1
+    ],
+    "policy": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": [
+      "Y",
+      "A",
+      "L"
+    ]
+  }
+}

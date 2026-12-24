@@ -1,0 +1,6 @@
+{
+ "case": "D02_ipsi_longitudinal",
+ "violated_check": "from_dict|_ has _ stage(s); this kind is the TWO-stage intervention (one stage is _)",
+ "intended": "out_of_range_parameter",
+ "desc": "estimand.stages: one extra stage"
+}

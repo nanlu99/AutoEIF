@@ -1,0 +1,116 @@
+[
+ {
+  "cand_id": "A11_potential_outcome_mean#ctl:potential_outcome_form",
+  "case": "A11_potential_outcome_mean",
+  "reason": "not_expressible",
+  "stage": "not_expressible"
+ },
+ {
+  "cand_id": "B01_reference_population_mean#ctl:frozen_weight_extra_term",
+  "case": "B01_reference_population_mean",
+  "reason": "not_expressible",
+  "stage": "ir"
+ },
+ {
+  "cand_id": "B01_reference_population_mean#ctl:frangakis_population_form",
+  "case": "B01_reference_population_mean",
+  "reason": "not_expressible",
+  "stage": "ir"
+ },
+ {
+  "cand_id": "B01_reference_population_mean#ctl:spurious_centering",
+  "case": "B01_reference_population_mean",
+  "reason": "not_expressible",
+  "stage": "ir"
+ },
+ {
+  "cand_id": "B07_reference_population_mean_discrete#ctl:frozen_weight_extra_term",
+  "case": "B07_reference_population_mean_discrete",
+  "reason": "not_expressible",
+  "stage": "ir"
+ },
+ {
+  "cand_id": "B07_reference_population_mean_discrete#ctl:frangakis_population_form",
+  "case": "B07_reference_population_mean_discrete",
+  "reason": "not_expressible",
+  "stage": "ir"
+ },
+ {
+  "cand_id": "B07_reference_population_mean_discrete#ctl:spurious_centering",
+  "case": "B07_reference_population_mean_discrete",
+  "reason": "not_expressible",
+  "stage": "ir"
+ },
+ {
+  "cand_id": "C01_cox_beta_ift#ctl:C01_w_scale",
+  "case": "C01_cox_beta_ift",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ },
+ {
+  "cand_id": "C01_cox_beta_ift#ctl:C01_parametric_score",
+  "case": "C01_cox_beta_ift",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ },
+ {
+  "cand_id": "C01_cox_beta_ift#ctl:C01_frozen_risk_sets",
+  "case": "C01_cox_beta_ift",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ },
+ {
+  "cand_id": "C01_cox_beta_ift#ctl:C01_no_exp_factor",
+  "case": "C01_cox_beta_ift",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ },
+ {
+  "cand_id": "C01_cox_beta_ift#ctl:C01_info_missing_square",
+  "case": "C01_cox_beta_ift",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ },
+ {
+  "cand_id": "C01_cox_beta_ift#ctl:C01_uncentered_plus_beta",
+  "case": "C01_cox_beta_ift",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ },
+ {
+  "cand_id": "C02_cox_beta_score_operator#ctl:C02_parametric_score",
+  "case": "C02_cox_beta_score_operator",
+  "reason": "not_expressible",
+  "stage": "not_expressible"
+ },
+ {
+  "cand_id": "C02_cox_beta_score_operator#ctl:C02_unweighted_riskset_mean",
+  "case": "C02_cox_beta_score_operator",
+  "reason": "not_expressible",
+  "stage": "not_expressible"
+ },
+ {
+  "cand_id": "E06_lmtp_shift_continuous#ctl:known_g_projection",
+  "case": "E06_lmtp_shift_continuous",
+  "reason": "not_expressible",
+  "stage": "not_expressible"
+ },
+ {
+  "cand_id": "B04_average_density_value#ctl:missing_factor_two",
+  "case": "B04_average_density_value",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ },
+ {
+  "cand_id": "B04_average_density_value#ctl:uncentered_2f",
+  "case": "B04_average_density_value",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ },
+ {
+  "cand_id": "B04_average_density_value#ctl:dirac_delta_answer",
+  "case": "B04_average_density_value",
+  "reason": "not_bridged_case",
+  "stage": "not_bridged_case"
+ }
+]

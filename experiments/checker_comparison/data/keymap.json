@@ -1,0 +1,1410 @@
+{
+"342ce35f414a3b44386b": {
+"cand_id": "F02_finite_h2_mdp#sys",
+"variant": "P1G0"
+},
+"c3aabcfdac4c2d724afd": {
+"cand_id": "F02_finite_h2_mdp#sys",
+"variant": "P2G0"
+},
+"321fa76b96f5ff669299": {
+"cand_id": "A09_quantile#sys",
+"variant": "P1G0"
+},
+"59ac736b2da65869168b": {
+"cand_id": "A09_quantile#sys",
+"variant": "P2G0"
+},
+"54ef7217d84aed70b8fa": {
+"cand_id": "E01_lmtp_single_time#ctl:ipw_fixed_arm_weight",
+"variant": "P1G0"
+},
+"6c626d2a037697c2ca9a": {
+"cand_id": "E01_lmtp_single_time#ctl:ipw_fixed_arm_weight",
+"variant": "P2G0"
+},
+"ee46ec4a4d66ef628f3e": {
+"cand_id": "A03_second_moment#ctl:variance_eif",
+"variant": "P1G0"
+},
+"729a67313e268e1ff2a8": {
+"cand_id": "A03_second_moment#ctl:variance_eif",
+"variant": "P2G0"
+},
+"47b608cc446e2a9b268e": {
+"cand_id": "A11_potential_outcome_mean#ctl:ipw_only",
+"variant": "P1G0"
+},
+"5032a19357856df57282": {
+"cand_id": "A11_potential_outcome_mean#ctl:ipw_only",
+"variant": "P2G0"
+},
+"8932745a566f6338d9cc": {
+"cand_id": "A05_variance#sys",
+"variant": "P1G0"
+},
+"e961758914bcc5634c50": {
+"cand_id": "A05_variance#sys",
+"variant": "P2G0"
+},
+"9e044d5f5b7486a8feef": {
+"cand_id": "F04_infinite_discounted#ctl:F04_missing_one_minus_gamma",
+"variant": "P1G0"
+},
+"e9ac1b95d7b4127a0de9": {
+"cand_id": "F04_infinite_discounted#ctl:F04_missing_one_minus_gamma",
+"variant": "P2G0"
+},
+"2b6a0d71729605b4389f": {
+"cand_id": "D03_ipsi_delta_one#ctl:D03_plugin_only",
+"variant": "P1G0"
+},
+"50f4f9c8eb7159a8fd3b": {
+"cand_id": "D03_ipsi_delta_one#ctl:D03_plugin_only",
+"variant": "P2G0"
+},
+"a2e4a85446582e6b4191": {
+"cand_id": "C02_cox_beta_score_operator#sys",
+"variant": "P1G0"
+},
+"e1c2040c17e6c9b24a7b": {
+"cand_id": "C02_cox_beta_score_operator#sys",
+"variant": "P2G0"
+},
+"6cc5f2efa0b4374aa5e1": {
+"cand_id": "A15_score_span_mean#ctl:zero_function",
+"variant": "P1G0"
+},
+"14952ed16a8683f97db3": {
+"cand_id": "A15_score_span_mean#ctl:zero_function",
+"variant": "P2G0"
+},
+"e1d268cbd3b0fb4bc361": {
+"cand_id": "E04_transported_mediation#ctl:mediator_given_Z",
+"variant": "P1G0"
+},
+"943a7feaa362c2f11ab0": {
+"cand_id": "E04_transported_mediation#ctl:mediator_given_Z",
+"variant": "P2G0"
+},
+"b50c75055e15dc6be52f": {
+"cand_id": "A13_iterated_mean#ctl:residual_only",
+"variant": "P1G0"
+},
+"cffa242dcd544f06973b": {
+"cand_id": "A13_iterated_mean#ctl:residual_only",
+"variant": "P2G0"
+},
+"c11708d74dda23d4c07c": {
+"cand_id": "A09_quantile#ctl:sign_flipped_quantile",
+"variant": "P1G0"
+},
+"bb68ad1a1aefb98c86b5": {
+"cand_id": "A09_quantile#ctl:sign_flipped_quantile",
+"variant": "P2G0"
+},
+"54c8ff7d37263c371ec8": {
+"cand_id": "A01_constant#sys",
+"variant": "P1G0"
+},
+"cc799b59ec9f8cb6336e": {
+"cand_id": "A01_constant#sys",
+"variant": "P2G0"
+},
+"359d0a0080f343d80fee": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:inverted_weight",
+"variant": "P1G0"
+},
+"8728c2847960ea5fb24a": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:inverted_weight",
+"variant": "P2G0"
+},
+"f1be38a13c086a0b18d4": {
+"cand_id": "E06_lmtp_shift_continuous#sys",
+"variant": "P1G0"
+},
+"124892c779e9f7b9e74e": {
+"cand_id": "E06_lmtp_shift_continuous#sys",
+"variant": "P2G0"
+},
+"c723770401b432ad0a38": {
+"cand_id": "B01_reference_population_mean#sys",
+"variant": "P1G0"
+},
+"3287557e623f12b4261a": {
+"cand_id": "B01_reference_population_mean#sys",
+"variant": "P2G0"
+},
+"7014ae37975ff956d150": {
+"cand_id": "A15_score_span_mean#ctl:uncentered_Y",
+"variant": "P1G0"
+},
+"8f7198639389c6c88946": {
+"cand_id": "A15_score_span_mean#ctl:uncentered_Y",
+"variant": "P2G0"
+},
+"a0017480f0d0f5a63124": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_behaviour_regressions",
+"variant": "P1G0"
+},
+"4b94e06cfe5253b800ea": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_behaviour_regressions",
+"variant": "P2G0"
+},
+"f07d5c555628a4ce0176": {
+"cand_id": "E04_transported_mediation#sys",
+"variant": "P1G0"
+},
+"f8eea3dfa133c0526bbc": {
+"cand_id": "E04_transported_mediation#sys",
+"variant": "P2G0"
+},
+"246a065189b84f353a5a": {
+"cand_id": "A07_ratio_of_means#ctl:sign_flipped_Z_term",
+"variant": "P1G0"
+},
+"87a35da1078c2750d000": {
+"cand_id": "A07_ratio_of_means#ctl:sign_flipped_Z_term",
+"variant": "P2G0"
+},
+"db432b8795506d532b0f": {
+"cand_id": "A13_iterated_mean#ctl:regression_only",
+"variant": "P1G0"
+},
+"eb350d423a6b09b14e84": {
+"cand_id": "A13_iterated_mean#ctl:regression_only",
+"variant": "P2G0"
+},
+"0ee10a9f8a8f77c74dd3": {
+"cand_id": "A11_potential_outcome_mean#ctl:outcome_regression_only",
+"variant": "P1G0"
+},
+"9d5867549bc953af0f4c": {
+"cand_id": "A11_potential_outcome_mean#ctl:outcome_regression_only",
+"variant": "P2G0"
+},
+"b3eaf90ad73718076acf": {
+"cand_id": "D01_ipsi_single#ctl:D01_pi_term_power_one",
+"variant": "P1G0"
+},
+"2b142fee82ae2da0f281": {
+"cand_id": "D01_ipsi_single#ctl:D01_pi_term_power_one",
+"variant": "P2G0"
+},
+"271f52fb07390f89e16e": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_uncentered",
+"variant": "P1G0"
+},
+"383d37177f484ddd5083": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_uncentered",
+"variant": "P2G0"
+},
+"ca224958e1a8331ae4b0": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_missing_v0",
+"variant": "P1G0"
+},
+"a1829aaeeb712bdcebe6": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_missing_v0",
+"variant": "P2G0"
+},
+"5d98559090f0447ec2aa": {
+"cand_id": "A01_constant#ctl:uncentered_constant_c",
+"variant": "P1G0"
+},
+"e84d73bb4a32f3159625": {
+"cand_id": "A01_constant#ctl:uncentered_constant_c",
+"variant": "P2G0"
+},
+"6a51d1e77cc306a5a83a": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:ipw_only",
+"variant": "P1G0"
+},
+"a7c7be58a47327bc1926": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:ipw_only",
+"variant": "P2G0"
+},
+"ad754bfc2cacbb3fce79": {
+"cand_id": "E01_lmtp_single_time#sys",
+"variant": "P1G0"
+},
+"46d22c7569d3caac2983": {
+"cand_id": "E01_lmtp_single_time#sys",
+"variant": "P2G0"
+},
+"317c9113073769668387": {
+"cand_id": "F04_infinite_discounted#ctl:F04_missing_gamma_next_value",
+"variant": "P1G0"
+},
+"68186a44233f221976f8": {
+"cand_id": "F04_infinite_discounted#ctl:F04_missing_gamma_next_value",
+"variant": "P2G0"
+},
+"4a2960ba057762e5ad06": {
+"cand_id": "C02_cox_beta_score_operator#ctl:C02_info_missing_square",
+"variant": "P1G0"
+},
+"f60d5d979be3af1d8cc6": {
+"cand_id": "C02_cox_beta_score_operator#ctl:C02_info_missing_square",
+"variant": "P2G0"
+},
+"7678384086cd10350070": {
+"cand_id": "F03_finite_h3_mdp#sys",
+"variant": "P1G0"
+},
+"fda6662744cece22db17": {
+"cand_id": "F03_finite_h3_mdp#sys",
+"variant": "P2G0"
+},
+"abf2939793b43824d7ca": {
+"cand_id": "B02_frangakis_mar_mean#ctl:missing_covariate_term_b01_style",
+"variant": "P1G0"
+},
+"8c90dcfd161af675db0a": {
+"cand_id": "B02_frangakis_mar_mean#ctl:missing_covariate_term_b01_style",
+"variant": "P2G0"
+},
+"c991b5427ab6b7958fb0": {
+"cand_id": "B07_reference_population_mean_discrete#ctl:zero_point_mass_gateaux",
+"variant": "P1G0"
+},
+"cda28914dc17ca7a6f71": {
+"cand_id": "B07_reference_population_mean_discrete#ctl:zero_point_mass_gateaux",
+"variant": "P2G0"
+},
+"e3a914379db277fafb42": {
+"cand_id": "E03_stochastic_mediation#ctl:exposure_term_wrong_centering",
+"variant": "P1G0"
+},
+"a30bacc8eefe4cf7827e": {
+"cand_id": "E03_stochastic_mediation#ctl:exposure_term_wrong_centering",
+"variant": "P2G0"
+},
+"34315d07e19bd64929d3": {
+"cand_id": "D01_ipsi_single#ctl:D01_fixed_mixture_aipw",
+"variant": "P1G0"
+},
+"831b33aa5cc4d58ad703": {
+"cand_id": "D01_ipsi_single#ctl:D01_fixed_mixture_aipw",
+"variant": "P2G0"
+},
+"0fc8706784a0aed30369": {
+"cand_id": "A11_potential_outcome_mean#ctl:wrong_arm",
+"variant": "P1G0"
+},
+"78fd5e1331666e645c2c": {
+"cand_id": "A11_potential_outcome_mean#ctl:wrong_arm",
+"variant": "P2G0"
+},
+"7f55fb3b88031beebb06": {
+"cand_id": "E06_lmtp_shift_continuous#ctl:plugin_at_observed_exposure",
+"variant": "P1G0"
+},
+"603c13ea24d7a078b6e7": {
+"cand_id": "E06_lmtp_shift_continuous#ctl:plugin_at_observed_exposure",
+"variant": "P2G0"
+},
+"a4ecaf19edce792af274": {
+"cand_id": "A05_variance#ctl:missing_mean_term_Y2_minus_EY2",
+"variant": "P1G0"
+},
+"e442b57de405db4b476b": {
+"cand_id": "A05_variance#ctl:missing_mean_term_Y2_minus_EY2",
+"variant": "P2G0"
+},
+"7168c0746479279336e0": {
+"cand_id": "A08_cdf_at_point#sys",
+"variant": "P1G0"
+},
+"7d3ba0969f0715c0473b": {
+"cand_id": "A08_cdf_at_point#sys",
+"variant": "P2G0"
+},
+"2c8d73637abef3277544": {
+"cand_id": "F04_infinite_discounted#ctl:F04_initial_state_term",
+"variant": "P1G0"
+},
+"db11ae06e0498a7522b7": {
+"cand_id": "F04_infinite_discounted#ctl:F04_initial_state_term",
+"variant": "P2G0"
+},
+"27da503528eea941bb9b": {
+"cand_id": "A15_score_span_mean#ctl:variance_scaled",
+"variant": "P1G0"
+},
+"b672c96d2b82b1e06549": {
+"cand_id": "A15_score_span_mean#ctl:variance_scaled",
+"variant": "P2G0"
+},
+"431276bfb6bca3daa96f": {
+"cand_id": "A12_ate#ctl:arm_sign_error",
+"variant": "P1G0"
+},
+"d40ee689ec9c5ea03b10": {
+"cand_id": "A12_ate#ctl:arm_sign_error",
+"variant": "P2G0"
+},
+"17c6b40a1119b88b9f12": {
+"cand_id": "E01_lmtp_single_time#ctl:known_g_projection",
+"variant": "P1G0"
+},
+"4661df299db3f6b20a8b": {
+"cand_id": "E01_lmtp_single_time#ctl:known_g_projection",
+"variant": "P2G0"
+},
+"8647df708e8839c7484e": {
+"cand_id": "F01_bandit_h1#ctl:F01_uncentered",
+"variant": "P1G0"
+},
+"32a530446d7ae5ba128c": {
+"cand_id": "F01_bandit_h1#ctl:F01_uncentered",
+"variant": "P2G0"
+},
+"4c672b6fd20c5c9ad4c0": {
+"cand_id": "A03_second_moment#ctl:uncentered_Y2",
+"variant": "P1G0"
+},
+"a11ab8aa3a3f8c65e24f": {
+"cand_id": "A03_second_moment#ctl:uncentered_Y2",
+"variant": "P2G0"
+},
+"b887464d5907f3101d44": {
+"cand_id": "B01_reference_population_mean#ctl:zero_point_mass_gateaux",
+"variant": "P1G0"
+},
+"dad2e99631ff3c5697c3": {
+"cand_id": "B01_reference_population_mean#ctl:zero_point_mass_gateaux",
+"variant": "P2G0"
+},
+"748eb683c74aa740549a": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_Y_squared",
+"variant": "P1G0"
+},
+"36a32bc998a84989ea74": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_Y_squared",
+"variant": "P2G0"
+},
+"ccb64dd18c9482993ecb": {
+"cand_id": "A09_quantile#ctl:missing_density",
+"variant": "P1G0"
+},
+"2baeb8c8aacd7023a35b": {
+"cand_id": "A09_quantile#ctl:missing_density",
+"variant": "P2G0"
+},
+"302b224c0eea1e6b960f": {
+"cand_id": "E02_lmtp_longitudinal#ctl:ipw_all_units",
+"variant": "P1G0"
+},
+"4fa69a2619eff432e761": {
+"cand_id": "E02_lmtp_longitudinal#ctl:ipw_all_units",
+"variant": "P2G0"
+},
+"89a34737422937c01801": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_lambda_weights_M1_formula",
+"variant": "P1G0"
+},
+"519f146d47670497516d": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_lambda_weights_M1_formula",
+"variant": "P2G0"
+},
+"5de2059f83151ddc92d9": {
+"cand_id": "E03_stochastic_mediation#ctl:g_instead_of_e_outcome_weight",
+"variant": "P1G0"
+},
+"66b496ce1224d1b1e6bf": {
+"cand_id": "E03_stochastic_mediation#ctl:g_instead_of_e_outcome_weight",
+"variant": "P2G0"
+},
+"cd93e16c974d4c4fd8c0": {
+"cand_id": "E01_lmtp_single_time#ctl:uncentered",
+"variant": "P1G0"
+},
+"dffe15c4b28690fca21b": {
+"cand_id": "E01_lmtp_single_time#ctl:uncentered",
+"variant": "P2G0"
+},
+"ca28071dd877054ee9cb": {
+"cand_id": "F05_finite_h2_nmdp#sys",
+"variant": "P1G0"
+},
+"39702aeb46aa7024efed": {
+"cand_id": "F05_finite_h2_nmdp#sys",
+"variant": "P2G0"
+},
+"2d7e8ae062fbfb906edb": {
+"cand_id": "A08_cdf_at_point#ctl:quantile_confusion_density_weight",
+"variant": "P1G0"
+},
+"110cad33c4ca0bf5c5fa": {
+"cand_id": "A08_cdf_at_point#ctl:quantile_confusion_density_weight",
+"variant": "P2G0"
+},
+"ad17006ce05be610e475": {
+"cand_id": "A04_third_moment#ctl:uncentered_Y3",
+"variant": "P1G0"
+},
+"d94f17ab1c18d1f079b2": {
+"cand_id": "A04_third_moment#ctl:uncentered_Y3",
+"variant": "P2G0"
+},
+"36bea7ee5a237cd582c1": {
+"cand_id": "A10_mar_mean#ctl:full_data_Y_minus_EY",
+"variant": "P1G0"
+},
+"61601a25d53ed5b1a68d": {
+"cand_id": "A10_mar_mean#ctl:full_data_Y_minus_EY",
+"variant": "P2G0"
+},
+"8dcd1122a5ad6fba3ccc": {
+"cand_id": "F04_infinite_discounted#ctl:F04_no_state_ratio",
+"variant": "P1G0"
+},
+"fe191e74a28e8a475673": {
+"cand_id": "F04_infinite_discounted#ctl:F04_no_state_ratio",
+"variant": "P2G0"
+},
+"82f833fb04f4054d13cd": {
+"cand_id": "A11_potential_outcome_mean#ctl:uncentered_aipw",
+"variant": "P1G0"
+},
+"d365fd89549c41bd77c0": {
+"cand_id": "A11_potential_outcome_mean#ctl:uncentered_aipw",
+"variant": "P2G0"
+},
+"0151e4769149bb9b232d": {
+"cand_id": "E02_lmtp_longitudinal#sys",
+"variant": "P1G0"
+},
+"3fbf864bc4c587fe3376": {
+"cand_id": "E02_lmtp_longitudinal#sys",
+"variant": "P2G0"
+},
+"2128b9243482add449df": {
+"cand_id": "A06_covariance#sys",
+"variant": "P1G0"
+},
+"8d7caebe836e49936401": {
+"cand_id": "A06_covariance#sys",
+"variant": "P2G0"
+},
+"bdd83c1fb4c9dc5b10a9": {
+"cand_id": "A10_mar_mean#ctl:outcome_regression_only",
+"variant": "P1G0"
+},
+"41f82428e28f16238798": {
+"cand_id": "A10_mar_mean#ctl:outcome_regression_only",
+"variant": "P2G0"
+},
+"91d280a86de6f86d5d77": {
+"cand_id": "A06_covariance#ctl:uncentered_product",
+"variant": "P1G0"
+},
+"002abb2232c4dc3b848f": {
+"cand_id": "A06_covariance#ctl:uncentered_product",
+"variant": "P2G0"
+},
+"5d1dd90bcce67de42cf5": {
+"cand_id": "A10_mar_mean#ctl:uncentered_aipw",
+"variant": "P1G0"
+},
+"dde971e7cff411fa5878": {
+"cand_id": "A10_mar_mean#ctl:uncentered_aipw",
+"variant": "P2G0"
+},
+"7ca9cc0d316bcfa99218": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_known_propensity",
+"variant": "P1G0"
+},
+"6343fa2b597746e541d5": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_known_propensity",
+"variant": "P2G0"
+},
+"884d23dc0f47228b9b74": {
+"cand_id": "D03_ipsi_delta_one#ctl:D03_uncentered",
+"variant": "P1G0"
+},
+"77e89a40e30c04cd9f22": {
+"cand_id": "D03_ipsi_delta_one#ctl:D03_uncentered",
+"variant": "P2G0"
+},
+"617d10c11dee92599ed7": {
+"cand_id": "A15_score_span_mean#sys",
+"variant": "P1G0"
+},
+"646cc34e18668a3a0387": {
+"cand_id": "A15_score_span_mean#sys",
+"variant": "P2G0"
+},
+"6603da9d33a16bf2c049": {
+"cand_id": "E04_transported_mediation#ctl:arms_swapped",
+"variant": "P1G0"
+},
+"4769894e8f24dd877c77": {
+"cand_id": "E04_transported_mediation#ctl:arms_swapped",
+"variant": "P2G0"
+},
+"950cb2a4e5ae2b6f12c2": {
+"cand_id": "A05_variance#ctl:uncentered_square",
+"variant": "P1G0"
+},
+"49752db6a0cb0309bddd": {
+"cand_id": "A05_variance#ctl:uncentered_square",
+"variant": "P2G0"
+},
+"4f106686c01de617b603": {
+"cand_id": "A10_mar_mean#ctl:inverted_weight",
+"variant": "P1G0"
+},
+"f5a27551a0117fe674cf": {
+"cand_id": "A10_mar_mean#ctl:inverted_weight",
+"variant": "P2G0"
+},
+"afd5121dda42167e7595": {
+"cand_id": "A10_mar_mean#sys",
+"variant": "P1G0"
+},
+"fdebc6fe30ed164dcf85": {
+"cand_id": "A10_mar_mean#sys",
+"variant": "P2G0"
+},
+"bfc2af7c46c5b5e72df3": {
+"cand_id": "A11_potential_outcome_mean#sys",
+"variant": "P1G0"
+},
+"a1a598f83d5212301d1b": {
+"cand_id": "A11_potential_outcome_mean#sys",
+"variant": "P2G0"
+},
+"9d652d4aaa7ae5397b05": {
+"cand_id": "E04_transported_mediation#ctl:no_transport_odds",
+"variant": "P1G0"
+},
+"939bc2dba9462d38b550": {
+"cand_id": "E04_transported_mediation#ctl:no_transport_odds",
+"variant": "P2G0"
+},
+"3d013541bf4b144a48b5": {
+"cand_id": "B02_frangakis_mar_mean#sys",
+"variant": "P1G0"
+},
+"297f377e1b6e2fec76fa": {
+"cand_id": "B02_frangakis_mar_mean#sys",
+"variant": "P2G0"
+},
+"eed96573dd3c6747f49c": {
+"cand_id": "E03_stochastic_mediation#ctl:mediator_given_A",
+"variant": "P1G0"
+},
+"97f3a1cdad2a7b41f77d": {
+"cand_id": "E03_stochastic_mediation#ctl:mediator_given_A",
+"variant": "P2G0"
+},
+"e2ba72d8b67d7fdea736": {
+"cand_id": "A12_ate#ctl:single_propensity_both_arms",
+"variant": "P1G0"
+},
+"dc1bf17e9dad25a08c9e": {
+"cand_id": "A12_ate#ctl:single_propensity_both_arms",
+"variant": "P2G0"
+},
+"452f9db7a9d3f195d4f3": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_unweighted_m1",
+"variant": "P1G0"
+},
+"4a9c7b0838c449a89947": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_unweighted_m1",
+"variant": "P2G0"
+},
+"88fbf33e8f0f0aef8848": {
+"cand_id": "F01_bandit_h1#ctl:F01_direct_method_only",
+"variant": "P1G0"
+},
+"686e937b6b42d7b00dca": {
+"cand_id": "F01_bandit_h1#ctl:F01_direct_method_only",
+"variant": "P2G0"
+},
+"70e2e57c693d8648f716": {
+"cand_id": "E02_lmtp_longitudinal#ctl:noncumulative_weights",
+"variant": "P1G0"
+},
+"5fa7690cae829b287b2d": {
+"cand_id": "E02_lmtp_longitudinal#ctl:noncumulative_weights",
+"variant": "P2G0"
+},
+"d820c35956c1f835258d": {
+"cand_id": "E01_lmtp_single_time#ctl:forward_ratio",
+"variant": "P1G0"
+},
+"3423626040b4ef4cfa82": {
+"cand_id": "E01_lmtp_single_time#ctl:forward_ratio",
+"variant": "P2G0"
+},
+"09444d102d62be90c8fb": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:full_data_Y_minus_EY",
+"variant": "P1G0"
+},
+"992f8006b25f2fc9f2bc": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:full_data_Y_minus_EY",
+"variant": "P2G0"
+},
+"536ea7dc75ce55d39b38": {
+"cand_id": "E04_transported_mediation#ctl:missing_1_over_t",
+"variant": "P1G0"
+},
+"3be8bc35a6165e7a3123": {
+"cand_id": "E04_transported_mediation#ctl:missing_1_over_t",
+"variant": "P2G0"
+},
+"7213f1d697c8e24068d9": {
+"cand_id": "A02_mean#ctl:variance_scaled_Y_minus_EY",
+"variant": "P1G0"
+},
+"fd001d82ee248cbd61c7": {
+"cand_id": "A02_mean#ctl:variance_scaled_Y_minus_EY",
+"variant": "P2G0"
+},
+"1186f59fb2a1a2ca280a": {
+"cand_id": "C02_cox_beta_score_operator#ctl:C02_uncentered_plus_theta",
+"variant": "P1G0"
+},
+"ea517531e5f70b6ca172": {
+"cand_id": "C02_cox_beta_score_operator#ctl:C02_uncentered_plus_theta",
+"variant": "P2G0"
+},
+"f3ddb20193f5d10b9f4f": {
+"cand_id": "A07_ratio_of_means#sys",
+"variant": "P1G0"
+},
+"3609ba9443a52a68b265": {
+"cand_id": "A07_ratio_of_means#sys",
+"variant": "P2G0"
+},
+"6f7f7ec577ef0f106668": {
+"cand_id": "E03_stochastic_mediation#ctl:fixed_tilt_no_exposure_term",
+"variant": "P1G0"
+},
+"bc13c4cef58dfa3ce203": {
+"cand_id": "E03_stochastic_mediation#ctl:fixed_tilt_no_exposure_term",
+"variant": "P2G0"
+},
+"53b4790b42231cfc3751": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_lambda_weight_M1_formula",
+"variant": "P1G0"
+},
+"fa453eb2b4794ee059ea": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_lambda_weight_M1_formula",
+"variant": "P2G0"
+},
+"4be0266a117db4211ba0": {
+"cand_id": "E04_transported_mediation#ctl:known_target_laws",
+"variant": "P1G0"
+},
+"2bcb5c55b1a2bafbe275": {
+"cand_id": "E04_transported_mediation#ctl:known_target_laws",
+"variant": "P2G0"
+},
+"5de8509c04f145955cdc": {
+"cand_id": "E02_lmtp_longitudinal#ctl:uncentered",
+"variant": "P1G0"
+},
+"1aea92121bbb6bfe2f78": {
+"cand_id": "E02_lmtp_longitudinal#ctl:uncentered",
+"variant": "P2G0"
+},
+"ffa60037b8c9ca0b5968": {
+"cand_id": "F04_infinite_discounted#sys",
+"variant": "P1G0"
+},
+"5883cf9f3090bc3f1041": {
+"cand_id": "F04_infinite_discounted#sys",
+"variant": "P2G0"
+},
+"50520c56319ba2f7a761": {
+"cand_id": "E03_stochastic_mediation#ctl:lemma1_mtp_form",
+"variant": "P1G0"
+},
+"e8efda4cdd7325da6528": {
+"cand_id": "E03_stochastic_mediation#ctl:lemma1_mtp_form",
+"variant": "P2G0"
+},
+"ac929f1c5bb5eea544f1": {
+"cand_id": "A15_score_span_mean#ctl:inverse_variance_scaled",
+"variant": "P1G0"
+},
+"6a9aec5eeb5419701d50": {
+"cand_id": "A15_score_span_mean#ctl:inverse_variance_scaled",
+"variant": "P2G0"
+},
+"767c7ef8b443b8be3ed5": {
+"cand_id": "E03_stochastic_mediation#sys",
+"variant": "P1G0"
+},
+"2862c966c444e2433894": {
+"cand_id": "E03_stochastic_mediation#sys",
+"variant": "P2G0"
+},
+"cf4d8bc48691fd46334f": {
+"cand_id": "A04_third_moment#ctl:cubed_mean_delta",
+"variant": "P1G0"
+},
+"3c92cb42c2a6231b2717": {
+"cand_id": "A04_third_moment#ctl:cubed_mean_delta",
+"variant": "P2G0"
+},
+"7c19a407eb96a8c1dc28": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_missing_v0",
+"variant": "P1G0"
+},
+"ecc98dbfe371c8d011a0": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_missing_v0",
+"variant": "P2G0"
+},
+"38507d4ae7b5048d7eab": {
+"cand_id": "B07_reference_population_mean_discrete#ctl:missing_density_ratio",
+"variant": "P1G0"
+},
+"5af027618ff8da39298e": {
+"cand_id": "B07_reference_population_mean_discrete#ctl:missing_density_ratio",
+"variant": "P2G0"
+},
+"b80c676428db695db552": {
+"cand_id": "C02_cox_beta_score_operator#ctl:C02_no_compensator",
+"variant": "P1G0"
+},
+"8b7284eb25f80f9900d4": {
+"cand_id": "C02_cox_beta_score_operator#ctl:C02_no_compensator",
+"variant": "P2G0"
+},
+"a603b61a98d5fd3506c3": {
+"cand_id": "A10_mar_mean#ctl:ipw_only",
+"variant": "P1G0"
+},
+"f2206331d27862c9a236": {
+"cand_id": "A10_mar_mean#ctl:ipw_only",
+"variant": "P2G0"
+},
+"be9a1675be71d76cf5b7": {
+"cand_id": "E02_lmtp_longitudinal#ctl:static_regime_weights",
+"variant": "P1G0"
+},
+"4299e270f66e691ad3d8": {
+"cand_id": "E02_lmtp_longitudinal#ctl:static_regime_weights",
+"variant": "P2G0"
+},
+"55a6a094bc534b02ed43": {
+"cand_id": "A07_ratio_of_means#ctl:missing_denominator_term",
+"variant": "P1G0"
+},
+"f41084da577b27131a9c": {
+"cand_id": "A07_ratio_of_means#ctl:missing_denominator_term",
+"variant": "P2G0"
+},
+"a1a9f5ef9486385f66fb": {
+"cand_id": "A03_second_moment#sys",
+"variant": "P1G0"
+},
+"bbe136a418e820d3ef69": {
+"cand_id": "A03_second_moment#sys",
+"variant": "P2G0"
+},
+"e8ecde31d7c1a0c13dbf": {
+"cand_id": "B02_frangakis_mar_mean#ctl:outcome_regression_only",
+"variant": "P1G0"
+},
+"41b3090db6848d0f5303": {
+"cand_id": "B02_frangakis_mar_mean#ctl:outcome_regression_only",
+"variant": "P2G0"
+},
+"2b2df072a88f61ff5e93": {
+"cand_id": "E08_stochastic_dose_response#ctl:fixed_varpi_missing_term",
+"variant": "P1G0"
+},
+"8c8228ece158ffa497d3": {
+"cand_id": "E08_stochastic_dose_response#ctl:fixed_varpi_missing_term",
+"variant": "P2G0"
+},
+"aa96b0a06c4fef26241d": {
+"cand_id": "A16_factorized_known_propensity#ctl:covariate_term_only",
+"variant": "P1G0"
+},
+"fe8b814dd194ec94c3ad": {
+"cand_id": "A16_factorized_known_propensity#ctl:covariate_term_only",
+"variant": "P2G0"
+},
+"c97cefdfada2a8bd48a0": {
+"cand_id": "A12_ate#ctl:ipw_only",
+"variant": "P1G0"
+},
+"28fc4a367d00d87472c0": {
+"cand_id": "A12_ate#ctl:ipw_only",
+"variant": "P2G0"
+},
+"b5c63616d83d4e766b96": {
+"cand_id": "E06_lmtp_shift_continuous#ctl:uncentered",
+"variant": "P1G0"
+},
+"e2738f4a3fcc1d26282f": {
+"cand_id": "E06_lmtp_shift_continuous#ctl:uncentered",
+"variant": "P2G0"
+},
+"63fe0a265c2b4e7f605f": {
+"cand_id": "D01_ipsi_single#ctl:D01_uncentered",
+"variant": "P1G0"
+},
+"64d637394506e8dab608": {
+"cand_id": "D01_ipsi_single#ctl:D01_uncentered",
+"variant": "P2G0"
+},
+"45e1b735237aad9becc1": {
+"cand_id": "E01_lmtp_single_time#ctl:plugin_only",
+"variant": "P1G0"
+},
+"539eadad4c80e0b72f53": {
+"cand_id": "E01_lmtp_single_time#ctl:plugin_only",
+"variant": "P2G0"
+},
+"2de2df5755a02226bf33": {
+"cand_id": "B02_frangakis_mar_mean#ctl:uncentered_aipw",
+"variant": "P1G0"
+},
+"f0ec3d103799f6057971": {
+"cand_id": "B02_frangakis_mar_mean#ctl:uncentered_aipw",
+"variant": "P2G0"
+},
+"8a0a33558434a8634686": {
+"cand_id": "D01_ipsi_single#ctl:D01_known_propensity",
+"variant": "P1G0"
+},
+"d6be793beae80c8c4e21": {
+"cand_id": "D01_ipsi_single#ctl:D01_known_propensity",
+"variant": "P2G0"
+},
+"7eb57f6e889857a5d727": {
+"cand_id": "A09_quantile#ctl:uncentered_indicator_over_density",
+"variant": "P1G0"
+},
+"7f69140f15cea9367e0f": {
+"cand_id": "A09_quantile#ctl:uncentered_indicator_over_density",
+"variant": "P2G0"
+},
+"e88ad3ef2cc895160ac7": {
+"cand_id": "B01_reference_population_mean#ctl:missing_density_ratio",
+"variant": "P1G0"
+},
+"df43f33eb5d1ee18e292": {
+"cand_id": "B01_reference_population_mean#ctl:missing_density_ratio",
+"variant": "P2G0"
+},
+"83a52b33e5503b2147a0": {
+"cand_id": "F01_bandit_h1#ctl:F01_ipw_only",
+"variant": "P1G0"
+},
+"f54ac7ef1ef403cd5321": {
+"cand_id": "F01_bandit_h1#ctl:F01_ipw_only",
+"variant": "P2G0"
+},
+"6e9f5b898fe8d0e19d06": {
+"cand_id": "D01_ipsi_single#ctl:D01_pi_term_sign",
+"variant": "P1G0"
+},
+"2f880d23fc2998751f38": {
+"cand_id": "D01_ipsi_single#ctl:D01_pi_term_sign",
+"variant": "P2G0"
+},
+"12a2884dcc3021b75938": {
+"cand_id": "A13_iterated_mean#sys",
+"variant": "P1G0"
+},
+"4e07386a81f2dac05ac7": {
+"cand_id": "A13_iterated_mean#sys",
+"variant": "P2G0"
+},
+"5d6c09541e1312e1d43b": {
+"cand_id": "E08_stochastic_dose_response#ctl:weight_missing_varpi",
+"variant": "P1G0"
+},
+"0aebc2532eb8c2f53a6b": {
+"cand_id": "E08_stochastic_dose_response#ctl:weight_missing_varpi",
+"variant": "P2G0"
+},
+"b56c467fff4b4ce0deba": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_mu_conditioned_on_s0",
+"variant": "P1G0"
+},
+"d0f8809dcae0ea76aeb6": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_mu_conditioned_on_s0",
+"variant": "P2G0"
+},
+"f182dced01f3762d4201": {
+"cand_id": "A02_mean#ctl:uncentered_Y",
+"variant": "P1G0"
+},
+"29b7ca219f9aed83ee45": {
+"cand_id": "A02_mean#ctl:uncentered_Y",
+"variant": "P2G0"
+},
+"ce4ffb21e3af2d318018": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:outcome_regression_only",
+"variant": "P1G0"
+},
+"bfa1c0c27ff8f4354a5b": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:outcome_regression_only",
+"variant": "P2G0"
+},
+"4ffedc55c382c137aee1": {
+"cand_id": "B07_reference_population_mean_discrete#sys",
+"variant": "P1G0"
+},
+"f74da50790367b0c4585": {
+"cand_id": "B07_reference_population_mean_discrete#sys",
+"variant": "P2G0"
+},
+"58899ffdc1a464a13d98": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_uncentered",
+"variant": "P1G0"
+},
+"1345f33b77f7d6fc32e6": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_uncentered",
+"variant": "P2G0"
+},
+"71881d487ffa5d22777f": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_missing_v0",
+"variant": "P1G0"
+},
+"6be55e416c9d5ff814aa": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_missing_v0",
+"variant": "P2G0"
+},
+"09e593644b8107e573cd": {
+"cand_id": "E08_stochastic_dose_response#sys",
+"variant": "P1G0"
+},
+"cb219458cc0f01580cd6": {
+"cand_id": "E08_stochastic_dose_response#sys",
+"variant": "P2G0"
+},
+"f6376bb37f367d34ee8b": {
+"cand_id": "E02_lmtp_longitudinal#ctl:plugin_at_observed_exposure",
+"variant": "P1G0"
+},
+"961dc24448f84f54d97c": {
+"cand_id": "E02_lmtp_longitudinal#ctl:plugin_at_observed_exposure",
+"variant": "P2G0"
+},
+"d40189f3288c74f86012": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_uncentered",
+"variant": "P1G0"
+},
+"b42d6f3f7bf3c82f757c": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_uncentered",
+"variant": "P2G0"
+},
+"4b71070f6fa48631dc73": {
+"cand_id": "A13_iterated_mean#ctl:uncentered_Y",
+"variant": "P1G0"
+},
+"8efaa6cd91752801a06a": {
+"cand_id": "A13_iterated_mean#ctl:uncentered_Y",
+"variant": "P2G0"
+},
+"fa7f2e5c6fb0f6f87187": {
+"cand_id": "F01_bandit_h1#ctl:F01_inverted_ratio",
+"variant": "P1G0"
+},
+"e717a7b4f51e5a2a3b4d": {
+"cand_id": "F01_bandit_h1#ctl:F01_inverted_ratio",
+"variant": "P2G0"
+},
+"6e79722a3d61b1a53d66": {
+"cand_id": "D03_ipsi_delta_one#ctl:D03_known_propensity",
+"variant": "P1G0"
+},
+"8f5f0c86b6e7c23f6b9f": {
+"cand_id": "D03_ipsi_delta_one#ctl:D03_known_propensity",
+"variant": "P2G0"
+},
+"e50e99f94b6ed6b6a560": {
+"cand_id": "E01_lmtp_single_time#ctl:uncapped_top_ratio",
+"variant": "P1G0"
+},
+"1101db98f8305dc4f024": {
+"cand_id": "E01_lmtp_single_time#ctl:uncapped_top_ratio",
+"variant": "P2G0"
+},
+"6928c32566c79cb8df41": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_mu_weight_M2_formula",
+"variant": "P1G0"
+},
+"f6c3069b4e0696694d9e": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_mu_weight_M2_formula",
+"variant": "P2G0"
+},
+"e2a19e772639abc0b107": {
+"cand_id": "F04_infinite_discounted#ctl:F04_behaviour_regression_q",
+"variant": "P1G0"
+},
+"b8a2085723a28ff5cdf2": {
+"cand_id": "F04_infinite_discounted#ctl:F04_behaviour_regression_q",
+"variant": "P2G0"
+},
+"d16ebbc15a8cc17c5e93": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_behaviour_regression_q0",
+"variant": "P1G0"
+},
+"ad040df04159c5a32e01": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_behaviour_regression_q0",
+"variant": "P2G0"
+},
+"f1d695b76ce834967462": {
+"cand_id": "A06_covariance#ctl:missing_mean_terms_YZ",
+"variant": "P1G0"
+},
+"5d86f91e58e53a415b02": {
+"cand_id": "A06_covariance#ctl:missing_mean_terms_YZ",
+"variant": "P2G0"
+},
+"5226cbb9dd5c4f864c93": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_mu2_drops_eta0",
+"variant": "P1G0"
+},
+"84e8676bf1f57e89a2e9": {
+"cand_id": "F03_finite_h3_mdp#ctl:F03_mu2_drops_eta0",
+"variant": "P2G0"
+},
+"db80b83d6f9655edf90d": {
+"cand_id": "A02_mean#sys",
+"variant": "P1G0"
+},
+"5451119d363af3ef5200": {
+"cand_id": "A02_mean#sys",
+"variant": "P2G0"
+},
+"18cb098653ca86cc0b9f": {
+"cand_id": "D03_ipsi_delta_one#sys",
+"variant": "P1G0"
+},
+"753868cecb161ffd8d64": {
+"cand_id": "D03_ipsi_delta_one#sys",
+"variant": "P2G0"
+},
+"be38c58b00f2e7c5e9af": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:uncentered_aipw",
+"variant": "P1G0"
+},
+"dc880bf203602c87de49": {
+"cand_id": "B03_frangakis_mar_mean_typed#ctl:uncentered_aipw",
+"variant": "P2G0"
+},
+"4d8c1b07a4f546fe667e": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_uncentered",
+"variant": "P1G0"
+},
+"e1bbdab12ee19835d44f": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_uncentered",
+"variant": "P2G0"
+},
+"b02f3903f97509362c4e": {
+"cand_id": "E06_lmtp_shift_continuous#ctl:inverse_density_weight",
+"variant": "P1G0"
+},
+"b8ec337e4318fca74999": {
+"cand_id": "E06_lmtp_shift_continuous#ctl:inverse_density_weight",
+"variant": "P2G0"
+},
+"46ff6757978e42bb8a46": {
+"cand_id": "E08_stochastic_dose_response#ctl:xi_uncentered_as_eif",
+"variant": "P1G0"
+},
+"d5681ccb876fc26614ad": {
+"cand_id": "E08_stochastic_dose_response#ctl:xi_uncentered_as_eif",
+"variant": "P2G0"
+},
+"f23fc490a245bff8706f": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_behaviour_regression_q0",
+"variant": "P1G0"
+},
+"6605b2d5ddda7d9f5269": {
+"cand_id": "F02_finite_h2_mdp#ctl:F02_behaviour_regression_q0",
+"variant": "P2G0"
+},
+"92f72d6cc01917eb2952": {
+"cand_id": "A08_cdf_at_point#ctl:uncentered_indicator",
+"variant": "P1G0"
+},
+"b077952c36d163e9dea9": {
+"cand_id": "A08_cdf_at_point#ctl:uncentered_indicator",
+"variant": "P2G0"
+},
+"d8d139b4a25bbfe62cbe": {
+"cand_id": "F04_infinite_discounted#ctl:F04_minus_psi",
+"variant": "P1G0"
+},
+"5f05801cd1ed858c7fdc": {
+"cand_id": "F04_infinite_discounted#ctl:F04_minus_psi",
+"variant": "P2G0"
+},
+"a11c111e1b09ca02e51e": {
+"cand_id": "A16_factorized_known_propensity#ctl:nonparametric_gradient_Y_minus_psi",
+"variant": "P1G0"
+},
+"fa1365dc977f484b2059": {
+"cand_id": "A16_factorized_known_propensity#ctl:nonparametric_gradient_Y_minus_psi",
+"variant": "P2G0"
+},
+"c86cb1e4e8027b973fc9": {
+"cand_id": "E08_stochastic_dose_response#ctl:missing_PL_term",
+"variant": "P1G0"
+},
+"7de77bb94c574f2b0fca": {
+"cand_id": "E08_stochastic_dose_response#ctl:missing_PL_term",
+"variant": "P2G0"
+},
+"3877c9e9f5257b5a4950": {
+"cand_id": "A07_ratio_of_means#ctl:ratio_of_ifs",
+"variant": "P1G0"
+},
+"4ec963c541b52d31fbc1": {
+"cand_id": "A07_ratio_of_means#ctl:ratio_of_ifs",
+"variant": "P2G0"
+},
+"5c0658de0bc72171727c": {
+"cand_id": "F01_bandit_h1#sys",
+"variant": "P1G0"
+},
+"f6811d9670ee59397815": {
+"cand_id": "F01_bandit_h1#sys",
+"variant": "P2G0"
+},
+"9f55fb972a29dc12fa0d": {
+"cand_id": "D01_ipsi_single#sys",
+"variant": "P1G0"
+},
+"dd07bac4388eaeae4b8e": {
+"cand_id": "D01_ipsi_single#sys",
+"variant": "P2G0"
+},
+"92827153869f34a0a9c0": {
+"cand_id": "A12_ate#ctl:outcome_regression_only",
+"variant": "P1G0"
+},
+"492e58f91e2f5fd76921": {
+"cand_id": "A12_ate#ctl:outcome_regression_only",
+"variant": "P2G0"
+},
+"0f12695d1bc73e498993": {
+"cand_id": "A12_ate#ctl:uncentered_aipw",
+"variant": "P1G0"
+},
+"a0a4d8aefb89afdef87d": {
+"cand_id": "A12_ate#ctl:uncentered_aipw",
+"variant": "P2G0"
+},
+"1468c6f2a0625d2519ae": {
+"cand_id": "A16_factorized_known_propensity#ctl:residual_only_Y_minus_mu",
+"variant": "P1G0"
+},
+"6dd52fa84894c08dddb1": {
+"cand_id": "A16_factorized_known_propensity#ctl:residual_only_Y_minus_mu",
+"variant": "P2G0"
+},
+"2840aa0b754005914087": {
+"cand_id": "A16_factorized_known_propensity#ctl:uncentered",
+"variant": "P1G0"
+},
+"a09fc95a6d365615e1c7": {
+"cand_id": "A16_factorized_known_propensity#ctl:uncentered",
+"variant": "P2G0"
+},
+"e5aec78ca9b7a569128d": {
+"cand_id": "A01_constant#ctl:nonzero_mean_gradient_Y_minus_EY",
+"variant": "P1G0"
+},
+"5870260b089bae6edfdf": {
+"cand_id": "A01_constant#ctl:nonzero_mean_gradient_Y_minus_EY",
+"variant": "P2G0"
+},
+"c89eb52b72eab1a68797": {
+"cand_id": "E02_lmtp_longitudinal#ctl:averaged_stage2_term",
+"variant": "P1G0"
+},
+"2007794eb5686a408376": {
+"cand_id": "E02_lmtp_longitudinal#ctl:averaged_stage2_term",
+"variant": "P2G0"
+},
+"852eec6ab239184f3c0b": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_markov_regressions",
+"variant": "P1G0"
+},
+"369ba5f48ea35fb301dc": {
+"cand_id": "F05_finite_h2_nmdp#ctl:F05_markov_regressions",
+"variant": "P2G0"
+},
+"e3a1c062e5f08b401bc0": {
+"cand_id": "A08_cdf_at_point#ctl:strict_inequality",
+"variant": "P1G0"
+},
+"843125ff2c63c2e0f99f": {
+"cand_id": "A08_cdf_at_point#ctl:strict_inequality",
+"variant": "P2G0"
+},
+"3f89f3180cefd1a8fefc": {
+"cand_id": "A16_factorized_known_propensity#sys",
+"variant": "P1G0"
+},
+"359c2fcffa75da84bf8b": {
+"cand_id": "A16_factorized_known_propensity#sys",
+"variant": "P2G0"
+},
+"5f08a62e8271d2467c30": {
+"cand_id": "E04_transported_mediation#ctl:bare_theta_centering",
+"variant": "P1G0"
+},
+"038762e9fe693cb54292": {
+"cand_id": "E04_transported_mediation#ctl:bare_theta_centering",
+"variant": "P2G0"
+},
+"1c638d1696cf475e4dc2": {
+"cand_id": "B02_frangakis_mar_mean#ctl:ipw_only",
+"variant": "P1G0"
+},
+"ec887560892c68bd96b6": {
+"cand_id": "B02_frangakis_mar_mean#ctl:ipw_only",
+"variant": "P2G0"
+},
+"69d0063f15c7f04cb162": {
+"cand_id": "E06_lmtp_shift_continuous#ctl:wrong_direction_ratio",
+"variant": "P1G0"
+},
+"ac1c86f2af06f307d7ec": {
+"cand_id": "E06_lmtp_shift_continuous#ctl:wrong_direction_ratio",
+"variant": "P2G0"
+},
+"28fcff02286da1eefd28": {
+"cand_id": "E04_transported_mediation#ctl:theta_outside_indicator",
+"variant": "P1G0"
+},
+"3450600bdb3b4da29af4": {
+"cand_id": "E04_transported_mediation#ctl:theta_outside_indicator",
+"variant": "P2G0"
+},
+"4d4e82645d130b57c88c": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_noncumulative_weights",
+"variant": "P1G0"
+},
+"1e1b08bbc22d18dfdcb1": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_noncumulative_weights",
+"variant": "P2G0"
+},
+"7743f89a949208f16091": {
+"cand_id": "E03_stochastic_mediation#ctl:uncentered",
+"variant": "P1G0"
+},
+"0f0a698d051d2945edbb": {
+"cand_id": "E03_stochastic_mediation#ctl:uncentered",
+"variant": "P2G0"
+},
+"ef36e8a653a86f7a8c3a": {
+"cand_id": "D02_ipsi_longitudinal#sys",
+"variant": "P1G0"
+},
+"4f31eedd083e931a329c": {
+"cand_id": "D02_ipsi_longitudinal#sys",
+"variant": "P2G0"
+},
+"d7c76043420b9813d744": {
+"cand_id": "A05_variance#ctl:sign_flipped_mean_term",
+"variant": "P1G0"
+},
+"27010868da45cec76b98": {
+"cand_id": "A05_variance#ctl:sign_flipped_mean_term",
+"variant": "P2G0"
+},
+"b5e44cb9f89fccbf8e63": {
+"cand_id": "A04_third_moment#sys",
+"variant": "P1G0"
+},
+"8c170bab331f575ba7ce": {
+"cand_id": "A04_third_moment#sys",
+"variant": "P2G0"
+},
+"5fea3ecc87c132f22548": {
+"cand_id": "C01_cox_beta_ift#sys",
+"variant": "P1G0"
+},
+"227f696439232049382e": {
+"cand_id": "C01_cox_beta_ift#sys",
+"variant": "P2G0"
+},
+"011cae279898c748ae45": {
+"cand_id": "A03_second_moment#ctl:squared_mean_delta_2mu_Y_minus_mu",
+"variant": "P1G0"
+},
+"24622676a6a6b7baacaf": {
+"cand_id": "A03_second_moment#ctl:squared_mean_delta_2mu_Y_minus_mu",
+"variant": "P2G0"
+},
+"873c6592981e53b8fd45": {
+"cand_id": "A12_ate#sys",
+"variant": "P1G0"
+},
+"ecdf061045b8e8295adf": {
+"cand_id": "A12_ate#sys",
+"variant": "P2G0"
+},
+"cf79f5e140a1ba3b4627": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_pi_term_t2_only",
+"variant": "P1G0"
+},
+"7eeedaf71e18d1e87614": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_pi_term_t2_only",
+"variant": "P2G0"
+},
+"ad010baa259e7e210e3f": {
+"cand_id": "B03_frangakis_mar_mean_typed#sys",
+"variant": "P1G0"
+},
+"b82dc19e4145cc893d8d": {
+"cand_id": "B03_frangakis_mar_mean_typed#sys",
+"variant": "P2G0"
+},
+"4e397f6e5cda9633b1f2": {
+"cand_id": "A04_third_moment#ctl:central_third_moment_confusion",
+"variant": "P1G0"
+},
+"feda40e7c3462ca4628a": {
+"cand_id": "A04_third_moment#ctl:central_third_moment_confusion",
+"variant": "P2G0"
+},
+"ce796873b64e71a06cb1": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_delta_ratio_flipped",
+"variant": "P1G0"
+},
+"adc1a25e8aa8cf0a5b91": {
+"cand_id": "D02_ipsi_longitudinal#ctl:D02_delta_ratio_flipped",
+"variant": "P2G0"
+},
+"de69bd23fb9b46697712": {
+"cand_id": "C02_cox_beta_score_operator#ctl:C02_no_information",
+"variant": "P1G0"
+},
+"3d31dbad6ddd273fab06": {
+"cand_id": "C02_cox_beta_score_operator#ctl:C02_no_information",
+"variant": "P2G0"
+},
+"4b30b0b1d612019c1132": {
+"cand_id": "E08_stochastic_dose_response#ctl:xi_minus_psi_only",
+"variant": "P1G0"
+},
+"c0df65a406dea92c6321": {
+"cand_id": "E08_stochastic_dose_response#ctl:xi_minus_psi_only",
+"variant": "P2G0"
+},
+"ff75edba7e3c76f7add6": {
+"cand_id": "A06_covariance#ctl:single_cross_term",
+"variant": "P1G0"
+},
+"262175797a81ff18293e": {
+"cand_id": "A06_covariance#ctl:single_cross_term",
+"variant": "P2G0"
+}
+}

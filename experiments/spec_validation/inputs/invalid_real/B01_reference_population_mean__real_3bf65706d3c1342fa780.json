@@ -1,0 +1,52 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "G_0"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "RY"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "discrete",
+    "of": "R"
+   },
+   {
+    "kind": "known_component",
+    "of": "G_0",
+    "given": []
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [],
+    "right": [
+     "X"
+    ],
+    "given": []
+   },
+   {
+    "kind": "positivity",
+    "treatment": "R",
+    "given": [
+     "X"
+    ],
+    "levels": [
+     1
+    ]
+   }
+  ],
+  "assumptions": [
+   "The marginal distribution of X is absolutely continuous with respect to Lebesgue measure.",
+   "The reference distribution G_0 is dominated by the marginal distribution of X under P, with bounded Radon-Nikodym derivative.",
+   "The selection probability has a uniformly positive lower bound c > 0.",
+   "The second moment of the selected outcome is finite."
+  ]
+ }
+}

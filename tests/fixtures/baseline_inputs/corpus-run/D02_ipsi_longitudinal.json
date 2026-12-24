@@ -1,0 +1,578 @@
+{
+  "benchmark_id": "D02_ipsi_longitudinal",
+  "family": "D",
+  "short_name": "IPSI, longitudinal T=2 (Kennedy Theorem 2)",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "frontier",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790418073.7331908,
+  "finished_at": 1790422228.6947808,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "REPRESENTATION_FAILURE",
+  "equivalence_level": "D",
+  "comparison_status": "REFERENCE_NOT_MACHINE_READABLE",
+  "numerical_status": "PASS",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 4154.961436082143,
+  "derivation_seconds": 17.935878259129822,
+  "raw_output": "(-A1_star*delta**2*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) + A1_star*delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) - A1_star*delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + A1_star*delta*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) - A1_star*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + A1_star*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + delta**2*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) - delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) - delta*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) + (delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) - f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) + f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1))*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + (-A1_star*delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) + A1_star*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) - A1_star*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1))*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + (A1_star*delta**2*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) - A1_star*delta*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) + A1_star*delta*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1))*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) + (-delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-2)*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0))*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + (delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-2)*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star))**2*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0)) + (delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-1)*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0))*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + (-delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-2)*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star))**2*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0)) + (-delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-1)*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0))*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + (delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) + f_X1(X1_sta",
+  "normalized_output": "(-A1_star*delta**2*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) + A1_star*delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) - A1_star*delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + A1_star*delta*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) - A1_star*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + A1_star*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + delta**2*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) - delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) - delta*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) + (delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) - f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) + f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1))*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + (-A1_star*delta*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) + A1_star*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) - A1_star*f_X1_A1(X1_star, 0)**2*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1))*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 0), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 0))/f_X1_A1(X1_star, 0), Eq(X1, X1_star), Eq(A1, 0))) + (A1_star*delta**2*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) - A1_star*delta*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star) + A1_star*delta*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1))*(Expectation((delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(-(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 0))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1)) + Expectation(delta*(delta*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)) + 1 - Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1)))**(-1)*Expectation(Y, X2, Eq(X1, X1_star), Eq(A1, 1), Eq(A2, 1))*Expectation(A2, X2, Eq(X1, X1_star), Eq(A1, 1))/f_X1_A1(X1_star, 1), Eq(X1, X1_star), Eq(A1, 1))) + (-delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-2)*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0))*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + (delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-2)*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star))**2*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0)) + (delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-1)*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0))*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + (-delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-2)*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star))**2*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0)) + (-delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) + f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)*KroneckerDelta(0, A1_star))*(delta*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + 1 - Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)))**(-1)*Expectation(Y, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star), Eq(A2, 0))*Expectation(A2, Eq(X1, X1_star), Eq(A1, 0), Eq(X2, X2_star)) + (delta*f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) - f_X1(X1_star)*f_X1_A1(X1_star, 1)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 0, X2_star, 1)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 0)*f_X1_A1_X2_A2(X1_star, 1, X2_star, 1)*pi1(X1_star)**2*KroneckerDelta(0, A1_star) + f_X1(X1_sta",
+  "latex_output": "\\frac{- A_{1 star} \\delta^{2} f_{X1 A1}{\\left(X_{1 star},0 \\right)} f_{X1 A1}^{2}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}{\\left(X_{1 star} \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right) + A_{1 star} \\delta f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}{\\left(X_{1 star} \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right) - A_{1 star} \\delta f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right) + A_{1 star} \\delta f_{X1 A1}{\\left(X_{1 star},0 \\right)} f_{X1 A1}^{2}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}{\\left(X_{1 star} \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right) - A_{1 star} f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}{\\left(X_{1 star} \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right) + A_{1 star} f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right) + \\delta^{2} f_{X1 A1}{\\left(X_{1 star},0 \\right)} f_{X1 A1}^{2}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}^{2}{\\left(X_{1 star} \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right) - \\delta f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}^{2}{\\left(X_{1 star} \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right) + \\delta f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}{\\left(X_{1 star} \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right) - \\delta f_{X1 A1}{\\left(X_{1 star},0 \\right)} f_{X1 A1}^{2}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}^{2}{\\left(X_{1 star} \\right)} \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 1\\right]}{f_{X1 A1}{\\left(X_{1 star},1 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 1\\right]\\right) + \\left(\\delta f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}{\\left(X_{1 star} \\right)} - f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)} \\pi_{1}{\\left(X_{1 star} \\right)} + f_{X1 A1}^{2}{\\left(X_{1 star},0 \\right)} f_{X1 A1}{\\left(X_{1 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},0,X_{2 star},1 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},0 \\right)} f_{X1 A1 X2 A2}{\\left(X_{1 star},1,X_{2 star},1 \\right)}\\right) \\left(\\mathbb{E}\\!\\left[\\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[- \\frac{\\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 0\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right] + \\mathbb{E}\\!\\left[\\frac{\\delta \\left(\\delta \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right] + 1 - \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right)^{-1} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0,\\,A_{2} = 1\\right] \\mathbb{E}\\!\\left[A_{2} \\;\\middle|\\; X_{2},\\,X_{1} = X_{1 star},\\,A_{1} = 0\\right]}{f_{X1 A1}{\\left(X_{1 star},0 \\right)}} \\;\\middle|\\; X_{1} = X_{1 star},\\,A_{1} = 0\\right]\\right) + \\left(- A_{1 star} \\delta f_{X1 A1}^{2}{\\left(X_{",
+  "expression_size": {
+    "ops": 10097,
+    "nodes": 24131,
+    "chars": 143967
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 9.9062,
+    "peak_ops": 17708,
+    "biggest_reduction_pass": "refold",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": -1,
+        "nodes": -1,
+        "chars": 175
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0153,
+        "ok": true,
+        "error": "",
+        "ops_delta": -188,
+        "ops": 187,
+        "nodes": 995,
+        "chars": 3444
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 0.0225,
+        "ok": true,
+        "error": "",
+        "ops_delta": -2105,
+        "ops": 2292,
+        "nodes": 9371,
+        "chars": 32939
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0009,
+        "ok": true,
+        "error": "",
+        "ops_delta": -15416,
+        "ops": 17708,
+        "nodes": 95568,
+        "chars": 359253
+      },
+      {
+        "pass": "refold",
+        "seconds": 1.1609,
+        "ok": true,
+        "error": "",
+        "ops_delta": 10047,
+        "ops": 7661,
+        "nodes": 32959,
+        "chars": 130038
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 3.008,
+        "ok": true,
+        "error": "",
+        "ops_delta": -2436,
+        "ops": 10097,
+        "nodes": 24131,
+        "chars": 143967
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 2.8429,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 10097,
+        "nodes": 24131,
+        "chars": 143967
+      }
+    ]
+  },
+  "comparison": {
+    "status": "REFERENCE_NOT_MACHINE_READABLE",
+    "level": "E",
+    "difference": "",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "",
+    "detail": "no machine-comparable reference expression was transcribed; the report carries the human-auditable side-by-side only"
+  },
+  "numerical": {
+    "laws": [
+      {
+        "law": "law0",
+        "psi": "1162053769/2813768940",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.2653232440442031,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.26048423900571666,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.047218377794931564,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0051650757127631565,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0005214344519935383,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 5.219326480782773e-05,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 5.219326480782773e-05
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.23926098520262493,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.00038541581839486225
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 3.7910514301789315e-05
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 3.784763958506794e-06
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 3.784135424958327e-07
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.024630481148538892,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0005157189401032373
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 5.3288955022625166e-05
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 5.346855205986044e-06
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 5.348659449176632e-07
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": -0.006712773664347221,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 1.1663291070378581e-05
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 1.19237806952772e-06
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 1.1950471049674662e-07
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 1.1953146658431914e-08
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.26048423900571666,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.047218377794931564,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.0051650757127631565,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0005214344519935383,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 5.219326480782773e-05,
+              "at": {
+                "X1": "1",
+                "A1": "1",
+                "X2": "1",
+                "A2": "1",
+                "Y": "1"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 5.219326480782773e-05
+        }
+      },
+      {
+        "law": "law1",
+        "psi": "170655604547/331259110000",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.2929921376202553,
+        "reference_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.294820057647698,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.05416817576867441,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.005934603688295032,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0005992162684741389,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 5.997982953961243e-05,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 5.997982953961243e-05
+        },
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.24527420734547367,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 5.198208222548741e-05
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 6.0420069380246625e-06
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 6.124864915845308e-07
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 6.133135917677739e-08
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": -0.004041726582695851,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 7.385878976355297e-05
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 7.507310846473178e-06
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 7.51986570885424e-07
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 7.521125441955231e-08
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": 0.006155997299731736,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 9.713238334723338e-07
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 9.960390204211773e-08
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 9.985798917410448e-09
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 9.988346920420636e-10
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.0,
+        "auto_E_phi": "0",
+        "auto_von_mises": {
+          "path": "point_mass",
+          "per_step": [
+            {
+              "step": "1/10",
+              "max_abs_error": 0.294820057647698,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/100",
+              "max_abs_error": 0.05416817576867441,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/1000",
+              "max_abs_error": 0.005934603688295032,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/10000",
+              "max_abs_error": 0.0005992162684741389,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            },
+            {
+              "step": "1/100000",
+              "max_abs_error": 5.997982953961243e-05,
+              "at": {
+                "X1": "0",
+                "A1": "0",
+                "X2": "1",
+                "A2": "0",
+                "Y": "0"
+              }
+            }
+          ],
+          "converging": true,
+          "final_error": 5.997982953961243e-05
+        }
+      }
+    ],
+    "reference_selfcheck": "PASS",
+    "status": "PASS",
+    "max_abs_difference": 0.0,
+    "unmapped_atoms": []
+  },
+  "reference_selfcheck": "PASS",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "The RVs are declared continuous to AutoEIF and the checking law is finite, so AutoEIF's Lebesgue integrals are evaluated as sums over the finite support and its density atoms as pmf values. The lowered expression carries its densities explicitly, so this substitution is exact rather than a discretisation.",
+    "no machine-readable reference; numerical agreement only"
+  ],
+  "adjudication": {
+    "formula_agreement": "REFERENCE_NOT_MACHINE_READABLE",
+    "numerical_evidence": "PASS",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T11:30:29+00:00"
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "case": "A16_factorized_known_propensity",
+ "violated_check": "from_dict|_ contains duplicate coordinate names",
+ "intended": "wrong_role",
+ "desc": "observation repeats X"
+}

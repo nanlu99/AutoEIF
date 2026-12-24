@@ -1,0 +1,106 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S_prime",
+  "policy": "pi_e",
+  "initial_law": "nu_0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_prime"
+  ],
+  "factors": [
+   {
+    "of": "S",
+    "given": [],
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "given": [
+     "S"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "R",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "S_prime",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are i.i.d. transitions O=(S,A,R,S') drawn from P.",
+   "The factors p(S), pi^b(A|S), P_R(R|S,A) and k(S'|S,A) are unrestricted, with R and S' conditionally independent given (S,A).",
+   "p(s) > 0 for sigma_S-almost every s.",
+   "pi^b(a|s) > 0 for sigma_S tensor sigma_A-almost every (s,a).",
+   "0 <= R <= R_max almost surely for a known finite R_max.",
+   "Overlap: pi^e(a|s) <= C pi^b(a|s) a.e. and (1-gamma) sum_{t>=0} gamma^t P(S_t^e in B) <= C P(S in B) for every measurable B.",
+   "gamma = 1/2; pi^e and nu_0 are known, fixed and independent of P."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "positivity",
+    "treatment": "A",
+    "given": [
+     "S"
+    ]
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "R"
+    ],
+    "right": [
+     "S_prime"
+    ],
+    "given": [
+     "S",
+     "A"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "p(s) > 0 for sigma_S-almost every s."
+   },
+   {
+    "kind": "other",
+    "text": "pi^b(a|s) > 0 for sigma_S tensor sigma_A-almost every (s,a)."
+   },
+   {
+    "kind": "other",
+    "text": "0 <= R <= R_max almost surely for a known finite R_max."
+   },
+   {
+    "kind": "other",
+    "text": "Overlap: pi^e(a|s) <= C pi^b(a|s) a.e. and the discounted state-visitation inequality holds with constant C."
+   },
+   {
+    "kind": "other",
+    "text": "gamma = 1/2; pi^e and nu_0 are known, fixed and independent of P."
+   }
+  ]
+ }
+}

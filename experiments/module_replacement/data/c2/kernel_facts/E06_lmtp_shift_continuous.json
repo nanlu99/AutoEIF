@@ -1,0 +1,41 @@
+{
+ "case": "E06_lmtp_shift_continuous",
+ "kind": "shifted_policy_mean",
+ "model": "nonparametric",
+ "observation": [
+  "Y",
+  "A",
+  "L"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.27425575256347656,
+ "raw": "(Y_star*f_A_L(A_star - delta, L_star) - f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Expectation(Y, Eq(A, A_star + delta), Eq(L, L_star)) - f_A_L(A_star - delta, L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)))/f_A_L(A_star, L_star)",
+ "raw_srepr": "Mul(Pow(Function('f_A_L')(Symbol('A_star', real=True), Symbol('L_star', real=True)), Integer(-1)), Add(Mul(Symbol('Y_star', real=True), Function('f_A_L')(Add(Symbol('A_star', real=True), Mul(Integer(-1), Symbol('delta', positive=True))), Symbol('L_star', real=True))), Mul(Integer(-1), Function('f_A_L')(Symbol('A_star', real=True), Symbol('L_star', real=True)), Integral(Mul(Expectation(Symbol('Y', real=True), Symbol('A', real=True), Symbol('L', real=True)), Function('f_A_L')(Add(Symbol('A', real=True), Mul(Integer(-1), Symbol('delta', positive=True))), Symbol('L', real=True))), Tuple(Symbol('A', real=True), -oo, oo), Tuple(Symbol('L', real=True), -oo, oo))), Mul(Function('f_A_L')(Symbol('A_star', real=True), Symbol('L_star', real=True)), Expectation(Symbol('Y', real=True), Equality(Symbol('A', real=True), Add(Symbol('A_star', real=True), Symbol('delta', positive=True))), Equality(Symbol('L', real=True), Symbol('L_star', real=True)))), Mul(Integer(-1), Function('f_A_L')(Add(Symbol('A_star', real=True), Mul(Integer(-1), Symbol('delta', positive=True))), Symbol('L_star', real=True)), Expectation(Symbol('Y', real=True), Equality(Symbol('A', real=True), Symbol('A_star', real=True)), Equality(Symbol('L', real=True), Symbol('L_star', real=True))))))",
+ "compiled": "(Y_star*f_A_L(A_star - delta, L_star) - f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Expectation(Y, Eq(A, A_star + delta), Eq(L, L_star)) - f_A_L(A_star - delta, L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)))/f_A_L(A_star, L_star)",
+ "compiled_srepr": "Mul(Pow(Function('f_A_L')(Symbol('A_star', real=True), Symbol('L_star', real=True)), Integer(-1)), Add(Mul(Symbol('Y_star', real=True), Function('f_A_L')(Add(Symbol('A_star', real=True), Mul(Integer(-1), Symbol('delta', positive=True))), Symbol('L_star', real=True))), Mul(Integer(-1), Function('f_A_L')(Symbol('A_star', real=True), Symbol('L_star', real=True)), Integral(Mul(Expectation(Symbol('Y', real=True), Symbol('A', real=True), Symbol('L', real=True)), Function('f_A_L')(Add(Symbol('A', real=True), Mul(Integer(-1), Symbol('delta', positive=True))), Symbol('L', real=True))), Tuple(Symbol('A', real=True), -oo, oo), Tuple(Symbol('L', real=True), -oo, oo))), Mul(Function('f_A_L')(Symbol('A_star', real=True), Symbol('L_star', real=True)), Expectation(Symbol('Y', real=True), Equality(Symbol('A', real=True), Add(Symbol('A_star', real=True), Symbol('delta', positive=True))), Equality(Symbol('L', real=True), Symbol('L_star', real=True)))), Mul(Integer(-1), Function('f_A_L')(Add(Symbol('A_star', real=True), Mul(Integer(-1), Symbol('delta', positive=True))), Symbol('L_star', real=True)), Expectation(Symbol('Y', real=True), Equality(Symbol('A', real=True), Symbol('A_star', real=True)), Equality(Symbol('L', real=True), Symbol('L_star', real=True))))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [
+  "delta"
+ ],
+ "nuisances": [],
+ "density_bindings": {
+  "f_A_L": {
+   "coordinates": [
+    "A",
+    "L"
+   ],
+   "modality": [
+    "continuous",
+    "discrete"
+   ],
+   "integrated_out": [
+    "Y"
+   ],
+   "role": "partial_marginal_of_joint"
+  }
+ },
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

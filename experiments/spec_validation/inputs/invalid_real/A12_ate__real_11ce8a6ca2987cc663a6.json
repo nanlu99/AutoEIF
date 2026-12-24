@@ -1,0 +1,38 @@
+{
+ "estimand": {
+  "kind": "potential_outcome_mean",
+  "outcome": "Y",
+  "treatment": "X",
+  "covariate": "Z",
+  "level": [
+   1,
+   0
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "X",
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^2] is finite.",
+   "0 < P(X = 1 | Z) < 1 - P(X = 1 | Z) almost surely for some constant c in (0, 1/2)"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] is finite."
+   },
+   {
+    "kind": "other",
+    "text": "0 < P(X = 1 | Z) < 1 - P(X = 1 | Z) almost surely for some constant c in (0, 1/2)"
+   }
+  ]
+ }
+}

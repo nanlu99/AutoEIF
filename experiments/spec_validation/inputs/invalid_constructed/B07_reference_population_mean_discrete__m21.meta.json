@@ -1,0 +1,6 @@
+{
+ "case": "B07_reference_population_mean_discrete",
+ "violated_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+ "intended": "float_literal",
+ "desc": "estimand.reference_law.points.0 := 0.5 (float)"
+}

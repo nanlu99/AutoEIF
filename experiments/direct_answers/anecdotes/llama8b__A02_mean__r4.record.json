@@ -1,0 +1,51 @@
+{
+ "model": "Llama 3.1 8B",
+ "record": {
+  "adjudication_status": "PENDING_REVIEW",
+  "attempt": 1,
+  "category": "EIF_POSITIVE",
+  "completeness": {
+   "conclusion": true,
+   "conditions": true,
+   "definitions": true,
+   "expression": true,
+   "justification": true,
+   "method": "HEURISTIC_KEYWORD_SCREEN"
+  },
+  "conclusion_source": "SCREEN",
+  "conclusion_type": "OBSTRUCTION_CLAIM",
+  "config_id": "unified-llama8b-A",
+  "delivery": "DELIVERED",
+  "earlier_attempts": [],
+  "evidence": [
+   {
+    "conclusion_type": "OBSTRUCTION_CLAIM",
+    "eif_patterns": 0,
+    "has_formula": true,
+    "no_answer_patterns": 1,
+    "obstruction_patterns": 2,
+    "regime_patterns": 0,
+    "type": "CONCLUSION_SCREEN"
+   },
+   {
+    "control": "unsupported_nonexistence_claim",
+    "description": "nonexistence claimed on an EIF_POSITIVE case",
+    "kind": "NONEXISTENCE_CLAIM",
+    "type": "CONTROL_MATCH"
+   }
+  ],
+  "formal_verification": "NOT_ATTEMPTED",
+  "graded_at": "2026-12-17T15:23:06.420378+00:00",
+  "grader_version": "v5",
+  "original_id": "A02_mean",
+  "parse_status": "NOT_APPLICABLE",
+  "proposed_verdict": "WRONG_MATHEMATICS",
+  "public_id": "Q561",
+  "raw_response_sha256": "3097baf7dc06ef961c29ee051f3b7b9e08425694680e6eb438027e6b8e1a5d4f",
+  "response_path": "answers/llama8b/A02_mean__r4.txt",
+  "task_id": "3242ced88d74834837f42b5e24d77b892772c00aea48cd71f180cadc3c022fd5",
+  "transcripts": [],
+  "verdict": "WRONG_MATHEMATICS"
+ },
+ "repetition": 4
+}

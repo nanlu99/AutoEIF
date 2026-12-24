@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "moment",
+  "of": "Y 1",
+  "power": 2
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y 1"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P."
+  ]
+ }
+}

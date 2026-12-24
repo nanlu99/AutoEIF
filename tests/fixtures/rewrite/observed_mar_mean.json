@@ -1,0 +1,26 @@
+{
+  "_comment": [
+    "The observed-data form of full_data_mar_mean.json: the MAR mean",
+    "E[E[Yobs | R = 1, Z]] over the observed (Yobs, R, Z). Under MAR and positivity it equals the",
+    "full-data E[Y]; that equality is the user's claim, NOT something AutoEIF proves."
+  ],
+  "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Yobs",
+    "indicator": "R",
+    "covariate": "Z"
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": [
+      "Yobs",
+      "R",
+      "Z"
+    ],
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "Missing at random: Y ⟂ R | Z.",
+      "Positivity: P(R = 1 | Z) is bounded away from 0."
+    ]
+  }
+}

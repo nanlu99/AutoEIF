@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "cdf",
+  "of": "Y",
+  "at": "a"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P."
+  ]
+ }
+}

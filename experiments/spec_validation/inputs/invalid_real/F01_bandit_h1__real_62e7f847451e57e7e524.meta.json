@@ -1,0 +1,7 @@
+{
+ "case": "F01_bandit_h1",
+ "violated_check": "from_dict|_ names four distinct coordinates: the state, the action, the reward and the next state",
+ "src": "F01_bandit_h1__62e7f847451e57e7e524",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'discounted_policy_value' names four distinct coordinates: the state, the action, the reward and the next state"
+}

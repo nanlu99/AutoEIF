@@ -1,0 +1,157 @@
+{
+  "eif_coefficients_row_major_Y11_Y12_Y21_Y22": [
+    "-355/108",
+    "1471/216",
+    "2551/324",
+    "7151/648"
+  ],
+  "eight_checks": {
+    "actual_candidate_matches_coefficients": true,
+    "all_tangent_derivative_pairings": true,
+    "candidate_centered": true,
+    "candidate_in_score_span": true,
+    "finite_gaussian_second_moments": true,
+    "retained_derivative_centered": true,
+    "retained_derivative_matches_independent_target_jacobian": true,
+    "score_adjoint_gaussian_moments": true
+  },
+  "example": "matrix",
+  "formal_status": "CONDITIONAL_CERTIFICATE",
+  "jacobian": [
+    "7/3",
+    "4",
+    "6",
+    "431/36"
+  ],
+  "lean_requested": true,
+  "path_checks": [
+    {
+      "compiled_derivative": "-139/2",
+      "direction": 0,
+      "epsilon": "1/100",
+      "original_target_central_difference": "-15444551847037/222177780000",
+      "residual": "-3196137037/222177780000"
+    },
+    {
+      "compiled_derivative": "-139/2",
+      "direction": 0,
+      "epsilon": "1/1000",
+      "original_target_central_difference": "-15444445518518037037/222221777778000000",
+      "residual": "-31962947037037/222221777778000000"
+    },
+    {
+      "compiled_derivative": "479/12",
+      "direction": 1,
+      "epsilon": "1/100",
+      "original_target_central_difference": "4789880/119997",
+      "residual": "-1/479988"
+    },
+    {
+      "compiled_derivative": "479/12",
+      "direction": 1,
+      "epsilon": "1/1000",
+      "original_target_central_difference": "478999880/11999997",
+      "residual": "-1/47999988"
+    },
+    {
+      "compiled_derivative": "539/18",
+      "direction": 2,
+      "epsilon": "1/100",
+      "original_target_central_difference": "2694970/89999",
+      "residual": "-1/1619982"
+    },
+    {
+      "compiled_derivative": "539/18",
+      "direction": 2,
+      "epsilon": "1/1000",
+      "original_target_central_difference": "269499970/8999999",
+      "residual": "-1/161999982"
+    }
+  ],
+  "request_sha256": "38d822a838e764fa44eb7eeec97ae3d63b4f623d35470a02dd1834878082d836",
+  "scope": {
+    "ci_validity_established": false,
+    "clt_established": false,
+    "finite_horizon_experiment": false,
+    "sequential_asymptotic_efficiency_established": false,
+    "statistical_model_tangent_kernel_proved": false,
+    "tangent_connection": "DECLARED"
+  },
+  "status": "CONDITIONAL_CERTIFICATE",
+  "target_value": "301/6",
+  "verification": {
+    "all_passed": true,
+    "checks": [
+      {
+        "detail": "301/6",
+        "name": "independent target == 301/6",
+        "passed": true
+      },
+      {
+        "detail": "['7/3', '4', '6', '431/36']",
+        "name": "independent Jacobian == [7/3, 4, 6, 431/36]",
+        "passed": true
+      },
+      {
+        "detail": "['-355/108', '1471/216', '2551/324', '7151/648']",
+        "name": "independent coefficients == stated",
+        "passed": true
+      },
+      {
+        "detail": "CONDITIONAL_CERTIFICATE",
+        "name": "AutoEIF status is a pass status",
+        "passed": true
+      },
+      {
+        "detail": "301/6",
+        "name": "AutoEIF target == 301/6",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "AutoEIF Jacobian == [7/3, 4, 6, 431/36]",
+        "passed": true
+      },
+      {
+        "detail": "['-355/108', '1471/216', '2551/324', '7151/648']",
+        "name": "AutoEIF coefficients == stated (-355/108, 1471/216, 2551/324, 7151/648)",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "AutoEIF == independent recomputation",
+        "passed": true
+      },
+      {
+        "detail": "8/8",
+        "name": "eight recorded Gaussian-moment checks, all true",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "rank-one chart has three local coordinates",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "finite-difference residuals decrease under step refinement (3 directions x 2 radii)",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "name": "scope: tangent is DECLARED, no model-tangent theorem, no CLT/CI claim",
+        "passed": true
+      },
+      {
+        "detail": "{\"allowed_axioms\": true, \"candidate_bound\": true, \"contained\": true, \"kernel_status\": true, \"retained_derivative_bound\": true, \"statement_bound\": true}",
+        "name": "Lean: all six acceptance gates true",
+        "passed": true
+      },
+      {
+        "detail": "['propext', 'Classical.choice', 'Quot.sound']",
+        "name": "Lean: only standard axioms (no sorryAx)",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "case": "E08_stochastic_dose_response",
+ "violated_check": "validate|_ accepts only the _ model, not _: its continuous falsifier and its tangent-membership check support only the nonparametric model, the reference paper's own model (Kennedy, Ma, McHugh & Small (_)). Th",
+ "intended": "unsupported_combination",
+ "desc": "model.kind := cox_proportional_hazards"
+}

@@ -1,0 +1,6 @@
+{
+ "case": "A03_second_moment",
+ "violated_check": "from_dict|_ must be an integer in _.._",
+ "intended": "float_literal",
+ "desc": "estimand.power := 0.5 (float)"
+}

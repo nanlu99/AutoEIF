@@ -1,0 +1,77 @@
+{
+ "spec_file": "ref_specs/C02_cox_beta_score_operator.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "cox_ph_score_operator",
+   "time": "Y",
+   "event": "Delta",
+   "covariate": "Z",
+   "parameter": "theta"
+  },
+  "model": {
+   "kind": "cox_proportional_hazards",
+   "observation": [
+    "Y",
+    "Delta",
+    "Z"
+   ]
+  }
+ },
+ "seconds": 486.1006679534912,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "cox_score_operator",
+ "candidate_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861",
+ "derivative_sha": "",
+ "candidate_sympy": "(Delta_star*Z_star - Delta_star*L1(Y_star, theta)/L0(Y_star, theta) + Integral((-Z_star*L0(_t, theta) + L1(_t, theta))*dLambda(_t)*exp(Z_star*theta)/L0(_t, theta), (_t, 0, Y_star)))/Integral((L0(_t, theta)*L2(_t, theta) - L1(_t, theta)**2)*dLambda(_t)/L0(_t, theta), (_t, 0, oo))",
+ "candidate_latex": "\\frac{\\Delta_{star} Z_{star} - \\frac{\\Delta_{star} L_{1}{\\left(Y_{star},\\theta \\right)}}{L_{0}{\\left(Y_{star},\\theta \\right)}} + \\int\\limits_{0}^{Y_{star}} \\frac{\\left(- Z_{star} L_{0}{\\left(t,\\theta \\right)} + L_{1}{\\left(t,\\theta \\right)}\\right) \\operatorname{dLambda}{\\left(t \\right)} e^{Z_{star} \\theta}}{L_{0}{\\left(t,\\theta \\right)}}\\, dt}{\\int\\limits_{0}^{\\infty} \\frac{\\left(L_{0}{\\left(t,\\theta \\right)} L_{2}{\\left(t,\\theta \\right)} - L_{1}^{2}{\\left(t,\\theta \\right)}\\right) \\operatorname{dLambda}{\\left(t \\right)}}{L_{0}{\\left(t,\\theta \\right)}}\\, dt}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "the discrete (exact) numerical layer is inapplicable to this estimand: \u03b8 is the coefficient of van der Vaart's Cox model, whose baseline hazard \u039b is atomless and which the candidate integrates against: no finitely supported law is in that model (on one, the formula is the influence function of the partial-likelihood root, the cox_score_root estimand, not the Cox-model EIF); the continuous Cox-model layer tests this estimand The continuous layer is therefore the only independent falsification of the compiled derivative.",
+  "membership of the candidate in the restricted model's tangent space could not be checked on any law, so the numerical layers do not establish efficiency (they test the derivative identity only); a numerical pass is therefore not reported as NUMERICALLY_VERIFIED_ONLY"
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "PROVED",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "ESTIMAND_TEMPLATE_BY_DESIGN",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the \u03b8-coordinate on the model's closed tangent space: the derivative is specified on the generators, which are the estimand's declared \u03b8-score and score operator (bound by rfl) and the model's covariate and censoring scores; \u03a8 \u2192 D\u03a8 is not formalised.",
+   "The tangent space is derived from van der Vaart's model in Lean (each generator a QMD score of a submodel; the closed span), with the StatLean complement (closure, QMD sufficient conditions) inlined byte for byte from lean/statlean_ext.",
+   "The candidate is bound almost surely (Lean's x/0 = 0 differs where L0 = 0 inside an observed risk window, a null set); CandidateIF.toL2ZeroMean_eq_of_aeEq makes that exactly enough.",
+   "No compiled derivative exists on this path: the certificate's derivative is the estimand template keyed to the declared generators (by design)."
+  ],
+  "certified_eif_relative_to_compiled_derivative": false,
+  "certified_eif_relative_to_estimand_template": true,
+  "certification_basis": "ESTIMAND_TEMPLATE",
+  "undischarged": [
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation.",
+   "No independently compiled derivative exists on this route: the certificate's derivative is a template keyed to the estimand's own declarations (its bindings tamper-checked against the registered contract and elaborated by the kernel), so the certification is relative to that template, not to a compiled derivative."
+  ],
+  "contract_version": 3
+ }
+}

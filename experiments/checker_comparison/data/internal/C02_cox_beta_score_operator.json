@@ -1,0 +1,79 @@
+{
+ "case": "C02_cox_beta_score_operator",
+ "correct": {
+  "node_source": "from_sympy of the arm-E candidate sympy (fallback)",
+  "cand_id": "C02_cox_beta_score_operator#sys",
+  "ir": "(* (+ (* (^ (nuisance L0 (obs Y) (param theta)) -1) (const -1/1) (nuisance L1 (obs Y) (param theta)) (obs Delta)) (* (obs Delta) (obs Z)) (stieltjes Lambda (icc (const 0/1) (obs Y)) (* (+ (* (const -1/1) (nuisance L0 (bvar) (param theta)) (obs Z)) (nuisance L1 (bvar) (param theta))) (^ (nuisance L0 (bvar) (param theta)) -1) (exp (* (obs Z) (param theta)))))) (^ (stieltjes Lambda (ici (const 0/1)) (* (+ (* (^ (nuisance L1 (bvar) (param theta)) 2) (const -1/1)) (* (nuisance L0 (bvar) (param theta)) (nuisance L2 (bvar) (param theta)))) (^ (nuisance L0 (bvar) (param theta)) -1))) -1))",
+  "ir_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861",
+  "run_candidate_sha": "44969427e5ae4965c102e769c38c56c1a4813f11810b482ac7ba4af56961f861",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{\\Delta_{star} Z_{star} - \\frac{\\Delta_{star} L_{1}{\\left(Y_{star},\\theta \\right)}}{L_{0}{\\left(Y_{star},\\theta \\right)}} + \\int\\limits_{0}^{Y_{star}} \\frac{\\left(- Z_{star} L_{0}{\\left(t,\\theta \\right)} + L_{1}{\\left(t,\\theta \\right)}\\right) \\operatorname{dLambda}{\\left(t \\right)} e^{Z_{star} \\theta}}{L_{0}{\\left(t,\\theta \\right)}}\\, dt}{\\int\\limits_{0}^{\\infty} \\frac{\\left(L_{0}{\\left(t,\\theta \\right)} L_{2}{\\left(t,\\theta \\right)} - L_{1}^{2}{\\left(t,\\theta \\right)}\\right) \\operatorname{dLambda}{\\left(t \\right)}}{L_{0}{\\left(t,\\theta \\right)}}\\, dt}",
+  "sstr": "(Delta_star*Z_star - Delta_star*L1(Y_star, theta)/L0(Y_star, theta) + Integral((-Z_star*L0(_t, theta) + L1(_t, theta))*dLambda(_t)*exp(Z_star*theta)/L0(_t, theta), (_t, 0, Y_star)))/Integral((L0(_t, theta)*L2(_t, theta) - L1(_t, theta)**2)*dLambda(_t)/L0(_t, theta), (_t, 0, oo))",
+  "text_sha256": "3123ac648863598ff4f2ac61845bee2084852506a1653431f3c206ba2b6b9fda",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "C02_cox_beta_score_operator#ctl:C02_parametric_score",
+   "key": null,
+   "status": "not_expressible"
+  },
+  {
+   "cand_id": "C02_cox_beta_score_operator#ctl:C02_no_information",
+   "key": "9a0db201a5044f5fab07",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (^ (nuisance L0 (obs Y) (param theta)) -1) (const -1/1) (nuisance L1 (obs Y) (param theta))) (obs Z)) (obs Delta)) (* (+ (* (const -1/1) (stieltjes Lambda (icc (const 0/1) (obs Y)) (* (^ (nuisance L0 (bvar) (param theta)) -1) (nuisance L1 (bvar) (param theta))))) (* (obs Z) (stieltjes Lambda (icc (const 0/1) (obs Y)) (const 1/1)))) (const -1/1) (exp (* (obs Z) (param theta)))))",
+   "ir_sha": "a3f6f838301c32719d35cbc0b237c874d29a65af658f49c062d1143634792630",
+   "latex": "\\Delta_{star} \\left(Z_{star} - \\frac{L_{1}{\\left(Y_{star},\\theta \\right)}}{L_{0}{\\left(Y_{star},\\theta \\right)}}\\right) - \\left(Z_{star} \\int\\limits_{0}^{Y_{star}} \\operatorname{dLambda}{\\left(t \\right)}\\, dt - \\int\\limits_{0}^{Y_{star}} \\frac{L_{1}{\\left(t,\\theta \\right)} \\operatorname{dLambda}{\\left(t \\right)}}{L_{0}{\\left(t,\\theta \\right)}}\\, dt\\right) e^{Z_{star} \\theta}",
+   "sstr": "Delta_star*(Z_star - L1(Y_star, theta)/L0(Y_star, theta)) - (Z_star*Integral(dLambda(_t), (_t, 0, Y_star)) - Integral(L1(_t, theta)*dLambda(_t)/L0(_t, theta), (_t, 0, Y_star)))*exp(Z_star*theta)",
+   "text_sha256": "45c06621802a8346f9db73d90b6e5886352a5e8f60644f24adaecd701168ce36"
+  },
+  {
+   "cand_id": "C02_cox_beta_score_operator#ctl:C02_no_compensator",
+   "key": "5fb9e21069d5a0b5c51e",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (^ (nuisance L0 (obs Y) (param theta)) -1) (const -1/1) (nuisance L1 (obs Y) (param theta))) (obs Z)) (^ (stieltjes Lambda (ici (const 0/1)) (+ (* (^ (nuisance L0 (bvar) (param theta)) -1) (^ (nuisance L1 (bvar) (param theta)) 2) (const -1/1)) (nuisance L2 (bvar) (param theta)))) -1) (obs Delta))",
+   "ir_sha": "2a0d1b070b4e085ab08326d998b1375c763efecb6e22d3ff1d073f658f880abf",
+   "latex": "\\frac{\\Delta_{star} \\left(Z_{star} - \\frac{L_{1}{\\left(Y_{star},\\theta \\right)}}{L_{0}{\\left(Y_{star},\\theta \\right)}}\\right)}{\\int\\limits_{0}^{\\infty} \\left(L_{2}{\\left(t,\\theta \\right)} - \\frac{L_{1}^{2}{\\left(t,\\theta \\right)}}{L_{0}{\\left(t,\\theta \\right)}}\\right) \\operatorname{dLambda}{\\left(t \\right)}\\, dt}",
+   "sstr": "Delta_star*(Z_star - L1(Y_star, theta)/L0(Y_star, theta))/Integral((L2(_t, theta) - L1(_t, theta)**2/L0(_t, theta))*dLambda(_t), (_t, 0, oo))",
+   "text_sha256": "426198f406bb71a8e177ee9f0dfe9484974ce4ae703e33dd204553f965a38776"
+  },
+  {
+   "cand_id": "C02_cox_beta_score_operator#ctl:C02_unweighted_riskset_mean",
+   "key": null,
+   "status": "not_expressible"
+  },
+  {
+   "cand_id": "C02_cox_beta_score_operator#ctl:C02_info_missing_square",
+   "key": "28bdb49a90bf196040c0",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (+ (* (^ (nuisance L0 (obs Y) (param theta)) -1) (const -1/1) (nuisance L1 (obs Y) (param theta))) (obs Z)) (obs Delta)) (* (+ (* (const -1/1) (stieltjes Lambda (icc (const 0/1) (obs Y)) (* (^ (nuisance L0 (bvar) (param theta)) -1) (nuisance L1 (bvar) (param theta))))) (* (obs Z) (stieltjes Lambda (icc (const 0/1) (obs Y)) (const 1/1)))) (const -1/1) (exp (* (obs Z) (param theta))))) (^ (stieltjes Lambda (ici (const 0/1)) (nuisance L2 (bvar) (param theta))) -1))",
+   "ir_sha": "b774a2de3f2f2a4ebf77bceac0b6719dcf1737c093d13a4ba61c92d092b71eca",
+   "latex": "\\frac{\\Delta_{star} \\left(Z_{star} - \\frac{L_{1}{\\left(Y_{star},\\theta \\right)}}{L_{0}{\\left(Y_{star},\\theta \\right)}}\\right) - \\left(Z_{star} \\int\\limits_{0}^{Y_{star}} \\operatorname{dLambda}{\\left(t \\right)}\\, dt - \\int\\limits_{0}^{Y_{star}} \\frac{L_{1}{\\left(t,\\theta \\right)} \\operatorname{dLambda}{\\left(t \\right)}}{L_{0}{\\left(t,\\theta \\right)}}\\, dt\\right) e^{Z_{star} \\theta}}{\\int\\limits_{0}^{\\infty} L_{2}{\\left(t,\\theta \\right)} \\operatorname{dLambda}{\\left(t \\right)}\\, dt}",
+   "sstr": "(Delta_star*(Z_star - L1(Y_star, theta)/L0(Y_star, theta)) - (Z_star*Integral(dLambda(_t), (_t, 0, Y_star)) - Integral(L1(_t, theta)*dLambda(_t)/L0(_t, theta), (_t, 0, Y_star)))*exp(Z_star*theta))/Integral(L2(_t, theta)*dLambda(_t), (_t, 0, oo))",
+   "text_sha256": "130b3024f12eab40a609362ae961b1153dfbb1ee3b9b790462f6227feaf318c3"
+  },
+  {
+   "cand_id": "C02_cox_beta_score_operator#ctl:C02_uncentered_plus_theta",
+   "key": "e1b01d175c32d5f002ef",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (+ (* (^ (nuisance L0 (obs Y) (param theta)) -1) (const -1/1) (nuisance L1 (obs Y) (param theta))) (obs Z)) (obs Delta)) (* (+ (* (const -1/1) (stieltjes Lambda (icc (const 0/1) (obs Y)) (* (^ (nuisance L0 (bvar) (param theta)) -1) (nuisance L1 (bvar) (param theta))))) (* (obs Z) (stieltjes Lambda (icc (const 0/1) (obs Y)) (const 1/1)))) (const -1/1) (exp (* (obs Z) (param theta))))) (^ (stieltjes Lambda (ici (const 0/1)) (+ (* (^ (nuisance L0 (bvar) (param theta)) -1) (^ (nuisance L1 (bvar) (param theta)) 2) (const -1/1)) (nuisance L2 (bvar) (param theta)))) -1)) (param theta))",
+   "ir_sha": "ed46c95c8cb2cf9f8f744f825b172bd6297985da499d156f131bd0247ba2adb5",
+   "latex": "\\theta + \\frac{\\Delta_{star} \\left(Z_{star} - \\frac{L_{1}{\\left(Y_{star},\\theta \\right)}}{L_{0}{\\left(Y_{star},\\theta \\right)}}\\right) - \\left(Z_{star} \\int\\limits_{0}^{Y_{star}} \\operatorname{dLambda}{\\left(t \\right)}\\, dt - \\int\\limits_{0}^{Y_{star}} \\frac{L_{1}{\\left(t,\\theta \\right)} \\operatorname{dLambda}{\\left(t \\right)}}{L_{0}{\\left(t,\\theta \\right)}}\\, dt\\right) e^{Z_{star} \\theta}}{\\int\\limits_{0}^{\\infty} \\left(L_{2}{\\left(t,\\theta \\right)} - \\frac{L_{1}^{2}{\\left(t,\\theta \\right)}}{L_{0}{\\left(t,\\theta \\right)}}\\right) \\operatorname{dLambda}{\\left(t \\right)}\\, dt}",
+   "sstr": "theta + (Delta_star*(Z_star - L1(Y_star, theta)/L0(Y_star, theta)) - (Z_star*Integral(dLambda(_t), (_t, 0, Y_star)) - Integral(L1(_t, theta)*dLambda(_t)/L0(_t, theta), (_t, 0, Y_star)))*exp(Z_star*theta))/Integral((L2(_t, theta) - L1(_t, theta)**2/L0(_t, theta))*dLambda(_t), (_t, 0, oo))",
+   "text_sha256": "472fa8ca314bc51ba3d992ad3d6326980be97f7587bf978288235d71d8e6f35c"
+  }
+ ]
+}

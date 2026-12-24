@@ -1,0 +1,37 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "g0",
+  "selected_density": "f_X_R",
+  "regression": "y",
+  "reference_measure": "counting"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "0 < P(X = x) and 0 < P(R = 1 | X = x) for all x.",
+   "E[R Y^2] < ∞."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "discrete",
+    "of": "X"
+   },
+   {
+    "kind": "positivity",
+    "treatment": null,
+    "given": [
+     "X"
+    ]
+   }
+  ]
+ }
+}

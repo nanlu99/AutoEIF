@@ -1,0 +1,34 @@
+{
+ "estimand": {
+  "kind": "mar_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "Z"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[R Y^2] < infinity.",
+   "P(R = 1 | Z) > 0."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[R Y^2] < infinity."
+   },
+   {
+    "kind": "other",
+    "text": "P(R = 1 | Z) > 0."
+   }
+  ]
+ }
+}

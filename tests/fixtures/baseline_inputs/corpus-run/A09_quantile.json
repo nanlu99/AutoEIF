@@ -1,0 +1,77 @@
+{
+  "benchmark_id": "A09_quantile",
+  "family": "A",
+  "short_name": "Quantile (regular case)",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "medium",
+  "declared_entry_surface": "none",
+  "started_at": 1790412053.6809354,
+  "finished_at": 1790412053.6861987,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "INPUT_UNSUPPORTED",
+  "equivalence_level": "E",
+  "comparison_status": "REFERENCE_NOT_MACHINE_READABLE",
+  "numerical_status": "NOT_ATTEMPTED",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "none",
+  "runtime_seconds": 0.005256002768874168,
+  "derivation_seconds": 2.8681941330432892e-05,
+  "raw_output": "",
+  "normalized_output": "",
+  "latex_output": "",
+  "expression_size": {},
+  "profile": {},
+  "comparison": {
+    "status": "REFERENCE_NOT_MACHINE_READABLE",
+    "level": "E",
+    "difference": "",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "",
+    "detail": "the case declares no symbolic plan"
+  },
+  "numerical": {
+    "status": "NOT_ATTEMPTED"
+  },
+  "reference_selfcheck": "NOT_ATTEMPTED",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [],
+  "warnings": [],
+  "error": "No public surface can state a quantile. The typed layer supports exactly fourteen estimand kinds (constant, mean, moment, variance, covariance, ratio_of_means, mar_mean, iterated_mean, expected_conditional_variance, potential_outcome_mean, ate, cdf, polynomial_moment, ratio_of_polynomials) and none is a quantile; the canonical IR has no density constructor, which the 1/f(q) factor requires; and it has no DiracDelta-with-implicit-parameter construct, which the implicit definition F(q) = tau requires.",
+  "traceback": "",
+  "notes": [
+    "SYMBOLIC_ONLY: this case declares no numerical plan, so the formula is checked by symbolic comparison alone; a disagreement here has no independent numerical adjudication",
+    "No public surface can state a quantile. The typed layer supports exactly fourteen estimand kinds (constant, mean, moment, variance, covariance, ratio_of_means, mar_mean, iterated_mean, expected_conditional_variance, potential_outcome_mean, ate, cdf, polynomial_moment, ratio_of_polynomials) and none is a quantile; the canonical IR has no density constructor, which the 1/f(q) factor requires; and it has no DiracDelta-with-implicit-parameter construct, which the implicit definition F(q) = tau requires."
+  ],
+  "adjudication": {
+    "formula_agreement": "REFERENCE_NOT_MACHINE_READABLE",
+    "numerical_evidence": "NOT_ATTEMPTED",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NOT_APPLICABLE_DECLINED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:40:54+00:00"
+  }
+}

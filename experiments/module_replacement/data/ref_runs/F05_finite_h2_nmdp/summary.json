@@ -1,0 +1,88 @@
+{
+ "spec_file": "ref_specs/F05_finite_h2_nmdp.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "trajectory_policy_value",
+   "stages": [
+    [
+     "S0",
+     "A0",
+     null
+    ],
+    [
+     "S1",
+     "A1",
+     "R"
+    ]
+   ],
+   "policy": "pi_e",
+   "state_measure": "lebesgue"
+  },
+  "model": {
+   "kind": "nmdp",
+   "observation": [
+    "S0",
+    "A0",
+    "S1",
+    "A1",
+    "R"
+   ]
+  }
+ },
+ "seconds": 378.4713308811188,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "trajectory_policy_value",
+ "candidate_sha": "2a85073aa7e19f5507d272d842aedd3d697841dcf9f9cc6ae343a13d101ffd87",
+ "derivative_sha": "2a85073aa7e19f5507d272d842aedd3d697841dcf9f9cc6ae343a13d101ffd87",
+ "candidate_sympy": "(R_star*f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*pi_e(A0_star, S0_star)*pi_e(A1_star, S1_star) - Expectation(R*f_S0(S0)*f_S0_A0_S1(S0, A0, S1)*pi_e(A0, S0)*pi_e(A1, S1)/(f_S0_A0(S0, A0)*f_S0_A0_S1_A1(S0, A0, S1, A1)))*f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star) + f_S0(S0_star)*f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*Expectation(f_S0_A0_S1(S0_star, A0, S1)*pi_e(A0, S0_star)*Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0_star, A0, S1, A1), A0, S1, Eq(S0, S0_star))/f_S0_A0(S0_star, A0), Eq(S0, S0_star)) + f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*pi_e(A0_star, S0_star)*Expectation(R*pi_e(A1, S1_star)/f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1), Eq(S0, S0_star), Eq(A0, A0_star), Eq(S1, S1_star)) - f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*pi_e(A0_star, S0_star)*pi_e(A1_star, S1_star)*Expectation(R, Eq(S0, S0_star), Eq(A0, A0_star), Eq(S1, S1_star), Eq(A1, A1_star)) - f_S0(S0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*pi_e(A0_star, S0_star)*Expectation(f_S0_A0_S1(S0_star, A0_star, S1)*Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0_star, A0_star, S1, A1), S1, Eq(S0, S0_star), Eq(A0, A0_star)), Eq(S0, S0_star), Eq(A0, A0_star)))/(f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star))",
+ "candidate_latex": "\\frac{R_{star} f_{S0}{\\left(S_{0 star} \\right)} f_{S0 A0 S1}{\\left(S_{0 star},A_{0 star},S_{1 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)} \\pi_{e}{\\left(A_{1 star},S_{1 star} \\right)} - \\mathbb{E}\\!\\left[\\frac{R f_{S0}{\\left(S_{0} \\right)} f_{S0 A0 S1}{\\left(S_{0},A_{0},S_{1} \\right)} \\pi_{e}{\\left(A_{0},S_{0} \\right)} \\pi_{e}{\\left(A_{1},S_{1} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0},A_{0},S_{1},A_{1} \\right)}}\\right] f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0 star},A_{0 star},S_{1 star},A_{1 star} \\right)} + f_{S0}{\\left(S_{0 star} \\right)} f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0 star},A_{0 star},S_{1 star},A_{1 star} \\right)} \\mathbb{E}\\!\\left[\\frac{f_{S0 A0 S1}{\\left(S_{0 star},A_{0},S_{1} \\right)} \\pi_{e}{\\left(A_{0},S_{0 star} \\right)} \\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{1},S_{1} \\right)}}{f_{S0 A0 S1 A1}{\\left(S_{0 star},A_{0},S_{1},A_{1} \\right)}} \\;\\middle|\\; A_{0},\\,S_{1},\\,S_{0} = S_{0 star}\\right]}{f_{S0 A0}{\\left(S_{0 star},A_{0} \\right)}} \\;\\middle|\\; S_{0} = S_{0 star}\\right] + f_{S0}{\\left(S_{0 star} \\right)} f_{S0 A0 S1}{\\left(S_{0 star},A_{0 star},S_{1 star} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0 star},A_{0 star},S_{1 star},A_{1 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)} \\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{1},S_{1 star} \\right)}}{f_{S0 A0 S1 A1}{\\left(S_{0 star},A_{0 star},S_{1 star},A_{1} \\right)}} \\;\\middle|\\; S_{0} = S_{0 star},\\,A_{0} = A_{0 star},\\,S_{1} = S_{1 star}\\right] - f_{S0}{\\left(S_{0 star} \\right)} f_{S0 A0 S1}{\\left(S_{0 star},A_{0 star},S_{1 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)} \\pi_{e}{\\left(A_{1 star},S_{1 star} \\right)} \\mathbb{E}\\!\\left[R \\;\\middle|\\; S_{0} = S_{0 star},\\,A_{0} = A_{0 star},\\,S_{1} = S_{1 star},\\,A_{1} = A_{1 star}\\right] - f_{S0}{\\left(S_{0 star} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0 star},A_{0 star},S_{1 star},A_{1 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)} \\mathbb{E}\\!\\left[f_{S0 A0 S1}{\\left(S_{0 star},A_{0 star},S_{1} \\right)} \\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{1},S_{1} \\right)}}{f_{S0 A0 S1 A1}{\\left(S_{0 star},A_{0 star},S_{1},A_{1} \\right)}} \\;\\middle|\\; S_{1},\\,S_{0} = S_{0 star},\\,A_{0} = A_{0 star}\\right] \\;\\middle|\\; S_{0} = S_{0 star},\\,A_{0} = A_{0 star}\\right]}{f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)} f_{S0 A0 S1 A1}{\\left(S_{0 star},A_{0 star},S_{1 star},A_{1 star} \\right)}}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "tangent_derivation": "FACTORISATION_COMPILER",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose representer is built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The law hypotheses are Kallus and Uehara's Assumption 1 (its \u03b7-clause per stage) and Assumption 2 as Kallus and Uehara state them; the \u03bc-clause, the ratio and cumulative-ratio bounds and every L\u00b2 are derived (mu_clause, lam_bounds, R_L2), never assumed.",
+   "Kallus and Uehara's Theorem 1 does not assume them (\"Note that we do not assume Assumptions 1 and 2 in the above\", Kallus and Uehara, JMLR 2020, model M1); the certificate assumes them, so it covers the sub-class of the theorem's laws that satisfy both.",
+   "The model is the non-Markov M1 (model 'nmdp'): the factorisation compiler derives its tangent space from the trajectory chain S0 \u2192 A0 \u2192 S1 \u2192 A1 \u2192 R with every factor free -- all of L\u00b2\u2080(P), at compiler status TANGENT_PROVED (the telescoping identity FactorizedTangent.block_sum_eq_centred, machine-checked in lean/proofs/FactorizedTangent.lean, not part of this certificate). This is NOT the Markov model's efficiency claim: there the same compiled derivative is projected onto a smaller tangent space.",
+   "The candidate is bound almost surely (Lean's x/0 = 0 differs on the null sets {f01 = 0} and {f0123 = 0}); CandidateIF.toL2ZeroMean_eq_of_aeEq makes that exactly enough.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant, which defines the same functional on mean-zero scores (binding: EQUAL_MOD_CONSTANT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms f_S0_A0, f_S0_A0_S1, f_S0_A0_S1_A1, pi_e identified BY NAME within the typed kind's builder vocabulary (no definition check for this route)."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: derived from the declared factorisation by AutoEIF's factorisation compiler (autoeif.model_compiler), every factor unrestricted, at compiler status TANGENT_PROVED (the telescoping identity `AutoEIF.FactorizedTangent.block_sum_eq_centred`, lean/proofs/FactorizedTangent.lean). That theorem is not part of this certificate and this run does not replay it, so the connection is recorded as STRUCTURAL, not PROVED.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

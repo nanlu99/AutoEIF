@@ -1,0 +1,32 @@
+{
+  "estimand": {
+    "covariate": "X",
+    "density_table_sha256": "5585319174852ace46ed5e641cb9a3b83b3ccc1f3c9801e11e7472313185d90b",
+    "indicator": "R",
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "reference_density": "p_0",
+    "reference_law": {
+      "points": [
+        "0",
+        "1",
+        "2"
+      ],
+      "weights": [
+        "1/2",
+        "1/4",
+        "1/4"
+      ]
+    },
+    "reference_measure": "counting",
+    "regression": "y"
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": [
+      "X",
+      "R",
+      "Y"
+    ]
+  }
+}

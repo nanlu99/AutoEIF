@@ -1,0 +1,29 @@
+{
+ "estimand": {
+  "kind": "incremental_propensity_mean",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "X",
+  "delta": "1"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "A",
+   "X"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "treatment": "Q",
+    "given": [
+     "Y"
+    ],
+    "levels": [
+     1
+    ]
+   }
+  ]
+ }
+}

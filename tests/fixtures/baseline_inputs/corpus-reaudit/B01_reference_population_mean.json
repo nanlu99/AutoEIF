@@ -1,0 +1,167 @@
+{
+  "benchmark_id": "B01_reference_population_mean",
+  "family": "B",
+  "short_name": "Reference-population-adjusted mean (silent-zero counterexample)",
+  "expected_behavior": "DERIVE_BUT_REQUIRE_ASSUMPTION",
+  "difficulty": "frontier",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790294576.8304334,
+  "finished_at": 1790294577.4939675,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "PASS_REFERENCE_MATCH",
+  "equivalence_level": "A",
+  "comparison_status": "EXACT_REFERENCE_FORM",
+  "numerical_status": "NOT_ATTEMPTED",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 0.6635080808773637,
+  "derivation_seconds": 0.47397823398932815,
+  "raw_output": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+  "normalized_output": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+  "latex_output": "\\text{(condition: this functional integrates a P-dependent nuisance against the fixed weight(s) p\\_0. Along the literal point-mass path used to justify this engine, a point mass moves the nuisance only on a null set of that fixed measure, so the point-mass derivative need not equal the pathwise derivative (Luedtke, Carone \\& van der Laan 2015, p. 876). The formula may still be the correct EIF -- it is the JUSTIFICATION that this engine does not supply here.)}\\\\\n\\frac{Y^{\\ast} p_{0}{\\left(X^{\\ast} \\right)} \\delta_{1 R^{\\ast}} - p_{0}{\\left(X^{\\ast} \\right)} y{\\left(X^{\\ast} \\right)} \\delta_{1 R^{\\ast}}}{f_{X R}{\\left(X^{\\ast},1 \\right)}}",
+  "expression_size": {
+    "ops": 12,
+    "nodes": 23,
+    "chars": 113
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 0.122,
+    "peak_ops": 124,
+    "biggest_reduction_pass": "refold",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": -1,
+        "nodes": -1,
+        "chars": 87
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0012,
+        "ok": true,
+        "error": "",
+        "ops_delta": -15,
+        "ops": 14,
+        "nodes": 47,
+        "chars": 158
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 0.0012,
+        "ok": true,
+        "error": "",
+        "ops_delta": -71,
+        "ops": 85,
+        "nodes": 238,
+        "chars": 777
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": -39,
+        "ops": 124,
+        "nodes": 357,
+        "chars": 1303
+      },
+      {
+        "pass": "refold",
+        "seconds": 0.0046,
+        "ok": true,
+        "error": "",
+        "ops_delta": 105,
+        "ops": 19,
+        "nodes": 48,
+        "chars": 209
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 0.011,
+        "ok": true,
+        "error": "",
+        "ops_delta": 11,
+        "ops": 8,
+        "nodes": 23,
+        "chars": 105
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 0.0042,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 8,
+        "nodes": 23,
+        "chars": 105
+      }
+    ]
+  },
+  "comparison": {
+    "status": "EXACT_REFERENCE_FORM",
+    "level": "A",
+    "difference": "0",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "both already centred",
+    "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+  },
+  "numerical": {
+    "status": "NOT_ATTEMPTED"
+  },
+  "reference_selfcheck": "NOT_ATTEMPTED",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [
+    "[unverified] this functional integrates a P-dependent nuisance against the fixed weight(s) p_0. Along the literal point-mass path used to justify this engine, a point mass moves the nuisance only on a null set of that fixed measure, so the point-mass derivative need not equal the pathwise derivative (Luedtke, Carone & van der Laan 2015, p. 876). The formula may still be the correct EIF -- it is the JUSTIFICATION that this engine does not supply here."
+  ],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "symbolic equality by algebra alone; the required assumption(s) ['fixed_reference_measure'] are recorded open by the declared checks. This is agreement of the FORMULA together with a stated open justification -- not a refusal, not a claim that the formula is inefficient, and not formal certification"
+  ],
+  "adjudication": {
+    "formula_agreement": "EXACT_REFERENCE_FORM",
+    "numerical_evidence": "NOT_ATTEMPTED",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [
+      {
+        "origin": "fixed_measure_provenance",
+        "target": "p_0(X)",
+        "target_srepr": "Function('p_0')(Symbol('X', real=True))",
+        "kind": "justification_gap"
+      }
+    ],
+    "discharged_conditions": [],
+    "derivation_justification": "JUSTIFICATION_GAP_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "4d57b76b8fbaee37e4ede2ee26c37c455470c0ab",
+    "commit_short": "4d57b76",
+    "dirty": true,
+    "tree_digest": "c57bfa8f5194a610",
+    "measured_at": "2026-09-25T00:02:57+00:00"
+  }
+}

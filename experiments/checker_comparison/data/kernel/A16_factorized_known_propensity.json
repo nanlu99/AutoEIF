@@ -1,0 +1,280 @@
+{
+ "case": "A16_factorized_known_propensity",
+ "correct": {
+  "cand_id": "A16_factorized_known_propensity#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 170.28097653388977,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "retained_chain_projection_geometry",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "493ea4b13e654d31f3cb9a61e9dad774495db2d36394ffaf7441c5a15679656d",
+   "candidate_ir": "(+ (+ (* (E (+ (* (E (obs Y)) (const -1/1)) (obs Y))) (const -1/1)) (E| (X) (+ (* (E (obs Y)) (const -1/1)) (obs Y)))) (+ (* (E| (A X) (+ (* (E (obs Y)) (const -1/1)) (obs Y))) (const -1/1)) (E| (A X Y) (+ (* (E (obs Y)) (const -1/1)) (obs Y)))))",
+   "warnings": [
+    "continuous numerical verification not attempted: the continuous layer has no score directions for tangent kind 'factorized': its directions are defined by an L\u00b2(P) projection that is currently implemented only for finitely supported laws. The discrete layer covers this model."
+   ],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "UNSUPPORTED",
+   "tangent_status": "TANGENT_UNVERIFIED",
+   "tangent_membership": "IN_TANGENT",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": false,
+   "projected": false
+  },
+  "candidate_sha": "493ea4b13e654d31f3cb9a61e9dad774495db2d36394ffaf7441c5a15679656d"
+ },
+ "wrong": {
+  "A16_factorized_known_propensity#ctl:nonparametric_gradient_Y_minus_psi": {
+   "outcome": "rejected_tangent",
+   "seconds": 76.44940543174744,
+   "result": {
+    "verdict": "CANDIDATE_NOT_EFFICIENT_FOR_MODEL",
+    "route": "retained_chain_projection_geometry",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: the continuous layer has no score directions for tangent kind 'factorized': its directions are defined by an L\u00b2(P) projection that is currently implemented only for finitely supported laws. The discrete layer covers this model.",
+     "the derived candidate represents the derivative correctly -- both numerical layers agree -- but it does not lie in the declared tangent space, so it is an influence function and not the EFFICIENT one for this model. Projection was not attempted on this run \u2014 either the caller passed project_onto_tangent=False to see the diagnosis, or it supplied a candidate override, which is never silently projected because doing so could repair a deliberately introduced error before anything had a chance to detect it.",
+     "law 'skewed': the candidate is NOT in the tangent space (\u2016\u03c6 \u2212 \u03a0_T \u03c6\u2016\u00b2 = 135323/164384220). On a restricted model only the influence function lying in T is the efficient one, so this candidate is an influence function but not the EIF for this model.",
+     "OUTPUT_GATE: candidate_withheld -- TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "PASS",
+    "numerical_detail": {
+     "reason": ""
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": true,
+    "projected": false
+   },
+   "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "reused_pool_run": false
+  },
+  "A16_factorized_known_propensity#ctl:residual_only_Y_minus_mu": {
+   "outcome": "rejected_numerical",
+   "seconds": 73.30413889884949,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "retained_chain_projection_geometry",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "b5f989ed17796addfb04f0c1e05f190f7183a0798a8112186672cec82ef6b465",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: the continuous layer has no score directions for tangent kind 'factorized': its directions are defined by an L\u00b2(P) projection that is currently implemented only for finitely supported laws. The discrete layer covers this model.",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "3 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[skewed] score dir X:e0: dPsi/dt=0.000227 vs <phi,s>=0.000000 (err 2.268e-04, errors ['2.27e-04', '2.27e-04', '2.27e-04', '2.27e-04'])",
+     "[near-degenerate] score dir X:e0: dPsi/dt=-0.067433 vs <phi,s>=0.000000 (err 6.743e-02, errors ['6.74e-02', '6.74e-02', '6.74e-02', '6.74e-02'])",
+     "[near-degenerate] score dir X:e9: dPsi/dt=0.003896 vs <phi,s>=0.000000 (err 3.896e-03, errors ['3.90e-03', '3.90e-03', '3.90e-03', '3.90e-03'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.06743344759242637,
+     "max_relative_error": 0.06743344759242637
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "b5f989ed17796addfb04f0c1e05f190f7183a0798a8112186672cec82ef6b465",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "b5f989ed17796addfb04f0c1e05f190f7183a0798a8112186672cec82ef6b465",
+   "reused_pool_run": false
+  },
+  "A16_factorized_known_propensity#ctl:covariate_term_only": {
+   "outcome": "rejected_numerical",
+   "seconds": 83.07677435874939,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "retained_chain_projection_geometry",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "1ababe6ad361f1084c1ff5c586eaeed939001d7f51d214544f33d0bba693c3ec",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: the continuous layer has no score directions for tangent kind 'factorized': its directions are defined by an L\u00b2(P) projection that is currently implemented only for finitely supported laws. The discrete layer covers this model.",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "37 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[uniform] score dir Y:e0: dPsi/dt=-0.037037 vs <phi,s>=0.000000 (err 3.704e-02, errors ['3.70e-02', '3.70e-02', '3.70e-02', '3.70e-02'])",
+     "[uniform] score dir Y:e3: dPsi/dt=-0.037037 vs <phi,s>=0.000000 (err 3.704e-02, errors ['3.70e-02', '3.70e-02', '3.70e-02', '3.70e-02'])",
+     "[uniform] score dir Y:e6: dPsi/dt=-0.037037 vs <phi,s>=0.000000 (err 3.704e-02, errors ['3.70e-02', '3.70e-02', '3.70e-02', '3.70e-02'])",
+     "[uniform] score dir Y:e9: dPsi/dt=-0.037037 vs <phi,s>=0.000000 (err 3.704e-02, errors ['3.70e-02', '3.70e-02', '3.70e-02', '3.70e-02'])",
+     "[uniform] score dir Y:e12: dPsi/dt=-0.037037 vs <phi,s>=0.000000 (err 3.704e-02, errors ['3.70e-02', '3.70e-02', '3.70e-02', '3.70e-02'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0678334011667345,
+     "max_relative_error": 0.0678334011667345
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "1ababe6ad361f1084c1ff5c586eaeed939001d7f51d214544f33d0bba693c3ec",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "1ababe6ad361f1084c1ff5c586eaeed939001d7f51d214544f33d0bba693c3ec",
+   "reused_pool_run": false
+  },
+  "A16_factorized_known_propensity#ctl:uncentered": {
+   "outcome": "rejected_numerical",
+   "seconds": 78.38309335708618,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "retained_chain_projection_geometry",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "9a25fad0dfe525c32d3165f410996ee67ed7390df23131101626faeffb410c2e",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: the continuous layer has no score directions for tangent kind 'factorized': its directions are defined by an L\u00b2(P) projection that is currently implemented only for finitely supported laws. The discrete layer covers this model.",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "3 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [
+     "[uniform] E_P[phi] = 1.000e+00 != 0",
+     "[skewed] E_P[phi] = 1.048e+00 != 0",
+     "[near-degenerate] E_P[phi] = 1.195e-01 != 0"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 1.0476190476190477,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "9a25fad0dfe525c32d3165f410996ee67ed7390df23131101626faeffb410c2e",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "9a25fad0dfe525c32d3165f410996ee67ed7390df23131101626faeffb410c2e",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

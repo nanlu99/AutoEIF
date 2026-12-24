@@ -1,0 +1,17 @@
+{
+ "estimand": {
+  "kind": "cox_ph_score_operator",
+  "time": "Y",
+  "event": "Y",
+  "covariate": "Z",
+  "parameter": "theta"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "Y",
+   "Delta",
+   "Z"
+  ]
+ }
+}

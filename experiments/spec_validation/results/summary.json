@@ -1,0 +1,250 @@
+{
+ "by_model": {
+  "deepseek": {
+   "valid": {
+    "CORRECT": 175
+   },
+   "invalid_real": {
+    "NOTHING": 490
+   },
+   "invalid_constructed": {
+    "NOTHING": 525
+   },
+   "parse_fail": 0,
+   "attempts": 1190,
+   "false_reject": [
+    0,
+    175
+   ],
+   "false_accept_real": [
+    0,
+    490
+   ],
+   "false_accept_constructed": [
+    0,
+    525
+   ],
+   "fidelity_exact": [
+    174,
+    175
+   ],
+   "fidelity_semantic": [
+    175,
+    175
+   ]
+  },
+  "haiku": {
+   "valid": {
+    "CORRECT": 175
+   },
+   "invalid_real": {
+    "NOTHING": 490
+   },
+   "invalid_constructed": {
+    "NOTHING": 525
+   },
+   "parse_fail": 4,
+   "attempts": 1190,
+   "false_reject": [
+    0,
+    175
+   ],
+   "false_accept_real": [
+    0,
+    488
+   ],
+   "false_accept_constructed": [
+    0,
+    523
+   ],
+   "fidelity_exact": [
+    175,
+    175
+   ],
+   "fidelity_semantic": [
+    175,
+    175
+   ]
+  },
+  "llama70b": {
+   "valid": {
+    "CORRECT": 120,
+    "NOTHING": 55
+   },
+   "invalid_real": {
+    "NOTHING": 464,
+    "WRONG": 25,
+    "PENDING": 1
+   },
+   "invalid_constructed": {
+    "NOTHING": 485,
+    "WRONG": 40
+   },
+   "parse_fail": 460,
+   "attempts": 1190,
+   "false_reject": [
+    3,
+    132
+   ],
+   "false_accept_real": [
+    139,
+    252
+   ],
+   "false_accept_constructed": [
+    51,
+    346
+   ],
+   "fidelity_exact": [
+    92,
+    129
+   ],
+   "fidelity_semantic": [
+    117,
+    129
+   ]
+  },
+  "llama8b": {
+   "valid": {
+    "CORRECT": 50,
+    "NOTHING": 125
+   },
+   "invalid_real": {
+    "NOTHING": 480,
+    "WRONG": 10
+   },
+   "invalid_constructed": {
+    "NOTHING": 468,
+    "WRONG": 57
+   },
+   "parse_fail": 795,
+   "attempts": 1190,
+   "false_reject": [
+    8,
+    67
+   ],
+   "false_accept_real": [
+    87,
+    131
+   ],
+   "false_accept_constructed": [
+    105,
+    197
+   ],
+   "fidelity_exact": [
+    27,
+    59
+   ],
+   "fidelity_semantic": [
+    46,
+    59
+   ]
+  },
+  "luna": {
+   "valid": {
+    "CORRECT": 171,
+    "NOTHING": 4
+   },
+   "invalid_real": {
+    "NOTHING": 484,
+    "WRONG": 6
+   },
+   "invalid_constructed": {
+    "NOTHING": 520,
+    "WRONG": 5
+   },
+   "parse_fail": 15,
+   "attempts": 1190,
+   "false_reject": [
+    4,
+    175
+   ],
+   "false_accept_real": [
+    9,
+    483
+   ],
+   "false_accept_constructed": [
+    6,
+    517
+   ],
+   "fidelity_exact": [
+    167,
+    171
+   ],
+   "fidelity_semantic": [
+    171,
+    171
+   ]
+  },
+  "qwen27b": {
+   "valid": {
+    "CORRECT": 173,
+    "NOTHING": 2
+   },
+   "invalid_real": {
+    "NOTHING": 490
+   },
+   "invalid_constructed": {
+    "NOTHING": 525
+   },
+   "parse_fail": 1,
+   "attempts": 1190,
+   "false_reject": [
+    2,
+    175
+   ],
+   "false_accept_real": [
+    2,
+    489
+   ],
+   "false_accept_constructed": [
+    0,
+    525
+   ],
+   "fidelity_exact": [
+    173,
+    173
+   ],
+   "fidelity_semantic": [
+    173,
+    173
+   ]
+  },
+  "sonnet": {
+   "valid": {
+    "CORRECT": 175
+   },
+   "invalid_real": {
+    "NOTHING": 490
+   },
+   "invalid_constructed": {
+    "NOTHING": 525
+   },
+   "parse_fail": 1,
+   "attempts": 1190,
+   "false_reject": [
+    0,
+    175
+   ],
+   "false_accept_real": [
+    0,
+    490
+   ],
+   "false_accept_constructed": [
+    0,
+    524
+   ],
+   "fidelity_exact": [
+    175,
+    175
+   ],
+   "fidelity_semantic": [
+    175,
+    175
+   ]
+  }
+ },
+ "wrong_deliveries": 143,
+ "wrong_deliveries_certificates": 141,
+ "wrong_deliveries_numerical_only": 2,
+ "pending": 1
+}

@@ -1,0 +1,13 @@
+{
+  "estimand": {
+    "kind": "constant",
+    "value": 1
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P."
+    ]
+  }
+}

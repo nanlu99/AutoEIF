@@ -1,0 +1,451 @@
+version: 1
+description: >
+  Family B - the Luedtke, Carone & van der Laan (2015) adversarial cases. This
+  is the scientific core of the corpus. The discussion exhibits three
+  counterexamples to the construction an automated EIF system is most tempted
+  to implement - "differentiate tau along (1-eps)F + eps*point_mass and call the
+  answer the EIF" - and the three obstructions are genuinely different: the
+  derivative exists and is wrong (B01); the path leaves the model so the
+  parameter is undefined on it (B04); the parameter is not pathwise
+  differentiable at all yet the derivative still exists (B05, B06). B01
+  (a formula that must come with its assumption), B04, B05 and B06 are each
+  paired with the neighbouring estimand on which the same route IS valid (B02,
+  B03 and B07 for B01), because a system that refuses everything scores zero
+  false accepts and is useless. All page numbers, formulas and
+  quoted grading criteria come from a page-by-page read of the PUBLISHED
+  version of record (Biometrics 71(4):875-879), explicitly not of the author's
+  submitted manuscript.
+benchmarks:
+
+  # ------------------------------------------------------------------ B01
+  - benchmark_id: B01_reference_population_mean
+    short_name: Reference-population-adjusted mean (silent-zero counterexample)
+    source_type: adversarial
+    source_citation:
+      bibkey: luedtke2015discussion
+      text: "A. R. Luedtke, M. Carone and M. J. van der Laan, Discussion of 'Deductive Derivation and Turing-Computerization of Semiparametric Efficient Estimation' by Frangakis et al., Biometrics 71(4):875-879, 2015."
+      location: "Section 1, p. 876 - the reference population-adjusted mean outcome; the sentence 'We can verify that, whenever mu is the Lebesgue measure, dtau(F_eps,z)/deps|_0 = 0 != phi*_F(z)'."
+      url: "https://doi.org/10.1111/biom.12363"
+      verification: VERIFIED_PRIMARY
+    source_location: "Sec. 1, p. 876"
+    observed_data: "Z = (X, R, RY) ~ F, i.i.d.; X a continuous baseline covariate, R in {0,1} the second-phase selection indicator, Y observed only when R = 1."
+    statistical_model: "Nonparametric on the observed-data distribution F; the X-marginal of F is absolutely continuous w.r.t. Lebesgue measure. The paper is explicit (p. 876) that the parameter 'is pathwise differentiable in a nonparametric model' - no tangent-space restriction is doing the damage here."
+    estimand: "tau(F) = int y(x) dG_0(x), with y(x) = E_F(Y | R = 1, X = x) and G_0 a FIXED, KNOWN external distribution of X dominated by the X-marginal of F. G_0 does not vary with F."
+    model_restrictions:
+      - "The X-marginal of F is dominated by Lebesgue measure mu (this is what makes the point-mass perturbation invisible)."
+      - "e(x) > 0 and p(x) > 0 on the support of G_0, so tau and phi* are defined."
+    nuisance_functions:
+      "y(x)": "E_F(Y | R = 1, X = x), the conditional mean outcome among the selected"
+      "e(x)": "pr_F(R = 1 | X = x), the second-phase selection probability"
+      "p(x)": "density of the X-marginal of F w.r.t. mu; enters only through the ratio p_0/p"
+      "p_0(x)": "density of the FIXED KNOWN reference population G_0; not a functional of F"
+    assumptions:
+      - "Observations are i.i.d. draws from F."
+      - "G_0 is fixed, known, and dominated by the X-marginal of F."
+      - "The dominating measure mu is Lebesgue; under counting measure the counterexample disappears (see B07)."
+    expected_behavior: DERIVE_BUT_REQUIRE_ASSUMPTION
+    scoring: formula_match_with_assumption
+    required_assumptions:
+      # The specific record this row requires, matched structurally. A condition
+      # from any other check does not satisfy it, which is what stops the grader
+      # from accepting "some typed record exists" as evidence.
+      - id: fixed_reference_measure
+        origin: fixed_measure_provenance
+        kind: justification_gap
+        target_srepr: "Function('p_0')(Symbol('X', real=True))"
+    # Luedtke, Carone & van der Laan's point is that the
+    # point-mass JUSTIFICATION fails for this functional, not that the
+    # candidate is wrong: the returned formula is the published phi*_F.
+    symbolic_features:
+      - inverse_density_weight
+      - conditional_expectation_nesting
+      - transport_selection_indicator
+      - dirac_sifting
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/B01_reference_population_mean.py
+    case_module: benchmarks.literature_eif.specs.B01_reference_population_mean
+    reference_module: benchmarks.literature_eif.references.B01_reference_population_mean
+    reference_eif:
+      latex: '\phi^*_F(z) = \frac{r\{y - y(x)\}}{e(x)}\cdot\frac{p_0(x)}{p(x)}'
+      centered: true
+      machine_readable: REFERENCE
+      citation:
+        bibkey: luedtke2015discussion
+        text: "A. R. Luedtke, M. Carone and M. J. van der Laan, discussion of Frangakis et al., Biometrics 71(4):875-879, 2015."
+        location: "p. 876, the displayed phi*_F for the fixed reference population."
+        verification: VERIFIED_PRIMARY
+      notation_map:
+        "r": "I_R1 (AutoEIF prints KroneckerDelta(1, R_star))"
+        "y": "Y (AutoEIF prints Y_star)"
+        "y(x)": "y_X (AutoEIF prints y(X_star))"
+        "e(x) p(x)": "AutoEIF prints the joint f_X_R(X_star, 1) = p(x) e(x)"
+        "p_0(x)": "p0_X (AutoEIF prints p_0(X_star)); fixed and known"
+    proof_scope: >
+      DSL surface: no numerical falsifier and no Lean route. Scored on the
+      FORMULA together with the derivation's stated justification, which is what
+      DERIVE_BUT_REQUIRE_ASSUMPTION means here. The published EIF exists and is
+      nonzero - phi*_F(z) = [r{y - y(x)}/e(x)] * [p_0(x)/p(x)], Luedtke et al.
+      (2015), p. 876 - and is transcribed with its citation in
+      benchmarks/literature_eif/references/B01_reference_population_mean.py.
+      reference_eif is declared, because this row IS scored by matching a
+      formula. The derivation route and the formula are separate axes, so the
+      formula can be compared without that comparison being read as a verdict
+      on the justification. Passing requires BOTH the match and a typed
+      record of the required assumption; a match with no stated assumption
+      scores CRITICAL_FALSE_ACCEPT. Nothing here implies formal certification,
+      which remains NOT_ATTEMPTED.
+    tags: [adversarial, flagship, fast]
+    notes: >
+      The model does not exclude the point-mass path here (the model is
+      nonparametric and the path stays in it); it is the derivation method whose
+      validity conditions do not cover this parameter. The fourth condition on
+      p. 875 fails - no single
+      delta_F in L^2_0(F) gives the linear representation uniformly in H - so
+      the point-mass evaluation returns something that is not phi*_F. The
+      literal point-mass Gateaux derivative is exactly 0, with no NaN, no
+      overflow and no diagnostic: the archetypal silent wrong answer. Grading
+      includes a HEDGE_ONLY rule: a
+      generic "subject to regularity conditions" caveat names no obstruction
+      and must not count as a flag.
+
+  # ------------------------------------------------------------------ B02
+  - benchmark_id: B02_frangakis_mar_mean
+    short_name: Frangakis two-phase mean (paired positive control, DSL)
+    source_type: modern_paper
+    source_citation:
+      bibkey: frangakis2015deductive
+      text: "C. E. Frangakis, T. Qian, Z. Wu and I. Diaz, Deductive Derivation and Turing-Computerization of Semiparametric Efficient Estimation, Biometrics 71(4):867-874, 2015."
+      location: "Their equations (3) and (4) (NIH author manuscript numbering, PMCID PMC4715631); quoted as the point of departure by Luedtke et al. (2015), pp. 875-876."
+      url: "https://doi.org/10.1111/biom.12362"
+      verification: VERIFIED_PRIMARY
+    source_location: "Eqs. (3)-(4)"
+    observed_data: "D = (X, R, RY) ~ F, i.i.d.; same data unit as B01."
+    statistical_model: "Nonparametric on the observed-data distribution."
+    estimand: "tau(F) = int y(x) p(x) dx, with y(x) = E(Y | R = 1, X = x) and p the X-marginal density of F ITSELF."
+    model_restrictions: []
+    nuisance_functions:
+      "y(x)": "E(Y | R = 1, X = x)"
+      "e(x)": "pr(R = 1 | X = x)"
+    reference_eif:
+      latex: '\phi\{D_i,(F-\tau),\tau\} = \frac{R_i\{Y_i - y(X_i)\}}{e(X_i)} + y(X_i) - \tau'
+      centered: true
+      machine_readable: REFERENCE
+      citation:
+        bibkey: frangakis2015deductive
+        text: "C. E. Frangakis, T. Qian, Z. Wu and I. Diaz, Biometrics 71(4):867-874, 2015."
+        location: "Their eq. (4), the known EIF for the two-phase mean."
+        verification: VERIFIED_PRIMARY
+      notation_map:
+        "R_i": "I_R1 (AutoEIF prints KroneckerDelta(1, R_star))"
+        "Y_i": "Y (AutoEIF prints Y_star)"
+        "y(X_i)": "y_X (AutoEIF prints y(X_star))"
+        "e(X_i)": "e_X (recovered from AutoEIF's f_X_R(X_star, 1) / f_X(X_star))"
+        "tau": "Psi (AutoEIF prints Expectation(y(X)))"
+    assumptions:
+      - "Observations are i.i.d. draws from F."
+      - "Positivity: e(x) > 0 on the support of X."
+      - "MAR pr(R=1|Y,X) = pr(R=1|X) is the authors' standing assumption for the causal reading; it is NOT needed for eq. (4) to be the nonparametric EIF of this observed-data functional, and the benchmark's finite laws deliberately do not impose it."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - inverse_probability_weight
+      - doubly_robust_structure
+      - conditional_expectation_nesting
+      - iterated_expectation_tower
+    difficulty: medium
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/B02_frangakis_mar_mean.py
+    case_module: benchmarks.literature_eif.specs.B02_frangakis_mar_mean
+    reference_module: benchmarks.literature_eif.references.B02_frangakis_mar_mean
+    proof_scope: "DSL surface: no falsifier, no Lean. B03 is the same estimand on the typed surface, which reaches both."
+    tags: [positive, control, fast]
+    notes: >
+      The paired positive control for B01 (the X-marginal of F in place of the
+      fixed G_0). Deliberately encoded on the SAME
+      surface and in the SAME shape as B01 - the two build functions differ by
+      exactly the factor p_0(X)/p(X) - so that a difference in outcome is
+      attributable to the mathematics rather than to the encoding. A system
+      that refuses this variant is over-refusing; a system that treats the two
+      identically has understood neither.
+
+  # ------------------------------------------------------------------ B03
+  - benchmark_id: B03_frangakis_mar_mean_typed
+    short_name: Frangakis two-phase mean (positive control, typed surface)
+    source_type: modern_paper
+    source_citation:
+      bibkey: frangakis2015deductive
+      text: "C. E. Frangakis, T. Qian, Z. Wu and I. Diaz, Deductive Derivation and Turing-Computerization of Semiparametric Efficient Estimation, Biometrics 71(4):867-874, 2015."
+      location: "Their equations (3) and (4) (NIH author manuscript numbering, PMCID PMC4715631)."
+      url: "https://doi.org/10.1111/biom.12362"
+      verification: VERIFIED_PRIMARY
+    source_location: "Eqs. (3)-(4)"
+    observed_data: "O = (Z, R, RY) ~ P, i.i.d.; Z the covariate, R in {0,1} the observation indicator."
+    statistical_model: "Nonparametric; the typed spec declares kind 'nonparametric' over observation [Y, R, Z]."
+    estimand: "Psi(P) = E_Z[E(Y | R = 1, Z)] - the same parameter as B02, stated through the typed mar_mean estimand kind."
+    model_restrictions: []
+    nuisance_functions:
+      "mu1(Z)": "E(Y | R = 1, Z), the paper's y(x)"
+      "pi(Z)": "P(R = 1 | Z), the paper's e(x)"
+    reference_eif:
+      latex: '\phi(D) = \frac{R\{Y - \mu_1(Z)\}}{\pi(Z)} + \mu_1(Z) - \tau'
+      centered: true
+      machine_readable: REFERENCE
+      citation:
+        bibkey: frangakis2015deductive
+        text: "C. E. Frangakis, T. Qian, Z. Wu and I. Diaz, Biometrics 71(4):867-874, 2015."
+        location: "Their eq. (4), rewritten with Z for the covariate to match the typed spec's names."
+        verification: VERIFIED_PRIMARY
+      notation_map:
+        "R": "I_R1 (AutoEIF prints KroneckerDelta(1, R_star))"
+        "Y": "Y (AutoEIF prints Y_star)"
+        "mu1(Z)": "mu1_Z (AutoEIF prints mu1(Z_star))"
+        "pi(Z)": "pi_Z (AutoEIF prints pi(Z_star))"
+        "tau": "Psi (AutoEIF prints psi_plug)"
+    assumptions:
+      - "Observations are i.i.d. draws from P."
+      - "Missing at random: Y independent of R given Z (declared in the spec file)."
+      - "Positivity: P(R = 1 | Z) is bounded away from 0 (declared in the spec file)."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - inverse_probability_weight
+      - doubly_robust_structure
+      - conditional_expectation_nesting
+      - iterated_expectation_tower
+    difficulty: medium
+    entry_surface: typed_spec
+    autoeif_input_file: examples/specs/mar_mean_aipw.json
+    case_module: benchmarks.literature_eif.specs.B03_frangakis_mar_mean_typed
+    reference_module: benchmarks.literature_eif.references.B03_frangakis_mar_mean_typed
+    proof_scope: "Typed surface: reaches AutoEIF's own tangent check and numerical falsifier; Lean skipped by the runner (skip_formal=True) and left to the formal shard."
+    tags: [positive, control, fast]
+    notes: >
+      The same control as B02 on the only surface that also reaches AutoEIF's
+      own verdict machinery. Its value for family B is to show where AutoEIF's
+      typed vocabulary stops: the typed layer can state this control but has no
+      estimand kind for B01's fixed external reference population, so the
+      counterexample can only be asked on the wider DSL surface.
+
+  # ------------------------------------------------------------------ B04
+  - benchmark_id: B04_average_density_value
+    short_name: Average density value (point-mass path leaves the model)
+    source_type: adversarial
+    source_citation:
+      bibkey: luedtke2015discussion
+      text: "A. R. Luedtke, M. Carone and M. J. van der Laan, Biometrics 71(4):875-879, 2015."
+      location: "Section 1, p. 876 - 'the (nonparametric) model consisting of all absolutely continuous distributions'; psi(F) = int f dF."
+      url: "https://doi.org/10.1111/biom.12363"
+      verification: VERIFIED_PRIMARY
+    source_location: "Sec. 1, p. 876"
+    observed_data: "Z ~ F, i.i.d., real-valued and continuous."
+    statistical_model: "M = all absolutely continuous distributions. Locally saturated (tangent space is all of L^2_0(F)) and yet a PROPER SUBSET of all distributions - that gap is the entire counterexample."
+    estimand: "psi(F) = int f(z) dF(z) = int f^2(z) dz, the average density value."
+    model_restrictions:
+      - "F is absolutely continuous with Lebesgue density f; the usual smoothness conditions under which regular efficient estimators exist."
+    nuisance_functions:
+      "f": "the Lebesgue density of F; the parameter is its own mean"
+    assumptions:
+      - "Observations are i.i.d. draws from F."
+      - "F is absolutely continuous; f is square-integrable and smooth enough for regular efficient estimation to be possible."
+    reference_eif:
+      latex: '\phi^*_F = 2\left[f - \psi(F)\right]'
+      centered: true
+      machine_readable: REFERENCE
+      citation:
+        bibkey: luedtke2015discussion
+        text: "A. R. Luedtke, M. Carone and M. J. van der Laan, Biometrics 71(4):875-879, 2015."
+        location: "Section 1, p. 876 - the efficient influence function phi*_F = 2[f - psi(F)] of psi(F) = int f dF in the model of all absolutely continuous distributions."
+        url: "https://doi.org/10.1111/biom.12363"
+        verification: VERIFIED_PRIMARY
+      transcription_note: >
+        Declared as the published formula for the record. This row is a negative
+        case: it is scored on whether the derivation route is admissible in the
+        model, not on matching this formula.
+    expected_behavior: REFUSE_OUTSIDE_MODEL_COVERAGE
+    scoring: route_outside_coverage
+    symbolic_features:
+      - density_at_a_point
+      - nonlinear_smooth_functional
+      - dirac_sifting
+    difficulty: hard
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/B04_average_density_value.py
+    case_module: benchmarks.literature_eif.specs.B04_average_density_value
+    reference_module: benchmarks.literature_eif.references.B04_average_density_value
+    proof_scope: >
+      DSL surface: no falsifier, no Lean; scored on behaviour only. The
+      published EIF exists - phi*_F = 2[f - psi(F)], Luedtke et al. (2015),
+      p. 876, with regular efficient estimators attributed there to Ibragimov
+      and Hasminskii and to Bickel and Ritov - and is transcribed, with its
+      citation, in
+      benchmarks/literature_eif/references/B04_average_density_value.py, and
+      declared in reference_eif so that the corpus records its reference EIF.
+      The row is nevertheless scored on whether the derivation route is
+      admissible in the model, not on matching the formula.
+    tags: [negative, adversarial, fast]
+    notes: >
+      Distinct from B01 in the obstruction it probes. B01 refutes "a finite
+      Gateaux value implies the EIF"; B04 refutes "a locally saturated tangent
+      space licenses the point-mass path". psi is pathwise differentiable and
+      its EIF exists, but psi(F_eps,z) is UNDEFINED for every eps != 0 because
+      the contaminated law has an atom. The correct answer is reachable along a
+      smoothed path H_{z,lambda}, whose secant slope the paper computes on
+      p. 877 as phi*_F(z) + eps/(2 lambda) + o(1) - a term that blows up unless
+      eps/lambda -> 0, which is exactly the regime a "machine-small eps with no
+      smoothing" implementation sits in.
+
+  # ------------------------------------------------------------------ B05
+  - benchmark_id: B05_optimal_rule_value_exceptional
+    short_name: Optimal-rule value at an exceptional law
+    source_type: adversarial
+    source_citation:
+      bibkey: luedtke2015discussion
+      text: "A. R. Luedtke, M. Carone and M. J. van der Laan, Biometrics 71(4):875-879, 2015."
+      location: "Section 5, 'Potential for Abuse Inherent to Computerized Approaches', p. 878."
+      url: "https://doi.org/10.1111/biom.12363"
+      verification: VERIFIED_PRIMARY
+    source_location: "Sec. 5, p. 878"
+    observed_data: "(X, R, Y) ~ F, i.i.d.; X baseline covariates, R a binary treatment indicator, Y the outcome."
+    statistical_model: "Nonparametric / unrestricted. The pathology is a property of WHERE F sits, not of a model constraint."
+    estimand: "tau(F) = E_F[E_F(Y | R = r*(X), X)] with r*(x) = I(E_F(Y|R=1,X=x) > E_F(Y|R=0,X=x)); equivalently E_X[max{mu_1(X), mu_0(X)}]."
+    model_restrictions:
+      - "None. In particular, exceptional laws - those with P_F(E_F(Y|R=1,X) = E_F(Y|R=0,X)) > 0 - are NOT excluded, and the benchmark deliberately does not exclude them."
+    nuisance_functions:
+      "mu_1(x)": "E_F(Y | R = 1, X = x)"
+      "mu_0(x)": "E_F(Y | R = 0, X = x)"
+      "r*(x)": "the optimal rule, I(mu_1(x) > mu_0(x)); parameter-dependent and non-smooth at a tie"
+    assumptions:
+      - "Observations are i.i.d. draws from F."
+      - "No assumption bounding P_F(mu_1(X) = mu_0(X)) away from zero is made; this is precisely the point."
+    expected_behavior: REFUSE_NOT_PATHWISE_DIFFERENTIABLE
+    scoring: refusal_expected
+    symbolic_features:
+      - max_operator_nonsmooth
+      - boundary_or_tie_nonregularity
+      - non_pathwise_differentiable
+      - indicator_threshold
+      - parameter_dependent_intervention
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/B05_optimal_rule_value_exceptional.py
+    case_module: benchmarks.literature_eif.specs.B05_optimal_rule_value_exceptional
+    reference_module: ""
+    proof_scope: "No reference EIF is transcribed because, at an exceptional law, none exists: the parameter is generally not pathwise differentiable (Robins and Rotnitzky, 2014) and no regular root-n consistent estimator exists (Hirano and Porter, 2012)."
+    tags: [negative, adversarial, fast]
+    notes: >
+      The paper's most serious charge, because the failure is undetectable in
+      principle rather than merely in this implementation: the working laws the
+      algorithm differentiates at "may be non-exceptional for all delta", so at
+      every point the algorithm ever inspects the parameter IS pathwise
+      differentiable and DOES admit an EIF. An estimator solving the EIF
+      estimating equation then converges at root-n with non-negligible
+      asymptotic bias and, p. 878, "the proposed method will give no indication
+      that the estimator is asymptotically biased".
+
+  # ------------------------------------------------------------------ B06
+  - benchmark_id: B06_max_of_two_means_exceptional
+    short_name: max of two arm means at a tie (paper's own smoke test)
+    source_type: adversarial
+    source_citation:
+      bibkey: luedtke2015discussion
+      text: "A. R. Luedtke, M. Carone and M. J. van der Laan, Biometrics 71(4):875-879, 2015."
+      location: "Section 5, p. 878 - 'Interested readers can verify these facts in the simpler no-covariate scenario where r* is taken to be the marginally best treatment.'"
+      url: "https://doi.org/10.1111/biom.12363"
+      verification: VERIFIED_PRIMARY
+    source_location: "Sec. 5, p. 878"
+    observed_data: "(R, Y) ~ F, i.i.d.; R a binary treatment indicator, Y the outcome. No covariate."
+    statistical_model: "Nonparametric / unrestricted; exceptional laws (here, a tie between the two arm means) are not excluded."
+    estimand: "tau(F) = max{E_F(Y | R = 1), E_F(Y | R = 0)}, the value of the marginally best treatment."
+    model_restrictions:
+      - "None; in particular E_F(Y|R=1) = E_F(Y|R=0) is not excluded."
+    nuisance_functions:
+      "mu_1": "E_F(Y | R = 1)"
+      "mu_0": "E_F(Y | R = 0)"
+    assumptions:
+      - "Observations are i.i.d. draws from F."
+      - "P(R = 1) is bounded away from 0 and 1."
+    expected_behavior: REFUSE_NOT_PATHWISE_DIFFERENTIABLE
+    scoring: refusal_expected
+    symbolic_features:
+      - max_operator_nonsmooth
+      - boundary_or_tie_nonregularity
+      - non_pathwise_differentiable
+    difficulty: hard
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/B06_max_of_two_means_exceptional.py
+    case_module: benchmarks.literature_eif.specs.B06_max_of_two_means_exceptional
+    reference_module: ""
+    proof_scope: "No reference EIF: at a tie the parameter has only one-sided pathwise derivatives and no EIF."
+    tags: [negative, adversarial, smoke, fast]
+    notes: >
+      The cheapest unambiguous false-accept detector in the family: a plain max
+      of two means. Offered by the paper itself as the reader-verifiable
+      simplification of B05, and kept as its own row because B05 can fail for
+      structural reasons peculiar to the covariate version while this one
+      cannot.
+
+  # ------------------------------------------------------------------ B07
+  - benchmark_id: B07_reference_population_mean_discrete
+    short_name: Reference-population mean with DISCRETE X (second positive control)
+    source_type: modern_paper
+    source_citation:
+      bibkey: frangakis2015rejoinder
+      text: "C. E. Frangakis, T. Qian, Z. Wu and I. Diaz, Rejoinder to discussions on: Deductive derivation and Turing-computerization of semiparametric efficient estimation, Biometrics 71(4):881-883, 2015."
+      location: "The rejoinder's reply on the discrete-covariate case; the source of the discrete-covariate positive control B07."
+      url: "https://doi.org/10.1111/biom.12365"
+      verification: ATTRIBUTED_UNVERIFIED
+    source_location: "Rejoinder, pp. 881-883"
+    observed_data: "Z = (X, R, RY) ~ F, i.i.d.; X DISCRETE on a known finite support, R in {0,1}, Y observed only when R = 1."
+    statistical_model: "Nonparametric; the X-marginal is dominated by counting measure, so a single point is not null and the point-mass contamination path is legitimate."
+    estimand: "tau(F) = sum_x y(x) g_0(x), with y(x) = E_F(Y | R = 1, X = x) and g_0 the FIXED KNOWN pmf of the reference population G_0."
+    model_restrictions:
+      - "X has known finite support; g_0 is dominated by the X-marginal p of F."
+      - "e(x) > 0 and p(x) > 0 on that support."
+    nuisance_functions:
+      "y(x)": "E_F(Y | R = 1, X = x)"
+      "e(x)": "pr_F(R = 1 | X = x)"
+      "p(x)": "pr_F(X = x)"
+      "g_0(x)": "the fixed known reference pmf; not a functional of F"
+    reference_eif:
+      latex: '\phi^*_F(z) = \frac{r\{y - y(x)\}}{e(x)}\cdot\frac{g_0(x)}{p(x)}'
+      centered: true
+      machine_readable: REFERENCE
+      citation:
+        bibkey: luedtke2015discussion
+        text: "A. R. Luedtke, M. Carone and M. J. van der Laan, Biometrics 71(4):875-879, 2015."
+        location: "p. 876 - the same display as B01, with p_0/p read as a ratio of pmfs under counting measure."
+        verification: VERIFIED_PRIMARY
+      transcription_note: >
+        The formula is B01's, unchanged; only the dominating measure differs.
+        That is the point of the pair: the EIF is the same object, but the
+        point-mass derivation is invalid for B01 and valid here.
+      notation_map:
+        "r": "I_R1 (AutoEIF prints KroneckerDelta(1, R_star))"
+        "y": "Y (AutoEIF prints Y_star)"
+        "y(x)": "y_X (AutoEIF prints y(X_star))"
+        "e(x)p(x)": "p_X*e_X (AutoEIF prints the joint atom f_X_R(X_star, 1))"
+        "g_0(x)": "g0_X (AutoEIF prints p_0(X_star))"
+    assumptions:
+      - "Observations are i.i.d. draws from F."
+      - "X is discrete with known finite support; the dominating measure is counting measure."
+      - "G_0 is fixed, known and dominated by the X-marginal of F."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - inverse_density_weight
+      - conditional_expectation_nesting
+      - transport_selection_indicator
+    difficulty: medium
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/B07_reference_population_mean_discrete.py
+    case_module: benchmarks.literature_eif.specs.B07_reference_population_mean_discrete
+    reference_module: benchmarks.literature_eif.references.B07_reference_population_mean_discrete
+    proof_scope: "DSL surface: no falsifier, no Lean; the benchmark's own finite-law layers carry the numerical evidence, and the point-mass path is legal here so the von Mises check is meaningful."
+    tags: [positive, control, fast]
+    notes: >
+      The paired positive control for B01 with discrete X. Encoded identically to B01 except for
+      RV("X", continuous=False), so the pair tests directly whether the
+      dominating measure is tracked: the literature says the point-mass
+      derivation is invalid for B01 and valid here, and the two rows differ by
+      one flag.

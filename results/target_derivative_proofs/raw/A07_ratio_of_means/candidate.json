@@ -1,0 +1,6 @@
+{
+  "canonical_ir": "(* (+ (* (E (obs Y)) (const -1/1) (obs Z)) (* (E (obs Z)) (obs Y))) (^ (E (obs Z)) -2))",
+  "latex": "\\frac{Y_{star} \\mathbb{E}\\!\\left[Z\\right] - Z_{star} \\mathbb{E}\\!\\left[Y\\right]}{\\left(\\mathbb{E}\\!\\left[Z\\right]\\right)^{2}}",
+  "sha256": "5716635950f42aeb231b94d10a145c9dc3a8662a0684bbfb003aa5cf102f0897",
+  "sympy": "(Y_star*Expectation(Z) - Z_star*Expectation(Y))/Expectation(Z)**2"
+}

@@ -1,0 +1,129 @@
+{
+ "case": "E02_lmtp_longitudinal",
+ "kind": "modified_treatment_policy_longitudinal",
+ "model": "nonparametric",
+ "observation": [
+  "L1",
+  "A1",
+  "L2",
+  "A2",
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 17.1443874835968,
+ "raw": "A1_star*A2_star*(L1_star*(g_1(1, L1_star) - 1)*m_1(1, L1_star)/g_1(1, L1_star) - L2_star*(g_2(1, L1_star, 1, L2_star) - 1)*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*m_2(1, L1_star, 1, L2_star)/(g_1(1, L1_star)*g_2(1, L1_star, 1, L2_star)) + Y_star*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*(L2_star*g_2(1, L1_star, 1, L2_star) - L2_star - g_2(1, L1_star, 1, L2_star))/(g_1(1, L1_star)*g_2(1, L1_star, 1, L2_star)) - psi_plug) + A1_star*(1 - A2_star)*(L1_star*(g_1(1, L1_star) - 1)*m_1(1, L1_star)/g_1(1, L1_star) - L2_star*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*m_2(1, L1_star, 1, L2_star)/g_1(1, L1_star) + Y_star*(L2_star - 1)*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))/g_1(1, L1_star) - psi_plug) + A2_star*(1 - A1_star)*(L1_star*m_1(1, L1_star) - L2_star*(L1_star - 1)*(g_2(1, L1_star, 0, L2_star) - 1)*m_2(1, L1_star, 0, L2_star)/g_2(1, L1_star, 0, L2_star) + Y_star*(L1_star - 1)*(L2_star*g_2(1, L1_star, 0, L2_star) - L2_star - g_2(1, L1_star, 0, L2_star))/g_2(1, L1_star, 0, L2_star) - psi_plug) + (1 - A1_star)*(1 - A2_star)*(L1_star*m_1(1, L1_star) - L2_star*(L1_star - 1)*m_2(1, L1_star, 0, L2_star) + Y_star*(L1_star - 1)*(L2_star - 1) - psi_plug)",
+ "raw_srepr": "Add(Mul(Symbol('A1_star', real=True), Symbol('A2_star', real=True), Add(Mul(Symbol('L1_star', real=True), Add(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Function('m_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True), Add(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True)), Integer(-1)), Add(Mul(Symbol('L1_star', real=True), Function('g_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L1_star', real=True)), Mul(Integer(-1), Function('g_1')(Integer(1), Symbol('L1_star', real=True)))), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Pow(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True)), Integer(-1)), Function('m_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True))), Mul(Symbol('Y_star', real=True), Add(Mul(Symbol('L1_star', real=True), Function('g_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L1_star', real=True)), Mul(Integer(-1), Function('g_1')(Integer(1), Symbol('L1_star', real=True)))), Add(Mul(Symbol('L2_star', real=True), Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True)), Mul(Integer(-1), Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True)))), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Pow(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True)), Integer(-1))), Mul(Integer(-1), Symbol('psi_plug', real=True)))), Mul(Symbol('A1_star', real=True), Add(Integer(1), Mul(Integer(-1), Symbol('A2_star', real=True))), Add(Mul(Symbol('L1_star', real=True), Add(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Function('m_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True), Add(Mul(Symbol('L1_star', real=True), Function('g_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L1_star', real=True)), Mul(Integer(-1), Function('g_1')(Integer(1), Symbol('L1_star', real=True)))), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Function('m_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True))), Mul(Symbol('Y_star', real=True), Add(Symbol('L2_star', real=True), Integer(-1)), Add(Mul(Symbol('L1_star', real=True), Function('g_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L1_star', real=True)), Mul(Integer(-1), Function('g_1')(Integer(1), Symbol('L1_star', real=True)))), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1))), Mul(Integer(-1), Symbol('psi_plug', real=True)))), Mul(Symbol('A2_star', real=True), Add(Integer(1), Mul(Integer(-1), Symbol('A1_star', real=True))), Add(Mul(Symbol('L1_star', real=True), Function('m_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True), Add(Symbol('L1_star', real=True), Integer(-1)), Add(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True)), Integer(-1)), Pow(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True)), Integer(-1)), Function('m_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True))), Mul(Symbol('Y_star', real=True), Add(Symbol('L1_star', real=True), Integer(-1)), Add(Mul(Symbol('L2_star', real=True), Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True)), Mul(Integer(-1), Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True)))), Pow(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True)), Integer(-1))), Mul(Integer(-1), Symbol('psi_plug', real=True)))), Mul(Add(Integer(1), Mul(Integer(-1), Symbol('A1_star', real=True))), Add(Integer(1), Mul(Integer(-1), Symbol('A2_star', real=True))), Add(Mul(Symbol('L1_star', real=True), Function('m_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True), Add(Symbol('L1_star', real=True), Integer(-1)), Function('m_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True))), Mul(Symbol('Y_star', real=True), Add(Symbol('L1_star', real=True), Integer(-1)), Add(Symbol('L2_star', real=True), Integer(-1))), Mul(Integer(-1), Symbol('psi_plug', real=True)))))",
+ "compiled": "A1_star*A2_star*(L1_star*(g_1(1, L1_star) - 1)*m_1(1, L1_star)/g_1(1, L1_star) - L2_star*(g_2(1, L1_star, 1, L2_star) - 1)*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*m_2(1, L1_star, 1, L2_star)/(g_1(1, L1_star)*g_2(1, L1_star, 1, L2_star)) + Y_star*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*(L2_star*g_2(1, L1_star, 1, L2_star) - L2_star - g_2(1, L1_star, 1, L2_star))/(g_1(1, L1_star)*g_2(1, L1_star, 1, L2_star)) - psi_plug) + A1_star*(1 - A2_star)*(L1_star*(g_1(1, L1_star) - 1)*m_1(1, L1_star)/g_1(1, L1_star) - L2_star*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))*m_2(1, L1_star, 1, L2_star)/g_1(1, L1_star) + Y_star*(L2_star - 1)*(L1_star*g_1(1, L1_star) - L1_star - g_1(1, L1_star))/g_1(1, L1_star) - psi_plug) + A2_star*(1 - A1_star)*(L1_star*m_1(1, L1_star) - L2_star*(L1_star - 1)*(g_2(1, L1_star, 0, L2_star) - 1)*m_2(1, L1_star, 0, L2_star)/g_2(1, L1_star, 0, L2_star) + Y_star*(L1_star - 1)*(L2_star*g_2(1, L1_star, 0, L2_star) - L2_star - g_2(1, L1_star, 0, L2_star))/g_2(1, L1_star, 0, L2_star) - psi_plug) + (1 - A1_star)*(1 - A2_star)*(L1_star*m_1(1, L1_star) - L2_star*(L1_star - 1)*m_2(1, L1_star, 0, L2_star) + Y_star*(L1_star - 1)*(L2_star - 1) - psi_plug)",
+ "compiled_srepr": "Add(Mul(Symbol('A1_star', real=True), Symbol('A2_star', real=True), Add(Mul(Symbol('L1_star', real=True), Add(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Function('m_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True), Add(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True)), Integer(-1)), Add(Mul(Symbol('L1_star', real=True), Function('g_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L1_star', real=True)), Mul(Integer(-1), Function('g_1')(Integer(1), Symbol('L1_star', real=True)))), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Pow(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True)), Integer(-1)), Function('m_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True))), Mul(Symbol('Y_star', real=True), Add(Mul(Symbol('L1_star', real=True), Function('g_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L1_star', real=True)), Mul(Integer(-1), Function('g_1')(Integer(1), Symbol('L1_star', real=True)))), Add(Mul(Symbol('L2_star', real=True), Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True)), Mul(Integer(-1), Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True)))), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Pow(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True)), Integer(-1))), Mul(Integer(-1), Symbol('psi_plug', real=True)))), Mul(Symbol('A1_star', real=True), Add(Integer(1), Mul(Integer(-1), Symbol('A2_star', real=True))), Add(Mul(Symbol('L1_star', real=True), Add(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Function('m_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True), Add(Mul(Symbol('L1_star', real=True), Function('g_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L1_star', real=True)), Mul(Integer(-1), Function('g_1')(Integer(1), Symbol('L1_star', real=True)))), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1)), Function('m_2')(Integer(1), Symbol('L1_star', real=True), Integer(1), Symbol('L2_star', real=True))), Mul(Symbol('Y_star', real=True), Add(Symbol('L2_star', real=True), Integer(-1)), Add(Mul(Symbol('L1_star', real=True), Function('g_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L1_star', real=True)), Mul(Integer(-1), Function('g_1')(Integer(1), Symbol('L1_star', real=True)))), Pow(Function('g_1')(Integer(1), Symbol('L1_star', real=True)), Integer(-1))), Mul(Integer(-1), Symbol('psi_plug', real=True)))), Mul(Symbol('A2_star', real=True), Add(Integer(1), Mul(Integer(-1), Symbol('A1_star', real=True))), Add(Mul(Symbol('L1_star', real=True), Function('m_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True), Add(Symbol('L1_star', real=True), Integer(-1)), Add(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True)), Integer(-1)), Pow(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True)), Integer(-1)), Function('m_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True))), Mul(Symbol('Y_star', real=True), Add(Symbol('L1_star', real=True), Integer(-1)), Add(Mul(Symbol('L2_star', real=True), Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True)), Mul(Integer(-1), Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True)))), Pow(Function('g_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True)), Integer(-1))), Mul(Integer(-1), Symbol('psi_plug', real=True)))), Mul(Add(Integer(1), Mul(Integer(-1), Symbol('A1_star', real=True))), Add(Integer(1), Mul(Integer(-1), Symbol('A2_star', real=True))), Add(Mul(Symbol('L1_star', real=True), Function('m_1')(Integer(1), Symbol('L1_star', real=True))), Mul(Integer(-1), Symbol('L2_star', real=True), Add(Symbol('L1_star', real=True), Integer(-1)), Function('m_2')(Integer(1), Symbol('L1_star', real=True), Integer(0), Symbol('L2_star', real=True))), Mul(Symbol('Y_star', real=True), Add(Symbol('L1_star', real=True), Integer(-1)), Add(Symbol('L2_star', real=True), Integer(-1))), Mul(Integer(-1), Symbol('psi_plug', real=True)))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "g_1",
+  "g_2",
+  "m_1",
+  "m_2"
+ ],
+ "param_names": [
+  "psi_plug"
+ ],
+ "nuisances": [
+  {
+   "name": "m_2",
+   "expr": "Expectation(target=Y, given=(Eq(A2, A2_level), L1, A1, L2), over=())",
+   "params": [
+    "A2_level"
+   ]
+  },
+  {
+   "name": "m_1",
+   "expr": "Expectation(target=(A2*L2 + A2*(1 - L2) + L2*(1 - A2))*m_2(1) + (-A2*L2 - A2*(1 - L2) - L2*(1 - A2) + 1)*m_2(0), given=(Eq(A1, A1_level), L1), over=())",
+   "params": [
+    "A1_level"
+   ]
+  },
+  {
+   "name": "g_1",
+   "expr": "Prob(event=Eq(A1, A1_g), given=(L1,))",
+   "params": [
+    "A1_g"
+   ]
+  },
+  {
+   "name": "g_2",
+   "expr": "Prob(event=Eq(A2, A2_g), given=(L1, A1, L2))",
+   "params": [
+    "A2_g"
+   ]
+  }
+ ],
+ "density_bindings": {
+  "f_L1": {
+   "coordinates": [
+    "L1"
+   ],
+   "modality": [
+    "discrete"
+   ],
+   "integrated_out": [
+    "A1",
+    "L2",
+    "A2",
+    "Y"
+   ],
+   "role": "rv_marginal_of_joint"
+  },
+  "f_L1_A1": {
+   "coordinates": [
+    "L1",
+    "A1"
+   ],
+   "modality": [
+    "discrete",
+    "discrete"
+   ],
+   "integrated_out": [
+    "L2",
+    "A2",
+    "Y"
+   ],
+   "role": "partial_marginal_of_joint"
+  },
+  "f_L1_A1_L2_A2": {
+   "coordinates": [
+    "L1",
+    "A1",
+    "L2",
+    "A2"
+   ],
+   "modality": [
+    "discrete",
+    "discrete",
+    "discrete",
+    "discrete"
+   ],
+   "integrated_out": [
+    "Y"
+   ],
+   "role": "partial_marginal_of_joint"
+  },
+  "f_L1_A1_L2": {
+   "coordinates": [
+    "L1",
+    "A1",
+    "L2"
+   ],
+   "modality": [
+    "discrete",
+    "discrete",
+    "discrete"
+   ],
+   "integrated_out": [
+    "A2",
+    "Y"
+   ],
+   "role": "partial_marginal_of_joint"
+  }
+ },
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

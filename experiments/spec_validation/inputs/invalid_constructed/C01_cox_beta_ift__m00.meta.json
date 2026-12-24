@@ -1,0 +1,6 @@
+{
+ "case": "C01_cox_beta_ift",
+ "violated_check": "from_dict|_ must be a non-empty string",
+ "intended": "missing_required_field",
+ "desc": "estimand.time deleted"
+}

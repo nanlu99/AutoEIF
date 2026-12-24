@@ -1,0 +1,7 @@
+{
+ "case": "E01_lmtp_single_time",
+ "violated_check": "from_dict|_ must be a number, got dict",
+ "src": "E01_lmtp_single_time__23a0c76cb87ee6f3d801",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.levels[]' must be a number, got dict"
+}

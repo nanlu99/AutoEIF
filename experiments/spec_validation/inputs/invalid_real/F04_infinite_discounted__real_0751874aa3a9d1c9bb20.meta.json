@@ -1,0 +1,7 @@
+{
+ "case": "F04_infinite_discounted",
+ "violated_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates befo",
+ "src": "F04_infinite_discounted__0751874aa3a9d1c9bb20",
+ "model": "Claude Haiku 5.5",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[1] declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence decl"
+}

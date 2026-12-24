@@ -1,0 +1,56 @@
+{
+ "case": "A13_iterated_mean",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A13_iterated_mean#sys",
+  "ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+  "ir_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "run_candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "same_as_run_candidate": true,
+  "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+  "sstr": "Y_star - Expectation(Y)",
+  "text_sha256": "30328362b7304300d60fe77c19bb2431d06f6d4c3b7dff1f4a3eea8388591081",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A13_iterated_mean#ctl:regression_only",
+   "key": "23a0a117c7bfd620be64",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (obs Y)) (const -1/1)) (E| (Z) (obs Y)))",
+   "ir_sha": "df648c54eb6a2f059c889f01723d9ed9c3ab9e62e3c4b59af7078f4b313381c3",
+   "latex": "- \\mathbb{E}\\!\\left[Y\\right] + \\mathbb{E}\\!\\left[Y \\;\\middle|\\; Z_{star}\\right]",
+   "sstr": "-Expectation(Y) + Expectation(Y, Z_star)",
+   "text_sha256": "f79fe29211bb673aa0589ce0403fe10d04eb1cb43ea5143173b4d3d6b468f839"
+  },
+  {
+   "cand_id": "A13_iterated_mean#ctl:residual_only",
+   "key": "48dcf64637d7e3266e50",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E| (Z) (obs Y)) (const -1/1)) (obs Y))",
+   "ir_sha": "857ef9d820bdf91adc3024960a72adc6c9212bd6375445e5ebd7393a78baaf20",
+   "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; Z_{star}\\right]",
+   "sstr": "Y_star - Expectation(Y, Z_star)",
+   "text_sha256": "895ce7b656d62794216402f9b8ae2f2da14f76c1cf447dc841ef32ae939b643d"
+  },
+  {
+   "cand_id": "A13_iterated_mean#ctl:uncentered_Y",
+   "key": "c64262e4abdb47bb2adf",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(obs Y)",
+   "ir_sha": "260beeba496bea0467cfc6ca3f666f3bfc3f96378ae6d9f16ab305f0aa2c60e7",
+   "latex": "Y_{star}",
+   "sstr": "Y_star",
+   "text_sha256": "feace56505578d91f86ccd533a6cd949f7bd16cd32e6b51e26d659bf6f8dd12a"
+  }
+ ]
+}

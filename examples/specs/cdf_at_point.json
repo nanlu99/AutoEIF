@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "Psi(P) = P(Y <= 1/2), the CDF at a fixed point.",
+    "",
+    "This one is worth reading closely for two reasons.",
+    "",
+    "First, the threshold convention. SymPy's Heaviside defaults to the value",
+    "1/2 at zero, which is a DIFFERENT function from 1{x >= 0}; the canonical",
+    "IR refuses that convention rather than quietly equating them, and the",
+    "derivation states the closed threshold explicitly. Psi is P(Y <= q), so",
+    "the value is unambiguous even at an atom.",
+    "",
+    "Second, the quadrature. A CDF integrand has a jump, across which",
+    "Gauss-Legendre quadrature barely converges; the continuous verifier",
+    "therefore splits the quadrature panel at the threshold, which the",
+    "estimand names, and integrates each piece exactly."
+  ],
+  "estimand": {
+    "kind": "cdf",
+    "of": "Y",
+    "at": "1/2"
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P."
+    ]
+  }
+}

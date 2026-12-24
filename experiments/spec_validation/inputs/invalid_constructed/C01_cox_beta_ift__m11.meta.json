@@ -1,0 +1,6 @@
+{
+ "case": "C01_cox_beta_ift",
+ "violated_check": "from_dict|unknown estimand fields: _",
+ "intended": "unknown_field",
+ "desc": "estimand.bogus added"
+}

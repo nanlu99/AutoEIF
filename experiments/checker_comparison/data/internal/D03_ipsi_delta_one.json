@@ -1,0 +1,56 @@
+{
+ "case": "D03_ipsi_delta_one",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "D03_ipsi_delta_one#sys",
+  "ir": "(+ (* (const -1/1) (param psi_plug)) (obs Y))",
+  "ir_sha": "00c25d8c12efdfcf6af6c05f54e492875f89cd710af94d67a23b55234a642086",
+  "run_candidate_sha": "00c25d8c12efdfcf6af6c05f54e492875f89cd710af94d67a23b55234a642086",
+  "same_as_run_candidate": true,
+  "latex": "Y_{star} - \\psi_{plug}",
+  "sstr": "Y_star - psi_plug",
+  "text_sha256": "dbfa68407877aa6e5bd4563058888c4b9bfe2026363f7cc5c3569e1666e46e97",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "D03_ipsi_delta_one#ctl:D03_known_propensity",
+   "key": "f62daf80197d576d56d2",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (nuisance mu1 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (obs A)) (const -1/1)) (* (const -1/1) (param psi_plug)) (obs Y))",
+   "ir_sha": "ca39a3a9c7ebe7c9aea90023f94c0b1751941f74356f62ce2ade661510ae0443",
+   "latex": "Y_{star} - \\psi_{plug} - \\left(A_{star} - \\pi{\\left(X_{star} \\right)}\\right) \\left(- \\mu_{0}{\\left(X_{star} \\right)} + \\mu_{1}{\\left(X_{star} \\right)}\\right)",
+   "sstr": "Y_star - psi_plug - (A_star - pi(X_star))*(-mu0(X_star) + mu1(X_star))",
+   "text_sha256": "ad76806e25779736d861a82871cb17ec62a789a6df73c1031be297d442ddafd4"
+  },
+  {
+   "cand_id": "D03_ipsi_delta_one#ctl:D03_plugin_only",
+   "key": "bc45d85e481b3ecbdd4b",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) (nuisance mu0 (obs X))) (* (const -1/1) (param psi_plug)) (* (nuisance mu1 (obs X)) (nuisance pi (obs X))))",
+   "ir_sha": "220c9aebe3881f35ad10bdc440769685672d96e954c14d3175297422417ba984",
+   "latex": "- \\psi_{plug} + \\left(1 - \\pi{\\left(X_{star} \\right)}\\right) \\mu_{0}{\\left(X_{star} \\right)} + \\mu_{1}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)}",
+   "sstr": "-psi_plug + (1 - pi(X_star))*mu0(X_star) + mu1(X_star)*pi(X_star)",
+   "text_sha256": "f5bbfda1e5c3aafb289464ff638ba5273fbe7e2f0e9f4497ff494e10e0e9ea67"
+  },
+  {
+   "cand_id": "D03_ipsi_delta_one#ctl:D03_uncentered",
+   "key": "b54647537bf6a4abd7a9",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(obs Y)",
+   "ir_sha": "260beeba496bea0467cfc6ca3f666f3bfc3f96378ae6d9f16ab305f0aa2c60e7",
+   "latex": "Y_{star}",
+   "sstr": "Y_star",
+   "text_sha256": "feace56505578d91f86ccd533a6cd949f7bd16cd32e6b51e26d659bf6f8dd12a"
+  }
+ ]
+}

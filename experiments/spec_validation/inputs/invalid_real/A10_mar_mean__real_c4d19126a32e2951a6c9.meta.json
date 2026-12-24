@@ -1,0 +1,7 @@
+{
+ "case": "A10_mar_mean",
+ "violated_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+ "src": "A10_mar_mean__c4d19126a32e2951a6c9",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'estimand.selected_density' must be a plain identifier (letters, digits, underscore); got 'f_{Z,R}'"
+}

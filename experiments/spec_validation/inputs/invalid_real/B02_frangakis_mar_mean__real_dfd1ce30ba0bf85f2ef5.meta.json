@@ -1,0 +1,7 @@
+{
+ "case": "B02_frangakis_mar_mean",
+ "violated_check": "from_dict|unknown top-level fields: _",
+ "src": "B02_frangakis_mar_mean__dfd1ce30ba0bf85f2ef5",
+ "model": "Claude Sonnet 5.5",
+ "orig_detail": "the translated specification is not valid: unknown top-level fields: ['notes']"
+}

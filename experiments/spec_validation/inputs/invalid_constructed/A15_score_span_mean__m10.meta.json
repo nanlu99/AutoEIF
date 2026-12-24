@@ -1,0 +1,6 @@
+{
+ "case": "A15_score_span_mean",
+ "violated_check": "from_dict|_ is only meaningful for kind _, not _",
+ "intended": "unsupported_combination",
+ "desc": "model.kind := cox_proportional_hazards"
+}

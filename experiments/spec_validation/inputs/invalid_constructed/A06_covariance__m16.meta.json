@@ -1,0 +1,6 @@
+{
+ "case": "A06_covariance",
+ "violated_check": "from_dict|_ contains duplicate coordinate names",
+ "intended": "wrong_role",
+ "desc": "observation repeats Y"
+}

@@ -1,0 +1,7 @@
+{
+ "case": "F03_finite_h3_mdp",
+ "violated_check": "from_dict|unknown fields in model.structured_assumptions_ (consistency): _",
+ "src": "F03_finite_h3_mdp__929631d927888e311fab",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: unknown fields in model.structured_assumptions[0] (consistency): ['given']"
+}

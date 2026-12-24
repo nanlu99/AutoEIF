@@ -1,0 +1,97 @@
+{
+ "spec_file": "ref_specs/A16_factorized_known_propensity.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "mean",
+   "of": "Y"
+  },
+  "model": {
+   "kind": "factorized",
+   "observation": [
+    "X",
+    "A",
+    "Y"
+   ],
+   "factors": [
+    {
+     "of": "X",
+     "given": [],
+     "status": "unrestricted"
+    },
+    {
+     "of": "A",
+     "given": [
+      "X"
+     ],
+     "status": "known"
+    },
+    {
+     "of": "Y",
+     "given": [
+      "X",
+      "A"
+     ],
+     "status": "unrestricted"
+    }
+   ],
+   "assumptions": [
+    "Observations are i.i.d. draws from P.",
+    "The treatment mechanism p(A | X) is known exactly, not estimated."
+   ]
+  }
+ },
+ "seconds": 328.82349610328674,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "retained_chain_projection_geometry",
+ "candidate_sha": "493ea4b13e654d31f3cb9a61e9dad774495db2d36394ffaf7441c5a15679656d",
+ "derivative_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+ "candidate_sympy": "-Expectation(Y - Expectation(Y)) + Expectation(Y - Expectation(Y), X_star) - Expectation(Y - Expectation(Y), A_star, X_star) + Expectation(Y - Expectation(Y), A_star, X_star, Y_star)",
+ "candidate_latex": "- \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right]\\right] + \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; X_{star}\\right] - \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; A_{star},\\,X_{star}\\right] + \\mathbb{E}\\!\\left[Y - \\mathbb{E}\\!\\left[Y\\right] \\;\\middle|\\; A_{star},\\,X_{star},\\,Y_{star}\\right]",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "THE REPORTED EIF IS A PROJECTION. The derivation returns the nonparametric influence function, which for this restricted model is not the efficient one; it has been replaced by its projection onto the model's tangent space (conditional-expectation sum over retained unrestricted factor blocks; a projection only for square-integrable inputs at laws of the declared model). The expression that was derived is recorded under 'projected_from_canonical_ir'.",
+  "continuous numerical verification not attempted: the continuous layer has no score directions for tangent kind 'factorized': its directions are defined by an L\u00b2(P) projection that is implemented only for finitely supported laws. The discrete layer covers this model."
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "DECLARED",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "EIF relative to the declared retained-block tangent geometry. The compiler's \u03a8 \u2192 D\u03a8 step is not proved in Lean here; model-score attainability is assumed rather than Lean-proved.",
+   "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

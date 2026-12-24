@@ -1,0 +1,110 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:42:32+00:00",
+  "tree_digest": "2580e6ae1a7b1431"
+ },
+ "benchmark_id": "F02_finite_h2_mdp",
+ "comparison_status": "EXACT_REFERENCE_FORM",
+ "declared_entry_surface": "mdp",
+ "entry_surface": "mdp",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "A",
+ "error": "",
+ "expression_size": {
+  "chars": 182,
+  "nodes": 33,
+  "ops": 17
+ },
+ "family": "F",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "e031c54e92cc6bba34dab32fe70649ce1114ae2e9ad2255fe7ae75ecf30e1b9a",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "\u03c1_0(a, s) = pi_e(a, s)\u00b7f_S0(s)/f_S0_A0(s, a): \u03c0^e/\u03c0^b_0, the heads verified against the DSL derivation's density bindings",
+     "\u03bc_1(s1, a1) = E[\u03c1_0\u00b7\u03c1_1 | S1 = s1, A1 = a1] with \u03c1_1 = pi_e(A1, S1)\u00b7f_S0_A0_S1/f_S0_A0_S1_A1 the FULL-HISTORY ratio. The projection's definition (Table 4: \u03bc_t = E[\u03bb_t | s_t, a_t]) is stated with the DSL output's Markov ratio \u03c1_1(A1, S1); the two ratios agree almost surely only through M2's policy clause (\u03c0^b_1 reads S1 alone, p. 3 -- the DSL output's own almost-sure identity); without that clause only the ratio lemma (the two cumulative ratios have the same conditional mean given (S1, A1)) would equate the two \u03bc_1, and it is not formalised. The alignment rests on the policy clause; it does not check it",
+     "Q_1(s1, a1) = E[R | S0, A0, S1, A1 = (S0*, A0*, s1, a1)] (M2's almost-sure identity, the DSL output's own assumption, read at the observation's history)",
+     "V_1(s1) = f_S0_A0_S1\u00b7E[R\u00b7pi_e(A1, S1)/f_S0_A0_S1_A1 | S0, A0, S1 = (S0*, A0*, s1)] (M2's almost-sure identity, as above)",
+     "Q_0(s0, a0) = E[V_1 | S0, A0 = (s0, a0)] and U(s0) = E[\u03c1_0\u00b7V_1 | S0 = s0] (definitions, full-history V_1 inside the averages)",
+     "psi = \u03a8(P) = E[R\u00b7\u03c1_0\u00b7\u03c1_1] = the typed candidate's centring atom (checked)"
+    ]
+   },
+   "checks": [
+    "model: the estimand declares Kallus and Uehara's Markov model M2 (statistical_model = 'M2', the MDP builder's history='markov') with its stage record in the registration order; the typed model 'mdp' generates M2's factorisation from that order",
+    "structure: two stages, states S0, S1 (lebesgue reference measure), actions A0, A1 (discrete), terminal reward R; besides the joint density only the declared-Fixed evaluation policy pi_e(action, state); no free scalar; the registry lays the joint density out in trajectory order",
+    "functional: compiler.lower(DSL) == compiler.lower(the production two-stage policy-value target), up to bound-variable names"
+   ],
+   "spec": {
+    "estimand": {
+     "kind": "trajectory_policy_value",
+     "policy": "pi_e",
+     "stages": [
+      [
+       "S0",
+       "A0",
+       null
+      ],
+      [
+       "S1",
+       "A1",
+       "R"
+      ]
+     ],
+     "state_measure": "lebesgue"
+    },
+    "model": {
+     "kind": "mdp",
+     "observation": [
+      "S0",
+      "A0",
+      "S1",
+      "A1",
+      "R"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": null,
+   "finite": "PASS"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "trajectory_policy_value",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "R_star*mu_1(S1_star, A1_star) - psi - Q_0(S0_star, A0_star)*rho_0(A0_star, S0_star) - Q_1(S1_star, A1_star)*mu_1(S1_star...",
+ "raw_output_chars": 182,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_REFERENCE_MATCH"
+}

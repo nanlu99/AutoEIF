@@ -1,0 +1,264 @@
+--- runs/E01/Statement.lean (statement given to the prover)
++++ E01/Statement.lean (emitted by `autoeif proof-task emit`)
+@@ -15,5 +15,4 @@
+   than transcribed, so the two were produced together by one generator
+-  in one run. That is a statement about how this file was made, not a
+-  check performed on it: this comment is a comment, and the kernel
+-  never reads it.
++  in one run. This records how the file was made; it is a comment and
++  the kernel never reads it.
+ 
+@@ -35,3 +34,3 @@
+ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+--- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the independently reviewed statement) =====
++-- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the statement template) =====
+ import StatLean.AsymptoticStatistics.Core.MassMethod
+@@ -48,6 +47,7 @@
+ WHAT THIS FILE IS FOR. `PsiDeriv.lean` differentiates a functional Ψ along the
+-affine paths `dP_t = (1 + t·s) dP` with a bounded mean-zero score `s`, and says
+-in so many words that this is not StatLean's pathwise differentiability and
+-that no theorem bridges the two. This file is that bridge, for ONE class of
+-submodels and no more.
++affine paths `dP_t = (1 + t·s) dP` with a bounded mean-zero score `s`, and states
++that no theorem there bridges this to `PathwiseDifferentiableAt` (all QMD paths).
++This file bridges it instead to StatLean's selected-path notion
++`NondominatedPathwiseDifferentiableAt`, for ONE class of submodels; the bridge to
++all QMD paths stays absent.
+ 
+@@ -58,3 +58,4 @@
+ quotients along those paths. For the nonparametric model his Example 25.16 uses
+-exactly the paths `dP_t = (1 + t·g) dP` with `g` bounded. StatLean has that
++the paths `dP_t = (1 + t·g) dP` with `g` bounded (alongside the exponential
++tilts). StatLean has that
+ definition, with the submodels selected explicitly:
+@@ -97,3 +98,3 @@
+ 
+-WHAT IT DOES *NOT* ESTABLISH — read this before citing it.
++SCOPE AND LIMITS.
+ 
+@@ -553,3 +554,3 @@
+ /-
+-# The analytic core of the modified-treatment-policy mean (control case E01)
++# The analytic core of the modified-treatment-policy mean
+ 
+@@ -570,5 +571,4 @@
+ 
+-The prose proof, with the same hypotheses and the same lemma structure, is
+-`reports/case_resolution/controls_theorems.tex`, section "E01". This file is the
+-machine-checked core of it:
++The route is `modified_treatment_policy_mean` (see `docs/formal-verification.md`); this
++file is the machine-checked core of its proof:
+ 
+@@ -579,4 +579,4 @@
+   re-weighting by the policy `d` on the left is re-weighting by the ratio on the
+-  right. This is the discrete counterpart of the change of variables in the
+-  prose proof of Lemma "Representation", step (I);
++  right. This is the discrete counterpart of the change of variables that turns
++  the g-formula weighting into density-ratio weighting;
+ * `memLp2_mul_of_bounded`, `resid_condExp_eq_zero`,
+@@ -585,6 +585,6 @@
+   in the shape `lean/proofs/FixedReferenceMean.lean` proves them (restated here
+-  rather than imported, for the reason that file gives: `lean/proofs/*.lean` are
+-  not built into oleans and each file has to stand alone);
++  rather than imported, for the reason that file gives: a certificate inlines
++  its prelude's text, so each prelude has to stand alone);
+ * `candidate_memLp`, `candidate_integral_eq_zero`, `centring_constant_unique`,
+-  `representation`, `candidate_memLp_and_mean_zero` — the E01 assembly.
++  `representation`, `candidate_memLp_and_mean_zero` — the assembly.
+ 
+@@ -595,5 +595,6 @@
+ is the estimand itself. So the constant is **one** copy of `ψ`. It is derived,
+-not carried over: E01's intervention `d` is a fixed known map, so the shifted
++not carried over: the intervention `d` is a fixed known map, so the shifted
+ weight `f_{A,L}(a,l)` under the policy is the law's own marginal and no second
+-copy of the functional appears. The sibling case E08, whose intervention
++copy of the functional appears. The stochastic dose-response surrogate
++(`StochasticDoseResponse.lean`), whose intervention
+ density is itself a functional of `P`, centres at `2ψ`; nothing in this file
+@@ -602,3 +603,3 @@
+ 
+-## What is NOT here, deliberately
++## Scope
+ 
+@@ -608,6 +609,6 @@
+ functions. `representation` is stated **against the compiled derivative** — the
+-kernel `K` of `controls_theorems.tex` eq. (e01canon) — and says that the
++kernel `K` of the compiled derivative stated above — and says that the
+ candidate pairs with every mean-zero score exactly as `K` does; it does not
+-re-derive `K` from the functional, which is the trusted-compiler boundary
+-recorded in `docs/trust-model.md`.
++derive `K` from the functional: the compiled derivative is the starting point
++(`docs/trust-model.md`).
+ 
+@@ -629,4 +630,3 @@
+ the joint mass of `(A, L)`, `d` the deterministic policy. Because `d : α → α`,
+-admissibility (`d(𝒜) ⊆ 𝒜`, Hypothesis "Finite support and an admissible
+-policy") is carried by the type and cannot be violated. -/
++admissibility (`d(𝒜) ⊆ 𝒜`) is carried by the type and cannot be violated. -/
+ 
+@@ -638,3 +638,3 @@
+ 
+-This is the paper's discrete display; the covariate marginal cancels from the
++This is the discrete post-intervention mass; the covariate marginal cancels from the
+ ratio below, so it is not carried. -/
+@@ -670,4 +670,4 @@
+ /-- **Cell positivity on a finite support gives a uniform lower bound.**
+-This is the step that turns Hypothesis "Cell positivity" (a pointwise strict
+-inequality) into the `ε` the bound below is taken over. -/
++This is the step that turns cell positivity (a pointwise strict inequality)
++into the `ε` the bound below is taken over. -/
+ theorem exists_pos_lower_bound [Nonempty α] [Nonempty ι] (fAL : α → ι → ℝ)
+@@ -725,4 +725,4 @@
+ summation and collecting the coefficient of each level `b = d(a)` is exactly
+-step (I) of the prose proof of Lemma "Representation", and the coefficient it
+-collects is `shiftedMass`, i.e. `r · f_{A,L}`. -/
++the change of variables that turns the g-formula weighting into density-ratio
++weighting, and the coefficient it collects is `shiftedMass`, i.e. `r · f_{A,L}`. -/
+ theorem sum_policy_reindex (d : α → α) (fAL : α → ι → ℝ) (c : α → ℝ) (l : ι) :
+@@ -838,3 +838,3 @@
+ 
+-/-! ## Part 3 — the E01 assembly -/
++/-! ## Part 3 — the assembly -/
+ 
+@@ -864,8 +864,7 @@
+ 
+-/-- **The compiled derivative's kernel**, eq. (e01canon) of the controls
+-document: `DΨ[s] = ∫ K·s·f dμ` with
++/-- **The compiled derivative's kernel**: `DΨ[s] = ∫ K·s·f dμ` with
+ `K(y,a,l) = r(a,l)(y − m(a,l)) + m(d(a),l)`.
+ 
+-This file takes `K` as given — that is the trusted-compiler boundary of
+-`docs/trust-model.md`. What is proved below is that the candidate represents
++This file takes `K` as given: the compiled derivative is the starting point
++(`docs/trust-model.md`). What is proved below is that the candidate represents
+ `K` on mean-zero scores. -/
+@@ -875,3 +874,3 @@
+ 
+-/-- **The candidate**, eq. (e01phi):
++/-- **The candidate**:
+ `φ(o) = r(a,l)(y − m(a,l)) + m(d(a),l) − θ`. -/
+@@ -932,3 +931,3 @@
+ 
+-/-- The estimand written as the g-formula sum, eq. (e01target). -/
++/-- The estimand written as the g-formula sum. -/
+ theorem target_eq_sum
+@@ -1066,3 +1065,3 @@
+ `θ` is the estimand. So the constant this case centres at is exactly one copy of
+-`ψ` — not two, as in the sibling case E08 whose intervention density is itself a
++`ψ` — not two, as in the stochastic dose-response surrogate, whose intervention density is itself a
+ functional of `P`. The iff is what rules the substitution out. -/
+@@ -1135,7 +1134,6 @@
+ 
+-/-! Note (M10): this file used `omit [..] in` to trim unused section instances
+-from some signatures. Generated certificates INLINE this file, and the
+-certificate language refuses `omit`/`include` (`formal/runner.py`), so those
+-lines were removed: the affected lemmas now carry the extra instance arguments,
+-which every caller has. Nothing analytic changed. -/
++/-! Note: this file uses no `omit [..] in`. Generated certificates INLINE this
++file, and the certificate language refuses `omit`/`include` (`src/autoeif/formal/runner.py`),
++so some lemmas carry section instance arguments they do not use; every caller
++has them. -/
+ 
+@@ -1144,3 +1142,3 @@
+ /-
+-# The full-tangent EIF adapter for the modified-treatment-policy mean (E01)
++# The full-tangent EIF adapter for the modified-treatment-policy mean
+ 
+@@ -1156,4 +1154,4 @@
+ 
+-It stops short of the EIF statement. This file is the thin adapter the plan
+-asks for (§M10): it bundles the prelude's six hypotheses, unchanged and in
++It stops short of the EIF statement. This file is the thin adapter that adds
++it: it bundles the prelude's six hypotheses, unchanged and in
+ order, into `MTPLaw`, and proves `IsEfficientInfluenceFunction` on the full
+@@ -1176,3 +1174,3 @@
+ 
+--- NOT `open AutoEIF.ModifiedTreatmentPolicyMean`: the trusted audit replays a
++-- NOT `open AutoEIF.ModifiedTreatmentPolicyMean`: the audit replays a
+ -- certificate's `open` lines in an environment built from the pinned imports
+@@ -1304,3 +1302,4 @@
+       Matrix.head_cons] <;>
+-    first | rfl | ring1 | (field_simp [hne]; ring1)
++    first | rfl | ring1 | (field_simp [hne]; ring1) | (field_simp [hne]; done) |
++      (field_simp; ring1) | (field_simp; ring_nf; done)
+ 
+@@ -1329,2 +1328,8 @@
+   have hne : ∀ a l, fAL a l ≠ 0 := fun a l => (h.hpos a l).ne'
++  have hp_0_0 : 0 < fAL (0 : Fin 3) (0 : Fin 2) := h.hpos _ _
++  have hp_0_1 : 0 < fAL (0 : Fin 3) (1 : Fin 2) := h.hpos _ _
++  have hp_1_0 : 0 < fAL (1 : Fin 3) (0 : Fin 2) := h.hpos _ _
++  have hp_1_1 : 0 < fAL (1 : Fin 3) (1 : Fin 2) := h.hpos _ _
++  have hp_2_0 : 0 < fAL (2 : Fin 3) (0 : Fin 2) := h.hpos _ _
++  have hp_2_1 : 0 < fAL (2 : Fin 3) (1 : Fin 2) := h.hpos _ _
+   simp only [AutoEIF.ModifiedTreatmentPolicyMean.candidate, AutoEIF.ModifiedTreatmentPolicyMean.ratioAt, AutoEIF.ModifiedTreatmentPolicyMean.ratio, AutoEIF.ModifiedTreatmentPolicyMean.shiftedMass, AutoEIF.ModifiedTreatmentPolicyMean.regAt,
+@@ -1336,3 +1341,4 @@
+       Matrix.head_cons] <;>
+-    first | rfl | ring1 | (field_simp [hne]; ring1)
++    first | rfl | ring1 | (field_simp [hne]; ring1) | (field_simp [hne]; done) |
++      (field_simp; ring1) | (field_simp; ring_nf; done)
+ 
+@@ -1352,3 +1358,5 @@
+ 
+-/-- **Headline.** -/
++/-- **Headline.** The candidate is the efficient influence function of the
++compiled derivative on the full tangent space, at every law satisfying
++`MTPLaw`. -/
+ theorem autoeif_certificate (mSub : MeasurableSpace Ω) [m₀ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (A : Ω → Fin 3) (L : Ω → Fin 2) (Y : Ω → ℝ) (fAL m : Fin 3 → Fin 2 → ℝ)
+@@ -1377,8 +1385,11 @@
+ do not establish *which* proposition. This declaration elaborates only if
+-`AutoEIF.Generated.autoeif_certificate` has exactly the type the proof route declared it would prove, which
+-is what binds this certificate to the declared functional, tangent space,
+-derivative and candidate.
+-
+-It is part of the artifact rather than a check performed outside it, so anyone
+-re-checking this file with `lean` re-checks the binding too. -/
++`AutoEIF.Generated.autoeif_certificate` has exactly the type the proof route declared it would prove: the
++declared functional, tangent space, derivative and candidate.
++
++This copy lets anyone re-checking this file with `lean` re-check the binding. It
++is generated together with the theorem, so it is not the check the verdict rests
++on: AutoEIF's audit re-elaborates the same declared type outside this file, in
++an environment rebuilt from the pinned imports where this file's own syntax and
++elaborator extensions are not active, and accepts the certificate only if that
++elaboration succeeds. -/
+ theorem AutoEIF.Generated.autoeif_certificate_binds_declared_statement :
+@@ -1397,3 +1408,3 @@
+ Verbatim, so this certificate is self-contained: a reader re-checking
+-it needs only `lean` and the pinned StatLean, not this worktree. -/
++it needs only `lean` and the pinned StatLean, not an AutoEIF checkout. -/
+ namespace AutoEIF.PsiDeriv
+@@ -1414,3 +1425,3 @@
+ 
+-/-! ## Why the global-positivity hypothesis was vacuous -/
++/-! ## Why a global-positivity hypothesis is vacuous -/
+ 
+@@ -1418,5 +1429,5 @@
+ 
+-Kept as a theorem, not a comment: it is the precise reason the earlier version
+-of `psiMean_hasDerivAt` established nothing, and a regression test asserts this
+-declaration still exists. -/
++Stated as a theorem, not a comment: it is the precise reason a derivative
++theorem with that hypothesis establishes nothing, and a test asserts that this
++declaration exists. -/
+ theorem forall_t_pos_forces_zero (s : Ω → ℝ)
+@@ -1489,4 +1500,4 @@
+ base-point factors into honest baseline moments. A generated proof that could
+-not perform this step would have to *assume* the baseline value, which is the
+-frozen-mean error §5.3 of the remediation guide names explicitly. -/
++not perform this step would have to *assume* the baseline value, that is, freeze
++a moment at the baseline instead of differentiating it along the path. -/
+ theorem psiMean_affinePath_zero (P : Measure Ω) (Y s : Ω → ℝ) :
+@@ -1565,5 +1576,5 @@
+ never meet — and a bridge that never reaches the headline is decorative: deleting
+-it leaves the headline provable. Measured, on a generated `mean` certificate,
+-before this existed: with the entire `psiFun` block removed the file still
+-compiled and still reported only the three standard axioms.
++it leaves the headline provable. Without this lemma, a generated `mean`
++certificate with the entire `psiFun` block removed still compiles and still
++reports only the three standard axioms.
+ 
+@@ -1721,3 +1732,3 @@
+ #print axioms AutoEIF.Generated.autoeif_certificate_joined_binds_declared_statement
+--- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the independently reviewed statement) =====
++-- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the statement template) =====
+ namespace AutoEIF.Generated

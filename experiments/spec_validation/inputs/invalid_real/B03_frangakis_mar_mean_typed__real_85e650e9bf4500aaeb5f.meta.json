@@ -1,0 +1,7 @@
+{
+ "case": "B03_frangakis_mar_mean_typed",
+ "violated_check": "from_dict|model.structured_assumptions_.kind must be one of _; got _",
+ "src": "B03_frangakis_mar_mean_typed__85e650e9bf4500aaeb5f",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[0].kind must be one of ['conditional_independence', 'consistency', 'discrete', 'iid', 'known_component', 'missing_at_random', 'other', 'positivity', 'unconfoundedness']; got 'idd'"
+}

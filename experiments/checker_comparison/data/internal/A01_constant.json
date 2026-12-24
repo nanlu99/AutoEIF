@@ -1,0 +1,43 @@
+{
+ "case": "A01_constant",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A01_constant#sys",
+  "ir": "(const 0/1)",
+  "ir_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "run_candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+  "same_as_run_candidate": true,
+  "latex": "0",
+  "sstr": "0",
+  "text_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A01_constant#ctl:nonzero_mean_gradient_Y_minus_EY",
+   "key": "23819c00b453bd20ad5c",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+   "ir_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+   "sstr": "Y_star - Expectation(Y)",
+   "text_sha256": "30328362b7304300d60fe77c19bb2431d06f6d4c3b7dff1f4a3eea8388591081"
+  },
+  {
+   "cand_id": "A01_constant#ctl:uncentered_constant_c",
+   "key": "5ec52ac633a579d72f64",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(const 1/1)",
+   "ir_sha": "ee1f234a68d212ff720f2c77a0da65ad3d6bb50d033d504ca732df0a1d5b784b",
+   "latex": "1",
+   "sstr": "1",
+   "text_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  }
+ ]
+}

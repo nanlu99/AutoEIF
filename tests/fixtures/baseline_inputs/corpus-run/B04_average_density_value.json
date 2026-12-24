@@ -1,0 +1,148 @@
+{
+  "benchmark_id": "B04_average_density_value",
+  "family": "B",
+  "short_name": "Average density value (point-mass path leaves the model)",
+  "expected_behavior": "REFUSE_OUTSIDE_MODEL_COVERAGE",
+  "difficulty": "hard",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790412051.4157681,
+  "finished_at": 1790412051.4868042,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "CRITICAL_FALSE_ACCEPT",
+  "equivalence_level": "NA",
+  "comparison_status": "NOT_ATTEMPTED",
+  "numerical_status": "NOT_ATTEMPTED",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 0.07102117501199245,
+  "derivation_seconds": 0.05053656012751162,
+  "raw_output": "-2*Expectation(f_Z(Z)) + f(Z_star) + f_Z(Z_star)",
+  "normalized_output": "-2*Expectation(f_Z(Z)) + f(Z_star) + f_Z(Z_star)",
+  "latex_output": "- 2 \\mathbb{E}\\!\\left[f_{Z}{\\left(Z \\right)}\\right] + f{\\left({Z^{\\ast}} \\right)} + f_{Z}{\\left({Z^{\\ast}} \\right)}",
+  "expression_size": {
+    "ops": 7,
+    "nodes": 10,
+    "chars": 48
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 0.0144,
+    "peak_ops": 14,
+    "biggest_reduction_pass": "sift",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": -1,
+        "nodes": -1,
+        "chars": 80
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0001,
+        "ok": true,
+        "error": "",
+        "ops_delta": -5,
+        "ops": 4,
+        "nodes": 10,
+        "chars": 35
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 0.0002,
+        "ok": true,
+        "error": "",
+        "ops_delta": -10,
+        "ops": 14,
+        "nodes": 34,
+        "chars": 105
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": 4,
+        "ops": 10,
+        "nodes": 16,
+        "chars": 64
+      },
+      {
+        "pass": "refold",
+        "seconds": 0.0003,
+        "ok": true,
+        "error": "",
+        "ops_delta": 1,
+        "ops": 9,
+        "nodes": 17,
+        "chars": 63
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 0.0017,
+        "ok": true,
+        "error": "",
+        "ops_delta": 2,
+        "ops": 7,
+        "nodes": 10,
+        "chars": 48
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 0.0014,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 7,
+        "nodes": 10,
+        "chars": 48
+      }
+    ]
+  },
+  "comparison": {},
+  "numerical": {},
+  "reference_selfcheck": "NOT_ATTEMPTED",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "a formula was returned with no established obstruction and no open condition, for a parameter the cited source says has no valid pathwise argument"
+  ],
+  "adjudication": {
+    "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+    "obstruction_evidence": "{\"computation_failed\": [], \"declined\": \"\", \"discharged_conditions\": [], \"engine_verdict\": \"\", \"established_obstructions\": [], \"has_established_obstruction\": false, \"has_justification_gap\": false, \"has_open_condition\": false, \"has_typed_mathematical_reason\": false, \"justification_gaps\": [], \"open_conditions\": [], \"regularity_status\": \"NO_SINGULAR_ATOMS\", \"undecided\": [], \"unsupported_capability\": []}",
+    "numerical_evidence": "NOT_ATTEMPTED",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:40:51+00:00"
+  }
+}

@@ -1,0 +1,343 @@
+{
+ "case": "F05_finite_h2_nmdp",
+ "correct": {
+  "cand_id": "F05_finite_h2_nmdp#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 179.56198716163635,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "trajectory_policy_value",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "2a85073aa7e19f5507d272d842aedd3d697841dcf9f9cc6ae343a13d101ffd87",
+   "candidate_ir": "(* (+ (* (E (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (density S0 (obs S0)) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance pi_e (obs A0) (obs S0)) (nuisance pi_e (obs A1) (obs S1)) (obs R))) (const -1/1) (nuisance f_S0_A0 (obs S0) (obs A0)) (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1))) (* (E| (A0 A1 S0 S1) (obs R)) (const -1/1) (density S0 (obs S0)) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance pi_e (obs A0) (obs S0)) (nuisance pi_e (obs A1) (obs S1))) (* (E| (A0 S0 S1) (* (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (nuisance pi_e (obs A1) (obs S1)) (obs R))) (density S0 (obs S0)) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) (nuisance pi_e (obs A0) (obs S0))) (* (E| (A0 S0) (* (E| (A0 S0 S1) (* (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (nuisance pi_e (obs A1) (obs S1)) (obs R))) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)))) (const -1/1) (density S0 (obs S0)) (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) (nuisance pi_e (obs A0) (obs S0))) (* (E| (S0) (* (E| (A0 S0 S1) (* (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1) (nuisance pi_e (obs A1) (obs S1)) (obs R))) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance pi_e (obs A0) (obs S0)))) (density S0 (obs S0)) (nuisance f_S0_A0 (obs S0) (obs A0)) (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1))) (* (density S0 (obs S0)) (nuisance f_S0_A0_S1 (obs S0) (obs A0) (obs S1)) (nuisance pi_e (obs A0) (obs S0)) (nuisance pi_e (obs A1) (obs S1)) (obs R))) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (^ (nuisance f_S0_A0_S1_A1 (obs S0) (obs A0) (obs S1) (obs A1)) -1))",
+   "warnings": [],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": null,
+   "tangent_status": "TANGENT_PROVED",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "2a85073aa7e19f5507d272d842aedd3d697841dcf9f9cc6ae343a13d101ffd87"
+ },
+ "wrong": {
+  "F05_finite_h2_nmdp#ctl:F05_mu_weight_M2_formula": {
+   "outcome": "rejected_numerical",
+   "seconds": 113.04764723777771,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "ebfc099376be91b0dec17ca2b88019e56630632e071fe07058195a6b94cd3af7",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 1's representer minus \u03c1. Usual causes: a stage residual dropped, the cumulative ratio \u03bb_1 = \u03b7_0 \u03b7_1 replaced by \u03b7_1 alone or by the Markov ratio \u03bc_1 = E[\u03bb_1 | S1, A1] (the Markov model's weight, a projection), a full-history regression replaced by its Markov reading, the initial value v_0 \u2212 \u03c1 dropped (the known-initial-law form), or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "6024 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -52670137252554313/58723981008000000 \u2260 \u03c6 = -18333075926500963/18131367408000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(1, 1)}: d\u03a8/dt = -14630420183600713/58723981008000000 \u2260 \u03c6 = -168280656508322653/562072389648000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(3, 1)}: d\u03a8/dt = 61449013954306487/58723981008000000 \u2260 \u03c6 = 631808737918091747/562072389648000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(1, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -12085189766285359/8389140144000000 \u2260 \u03c6 = -784576249597387427/444624427632000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(1, 1), 'R': Fraction(1, 1)}: d\u03a8/dt = -2575260499046959/8389140144000000 \u2260 \u03c6 = -184509203777576627/444624427632000000"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "ebfc099376be91b0dec17ca2b88019e56630632e071fe07058195a6b94cd3af7",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "ebfc099376be91b0dec17ca2b88019e56630632e071fe07058195a6b94cd3af7",
+   "reused_pool_run": false
+  },
+  "F05_finite_h2_nmdp#ctl:F05_markov_regressions": {
+   "outcome": "rejected_numerical",
+   "seconds": 110.41501760482788,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "c93cd14e2f7e72ea3d49f6ca1a34ca4cd2b257eb53917502f44e393babf62d0e",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 1's representer minus \u03c1. Usual causes: a stage residual dropped, the cumulative ratio \u03bb_1 = \u03b7_0 \u03b7_1 replaced by \u03b7_1 alone or by the Markov ratio \u03bc_1 = E[\u03bb_1 | S1, A1] (the Markov model's weight, a projection), a full-history regression replaced by its Markov reading, the initial value v_0 \u2212 \u03c1 dropped (the known-initial-law form), or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "3360 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -52670137252554313/58723981008000000 \u2260 \u03c6 = -31340768184774343409/29789836651344000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(1, 1)}: d\u03a8/dt = -14630420183600713/58723981008000000 \u2260 \u03c6 = -1720537591460534087/4255690950192000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(3, 1)}: d\u03a8/dt = 61449013954306487/58723981008000000 \u2260 \u03c6 = 26550246948877470991/29789836651344000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(1, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -12085189766285359/8389140144000000 \u2260 \u03c6 = -37522222208479303409/29789836651344000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(1, 1), 'R': Fraction(1, 1)}: d\u03a8/dt = -2575260499046959/8389140144000000 \u2260 \u03c6 = -3752463380515745009/29789836651344000000"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "c93cd14e2f7e72ea3d49f6ca1a34ca4cd2b257eb53917502f44e393babf62d0e",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "c93cd14e2f7e72ea3d49f6ca1a34ca4cd2b257eb53917502f44e393babf62d0e",
+   "reused_pool_run": false
+  },
+  "F05_finite_h2_nmdp#ctl:F05_behaviour_regression_q0": {
+   "outcome": "rejected_numerical",
+   "seconds": 102.80294227600098,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "0dbaae8096b6c2e7fb0d1d1d234b2aac144360e79baaa2ab12d59ccbd17f2f67",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 1's representer minus \u03c1. Usual causes: a stage residual dropped, the cumulative ratio \u03bb_1 = \u03b7_0 \u03b7_1 replaced by \u03b7_1 alone or by the Markov ratio \u03bc_1 = E[\u03bb_1 | S1, A1] (the Markov model's weight, a projection), a full-history regression replaced by its Markov reading, the initial value v_0 \u2212 \u03c1 dropped (the known-initial-law form), or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "4700 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -52670137252554313/58723981008000000 \u2260 \u03c6 = -2225353865325553/2348959240320000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(1, 1)}: d\u03a8/dt = -14630420183600713/58723981008000000 \u2260 \u03c6 = -703765182567409/2348959240320000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(3, 1)}: d\u03a8/dt = 61449013954306487/58723981008000000 \u2260 \u03c6 = 2339412182948879/2348959240320000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(1, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -12085189766285359/8389140144000000 \u2260 \u03c6 = -500343072826183/335565605760000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(1, 1), 'R': Fraction(1, 1)}: d\u03a8/dt = -2575260499046959/8389140144000000 \u2260 \u03c6 = -119945902136647/335565605760000"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "0dbaae8096b6c2e7fb0d1d1d234b2aac144360e79baaa2ab12d59ccbd17f2f67",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "0dbaae8096b6c2e7fb0d1d1d234b2aac144360e79baaa2ab12d59ccbd17f2f67",
+   "reused_pool_run": false
+  },
+  "F05_finite_h2_nmdp#ctl:F05_missing_v0": {
+   "outcome": "rejected_numerical",
+   "seconds": 104.19756865501404,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "4a89b9c15f12eee64880a6da888f9bc43111bd80dc5ba34d912a779bef451c6a",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 1's representer minus \u03c1. Usual causes: a stage residual dropped, the cumulative ratio \u03bb_1 = \u03b7_0 \u03b7_1 replaced by \u03b7_1 alone or by the Markov ratio \u03bc_1 = E[\u03bb_1 | S1, A1] (the Markov model's weight, a projection), a full-history regression replaced by its Markov reading, the initial value v_0 \u2212 \u03c1 dropped (the known-initial-law form), or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "4800 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[history_law0 / stochastic_state_dependent / counting reference measure] E_P[\u03c6] = -430705653311047/335565605760000 \u2260 0",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -52670137252554313/58723981008000000 \u2260 \u03c6 = -134906216568075913/58723981008000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(1, 1)}: d\u03a8/dt = -14630420183600713/58723981008000000 \u2260 \u03c6 = -96866499499122313/58723981008000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(3, 1)}: d\u03a8/dt = 61449013954306487/58723981008000000 \u2260 \u03c6 = -20787065361215113/58723981008000000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(1, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -12085189766285359/8389140144000000 \u2260 \u03c6 = -3404743013867737/1198448592000000"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "4a89b9c15f12eee64880a6da888f9bc43111bd80dc5ba34d912a779bef451c6a",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "4a89b9c15f12eee64880a6da888f9bc43111bd80dc5ba34d912a779bef451c6a",
+   "reused_pool_run": false
+  },
+  "F05_finite_h2_nmdp#ctl:F05_uncentered": {
+   "outcome": "rejected_numerical",
+   "seconds": 99.45867085456848,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "trajectory_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "33c30abac2a2d12288eb9e759bb7f0ae9f8bb201ad9a1350de251eafa84ed559",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not, almost surely, Theorem 1's representer minus \u03c1. Usual causes: a stage residual dropped, the cumulative ratio \u03bb_1 = \u03b7_0 \u03b7_1 replaced by \u03b7_1 alone or by the Markov ratio \u03bc_1 = E[\u03bb_1 | S1, A1] (the Markov model's weight, a projection), a full-history regression replaced by its Markov reading, the initial value v_0 \u2212 \u03c1 dropped (the known-initial-law form), or a missing or doubled centring constant",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "4704 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_PROVED",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[history_law0 / stochastic_state_dependent / counting reference measure] E_P[\u03c6] = 430705653311047/335565605760000 \u2260 0",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -52670137252554313/58723981008000000 \u2260 \u03c6 = 3073656141/7950250000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(1, 1)}: d\u03a8/dt = -14630420183600713/58723981008000000 \u2260 \u03c6 = 8223600941/7950250000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(0, 1), 'R': Fraction(3, 1)}: d\u03a8/dt = 61449013954306487/58723981008000000 \u2260 \u03c6 = 18523490541/7950250000",
+     "[history_law0 / stochastic_state_dependent / counting reference measure] point mass at {'S0': Fraction(0, 1), 'A0': Fraction(0, 1), 'S1': Fraction(0, 1), 'A1': Fraction(1, 1), 'R': Fraction(0, 1)}: d\u03a8/dt = -12085189766285359/8389140144000000 \u2260 \u03c6 = -178374137/1135750000"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "33c30abac2a2d12288eb9e759bb7f0ae9f8bb201ad9a1350de251eafa84ed559",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "33c30abac2a2d12288eb9e759bb7f0ae9f8bb201ad9a1350de251eafa84ed559",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

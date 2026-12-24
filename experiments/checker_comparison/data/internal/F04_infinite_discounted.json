@@ -1,0 +1,95 @@
+{
+ "case": "F04_infinite_discounted",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "F04_infinite_discounted#sys",
+  "ir": "(* (+ (* (const -1/1) (nuisance q (obs S) (obs A))) (* (const 1/2) (nuisance v (obs S_next))) (obs R)) (nuisance eta (obs S) (obs A)) (nuisance w (obs S)))",
+  "ir_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "run_candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "same_as_run_candidate": true,
+  "latex": "\\left(R_{star} - q{\\left(S_{star},A_{star} \\right)} + \\frac{v{\\left(S_{next star} \\right)}}{2}\\right) \\eta{\\left(S_{star},A_{star} \\right)} w{\\left(S_{star} \\right)}",
+  "sstr": "(R_star - q(S_star, A_star) + v(S_next_star)/2)*eta(S_star, A_star)*w(S_star)",
+  "text_sha256": "aedb18b4eb81f9498ae7721c7586ea024dc1df78e4a2ba219fae0900b07b6bee",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "F04_infinite_discounted#ctl:F04_missing_one_minus_gamma",
+   "key": "774afada13de8795ede9",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": false,
+   "ir": "(* (+ (* (const -2/1) (nuisance q (obs S) (obs A))) (* (const 2/1) (obs R)) (nuisance v (obs S_next))) (nuisance eta (obs S) (obs A)) (nuisance w (obs S)))",
+   "ir_sha": "cd74598672910739cf8933152791c7b277897d90a086c5436926dc6565a1f25b",
+   "latex": "\\left(2 R_{star} - 2 q{\\left(S_{star},A_{star} \\right)} + v{\\left(S_{next star} \\right)}\\right) \\eta{\\left(S_{star},A_{star} \\right)} w{\\left(S_{star} \\right)}",
+   "sstr": "(2*R_star - 2*q(S_star, A_star) + v(S_next_star))*eta(S_star, A_star)*w(S_star)",
+   "text_sha256": "12e3cc1f4feb051155df1430b26e0231eaf88a0334faf0f2e049256337eca91b"
+  },
+  {
+   "cand_id": "F04_infinite_discounted#ctl:F04_missing_gamma_next_value",
+   "key": "fef368606a3b1bf26ccf",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (const -1/1) (nuisance q (obs S) (obs A))) (nuisance v (obs S_next)) (obs R)) (nuisance eta (obs S) (obs A)) (nuisance w (obs S)))",
+   "ir_sha": "636c7bbf70df40d2b4d972449b2c3601aa73a334b410b71ab561c4f3ae4cf7be",
+   "latex": "\\left(R_{star} - q{\\left(S_{star},A_{star} \\right)} + v{\\left(S_{next star} \\right)}\\right) \\eta{\\left(S_{star},A_{star} \\right)} w{\\left(S_{star} \\right)}",
+   "sstr": "(R_star - q(S_star, A_star) + v(S_next_star))*eta(S_star, A_star)*w(S_star)",
+   "text_sha256": "8c98bfd052a6325a6216be87884a6bd8aa854ebebe71d8cde711666c7db96605"
+  },
+  {
+   "cand_id": "F04_infinite_discounted#ctl:F04_initial_state_term",
+   "key": "9eeab9d278385d89f44e",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance q (obs S) (obs A))) (* (const 1/2) (nuisance v (obs S_next))) (obs R)) (nuisance eta (obs S) (obs A)) (nuisance w (obs S))) (* (E (* (^ (density S (obs S)) -1) (nuisance nu0 (obs S)) (nuisance v (obs S)))) (const -1/2)) (nuisance v (obs S)))",
+   "ir_sha": "8b02c9fe93a108f4e663130c6151922bfc935913776eab63571d813ec2c89c30",
+   "latex": "\\left(R_{star} - q{\\left(S_{star},A_{star} \\right)} + \\frac{v{\\left(S_{next star} \\right)}}{2}\\right) \\eta{\\left(S_{star},A_{star} \\right)} w{\\left(S_{star} \\right)} - \\frac{\\mathbb{E}\\!\\left[\\frac{\\nu_{0}{\\left(S \\right)} v{\\left(S \\right)}}{f_{S}{\\left(S \\right)}}\\right]}{2} + v{\\left(S_{star} \\right)}",
+   "sstr": "(R_star - q(S_star, A_star) + v(S_next_star)/2)*eta(S_star, A_star)*w(S_star) - Expectation(nu0(S)*v(S)/f_S(S))/2 + v(S_star)",
+   "text_sha256": "f34102d77331855c4f552c39dcf53e9885c864d96ef1c88186ea31328e6fb50c"
+  },
+  {
+   "cand_id": "F04_infinite_discounted#ctl:F04_minus_psi",
+   "key": "a1e36e0789ffe505344f",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance q (obs S) (obs A))) (* (const 1/2) (nuisance v (obs S_next))) (obs R)) (nuisance eta (obs S) (obs A)) (nuisance w (obs S))) (* (E (* (^ (density S (obs S)) -1) (nuisance nu0 (obs S)) (nuisance v (obs S)))) (const -1/2)))",
+   "ir_sha": "8adfcd41f3310e8d1d4964d3f4fdea0e392b8a581f805eda1250de3fc2ee6568",
+   "latex": "\\left(R_{star} - q{\\left(S_{star},A_{star} \\right)} + \\frac{v{\\left(S_{next star} \\right)}}{2}\\right) \\eta{\\left(S_{star},A_{star} \\right)} w{\\left(S_{star} \\right)} - \\frac{\\mathbb{E}\\!\\left[\\frac{\\nu_{0}{\\left(S \\right)} v{\\left(S \\right)}}{f_{S}{\\left(S \\right)}}\\right]}{2}",
+   "sstr": "(R_star - q(S_star, A_star) + v(S_next_star)/2)*eta(S_star, A_star)*w(S_star) - Expectation(nu0(S)*v(S)/f_S(S))/2",
+   "text_sha256": "323ae9ca3d1a0deb336506ca93818cc751035b562c49b39af83c5e7fd3521d69"
+  },
+  {
+   "cand_id": "F04_infinite_discounted#ctl:F04_no_state_ratio",
+   "key": "79f1c8b03d40e621eeef",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (const -1/1) (nuisance q (obs S) (obs A))) (* (const 1/2) (nuisance v (obs S_next))) (obs R)) (nuisance eta (obs S) (obs A)))",
+   "ir_sha": "3544d94f3c0ee37a9f11c18047c6d28b53579c54d5d6bd3a6a3383e22ad6589c",
+   "latex": "\\left(R_{star} - q{\\left(S_{star},A_{star} \\right)} + \\frac{v{\\left(S_{next star} \\right)}}{2}\\right) \\eta{\\left(S_{star},A_{star} \\right)}",
+   "sstr": "(R_star - q(S_star, A_star) + v(S_next_star)/2)*eta(S_star, A_star)",
+   "text_sha256": "cd6967d37a8f0f5aeb4ce1f2f0ab1a6cc6f85d3ec0d7c5df7c823361776c7fbc"
+  },
+  {
+   "cand_id": "F04_infinite_discounted#ctl:F04_behaviour_regression_q",
+   "key": "f8f282d9ed599545bfca",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E| (A S) (obs R)) (const -1/1)) (* (const 1/2) (nuisance v (obs S_next))) (obs R)) (nuisance eta (obs S) (obs A)) (nuisance w (obs S)))",
+   "ir_sha": "44d3e2699a7f8c472958f22846436258bee063b3df4caa08b16446c9eea00371",
+   "latex": "\\left(R_{star} - \\mathbb{E}\\!\\left[R \\;\\middle|\\; A_{star},\\,S_{star}\\right] + \\frac{v{\\left(S_{next star} \\right)}}{2}\\right) \\eta{\\left(S_{star},A_{star} \\right)} w{\\left(S_{star} \\right)}",
+   "sstr": "(R_star - Expectation(R, A_star, S_star) + v(S_next_star)/2)*eta(S_star, A_star)*w(S_star)",
+   "text_sha256": "a1cbab38e012ee4cf6d5a71885a135f1766fb7d31511f0a52b889aec422e9b33"
+  }
+ ]
+}

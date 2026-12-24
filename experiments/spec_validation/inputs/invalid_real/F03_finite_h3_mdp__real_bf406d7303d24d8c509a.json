@@ -1,0 +1,81 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   {
+    "state": "S0",
+    "action": "A0",
+    "reward": null
+   },
+   {
+    "state": "S1",
+    "action": "A1",
+    "reward": null
+   },
+   {
+    "state": "S2",
+    "action": "A2",
+    "reward": "R"
+   }
+  ],
+  "policy": "pi_e",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "mdp",
+  "observation": [
+   "S0",
+   "A0",
+   "S1",
+   "A1",
+   "S2",
+   "A2",
+   "R"
+  ],
+  "assumptions": [
+   "Bounded rewards: 0 <= R <= R_max",
+   "Overlap: pi_e_t(a | s) <= C * pi_b_t(a | s)"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "pi_e_0",
+    "given": [
+     "S0"
+    ]
+   },
+   {
+    "kind": "known_component",
+    "of": "pi_e_1",
+    "given": [
+     "S0",
+     "A0",
+     "S1"
+    ]
+   },
+   {
+    "kind": "known_component",
+    "of": "pi_e_2",
+    "given": [
+     "S2",
+     "A2"
+    ]
+   },
+   {
+    "kind": "consistency",
+    "treatment": "A0",
+    "outcome": "R"
+   },
+   {
+    "kind": "consistency",
+    "treatment": "A1",
+    "outcome": "R"
+   },
+   {
+    "kind": "consistency",
+    "treatment": "A2",
+    "outcome": "R"
+   }
+  ]
+ }
+}

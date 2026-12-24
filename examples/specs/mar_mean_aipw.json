@@ -1,0 +1,25 @@
+{
+  "_comment": [
+    "The mean of Y under missingness at random. The response indicator R is",
+    "BINARY, and the spec says so: `indicator_levels` declares its support",
+    "{0, 1}, so the exact numerical test laws put mass on R in {0, 1} only",
+    "(otherwise they use three levels of R, and a correct formula that uses R",
+    "for 1{R=1} is refuted at R = 2, a level this problem excludes)."
+  ],
+  "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "Z",
+    "indicator_levels": [0, 1]
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y", "R", "Z"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "Missing at random: Y ⟂ R | Z.",
+      "Positivity: P(R = 1 | Z) is bounded away from 0."
+    ]
+  }
+}

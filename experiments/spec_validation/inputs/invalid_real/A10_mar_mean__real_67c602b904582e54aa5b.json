@@ -1,0 +1,45 @@
+{
+ "estimand": {
+  "kind": "mar_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "Z"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "RY equals Y when R = 1 and 0 when R = 0.",
+   "E_P[R Y^2] is finite.",
+   "P(R = 1 | Z) >= c almost surely for some c > 0."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "missing_at_random",
+    "indicator": "R",
+    "outcome": "Y",
+    "given": [
+     "Z"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "E_P[R Y^2] is finite."
+   },
+   {
+    "kind": "positivity",
+    "treatment": "R",
+    "given": [
+     "Z"
+    ],
+    "levels": [
+     1
+    ]
+   }
+  ]
+ }
+}

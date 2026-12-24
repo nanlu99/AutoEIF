@@ -1,0 +1,219 @@
+<path>:247:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<path>:536:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+<path>:750:15: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<path>:924:66: warning: unused variable `c0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:924:69: warning: unused variable `c1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:926:0: warning: Definition `AutoEIF.Generated.filtration` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+<path>:940:5: warning: unused variable `c0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:940:8: warning: unused variable `c1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:964:5: warning: unused variable `hMeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:967:5: warning: unused variable `htop`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:978:8: warning: This simp argument is unused:
+  AutoEIF.RetainedBlockProjection.retainedCandidate
+
+Hint: Omit it from the simp argument list.
+  simp [̵A̵u̵t̵o̵E̵I̵F̵.̵R̵e̵t̵a̵i̵n̵e̵d̵B̵l̵o̵c̵k̵P̵r̵o̵j̵e̵c̵t̵i̵o̵n̵.̵r̵e̵t̵a̵i̵n̵e̵d̵C̵a̵n̵d̵i̵d̵a̵t̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵A̵u̵t̵o̵E̵I̵F̵.̵R̵e̵t̵a̵i̵n̵e̵d̵B̵l̵o̵c̵k̵P̵r̵o̵j̵e̵c̵t̵i̵o̵n̵.̵b̵l̵o̵c̵k̵C̵a̵n̵d̵i̵d̵a̵t̵e̵,̵[̲A̲u̲t̲o̲E̲I̲F̲.̲R̲e̲t̲a̲i̲n̲e̲d̲B̲l̲o̲c̲k̲P̲r̲o̲j̲e̲c̲t̲i̲o̲n̲.̲b̲l̲o̲c̲k̲C̲a̲n̲d̲i̲d̲a̲t̲e̲,̲ filtration, retainedIndices, hCandidate,
+  ̲  ̲ ̲ ̲condExp_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<path>:979:4: warning: This simp argument is unused:
+  AutoEIF.RetainedBlockProjection.blockCandidate
+
+Hint: Omit it from the simp argument list.
+  simp [AutoEIF.RetainedBlockProjection.retainedCandidate, A̵u̵t̵o̵E̵I̵F̵.̵R̵e̵t̵a̵i̵n̵e̵d̵B̵l̵o̵c̵k̵P̵r̵o̵j̵e̵c̵t̵i̵o̵n̵.̵b̵l̵o̵c̵k̵C̵a̵n̵d̵i̵d̵a̵t̵e̵,̵ ̵filtration, retainedIndices, hCandidate,
+  ̲  ̲ ̲ ̲condExp_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<path>:980:21: warning: This simp argument is unused:
+  hCandidate
+
+Hint: Omit it from the simp argument list.
+  simp [AutoEIF.RetainedBlockProjection.retainedCandidate,
+      AutoEIF.RetainedBlockProjection.blockCandidate, filtration,
+  ̵  ̵ ̵ ̵retainedIndices, h̵C̵a̵n̵d̵i̵d̵a̵t̵e̵,̵ ̵condExp_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<path>:1022:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'AutoEIF.Generated.autoeif_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Generated.autoeif_certificate_binds_declared_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+<path>:1089:0: warning: automatically included section variable(s) unused in theorem `AutoEIF.PsiDeriv.forall_t_pos_forces_zero`:
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<path>:1105:0: warning: automatically included section variable(s) unused in theorem `AutoEIF.PsiDeriv.affine_density_pos`:
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AutoEIF.PsiDeriv.affinePath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.psiMean_affinePath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.forall_t_pos_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.affine_density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.affinePath_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.psiMean_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.psiMean_hasDerivAt_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.PsiDeriv.inner_toLp_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+<path>:1318:42: warning: unused variable `c0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1318:45: warning: unused variable `c1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1395:5: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1395:41: warning: unused variable `hk0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1396:5: warning: unused variable `hMeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1397:5: warning: unused variable `hmono`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1398:5: warning: unused variable `hle`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1399:5: warning: unused variable `htop`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1401:5: warning: unused variable `hP`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1402:29: warning: unused variable `hs`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1419:5: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1419:41: warning: unused variable `hk0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1420:5: warning: unused variable `hMeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1421:5: warning: unused variable `hmono`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1422:5: warning: unused variable `hle`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1423:5: warning: unused variable `htop`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1433:5: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1433:41: warning: unused variable `hk0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1434:5: warning: unused variable `hMeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1435:5: warning: unused variable `hmono`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1436:5: warning: unused variable `hle`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1437:5: warning: unused variable `htop`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1473:5: warning: unused variable `hP`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1479:9: warning: unused variable `hs`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1480:9: warning: unused variable `hrep`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1489:34: warning: unused variable `hs`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1503:5: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1503:41: warning: unused variable `hk0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1504:5: warning: unused variable `hMeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1505:5: warning: unused variable `hmono`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1506:5: warning: unused variable `hle`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1507:5: warning: unused variable `htop`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<path>:1515:0: warning: automatically included section variable(s) unused in theorem `AutoEIF.Generated.filtration_zero`:
+  m₀
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit m₀ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<path>:1518:0: warning: automatically included section variable(s) unused in theorem `AutoEIF.Generated.filtration_one`:
+  m₀
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit m₀ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<path>:1522:0: warning: automatically included section variable(s) unused in theorem `AutoEIF.Generated.filtration_two`:
+  m₀
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit m₀ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<path>:1527:0: warning: automatically included section variable(s) unused in theorem `AutoEIF.Generated.filtration_three`:
+  m₀
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit m₀ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AutoEIF.Generated.joined_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Generated.declaredTangent_eq_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.TA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.TB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.TB2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.joined_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.declared_tangent_eq_path_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT-b489b9b82e1434dfd4e81f6e4e3f339a
+'AutoEIF.Final.TA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.TB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.TB2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.joined_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoEIF.Final.declared_tangent_eq_path_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0

@@ -1,0 +1,28 @@
+{
+ "estimand": {
+  "kind": "cdf",
+  "of": "Y",
+  "at": "1/2"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "treatment": "Q",
+    "given": [
+     "Y"
+    ],
+    "levels": [
+     1
+    ]
+   }
+  ]
+ }
+}

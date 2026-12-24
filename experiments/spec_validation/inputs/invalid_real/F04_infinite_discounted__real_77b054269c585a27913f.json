@@ -1,0 +1,48 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "policy": "fixed_eval",
+  "state_measure": "lebesgue",
+  "stages": [
+   [
+    "S",
+    "A",
+    "R"
+   ],
+   [
+    "S'",
+    "A'",
+    "R'"
+   ]
+  ]
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S'",
+   "A'",
+   "R'"
+  ],
+  "factors": [],
+  "assumptions": [
+   "overlap"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "other",
+    "text": "Absolute continuity of S's law over the reference measure σ_S"
+   },
+   {
+    "kind": "other",
+    "text": "Positivity of π^b"
+   },
+   {
+    "kind": "other",
+    "text": "Positivity of the transition density k"
+   }
+  ]
+ }
+}

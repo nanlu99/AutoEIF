@@ -1,0 +1,153 @@
+{
+  "_comment": [
+    "E[Y] for a binary outcome Y missing at random given a binary covariate Z, declared",
+    "as a full-data model (Z, R, Y) observed through (Z, R, Yobs), Yobs = -1 when R = 0, with",
+    "positivity P(R = 1, Z = z) >= 1/10. The kernel refuses it: DERIVATION_FAILED, refusal M1",
+    "FULL_DATA_FUNCTIONAL_NOT_CONSTRUCTED (the observed-data identifying functional is not",
+    "constructed). Same specification as tests/fixtures/rewrite/full_data_mar_mean.json; its observed-data form is tests/fixtures/rewrite/observed_mar_mean.json."
+  ],
+  "estimand": {
+    "kind": "expression",
+    "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+        "op": "expectation",
+        "law": "P",
+        "over": [
+          "Y"
+        ],
+        "body": {
+          "op": "coord",
+          "name": "Y"
+        }
+      }
+    }
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": [
+      "Z",
+      "R",
+      "Yobs"
+    ],
+    "full_data": {
+      "coordinates": [
+        "Z",
+        "R",
+        "Y"
+      ],
+      "support": {
+        "Z": [
+          0,
+          1
+        ],
+        "R": [
+          0,
+          1
+        ],
+        "Y": [
+          0,
+          1
+        ]
+      },
+      "restrictions": [
+        {
+          "kind": "missing_at_random",
+          "indicator": "R",
+          "outcome": "Y",
+          "given": [
+            "Z"
+          ]
+        },
+        {
+          "kind": "linear",
+          "relation": ">=",
+          "rhs": "1/10",
+          "terms": [
+            {
+              "cell": {
+                "R": 1,
+                "Z": 0
+              },
+              "coefficient": 1
+            }
+          ]
+        },
+        {
+          "kind": "linear",
+          "relation": ">=",
+          "rhs": "1/10",
+          "terms": [
+            {
+              "cell": {
+                "R": 1,
+                "Z": 1
+              },
+              "coefficient": 1
+            }
+          ]
+        }
+      ],
+      "observation": {
+        "kind": "coarsening",
+        "support": {
+          "Z": [
+            0,
+            1
+          ],
+          "R": [
+            0,
+            1
+          ],
+          "Yobs": [
+            -1,
+            0,
+            1
+          ]
+        },
+        "map": {
+          "Z": {
+            "op": "coord",
+            "name": "Z"
+          },
+          "R": {
+            "op": "coord",
+            "name": "R"
+          },
+          "Yobs": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "coord",
+                    "name": "R"
+                  },
+                  {
+                    "op": "coord",
+                    "name": "Y"
+                  }
+                ]
+              },
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "coord",
+                    "name": "R"
+                  },
+                  {
+                    "op": "const",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

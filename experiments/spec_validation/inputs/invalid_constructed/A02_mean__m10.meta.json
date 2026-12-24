@@ -1,0 +1,6 @@
+{
+ "case": "A02_mean",
+ "violated_check": "validate|the _ estimand and the _ model go together (got estimand _ with model _): \u03b8 is the coefficient OF van der Vaart_s tangent space is derived from the score operator this estimand declares, so no other e",
+ "intended": "unsupported_combination",
+ "desc": "model.kind := cox_proportional_hazards"
+}

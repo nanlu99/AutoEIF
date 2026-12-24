@@ -1,0 +1,7 @@
+{
+ "case": "A12_ate",
+ "violated_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+ "src": "A12_ate__545e807b2930a63c68ce",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'model.structured_assumptions[1].of' must be a plain identifier (letters, digits, underscore); got 'Y^2'"
+}

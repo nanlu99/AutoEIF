@@ -1,0 +1,7 @@
+{
+ "case": "B01_reference_population_mean",
+ "violated_check": "from_dict|_ name(s) are used both as an observation coordinate and as a function symbol",
+ "src": "B01_reference_population_mean__d622e2cabf24f748ccfa",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: ['Y'] name(s) are used both as an observation coordinate and as a function symbol"
+}

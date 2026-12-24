@@ -1,0 +1,91 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "model": {
+   "kind": "mdp",
+   "observation": [
+    "S_0",
+    "A_0",
+    "S_1",
+    "A_1",
+    "R"
+   ]
+  },
+  "stages": [
+   {
+    "state": "S_0",
+    "action": "A_0",
+    "reward": null
+   },
+   {
+    "state": "S_1",
+    "action": "A_1",
+    "reward": "R"
+   }
+  ],
+  "policy": "<evaluation policy>(A_t | S_t)",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "mdp",
+  "observation": [
+   "S_0",
+   "S_1",
+   "A_0",
+   "A_1",
+   "R"
+  ],
+  "assumptions": [
+   "Bounded rewards: 0 R R_max",
+   "Overlap: pi_e <= C*pi_b for every state and action"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "R"
+   },
+   {
+    "kind": "known_component",
+    "of": "A_0",
+    "given": [
+     "S_0"
+    ]
+   },
+   {
+    "kind": "known_component",
+    "of": "A_1",
+    "given": [
+     "S_1",
+     "A_0"
+    ]
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "A_1"
+    ],
+    "right": [
+     "S_0",
+     "A_0"
+    ],
+    "given": [
+     "S_1"
+    ]
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "R"
+    ],
+    "right": [
+     "S_0",
+     "A_0"
+    ],
+    "given": [
+     "S_1",
+     "A_1"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "case": "B02_frangakis_mar_mean",
+ "violated_check": "from_dict|unsupported estimand kind _; supported: _",
+ "intended": "unsupported_kind",
+ "desc": "estimand.kind := median"
+}

@@ -1,0 +1,80 @@
+{
+ "spec_file": "ref_specs/E04_transported_mediation.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "transported_mediation",
+   "population": "S",
+   "covariate": "W",
+   "treatment": "A",
+   "intermediate": "Z",
+   "mediator": "M",
+   "outcome": "Y",
+   "active": 1,
+   "control": 0
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "S",
+    "W",
+    "A",
+    "Z",
+    "M",
+    "Y"
+   ]
+  }
+ },
+ "seconds": 528.923232793808,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "transported_mediation",
+ "candidate_sha": "4e413c9878b7d28d1eb05a3cea97b57395dbd17b3fb904d1d2f2471c6b12d5eb",
+ "derivative_sha": "4e413c9878b7d28d1eb05a3cea97b57395dbd17b3fb904d1d2f2471c6b12d5eb",
+ "candidate_sympy": "A_star*S_star*(Y_star*(c(1, 1, Z_star, M_star, W_star) - 1)*(e(1, M_star, W_star) - 1)*q(Z_star, 1, W_star)/((g(1, W_star) - 1)*(t(1) - 1)*c(1, 1, Z_star, M_star, W_star)*e(1, M_star, W_star)*r(Z_star, 1, M_star, W_star)) - (c(1, 1, Z_star, M_star, W_star) - 1)*(e(1, M_star, W_star) - 1)*b(1, Z_star, M_star, W_star)*q(Z_star, 1, W_star)/((g(1, W_star) - 1)*(t(1) - 1)*c(1, 1, Z_star, M_star, W_star)*e(1, M_star, W_star)*r(Z_star, 1, M_star, W_star))) + A_star*(1 - S_star)*(psi_plug/(t(1) - 1) - (g(1, W_star) - 1)*ubar(W_star)/((t(1) - 1)*g(1, W_star)) - u(Z_star, W_star)/((t(1) - 1)*g(1, W_star))) + (1 - A_star)*(1 - S_star)*(psi_plug/(t(1) - 1) - g(1, W_star)*ubar(W_star)/((g(1, W_star) - 1)*(t(1) - 1)) + v(M_star, W_star)/((g(1, W_star) - 1)*(t(1) - 1)))",
+ "candidate_latex": "A_{star} S_{star} \\left(\\frac{Y_{star} \\left(c{\\left(1,1,Z_{star},M_{star},W_{star} \\right)} - 1\\right) \\left(e{\\left(1,M_{star},W_{star} \\right)} - 1\\right) q{\\left(Z_{star},1,W_{star} \\right)}}{\\left(g{\\left(1,W_{star} \\right)} - 1\\right) \\left(t{\\left(1 \\right)} - 1\\right) c{\\left(1,1,Z_{star},M_{star},W_{star} \\right)} e{\\left(1,M_{star},W_{star} \\right)} r{\\left(Z_{star},1,M_{star},W_{star} \\right)}} - \\frac{\\left(c{\\left(1,1,Z_{star},M_{star},W_{star} \\right)} - 1\\right) \\left(e{\\left(1,M_{star},W_{star} \\right)} - 1\\right) b{\\left(1,Z_{star},M_{star},W_{star} \\right)} q{\\left(Z_{star},1,W_{star} \\right)}}{\\left(g{\\left(1,W_{star} \\right)} - 1\\right) \\left(t{\\left(1 \\right)} - 1\\right) c{\\left(1,1,Z_{star},M_{star},W_{star} \\right)} e{\\left(1,M_{star},W_{star} \\right)} r{\\left(Z_{star},1,M_{star},W_{star} \\right)}}\\right) + A_{star} \\left(1 - S_{star}\\right) \\left(\\frac{\\psi_{plug}}{t{\\left(1 \\right)} - 1} - \\frac{\\left(g{\\left(1,W_{star} \\right)} - 1\\right) \\bar{u}{\\left(W_{star} \\right)}}{\\left(t{\\left(1 \\right)} - 1\\right) g{\\left(1,W_{star} \\right)}} - \\frac{u{\\left(Z_{star},W_{star} \\right)}}{\\left(t{\\left(1 \\right)} - 1\\right) g{\\left(1,W_{star} \\right)}}\\right) + \\left(1 - A_{star}\\right) \\left(1 - S_{star}\\right) \\left(\\frac{\\psi_{plug}}{t{\\left(1 \\right)} - 1} - \\frac{g{\\left(1,W_{star} \\right)} \\bar{u}{\\left(W_{star} \\right)}}{\\left(g{\\left(1,W_{star} \\right)} - 1\\right) \\left(t{\\left(1 \\right)} - 1\\right)} + \\frac{v{\\left(M_{star},W_{star} \\right)}}{\\left(g{\\left(1,W_{star} \\right)} - 1\\right) \\left(t{\\left(1 \\right)} - 1\\right)}\\right)",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; the continuous layer covers these estimand kinds: cdf, constant, covariance, estimating_equation, expected_conditional_variance, iterated_mean, mean, moment, polynomial_moment, ratio_of_means, variance"
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose weights, regressions and centring are built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant on every cell of the declared binary support (binding: EQUAL_MOD_CONSTANT_ON_SUPPORT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms b, c, e, g, q, r, t, u, ubar, v identified BY NAME within the typed kind's builder vocabulary (no definition check for this route); cells of the binary coordinates A, S declared by the estimand kind and stated as Lean law hypotheses."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

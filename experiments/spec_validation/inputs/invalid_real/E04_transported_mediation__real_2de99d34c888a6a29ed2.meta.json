@@ -1,0 +1,7 @@
+{
+ "case": "E04_transported_mediation",
+ "violated_check": "from_dict|_ must be a number, got NoneType",
+ "src": "E04_transported_mediation__2de99d34c888a6a29ed2",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.active' must be a number, got NoneType"
+}

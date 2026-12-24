@@ -1,0 +1,82 @@
+{
+ "case": "A12_ate",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A12_ate#sys",
+  "ir": "(* (+ (* (const -1/1) (indicator (obs X) 0/1) (nuisance pi1 (obs Z)) (obs Y)) (* (const -1/1) (indicator (obs X) 1/1) (nuisance m1 (obs Z)) (nuisance pi0 (obs Z))) (* (const -1/1) (nuisance m0 (obs Z)) (nuisance pi0 (obs Z)) (nuisance pi1 (obs Z))) (* (const -1/1) (nuisance pi0 (obs Z)) (nuisance pi1 (obs Z)) (param psi_1)) (* (indicator (obs X) 0/1) (nuisance m0 (obs Z)) (nuisance pi1 (obs Z))) (* (indicator (obs X) 1/1) (nuisance pi0 (obs Z)) (obs Y)) (* (nuisance m1 (obs Z)) (nuisance pi0 (obs Z)) (nuisance pi1 (obs Z))) (* (nuisance pi0 (obs Z)) (nuisance pi1 (obs Z)) (param psi_0))) (^ (nuisance pi0 (obs Z)) -1) (^ (nuisance pi1 (obs Z)) -1))",
+  "ir_sha": "7b47344399f00a9e19bb654029f7ef26e50f851037df15f0899699fc5bcf8073",
+  "run_candidate_sha": "7b47344399f00a9e19bb654029f7ef26e50f851037df15f0899699fc5bcf8073",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{Y_{star} \\pi_{0}{\\left(Z_{star} \\right)} \\delta_{1 X_{star}} - Y_{star} \\pi_{1}{\\left(Z_{star} \\right)} \\delta_{0 X_{star}} + \\psi_{0} \\pi_{0}{\\left(Z_{star} \\right)} \\pi_{1}{\\left(Z_{star} \\right)} - \\psi_{1} \\pi_{0}{\\left(Z_{star} \\right)} \\pi_{1}{\\left(Z_{star} \\right)} - m_{0}{\\left(Z_{star} \\right)} \\pi_{0}{\\left(Z_{star} \\right)} \\pi_{1}{\\left(Z_{star} \\right)} + m_{0}{\\left(Z_{star} \\right)} \\pi_{1}{\\left(Z_{star} \\right)} \\delta_{0 X_{star}} + m_{1}{\\left(Z_{star} \\right)} \\pi_{0}{\\left(Z_{star} \\right)} \\pi_{1}{\\left(Z_{star} \\right)} - m_{1}{\\left(Z_{star} \\right)} \\pi_{0}{\\left(Z_{star} \\right)} \\delta_{1 X_{star}}}{\\pi_{0}{\\left(Z_{star} \\right)} \\pi_{1}{\\left(Z_{star} \\right)}}",
+  "sstr": "(Y_star*pi0(Z_star)*KroneckerDelta(1, X_star) - Y_star*pi1(Z_star)*KroneckerDelta(0, X_star) + psi_0*pi0(Z_star)*pi1(Z_star) - psi_1*pi0(Z_star)*pi1(Z_star) - m0(Z_star)*pi0(Z_star)*pi1(Z_star) + m0(Z_star)*pi1(Z_star)*KroneckerDelta(0, X_star) + m1(Z_star)*pi0(Z_star)*pi1(Z_star) - m1(Z_star)*pi0(Z_star)*KroneckerDelta(1, X_star))/(pi0(Z_star)*pi1(Z_star))",
+  "text_sha256": "5bbdc9396a9c0bdebba83d36c621ceb5efa160b8aef037f6d0290f3c9123cff1",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A12_ate#ctl:ipw_only",
+   "key": "69eeaf7b517be742a329",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (^ (nuisance pi0 (obs Z)) -1) (const -1/1) (indicator (obs X) 0/1) (obs Y)) (* (^ (nuisance pi1 (obs Z)) -1) (indicator (obs X) 1/1) (obs Y)) (* (const -1/1) (param psi_1)) (param psi_0))",
+   "ir_sha": "1b7f3ad287043d4261fe0b877ca57413f82aaf4c486bfa9158cb1cbaae61661f",
+   "latex": "\\frac{Y_{star} \\delta_{1 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}} - \\frac{Y_{star} \\delta_{0 X_{star}}}{\\pi_{0}{\\left(Z_{star} \\right)}} + \\psi_{0} - \\psi_{1}",
+   "sstr": "Y_star*KroneckerDelta(1, X_star)/pi1(Z_star) - Y_star*KroneckerDelta(0, X_star)/pi0(Z_star) + psi_0 - psi_1",
+   "text_sha256": "c604d601487bfd436ec01ff6a4a2673961a89f1f791d15d940b39e43577015a6"
+  },
+  {
+   "cand_id": "A12_ate#ctl:outcome_regression_only",
+   "key": "d6cc67a793adc61cfcf2",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (const -1/1) (nuisance m0 (obs Z))) (* (const -1/1) (param psi_1)) (nuisance m1 (obs Z)) (param psi_0))",
+   "ir_sha": "a28b22c4a0ad0ba89b3f454ac732452ceac530b9906b38b973ac42f408290519",
+   "latex": "\\psi_{0} - \\psi_{1} - m_{0}{\\left(Z_{star} \\right)} + m_{1}{\\left(Z_{star} \\right)}",
+   "sstr": "psi_0 - psi_1 - m0(Z_star) + m1(Z_star)",
+   "text_sha256": "3fe91e5d950fb223d88e63d52da332ca1df084bf79a1b6ffae67f54dbb3366c9"
+  },
+  {
+   "cand_id": "A12_ate#ctl:uncentered_aipw",
+   "key": "ef0423b43fa1ae40f06d",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": false,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance m1 (obs Z))) (obs Y)) (^ (nuisance pi1 (obs Z)) -1) (indicator (obs X) 1/1)) (* (+ (* (const -1/1) (obs Y)) (nuisance m0 (obs Z))) (^ (nuisance pi0 (obs Z)) -1) (indicator (obs X) 0/1)) (* (const -1/1) (nuisance m0 (obs Z))) (nuisance m1 (obs Z)))",
+   "ir_sha": "18054ef2983420539bbfcaa0c80567af77683cacf4d366a8b962c57e1c5a65e9",
+   "latex": "\\frac{\\left(- Y_{star} + m_{0}{\\left(Z_{star} \\right)}\\right) \\delta_{0 X_{star}}}{\\pi_{0}{\\left(Z_{star} \\right)}} + \\frac{\\left(Y_{star} - m_{1}{\\left(Z_{star} \\right)}\\right) \\delta_{1 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}} - m_{0}{\\left(Z_{star} \\right)} + m_{1}{\\left(Z_{star} \\right)}",
+   "sstr": "(-Y_star + m0(Z_star))*KroneckerDelta(0, X_star)/pi0(Z_star) + (Y_star - m1(Z_star))*KroneckerDelta(1, X_star)/pi1(Z_star) - m0(Z_star) + m1(Z_star)",
+   "text_sha256": "4d91a9f6062e7ab926f23af40fc4b3b1dda1a4935c4152d9b3bb293430328bd3"
+  },
+  {
+   "cand_id": "A12_ate#ctl:arm_sign_error",
+   "key": "f5dd48d5bbbb687c638f",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance m0 (obs Z))) (obs Y)) (^ (nuisance pi0 (obs Z)) -1) (indicator (obs X) 0/1)) (* (+ (* (const -1/1) (nuisance m1 (obs Z))) (obs Y)) (^ (nuisance pi1 (obs Z)) -1) (indicator (obs X) 1/1)) (* (const -1/1) (nuisance m0 (obs Z))) (* (const -1/1) (param psi_1)) (nuisance m1 (obs Z)) (param psi_0))",
+   "ir_sha": "0e22ed339e1a7643e9c3eb026af01d4149a24e0cdbffd05941540399c35ff438",
+   "latex": "\\psi_{0} - \\psi_{1} + \\frac{\\left(Y_{star} - m_{0}{\\left(Z_{star} \\right)}\\right) \\delta_{0 X_{star}}}{\\pi_{0}{\\left(Z_{star} \\right)}} + \\frac{\\left(Y_{star} - m_{1}{\\left(Z_{star} \\right)}\\right) \\delta_{1 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}} - m_{0}{\\left(Z_{star} \\right)} + m_{1}{\\left(Z_{star} \\right)}",
+   "sstr": "psi_0 - psi_1 + (Y_star - m0(Z_star))*KroneckerDelta(0, X_star)/pi0(Z_star) + (Y_star - m1(Z_star))*KroneckerDelta(1, X_star)/pi1(Z_star) - m0(Z_star) + m1(Z_star)",
+   "text_sha256": "59ae18bc15404e9c13fa72597a74f8575d7f687f4fc0f17ce9e12d7cc4b68e47"
+  },
+  {
+   "cand_id": "A12_ate#ctl:single_propensity_both_arms",
+   "key": "51b2a6465b866554391d",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance m0 (obs Z))) (obs Y)) (^ (nuisance pi1 (obs Z)) -1) (const -1/1) (indicator (obs X) 0/1)) (* (+ (* (const -1/1) (nuisance m1 (obs Z))) (obs Y)) (^ (nuisance pi1 (obs Z)) -1) (indicator (obs X) 1/1)) (* (const -1/1) (nuisance m0 (obs Z))) (* (const -1/1) (param psi_1)) (nuisance m1 (obs Z)) (param psi_0))",
+   "ir_sha": "4de8f7c048478bf7d29e63f149fa17a0f85e7167f6002c5228c299a94ed948ff",
+   "latex": "\\psi_{0} - \\psi_{1} - \\frac{\\left(Y_{star} - m_{0}{\\left(Z_{star} \\right)}\\right) \\delta_{0 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}} + \\frac{\\left(Y_{star} - m_{1}{\\left(Z_{star} \\right)}\\right) \\delta_{1 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}} - m_{0}{\\left(Z_{star} \\right)} + m_{1}{\\left(Z_{star} \\right)}",
+   "sstr": "psi_0 - psi_1 - (Y_star - m0(Z_star))*KroneckerDelta(0, X_star)/pi1(Z_star) + (Y_star - m1(Z_star))*KroneckerDelta(1, X_star)/pi1(Z_star) - m0(Z_star) + m1(Z_star)",
+   "text_sha256": "ad0411126d15b65ecc3e27dd043dc90e580f2416fba5331af5b671967af03847"
+  }
+ ]
+}

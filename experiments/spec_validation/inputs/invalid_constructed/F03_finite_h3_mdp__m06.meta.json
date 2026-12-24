@@ -1,0 +1,6 @@
+{
+ "case": "F03_finite_h3_mdp",
+ "violated_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+ "intended": "undeclared_coordinate",
+ "desc": "estimand.stages.0.0 := Q"
+}

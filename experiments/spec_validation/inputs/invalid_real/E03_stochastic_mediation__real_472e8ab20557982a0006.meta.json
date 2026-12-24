@@ -1,0 +1,7 @@
+{
+ "case": "E03_stochastic_mediation",
+ "violated_check": "from_dict|_ is not an exact rational: _",
+ "src": "E03_stochastic_mediation__472e8ab20557982a0006",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.epsilon' is not an exact rational: '2^0.693147'"
+}

@@ -1,0 +1,34 @@
+{
+ "_comment": [
+  "A single potential-outcome mean: Psi_1 = E_Z[E[Y | X=1, Z]].",
+  "",
+  "This is the g-formula / AIPW arm. `mar_mean` is the same object with the",
+  "treatment coordinate called 'indicator'; this kind generalises it to any",
+  "treatment level, which is what makes the ATE contrast expressible.",
+  "",
+  "Identification is ASSUMED, not established. The EIF is a property of the",
+  "observed-data functional E_Z[E[Y|X=1,Z]]; that this equals E[Y(1)] needs",
+  "the assumptions declared below."
+ ],
+ "estimand": {
+  "kind": "potential_outcome_mean",
+  "outcome": "Y",
+  "treatment": "X",
+  "covariate": "Z",
+  "level": 1
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "X",
+   "Z"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "No unmeasured confounding: Y(1) is independent of X given Z.",
+   "Positivity: P(X = 1 | Z) > 0 almost surely.",
+   "Consistency: the observed Y equals Y(X)."
+  ]
+ }
+}

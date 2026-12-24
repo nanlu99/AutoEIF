@@ -1,0 +1,17 @@
+{
+  "_comment": "The least-squares slope through the origin as a Z-estimand: beta solves E_P[(Y - beta X) X] = 0. The score is smooth in beta, so theta(P) = E[XY]/E[X^2] is a rational function of moments and BOTH numerical layers apply, the discrete one exactly. The influence function is (Y - beta X) X / E[X^2]. With the pinned Lean environment the scalar estimating-equation route for scores polynomial in the parameter (`scalar_estimating_equation_smooth`) certifies it relative to the compiled derivative -L/A, where Lean computes A = E[d/dbeta U] = -E[X^2]; the implicit-function step is not proved. Without Lean (`--no-formal`) the verdict is NUMERICALLY_VERIFIED_ONLY.",
+  "estimand": {
+    "kind": "estimating_equation",
+    "parameter": "beta",
+    "bracket": [-5, 5],
+    "score": [
+      {"monomial": {"Y": 1, "X": 1}},
+      {"coeff": -1, "parameter_power": 1, "monomial": {"X": 2}}
+    ]
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y", "X"],
+    "assumptions": ["E_P[X^2] != 0."]
+  }
+}

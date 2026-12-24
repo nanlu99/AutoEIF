@@ -1,0 +1,6 @@
+{
+ "case": "B01_reference_population_mean",
+ "violated_check": "from_dict|_ must be a non-empty string",
+ "intended": "missing_required_field",
+ "desc": "estimand.outcome deleted"
+}

@@ -1,0 +1,7 @@
+{
+ "case": "F04_infinite_discounted",
+ "violated_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_prime | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates bef",
+ "src": "F04_infinite_discounted__51d784e27b2e37f0adf1",
+ "model": "DeepSeek deepseek-flash",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[1] declares the conditional independence R \u27c2 S_prime | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence dec"
+}

@@ -1,0 +1,780 @@
+{
+  "artifact_dir": "<path>",
+  "evidence": {
+    "candidate_sha256": [
+      "0284f0ca60e99ed625338c5c463826e8d8b1d359e24dbf8bbbf932cec493ec6b"
+    ],
+    "candidates": [
+      {
+        "node": {
+          "args": [
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "-355/108"
+                },
+                {
+                  "name": "Y00",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "1471/216"
+                },
+                {
+                  "name": "Y01",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "2551/324"
+                },
+                {
+                  "name": "Y10",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "7151/648"
+                },
+                {
+                  "name": "Y11",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "op": "const",
+              "value": "-601/6"
+            }
+          ],
+          "op": "add"
+        },
+        "sha256": "0284f0ca60e99ed625338c5c463826e8d8b1d359e24dbf8bbbf932cec493ec6b",
+        "version": 1
+      }
+    ],
+    "chart": {
+      "coordinate_order": "A_row_major_then_R_row_major_then_S_row_major",
+      "dimension": 3,
+      "domain": "det(A+t*dA) != 0",
+      "exact_rank": 1,
+      "free_physical_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "kind": "Schur_complement_rank_chart",
+      "pivot_inverse": [
+        [
+          "1"
+        ]
+      ],
+      "point_coordinates": [
+        "1",
+        "2",
+        "3"
+      ],
+      "real_path": "[[A+t*dA,R+t*dR],[S+t*dS,(S+t*dS)*(A+t*dA)^(-1)*(R+t*dR)]]"
+    },
+    "checks": {
+      "actual_candidate_matches_coefficients": true,
+      "all_tangent_derivative_pairings": true,
+      "candidate_centered": true,
+      "candidate_in_score_span": true,
+      "finite_gaussian_second_moments": true,
+      "retained_derivative_centered": true,
+      "retained_derivative_matches_independent_target_jacobian": true,
+      "score_adjoint_gaussian_moments": true
+    },
+    "ci_valid": false,
+    "coefficient_contract": {
+      "candidate_coefficients": [
+        [
+          "-355/108",
+          "1471/216",
+          "2551/324",
+          "7151/648"
+        ]
+      ],
+      "candidate_covariance": [
+        [
+          "5786555/7776"
+        ]
+      ],
+      "center": [
+        "1",
+        "2",
+        "3",
+        "6"
+      ],
+      "derivative_on_chart": [
+        [
+          "-139/2",
+          "479/12",
+          "539/18"
+        ]
+      ],
+      "gaussian_tangent_theorem_kernel_proved": false,
+      "information": [
+        [
+          "32",
+          "-14",
+          "-9"
+        ],
+        [
+          "-14",
+          "34/5",
+          "18/5"
+        ],
+        [
+          "-9",
+          "18/5",
+          "16/5"
+        ]
+      ],
+      "noise_covariance": [
+        [
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "2"
+        ]
+      ],
+      "observation_order": [
+        "Y00",
+        "Y01",
+        "Y10",
+        "Y11"
+      ],
+      "retained_derivative_coefficients": [
+        [
+          "7/3",
+          "4",
+          "6",
+          "431/36"
+        ]
+      ],
+      "score_coefficients": [
+        [
+          "2",
+          "1",
+          "1",
+          "-5"
+        ],
+        [
+          "-4/5",
+          "1/5",
+          "-4/5",
+          "11/5"
+        ],
+        [
+          "-3/5",
+          "-3/5",
+          "2/5",
+          "7/5"
+        ]
+      ],
+      "span_weights": [
+        [
+          "6203/324",
+          "18949/648",
+          "1091/36"
+        ]
+      ],
+      "tangent_basis": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "-6",
+          "3",
+          "2"
+        ]
+      ],
+      "tangent_connection": "DECLARED_GAUSSIAN_EXACT_RANK_SCORE_SPAN",
+      "target_jacobian": [
+        [
+          "7/3",
+          "4",
+          "6",
+          "431/36"
+        ]
+      ],
+      "version": 1
+    },
+    "coefficient_contract_sha256": "1ee31f961369501856b7a3773d2a0e704f701066acebbd8a840a100dd3f97d60",
+    "evaluation_backend": "exact_rational_point_and_known_noise",
+    "formal_verification": {
+      "reason": "No Gaussian model Lean certificate in this API.",
+      "status": "UNSUPPORTED"
+    },
+    "method": "exact_gaussian_rank_chart_score_span_moments",
+    "model": {
+      "column_permutation": [
+        0,
+        1
+      ],
+      "entry_layout": [
+        [
+          "Y00",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Y01",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Y10",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Y11",
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "lowrank_gaussian",
+      "known_covariance": [
+        [
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "2"
+        ]
+      ],
+      "observation_scheme": "fully_observed",
+      "rank": 1,
+      "row_permutation": [
+        0,
+        1
+      ],
+      "shape": [
+        2,
+        2
+      ],
+      "version": 1
+    },
+    "model_sha256": "2ba9a8b179e75469e89120daa407d3f2892a12371d8732ec9a6cafc22671d6ce",
+    "point": {
+      "mean": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "6"
+        ]
+      ]
+    },
+    "point_sha256": "59dca391a6441131771a8e627dd54a5d6d866077c3bc87742217fc2a24230296",
+    "qmd_proved": false,
+    "record_sha256": "84dde128106b5f5845c2ee05d2cc44b03b846dcfdfb5e54a031a53108e1711d9",
+    "retained_derivative_sha256": [
+      "25b924a9b47a0163f125e8f464155345b9ae1ee274b00add581cb91468b3c0aa"
+    ],
+    "retained_derivatives": [
+      {
+        "node": {
+          "args": [
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "4"
+                },
+                {
+                  "name": "Y01",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "431/36"
+                },
+                {
+                  "name": "Y11",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "6"
+                },
+                {
+                  "name": "Y10",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "args": [
+                {
+                  "op": "const",
+                  "value": "7/3"
+                },
+                {
+                  "name": "Y00",
+                  "op": "obs"
+                }
+              ],
+              "op": "mul"
+            },
+            {
+              "op": "const",
+              "value": "-601/6"
+            }
+          ],
+          "op": "add"
+        },
+        "sha256": "25b924a9b47a0163f125e8f464155345b9ae1ee274b00add581cb91468b3c0aa",
+        "version": 1
+      }
+    ],
+    "source_program": {
+      "body": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "name": "M",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "name": "M",
+                        "op": "ref"
+                      }
+                    ],
+                    "op": "transpose"
+                  }
+                ],
+                "op": "matmul"
+              }
+            ],
+            "op": "trace"
+          },
+          {
+            "args": [
+              {
+                "base": {
+                  "body": {
+                    "name": "Y00",
+                    "op": "coord"
+                  },
+                  "law": "P",
+                  "op": "expectation",
+                  "over": [
+                    "Y00",
+                    "Y01",
+                    "Y10",
+                    "Y11"
+                  ]
+                },
+                "op": "pow",
+                "power": 2
+              },
+              {
+                "body": {
+                  "name": "Y11",
+                  "op": "coord"
+                },
+                "law": "P",
+                "op": "expectation",
+                "over": [
+                  "Y00",
+                  "Y01",
+                  "Y10",
+                  "Y11"
+                ]
+              }
+            ],
+            "op": "div"
+          }
+        ],
+        "op": "add"
+      },
+      "definitions": {
+        "M": {
+          "body": {
+            "args": [
+              {
+                "name": "Y00",
+                "op": "coord"
+              },
+              {
+                "name": "Y01",
+                "op": "coord"
+              },
+              {
+                "name": "Y10",
+                "op": "coord"
+              },
+              {
+                "name": "Y11",
+                "op": "coord"
+              }
+            ],
+            "op": "stack",
+            "shape": [
+              2,
+              2
+            ]
+          },
+          "law": "P",
+          "op": "expectation",
+          "over": [
+            "Y00",
+            "Y01",
+            "Y10",
+            "Y11"
+          ]
+        }
+      },
+      "version": 2
+    },
+    "source_program_sha256": "5cff77917f55a1186996cd5d53c98a73f3fceb944f2e9444be6c15d77b8c5746",
+    "statistical_parameter_domain": "real_exact_rank_open_Schur_chart",
+    "status": "NUMERICALLY_VERIFIED_ONLY",
+    "target_shape": [],
+    "target_value": [
+      "301/6"
+    ],
+    "trusted_compilation": {
+      "conditions": [
+        {
+          "condition": "nonzero locally",
+          "kind": "denominator",
+          "source_path": [
+            1
+          ],
+          "value_at_point": "6"
+        }
+      ],
+      "coordinate_order": [
+        "Y00",
+        "Y01",
+        "Y10",
+        "Y11"
+      ],
+      "differentiation_kernel_proved": false,
+      "mean_expressions": [
+        "M_0**2 + M_0**2/M_3 + M_1**2 + M_2**2 + M_3**2"
+      ],
+      "rule": "affine_gaussian_expectation_then_sympy_diff",
+      "status": "TRUSTED_SYMBOLIC",
+      "target_shape": []
+    },
+    "trusted_compilation_sha256": "258de42aa9abf64454018c7a17b6240ccd40edae1cb910ff4e386ae6f598684e",
+    "version": 1
+  },
+  "family": "lowrank_gaussian",
+  "formal": {
+    "accepted": false,
+    "reason": "skip_formal requested",
+    "status": "SKIPPED"
+  },
+  "reason": "",
+  "record_sha256": "5ea71e4f96058bc05d127e125009c13969bc680cb0812a1da35604f58c9bf301",
+  "request": {
+    "family": "lowrank_gaussian",
+    "model": {
+      "entry_layout": [
+        [
+          "Y00",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Y01",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Y10",
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          "Y11",
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "lowrank_gaussian",
+      "known_covariance": [
+        [
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "2"
+        ]
+      ],
+      "observation_scheme": "fully_observed",
+      "rank": 1,
+      "shape": [
+        2,
+        2
+      ],
+      "version": 1
+    },
+    "point": {
+      "mean": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "6"
+        ]
+      ]
+    },
+    "program": {
+      "body": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "name": "M",
+                    "op": "ref"
+                  },
+                  {
+                    "args": [
+                      {
+                        "name": "M",
+                        "op": "ref"
+                      }
+                    ],
+                    "op": "transpose"
+                  }
+                ],
+                "op": "matmul"
+              }
+            ],
+            "op": "trace"
+          },
+          {
+            "args": [
+              {
+                "base": {
+                  "body": {
+                    "name": "Y00",
+                    "op": "coord"
+                  },
+                  "law": "P",
+                  "op": "expectation",
+                  "over": [
+                    "Y00",
+                    "Y01",
+                    "Y10",
+                    "Y11"
+                  ]
+                },
+                "op": "pow",
+                "power": 2
+              },
+              {
+                "body": {
+                  "name": "Y11",
+                  "op": "coord"
+                },
+                "law": "P",
+                "op": "expectation",
+                "over": [
+                  "Y00",
+                  "Y01",
+                  "Y10",
+                  "Y11"
+                ]
+              }
+            ],
+            "op": "div"
+          }
+        ],
+        "op": "add"
+      },
+      "definitions": {
+        "M": {
+          "body": {
+            "args": [
+              {
+                "name": "Y00",
+                "op": "coord"
+              },
+              {
+                "name": "Y01",
+                "op": "coord"
+              },
+              {
+                "name": "Y10",
+                "op": "coord"
+              },
+              {
+                "name": "Y11",
+                "op": "coord"
+              }
+            ],
+            "op": "stack",
+            "shape": [
+              2,
+              2
+            ]
+          },
+          "law": "P",
+          "op": "expectation",
+          "over": [
+            "Y00",
+            "Y01",
+            "Y10",
+            "Y11"
+          ]
+        }
+      },
+      "version": 2
+    },
+    "version": 1
+  },
+  "request_sha256": "1026895903621ab8ecf4c9ef109099c94504af1981303d563871669877bb2411",
+  "schema": "autoeif_system_request_report_v1",
+  "scope": {
+    "ci_validity_established": false,
+    "clt_established": false,
+    "finite_horizon_experiment": false,
+    "sequential_asymptotic_efficiency_established": false,
+    "statistical_model_tangent_kernel_proved": false,
+    "tangent_connection": "DECLARED"
+  },
+  "status": "NUMERICALLY_VERIFIED_ONLY",
+  "trust": {
+    "compiled_dependencies_authenticated": false,
+    "hashes_authenticate_certificates": false,
+    "symbolic_target_differentiation": "COMPILED_NOT_PROVED_IN_LEAN"
+  }
+}

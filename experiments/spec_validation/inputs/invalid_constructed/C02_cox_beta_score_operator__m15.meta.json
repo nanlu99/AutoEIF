@@ -1,0 +1,6 @@
+{
+ "case": "C02_cox_beta_score_operator",
+ "violated_check": "validate|model _ is Kallus and Uehara_trajectory_policy_value_cox_ph_score_operator'",
+ "intended": "unsupported_combination",
+ "desc": "model.kind := mdp"
+}

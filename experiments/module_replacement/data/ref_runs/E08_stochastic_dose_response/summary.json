@@ -1,0 +1,74 @@
+{
+ "spec_file": "ref_specs/E08_stochastic_dose_response.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "stochastic_dose_response",
+   "outcome": "Y",
+   "treatment": "A",
+   "covariate": "L"
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "Y",
+    "A",
+    "L"
+   ]
+  }
+ },
+ "seconds": 383.5871386528015,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "stochastic_dose_response",
+ "candidate_sha": "e1174c0e2ed022c078cc33af53cace14cdfee660711e96184a2f2c413b84ed62",
+ "derivative_sha": "e1174c0e2ed022c078cc33af53cace14cdfee660711e96184a2f2c413b84ed62",
+ "candidate_sympy": "(Y_star*f_A(A_star)*f_L(L_star) - f_A(A_star)*f_L(L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)) - 2*f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Integral(f_A(A)*Expectation(Y, A, Eq(L, L_star)), (A, -oo, oo)) + f_A_L(A_star, L_star)*Integral(f_L(L)*Expectation(Y, L, Eq(A, A_star)), (L, -oo, oo)))/f_A_L(A_star, L_star)",
+ "candidate_latex": "\\frac{Y_{star} f_{A}{\\left(A_{star} \\right)} f_{L}{\\left(L_{star} \\right)} - f_{A}{\\left(A_{star} \\right)} f_{L}{\\left(L_{star} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = A_{star},\\,L = L_{star}\\right] - 2 f_{A L}{\\left(A_{star},L_{star} \\right)} \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A}{\\left(A \\right)} f_{L}{\\left(L \\right)}\\, dA\\, dL + f_{A L}{\\left(A_{star},L_{star} \\right)} \\int\\limits_{-\\infty}^{\\infty} f_{A}{\\left(A \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L = L_{star}\\right]\\, dA + f_{A L}{\\left(A_{star},L_{star} \\right)} \\int\\limits_{-\\infty}^{\\infty} f_{L}{\\left(L \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; L,\\,A = A_{star}\\right]\\, dL}{f_{A L}{\\left(A_{star},L_{star} \\right)}}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "the discrete (exact) numerical layer is inapplicable to this estimand: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so the candidate's \u03d6(A) and its redraws of A from \u03d6 have no value there; the compact-support continuous layer tests this estimand The continuous layer is therefore the only independent falsification of the compiled derivative."
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose representer is built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The law hypotheses are Kennedy et al.'s own conditions (positivity on the treatment support, a bounded \u03d6); domination is derived (DoseLaw.dom), never assumed.",
+   "The candidate is bound almost surely (Lean's x/0 = 0 differs on the null set {f(A, L) = 0}); CandidateIF.toL2ZeroMean_eq_of_aeEq makes that exactly enough.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant, which defines the same functional on mean-zero scores (binding: EQUAL_MOD_CONSTANT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms f_A_L identified BY NAME within the typed kind's builder vocabulary (no definition check for this route)."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

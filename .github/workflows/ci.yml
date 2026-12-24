@@ -1,0 +1,132 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    env:
+      # Override the development .python-version for every matrix command,
+      # including uv run; a 3.10 job must not silently run the 3.11 pin.
+      UV_PYTHON: ${{ matrix.python-version }}
+      UV_PYTHON_DOWNLOADS: never
+      UV_CACHE_DIR: ${{ github.workspace }}/.cache/uv
+      UV_PROJECT_ENVIRONMENT: ${{ github.workspace }}/.venv
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install sandbox runtime dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up pinned uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.7.13"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+          cache-local-path: ${{ github.workspace }}/.cache/uv
+
+      - name: Install package and tooling
+        id: install
+        run: uv sync --locked --extra dev --extra lint --extra typing
+
+      # Correctness suite. `-ra` prints the reason for every skip; Hypothesis
+      # is a required dependency. `perf` is deselected by pyproject's addopts
+      # because wall-clock budgets are hardware-specific.
+      #
+      # Portable correctness excludes only the formal_resource nodes, which
+      # require the pinned Lean toolchain and exclusive machine resources;
+      # other Lean-gated tests skip visibly when Lean is absent.
+      - name: Run pytest (correctness, incl. property + verifier + mutation tests)
+        run: uv run --no-sync pytest -q -ra -m 'not perf and not sweep and not formal_resource' --junitxml=.cache/ci-results/pytest.xml
+
+      # `scripts/` is linted too: it produces docs/capability.md,
+      # docs/example-outputs.md and results/snapshot/results_snapshot.json, so
+      # a defect there becomes a published number. Lint exclusions live in
+      # pyproject's `per-file-ignores`, each with its reason.
+      - name: Run ruff
+        # Continue collecting independent evidence after a pytest failure,
+        # while preserving the failed job. Never use continue-on-error here.
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: uv run --no-sync ruff check src tests scripts
+
+      - name: Run mypy (non-strict)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: uv run --no-sync mypy src/autoeif
+
+      - name: Upload test outcomes
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-${{ matrix.python-version }}
+          path: .cache/ci-results/pytest.xml
+          include-hidden-files: true
+
+  package:
+    # A separate clean runner keeps packaging checks independent of whether
+    # pytest passed, and avoids ever installing into the source environment.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      UV_PYTHON: "3.11"
+      UV_PYTHON_DOWNLOADS: never
+      UV_CACHE_DIR: ${{ github.workspace }}/.cache/uv
+      UV_PROJECT_ENVIRONMENT: ${{ github.workspace }}/.venv
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Set up pinned uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.7.13"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+          cache-local-path: ${{ github.workspace }}/.cache/uv
+      - name: Install locked source baseline
+        id: install
+        run: uv sync --locked
+      - name: Check isolated wheel and sdist public CLI contracts
+        run: uv run --no-sync python scripts/package_smoke.py
+      - name: Upload packaging diagnostics
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: packaging-diagnostics
+          include-hidden-files: true
+          # Deliberately exclude disposable environments and the uv cache.
+          path: |
+            .cache/package-smoke-*/summary.json
+            .cache/package-smoke-*/*.log
+            .cache/package-smoke-*/runtime-requirements.txt
+            .cache/package-smoke-*/source/*.log
+            .cache/package-smoke-*/wheel/*.log
+            .cache/package-smoke-*/sdist/*.log
+            .cache/package-smoke-*/source/run/*/report.json
+            .cache/package-smoke-*/wheel/run/*/report.json
+            .cache/package-smoke-*/sdist/run/*/report.json
+
+  # There is no `perf` job: the wall-clock budgets in tests/test_perf.py are
+  # hardware-specific. Run them on a quiet machine and adjust the budgets to it:
+  #
+  #     pytest -q -m perf

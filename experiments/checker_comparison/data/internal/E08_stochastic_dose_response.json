@@ -1,0 +1,82 @@
+{
+ "case": "E08_stochastic_dose_response",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "E08_stochastic_dose_response#sys",
+  "ir": "(* (+ (* (E| (A L) (obs Y)) (const -1/1) (density A (obs A)) (density L (obs L))) (* (const -2/1) (intQ (draw (law f_A (coord A Lebesgue)) (law f_L (coord L counting))) (held ) (E| (A L) (obs Y))) (nuisance f_A_L (obs A) (obs L))) (* (density A (obs A)) (density L (obs L)) (obs Y)) (* (intQ (draw (law f_A (coord A Lebesgue))) (held L) (E| (A L) (obs Y))) (nuisance f_A_L (obs A) (obs L))) (* (intQ (draw (law f_L (coord L counting))) (held A) (E| (A L) (obs Y))) (nuisance f_A_L (obs A) (obs L)))) (^ (nuisance f_A_L (obs A) (obs L)) -1))",
+  "ir_sha": "e1174c0e2ed022c078cc33af53cace14cdfee660711e96184a2f2c413b84ed62",
+  "run_candidate_sha": "e1174c0e2ed022c078cc33af53cace14cdfee660711e96184a2f2c413b84ed62",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{Y_{star} f_{A}{\\left(A_{star} \\right)} f_{L}{\\left(L_{star} \\right)} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right] f_{A}{\\left(A_{star} \\right)} f_{L}{\\left(L_{star} \\right)} + f_{A L}{\\left(A_{star},L_{star} \\right)} \\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L_{star}\\right] f_{A}{\\left(A \\right)}\\, dA + f_{A L}{\\left(A_{star},L_{star} \\right)} \\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L\\right] f_{L}{\\left(L \\right)}\\, dL - 2 f_{A L}{\\left(A_{star},L_{star} \\right)} \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A}{\\left(A \\right)} f_{L}{\\left(L \\right)}\\, dA\\, dL}{f_{A L}{\\left(A_{star},L_{star} \\right)}}",
+  "sstr": "(Y_star*f_A(A_star)*f_L(L_star) - Expectation(Y, A_star, L_star)*f_A(A_star)*f_L(L_star) + f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L_star)*f_A(A), (A, -oo, oo)) + f_A_L(A_star, L_star)*Integral(Expectation(Y, A_star, L)*f_L(L), (L, -oo, oo)) - 2*f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo)))/f_A_L(A_star, L_star)",
+  "text_sha256": "b8601ffeb8bd19779b1eb0b1da0c7df73dc54f41989b0da8dadc8b9ddf98b708",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "E08_stochastic_dose_response#ctl:fixed_varpi_missing_term",
+   "key": "ad1e04baa6dda07190a9",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (density A (obs A)) (density L (obs L))) (* (const -1/1) (intQ (draw (law f_A (coord A Lebesgue)) (law f_L (coord L counting))) (held ) (E| (A L) (obs Y)))) (intQ (draw (law f_A (coord A Lebesgue))) (held L) (E| (A L) (obs Y))))",
+   "ir_sha": "fa3d57f4f60989c3ee3214ad3d73b2cfa42dfc11e29f1b3545b60cba546aeb29",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{A}{\\left(A_{star} \\right)} f_{L}{\\left(L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} + \\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L_{star}\\right] f_{A}{\\left(A \\right)}\\, dA - \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A}{\\left(A \\right)} f_{L}{\\left(L \\right)}\\, dA\\, dL",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_A(A_star)*f_L(L_star)/f_A_L(A_star, L_star) + Integral(Expectation(Y, A, L_star)*f_A(A), (A, -oo, oo)) - Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo))",
+   "text_sha256": "5620fa9ca214d29c696d9025bdde27a9cd5ef00fd65551c9b1a16f1d13cbec34"
+  },
+  {
+   "cand_id": "E08_stochastic_dose_response#ctl:missing_PL_term",
+   "key": "8e8d956601eb6926a5ad",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (density A (obs A)) (density L (obs L))) (* (const -1/1) (intQ (draw (law f_A (coord A Lebesgue)) (law f_L (coord L counting))) (held ) (E| (A L) (obs Y)))) (intQ (draw (law f_L (coord L counting))) (held A) (E| (A L) (obs Y))))",
+   "ir_sha": "edb76a3c79be4cf42f4efe924d31441665689082b48e646c6e60cde3027e3517",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{A}{\\left(A_{star} \\right)} f_{L}{\\left(L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} + \\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L\\right] f_{L}{\\left(L \\right)}\\, dL - \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A}{\\left(A \\right)} f_{L}{\\left(L \\right)}\\, dA\\, dL",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_A(A_star)*f_L(L_star)/f_A_L(A_star, L_star) + Integral(Expectation(Y, A_star, L)*f_L(L), (L, -oo, oo)) - Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo))",
+   "text_sha256": "66dbb399cd1e6d9e7913a4cf874bd306f48afb6460990980609c0b1c2d17bf0d"
+  },
+  {
+   "cand_id": "E08_stochastic_dose_response#ctl:xi_uncentered_as_eif",
+   "key": "2b688bba0c05e7bf9ed7",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (density A (obs A)) (density L (obs L))) (intQ (draw (law f_L (coord L counting))) (held A) (E| (A L) (obs Y))))",
+   "ir_sha": "a017f223ddcc95e8762ff35d153c9fe2b5c90b83f5afccd7425652ad0320a366",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{A}{\\left(A_{star} \\right)} f_{L}{\\left(L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} + \\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L\\right] f_{L}{\\left(L \\right)}\\, dL",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_A(A_star)*f_L(L_star)/f_A_L(A_star, L_star) + Integral(Expectation(Y, A_star, L)*f_L(L), (L, -oo, oo))",
+   "text_sha256": "57476af640549a6de823160aae1fe79b5fbc0c81b1bd35d1cd8d239e0c2dafac"
+  },
+  {
+   "cand_id": "E08_stochastic_dose_response#ctl:xi_minus_psi_only",
+   "key": "8e8d956601eb6926a5ad",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (density A (obs A)) (density L (obs L))) (* (const -1/1) (intQ (draw (law f_A (coord A Lebesgue)) (law f_L (coord L counting))) (held ) (E| (A L) (obs Y)))) (intQ (draw (law f_L (coord L counting))) (held A) (E| (A L) (obs Y))))",
+   "ir_sha": "edb76a3c79be4cf42f4efe924d31441665689082b48e646c6e60cde3027e3517",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{A}{\\left(A_{star} \\right)} f_{L}{\\left(L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} + \\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L\\right] f_{L}{\\left(L \\right)}\\, dL - \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A}{\\left(A \\right)} f_{L}{\\left(L \\right)}\\, dA\\, dL",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_A(A_star)*f_L(L_star)/f_A_L(A_star, L_star) + Integral(Expectation(Y, A_star, L)*f_L(L), (L, -oo, oo)) - Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo))",
+   "text_sha256": "66dbb399cd1e6d9e7913a4cf874bd306f48afb6460990980609c0b1c2d17bf0d"
+  },
+  {
+   "cand_id": "E08_stochastic_dose_response#ctl:weight_missing_varpi",
+   "key": "48f3347923f80e1fba33",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A L) (obs Y)) (const -1/1)) (obs Y)) (^ (nuisance f_A_L (obs A) (obs L)) -1) (density L (obs L))) (* (const -2/1) (intQ (draw (law f_A (coord A Lebesgue)) (law f_L (coord L counting))) (held ) (E| (A L) (obs Y)))) (intQ (draw (law f_A (coord A Lebesgue))) (held L) (E| (A L) (obs Y))) (intQ (draw (law f_L (coord L counting))) (held A) (E| (A L) (obs Y))))",
+   "ir_sha": "02f6bd8083ea459a75734b43bf2dc08edf91ffd535af99008f769891e06711bc",
+   "latex": "\\frac{\\left(Y_{star} - \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L_{star}\\right]\\right) f_{L}{\\left(L_{star} \\right)}}{f_{A L}{\\left(A_{star},L_{star} \\right)}} + \\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L_{star}\\right] f_{A}{\\left(A \\right)}\\, dA + \\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A_{star},\\,L\\right] f_{L}{\\left(L \\right)}\\, dL - 2 \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A}{\\left(A \\right)} f_{L}{\\left(L \\right)}\\, dA\\, dL",
+   "sstr": "(Y_star - Expectation(Y, A_star, L_star))*f_L(L_star)/f_A_L(A_star, L_star) + Integral(Expectation(Y, A, L_star)*f_A(A), (A, -oo, oo)) + Integral(Expectation(Y, A_star, L)*f_L(L), (L, -oo, oo)) - 2*Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo))",
+   "text_sha256": "5728066d7f1e8ccfce2cda989702449d3b59cae2e8b8995a2628bdc95c0e7897"
+  }
+ ]
+}

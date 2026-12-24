@@ -1,0 +1,7 @@
+{
+ "case": "C02_cox_beta_score_operator",
+ "violated_check": "validate|explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them",
+ "src": "C02_cox_beta_score_operator__11e5fa44d13685b3c540",
+ "model": "Qwen3.8-27B",
+ "orig_detail": "the translated specification is not valid: explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them"
+}

@@ -1,0 +1,170 @@
+{
+ "case": "A01_constant",
+ "correct": {
+  "cand_id": "A01_constant#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 108.69146919250488,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "constant_functional_full_tangent",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff",
+   "candidate_ir": "(const 0/1)",
+   "warnings": [],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "c763009b0d0f00ccade455261840f41d566b0cfd7b2a13f3b798ab984db054ff"
+ },
+ "wrong": {
+  "A01_constant#ctl:nonzero_mean_gradient_Y_minus_EY": {
+   "outcome": "rejected_numerical",
+   "seconds": 0.08884119987487793,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "",
+    "error": "",
+    "route_unsupported_reason": "constant_functional_full_tangent: candidate for a constant functional must be identically zero; got Add(args=(Mul(args=(Expectation(body=Obs(name='Y')), Const(value=Fraction(-1, 1)))), Obs(name='Y'))); scalar_estimating_equation_threshold: estimand kind 'constant' is not 'estimating_equation'; scalar_estimating_equation_smooth: estimand kind 'constant' is not 'estimating_equation'; representer_spanned_tangent: model kind 'nonparametric' is not 'score_span'; projected_spanned_tangent: model kind 'nonparametric' is not 'score_span'; representer_full_tangent: no Riesz representer is encoded for estimand kind 'constant'; the derivative's representer must be derivable from the estimand for this route; expression_representer_full_tangent: the estimand is not an expression program; mar_mean_library_adapter: estimand kind 'constant' is not 'mar_mean'; contrast_of_arms: estimand kind 'constant' is not 'ate'; this route composes exactly two potential-outcome arms; nuisance_representer_full_tangent: no nuisance-carrying representer is encoded for estimand kind 'constant'; fixed_reference_selected_mean: estimand kind 'constant' is not the fixed-reference selected mean; optimal_rule_value_strict: estimand kind 'constant' is not the optimal-rule value; incremental_propensity_mean: estimand kind 'constant' is not the incremental propensity mean; modified_treatment_policy_mean: estimand kind 'constant' is not the single-time modified-treatment-policy mean; incremental_propensity_longitudinal: estimand kind 'constant' is not the two-stage incremental propensity mean; modified_treatment_policy_longitudinal: estimand kind 'constant' is not the two-stage modified treatment policy; stochastic_mediation_tilt: estimand kind 'constant' is not the stochastic mediation parameter under a tilt; transported_mediation: estimand kind 'constant' is not the transported mediation parameter; shifted_policy_mean: estimand kind 'constant' is not the continuous shifted-policy mean; stochastic_dose_response: estimand kind 'constant' is not the stochastic dose-response surrogate; cox_score_root: estimand kind 'constant' is not the Cox score root; cox_score_operator: estimand kind 'constant' is not the Cox coefficient through the score operator; trajectory_policy_value: estimand kind 'constant' is not the value of a fixed evaluation policy over a trajectory; discounted_policy_value: estimand kind 'constant' is not the discounted policy value",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification FAILED: law 'uniform', score 'Y', path 'affine': d\u03a8/dt = 0 but \u222b\u03c6\u00b7s dP = 0.33333333; error 3.333e-01 does not shrink with the step size; law 'uniform', score 'Y', path 'exp_tilt': d\u03a8/dt = 0 but \u222b\u03c6\u00b7s dP = 0.33333333; error 3.333e-01 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "14 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1),): dPsi/dt=0.000000 vs phi=-1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1),): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] score dir e0-e1: dPsi/dt=0.000000 vs <phi,s>=-0.333333 (err 3.333e-01, errors ['3.33e-01', '3.33e-01', '3.33e-01', '3.33e-01'])",
+     "[uniform] score dir e0-e2: dPsi/dt=0.000000 vs <phi,s>=-0.666667 (err 6.667e-01, errors ['6.67e-01', '6.67e-01', '6.67e-01', '6.67e-01'])",
+     "[skewed] point_mass at (Fraction(0, 1),): dPsi/dt=0.000000 vs phi=-1.333333 (err 1.333e+00, errors ['1.33e+00', '1.33e+00', '1.33e+00', '1.33e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 1.9851485148514851,
+     "max_relative_error": 1.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": null,
+    "formal_reason": null,
+    "formal_type_checked": null,
+    "formal_artifact_path": null,
+    "certification_basis": null,
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "reused_pool_run": false
+  },
+  "A01_constant#ctl:uncentered_constant_c": {
+   "outcome": "rejected_numerical",
+   "seconds": 0.021511554718017578,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "",
+    "error": "",
+    "route_unsupported_reason": "constant_functional_full_tangent: candidate for a constant functional must be identically zero; got Const(value=Fraction(1, 1)); scalar_estimating_equation_threshold: estimand kind 'constant' is not 'estimating_equation'; scalar_estimating_equation_smooth: estimand kind 'constant' is not 'estimating_equation'; representer_spanned_tangent: model kind 'nonparametric' is not 'score_span'; projected_spanned_tangent: model kind 'nonparametric' is not 'score_span'; representer_full_tangent: no Riesz representer is encoded for estimand kind 'constant'; the derivative's representer must be derivable from the estimand for this route; expression_representer_full_tangent: the estimand is not an expression program; mar_mean_library_adapter: estimand kind 'constant' is not 'mar_mean'; contrast_of_arms: estimand kind 'constant' is not 'ate'; this route composes exactly two potential-outcome arms; nuisance_representer_full_tangent: no nuisance-carrying representer is encoded for estimand kind 'constant'; fixed_reference_selected_mean: estimand kind 'constant' is not the fixed-reference selected mean; optimal_rule_value_strict: estimand kind 'constant' is not the optimal-rule value; incremental_propensity_mean: estimand kind 'constant' is not the incremental propensity mean; modified_treatment_policy_mean: estimand kind 'constant' is not the single-time modified-treatment-policy mean; incremental_propensity_longitudinal: estimand kind 'constant' is not the two-stage incremental propensity mean; modified_treatment_policy_longitudinal: estimand kind 'constant' is not the two-stage modified treatment policy; stochastic_mediation_tilt: estimand kind 'constant' is not the stochastic mediation parameter under a tilt; transported_mediation: estimand kind 'constant' is not the transported mediation parameter; shifted_policy_mean: estimand kind 'constant' is not the continuous shifted-policy mean; stochastic_dose_response: estimand kind 'constant' is not the stochastic dose-response surrogate; cox_score_root: estimand kind 'constant' is not the Cox score root; cox_score_operator: estimand kind 'constant' is not the Cox coefficient through the score operator; trajectory_policy_value: estimand kind 'constant' is not the value of a fixed evaluation policy over a trajectory; discounted_policy_value: estimand kind 'constant' is not the discounted policy value",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "ee1f234a68d212ff720f2c77a0da65ad3d6bb50d033d504ca732df0a1d5b784b",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification FAILED: law 'uniform': E_P[\u03c6] = 1.000e+00 \u2260 0; law 'smooth-unimodal': E_P[\u03c6] = 1.000e+00 \u2260 0",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "12 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] E_P[phi] = 1.000e+00 != 0",
+     "[uniform] point_mass at (Fraction(0, 1),): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1),): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(2, 1),): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[skewed] E_P[phi] = 1.000e+00 != 0"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 1.0,
+     "max_derivative_error": 1.0,
+     "max_relative_error": 1.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": null,
+    "formal_reason": null,
+    "formal_type_checked": null,
+    "formal_artifact_path": null,
+    "certification_basis": null,
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "ee1f234a68d212ff720f2c77a0da65ad3d6bb50d033d504ca732df0a1d5b784b",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "ee1f234a68d212ff720f2c77a0da65ad3d6bb50d033d504ca732df0a1d5b784b",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

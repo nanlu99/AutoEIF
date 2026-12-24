@@ -1,0 +1,7 @@
+{
+ "case": "E04_transported_mediation",
+ "violated_check": "from_dict|_ must be a non-empty string",
+ "src": "E04_transported_mediation__d554376a9efc4367edfb",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.intermediate' must be a non-empty string"
+}

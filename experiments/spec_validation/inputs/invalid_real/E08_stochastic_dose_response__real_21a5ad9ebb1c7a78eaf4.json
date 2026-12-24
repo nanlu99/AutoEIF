@@ -1,0 +1,72 @@
+{
+ "estimand": {
+  "kind": "expression",
+  "program": {
+   "version": 1,
+   "definitions": {
+    "Mu": {
+     "op": "conditional_expectation",
+     "body": {
+      "op": "expectation",
+      "body": {
+       "op": "coord",
+       "name": "Y"
+      },
+      "over": [
+       "L",
+       "A"
+      ],
+      "law": "P"
+     },
+     "given": [
+      "L",
+      "A"
+     ]
+    },
+    "PMarg": {
+     "op": "coordinate",
+     "name": "P_L"
+    },
+    "MDP": {
+     "op": "coordinate",
+     "name": "P_A"
+    }
+   },
+   "body": {
+    "op": "sub",
+    "args": [
+     {
+      "op": "coordinate",
+      "name": "Mu"
+     },
+     {
+      "op": "coordinate",
+      "name": "PMarg"
+     }
+    ]
+   }
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L",
+   "A",
+   "Y"
+  ],
+  "assumptions": [
+   "E_P[Y^2] < inf",
+   "For P-almost every l, the conditional law of A given L = l has a density p_P(a | l) with respect to Lebesgue measure on A, and there is a constant c > 0 such that c <= p_P(a | l) <= 1/c for all a in A and P-almost every l."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] is finite."
+   },
+   {
+    "kind": "other",
+    "text": "Each P-almost every l, the law of P(a | l) has density p_P(a | l) with respect to Lebesgue measure, and c <= p_P(a | l) <= 1/c for all a in A."
+   }
+  ]
+ }
+}

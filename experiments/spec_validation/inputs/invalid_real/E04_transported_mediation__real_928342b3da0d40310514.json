@@ -1,0 +1,105 @@
+{
+ "estimand": {
+  "kind": "expression",
+  "program": {
+   "version": 1,
+   "definitions": {},
+   "laws": {
+    "P": {
+     "kind": "nonparametric",
+     "coordinates": [
+      "S",
+      "W",
+      "A",
+      "Z",
+      "M",
+      "SY"
+     ],
+     "structured_assumptions": [
+      {
+       "kind": "other",
+       "text": "E_P[S Y^2] < ∞"
+      },
+      {
+       "kind": "other",
+       "text": "P(S = 0) > 0"
+      },
+      {
+       "kind": "positivity",
+       "treatment": "A",
+       "given": [
+        "W",
+        "S"
+       ],
+       "levels": [
+        "a'",
+        "a*"
+       ]
+      },
+      {
+       "kind": "other",
+       "text": "Product measure P(dz | A = a′, W = w, S = 0) ⊗ P(dm | A = a*, W = w, S = 0) is dominated by C times the joint conditional law as measures."
+      }
+     ]
+    }
+   },
+   "body": {
+    "op": "expectation",
+    "body": {
+     "op": "parameter",
+     "name": "b"
+    },
+    "over": [
+     "W"
+    ],
+    "law": "P",
+    "given": [
+     "S"
+    ]
+   }
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "S",
+   "W",
+   "A",
+   "Z",
+   "M",
+   "SY"
+  ],
+  "assumptions": [
+   "E_P[S Y^2] < ∞",
+   "P(S = 0) > 0",
+   "P(A = a | W, S = 0) ≥ c > 0 and P(S = 1 | W, A = a′, Z, M) ≥ c > 0 for a ∈ {a′, a*}.",
+   "Product measure P(dz | A = a′, W = w, S = 0) ⊗ P(dm | A = a*, W = w, S = 0) is dominated by C times the joint conditional law as measures."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "other",
+    "text": "E_P[S Y^2] < ∞"
+   },
+   {
+    "kind": "other",
+    "text": "P(S = 0) > 0"
+   },
+   {
+    "kind": "positivity",
+    "treatment": "A",
+    "given": [
+     "W",
+     "S"
+    ],
+    "levels": [
+     "a'",
+     "a*"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "Product measure P(dz | A = a′, W = w, S = 0) ⊗ P(dm | A = a*, W = w, S = 0) is dominated by C times the joint conditional law as measures."
+   }
+  ]
+ }
+}

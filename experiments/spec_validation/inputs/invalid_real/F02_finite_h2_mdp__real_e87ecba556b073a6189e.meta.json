@@ -1,0 +1,7 @@
+{
+ "case": "F02_finite_h2_mdp",
+ "violated_check": "from_dict|_ must be a list of _ triples, in time order",
+ "src": "F02_finite_h2_mdp__e87ecba556b073a6189e",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.stages' must be a list of [state, action, reward] triples, in time order"
+}

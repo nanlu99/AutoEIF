@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.9, pytest-9.1.1, pluggy-1.6.0
+rootdir: <path>
+configfile: pyproject.toml
+plugins: hypothesis-6.168.0, xdist-3.8.0
+collected 44 items / 40 deselected / 4 selected
+
+benchmarks/regression_suite/runner/test_registered_cases.py ....         [100%]
+
+- generated xml file: <path> -
+======================= 4 passed, 40 deselected in 1.02s =======================
+exit=0

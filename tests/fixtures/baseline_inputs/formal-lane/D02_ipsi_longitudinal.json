@@ -1,0 +1,107 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:57:54+00:00",
+  "tree_digest": "ba734b25dd258336"
+ },
+ "benchmark_id": "D02_ipsi_longitudinal",
+ "comparison_status": "SYMBOLICALLY_EQUIVALENT_AFTER_REFOLD",
+ "declared_entry_surface": "dsl",
+ "entry_surface": "dsl",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "B",
+ "error": "",
+ "expression_size": {
+  "chars": 143967,
+  "nodes": 24131,
+  "ops": 10097
+ },
+ "family": "D",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "5bf90b8ae7261477775359bbbaa20b59600dbf6dcc8b811fc346c6e7f506c3bd",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "closure rule leaf: definition of a registered conditional mean",
+     "closure rule binary: the declared binary coordinates take values in {0, 1}; definition of a conditional pmf (which sums to one over {0, 1})",
+     "closure rule refine: tower property; Bayes' rule for the conditional law of the refining coordinates (densities positive where divided)",
+     "closure rule linear: linearity of conditional expectation (integrability)",
+     "closure rule recognise: definition of a registered conditional mean / of the target",
+     "binary split over the stage-one treatment: f(A\u2081) = A\u2081 f(1) + (1 \u2212 A\u2081) f(0) for A\u2081 \u2208 {0, 1}"
+    ]
+   },
+   "checks": [
+    "structure: H\u2081 = X1, H\u2082 = (X1, A1, X2); \u03c0\u2081 = E[A1 | H\u2081] in the integrand; \u03c0\u2082 = E[A2 | H\u2082] and \u03bc = E[Y | H\u2082, A2] inside the pseudo-regressions; \u03b4 = delta",
+    "functional: compiler.lower(DSL) == compiler.lower(the production two-stage target) up to bound-variable names"
+   ],
+   "spec": {
+    "estimand": {
+     "delta": "delta",
+     "kind": "incremental_propensity_longitudinal",
+     "outcome": "Y",
+     "stages": [
+      [
+       "X1",
+       "A1"
+      ],
+      [
+       "X2",
+       "A2"
+      ]
+     ]
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "X1",
+      "A1",
+      "X2",
+      "A2",
+      "Y"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": "UNSUPPORTED",
+   "finite": "PASS"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "incremental_propensity_longitudinal",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "(-A1_star*delta**2*f_X1_A1(X1_star, 0)*f_X1_A1(X1_star, 1)**2*f_X1_A1_X2_A2(X1_star, 0, X2_star, 0)*f_X1_A1_X2_A2(X1_sta...",
+ "raw_output_chars": 143967,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_EQUIVALENT_FORM"
+}

@@ -1,0 +1,83 @@
+{
+ "spec_file": "ref_specs/A11_potential_outcome_mean.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "potential_outcome_mean",
+   "outcome": "Y",
+   "treatment": "X",
+   "covariate": "Z",
+   "level": 1
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "Y",
+    "X",
+    "Z"
+   ],
+   "assumptions": [
+    "Observations are i.i.d. draws from P.",
+    "No unmeasured confounding: Y(1) is independent of X given Z.",
+    "Positivity: P(X = 1 | Z) > 0 almost surely.",
+    "Consistency: the observed Y equals Y(X)."
+   ]
+  }
+ },
+ "seconds": 109.22467064857483,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "mar_mean_library_adapter",
+ "candidate_sha": "579e9edcf6df9a5a512d7cdbbbfff1f462b6dcc7dc78fde26f4809b46e2f29f7",
+ "derivative_sha": "579e9edcf6df9a5a512d7cdbbbfff1f462b6dcc7dc78fde26f4809b46e2f29f7",
+ "candidate_sympy": "(Y_star*KroneckerDelta(1, X_star) - psi_1*pi1(Z_star) + m1(Z_star)*pi1(Z_star) - m1(Z_star)*KroneckerDelta(1, X_star))/pi1(Z_star)",
+ "candidate_latex": "\\frac{Y_{star} \\delta_{1 X_{star}} - \\psi_{1} \\pi_{1}{\\left(Z_{star} \\right)} + m_{1}{\\left(Z_{star} \\right)} \\pi_{1}{\\left(Z_{star} \\right)} - m_{1}{\\left(Z_{star} \\right)} \\delta_{1 X_{star}}}{\\pi_{1}{\\left(Z_{star} \\right)}}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'potential_outcome_mean'; the continuous layer covers these estimand kinds: cdf, constant, covariance, estimating_equation, expected_conditional_variance, iterated_mean, mean, moment, polynomial_moment, ratio_of_means, variance"
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "DECLARED",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "MISSING LEMMA, NAMED. For a target-derivative certificate this route needs (i) `marMeanBounded_\u03a8 \u03c0 C Q = marMean_\u03a8 \u03c0 Q` for every Q in a neighbourhood of P along a stated path class \u2014 not merely at P, which is all `marMeanBounded_\u03a8_eq_marMean_\u03a8` gives \u2014 and (ii) a transfer of `HasDerivAt` / `derivative_spec` across that equality. Neither is proved, so the field is NONE.",
+   "The Lean functional is StatLean's `marMean_\u03a8 \u03c0`, the IPW mean. That it coincides with the declared g-formula estimand rests on the theorem's own `MARPropensity` / `MARRegression` hypotheses, which are model assumptions surfaced in the report.",
+   "THE PATH CLASS. The derivative that the certificate is stated against is that of the globally clipped extension `marMeanBounded_\u03a8 \u03c0 C`, which equals the declared estimand at P under the a.e. bound `h_ipwBddAE` but not along paths that leave the bound. The derivative of the declared functional is therefore established along the QMD paths on which the clip stays inactive.",
+   "The tangent space `marObservedTangent Q r` is built from the coarsening model rather than declared by AutoEIF; the correspondence between it and AutoEIF's declared nonparametric model is not itself proved here, which is why the tangent connection stays `declared`.",
+   "BINDINGS. The coordinate names, the response event, the arm's treatment level and each nuisance's meaning are bound inside the Lean file (`coordOut`, `coordTrt`, `coordCov`, `armLevel`, `armIndicator`, `coordOut_missing`) rather than substituted away in Python. Generating this route for a different arm level makes `armIndicator` false and the certificate fails to compile.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant, which defines the same functional on mean-zero scores (binding: EQUAL_MOD_CONSTANT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

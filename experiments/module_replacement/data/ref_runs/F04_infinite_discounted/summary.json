@@ -1,0 +1,109 @@
+{
+ "spec_file": "ref_specs/F04_infinite_discounted.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "discounted_policy_value",
+   "state": "S",
+   "action": "A",
+   "reward": "R",
+   "next_state": "S_next",
+   "policy": "pi_e",
+   "initial_law": "nu0",
+   "gamma": "1/2",
+   "state_measure": "lebesgue"
+  },
+  "model": {
+   "kind": "factorized",
+   "observation": [
+    "S",
+    "A",
+    "R",
+    "S_next"
+   ],
+   "conditional_independence": "declared",
+   "factors": [
+    {
+     "of": "S",
+     "given": [],
+     "status": "unrestricted"
+    },
+    {
+     "of": "A",
+     "given": [
+      "S"
+     ],
+     "status": "unrestricted"
+    },
+    {
+     "of": "R",
+     "given": [
+      "S",
+      "A"
+     ],
+     "status": "unrestricted"
+    },
+    {
+     "of": "S_next",
+     "given": [
+      "S",
+      "A"
+     ],
+     "status": "unrestricted"
+    }
+   ]
+  }
+ },
+ "seconds": 389.85990953445435,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "discounted_policy_value",
+ "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+ "derivative_sha": "0d1a8b8e1987b4d1e55d568a5f1ed577942b842b3155a9f9605620f94085b542",
+ "candidate_sympy": "(R_star - q(S_star, A_star) + v(S_next_star)/2)*eta(S_star, A_star)*w(S_star)",
+ "candidate_latex": "\\left(R_{star} - q{\\left(S_{star},A_{star} \\right)} + \\frac{v{\\left(S_{next star} \\right)}}{2}\\right) \\eta{\\left(S_{star},A_{star} \\right)} w{\\left(S_{star} \\right)}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "PROVED",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative: hRepr is rendered from the derivation's own derivative node (the fixed-point pass's representer before its definitional rewriting) and bound by rfl; it is proved a.s. equal to the prelude's representer, so \u03a8 \u2192 D\u03a8 is the compiler's symbolic step and nothing else is assumed about it.",
+   "The tangent space is derived from the declared model in Lean: every generator is the score of a QMD path through P whose laws satisfy the model's clause (bounded tilts preserve s\u2032 \u27c2 r | s, a, and the (s, a)-law for their model M_3b), and the tangent space is their closed span (the StatLean complement inlined byte for byte from lean/statlean_ext). As the prelude states: the tilted laws are checked against the clause(s), not against DiscountedOPELaw's regularity fields (densities, w \u2264 C_w, \u03b7 \u2264 C_\u03b7).",
+   "The law hypotheses are Kallus and Uehara's (2022) model clauses plus the regularity and overlap conditions (w \u2264 C_w, \u03b7 \u2264 C_\u03b7, without division); everything the proof uses beyond them is derived.",
+   "The candidate is bound pointwise (it is Kallus and Uehara's (2022) Theorem 3 function, by ring); the compiled derivative almost surely.",
+   "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

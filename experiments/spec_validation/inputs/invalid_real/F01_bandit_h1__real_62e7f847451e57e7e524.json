@@ -1,0 +1,39 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S",
+  "policy": "π^e",
+  "initial_law": "P^e",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R"
+  ],
+  "factors": [
+   {
+    "coordinate": "S",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "A",
+    "status": "known"
+   },
+   {
+    "coordinate": "R",
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Bounded rewards: 0 ≤ R ≤ R_{max} almost surely.",
+   "Overlap: π^e(a | s) ≤ C π^b(a | s) for P_S ⊗ σ_{A}-almost every (s, a)."
+  ]
+ }
+}

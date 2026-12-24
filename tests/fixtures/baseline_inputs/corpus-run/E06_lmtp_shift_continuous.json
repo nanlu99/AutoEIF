@@ -1,0 +1,159 @@
+{
+  "benchmark_id": "E06_lmtp_shift_continuous",
+  "family": "E",
+  "short_name": "Shift LMTP on a continuous exposure - the valid twin of E05",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "frontier",
+  "declared_entry_surface": "dsl",
+  "started_at": 1790412054.384221,
+  "finished_at": 1790412054.705988,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "PASS_REFERENCE_MATCH",
+  "equivalence_level": "A",
+  "comparison_status": "EXACT_REFERENCE_FORM",
+  "numerical_status": "NOT_ATTEMPTED",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 0.32174498913809657,
+  "derivation_seconds": 0.14202678482979536,
+  "raw_output": "(Y_star*f_A_L(A_star - delta, L_star) - f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Expectation(Y, Eq(A, A_star + delta), Eq(L, L_star)) - f_A_L(A_star - delta, L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)))/f_A_L(A_star, L_star)",
+  "normalized_output": "(Y_star*f_A_L(A_star - delta, L_star) - f_A_L(A_star, L_star)*Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo)) + f_A_L(A_star, L_star)*Expectation(Y, Eq(A, A_star + delta), Eq(L, L_star)) - f_A_L(A_star - delta, L_star)*Expectation(Y, Eq(A, A_star), Eq(L, L_star)))/f_A_L(A_star, L_star)",
+  "latex_output": "\\frac{{Y^{\\ast}} f_{A L}{\\left({A^{\\ast}} - \\delta,{L^{\\ast}} \\right)} - f_{A L}{\\left({A^{\\ast}},{L^{\\ast}} \\right)} \\int\\limits_{-\\infty}^{\\infty}\\int\\limits_{-\\infty}^{\\infty} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A,\\,L\\right] f_{A L}{\\left(A - \\delta,L \\right)}\\, dA\\, dL + f_{A L}{\\left({A^{\\ast}},{L^{\\ast}} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = {A^{\\ast}} + \\delta,\\,L = {L^{\\ast}}\\right] - f_{A L}{\\left({A^{\\ast}} - \\delta,{L^{\\ast}} \\right)} \\mathbb{E}\\!\\left[Y \\;\\middle|\\; A = {A^{\\ast}},\\,L = {L^{\\ast}}\\right]}{f_{A L}{\\left({A^{\\ast}},{L^{\\ast}} \\right)}}",
+  "expression_size": {
+    "ops": 23,
+    "nodes": 73,
+    "chars": 317
+  },
+  "profile": {
+    "available": true,
+    "reason": "",
+    "total_seconds": 0.0739,
+    "peak_ops": 72,
+    "biggest_reduction_pass": "refold",
+    "passes": [
+      {
+        "pass": "input",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": null,
+        "ops": 11,
+        "nodes": 45,
+        "chars": 172
+      },
+      {
+        "pass": "lower",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 11,
+        "nodes": 45,
+        "chars": 172
+      },
+      {
+        "pass": "gateaux_diff",
+        "seconds": 0.0009,
+        "ok": true,
+        "error": "",
+        "ops_delta": -54,
+        "ops": 65,
+        "nodes": 197,
+        "chars": 732
+      },
+      {
+        "pass": "sift",
+        "seconds": 0.0,
+        "ok": true,
+        "error": "",
+        "ops_delta": -7,
+        "ops": 72,
+        "nodes": 241,
+        "chars": 991
+      },
+      {
+        "pass": "refold",
+        "seconds": 0.003,
+        "ok": true,
+        "error": "",
+        "ops_delta": 32,
+        "ops": 40,
+        "nodes": 138,
+        "chars": 589
+      },
+      {
+        "pass": "expectation_recognition",
+        "seconds": 0.0237,
+        "ok": true,
+        "error": "",
+        "ops_delta": 17,
+        "ops": 23,
+        "nodes": 73,
+        "chars": 317
+      },
+      {
+        "pass": "identity_fixed_point",
+        "seconds": 0.0198,
+        "ok": true,
+        "error": "",
+        "ops_delta": 0,
+        "ops": 23,
+        "nodes": 73,
+        "chars": 317
+      }
+    ]
+  },
+  "comparison": {
+    "status": "EXACT_REFERENCE_FORM",
+    "level": "A",
+    "difference": "0",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "both already centred",
+    "detail": "\u03c6_auto \u2212 \u03c6_ref reduces to 0 by algebraic normalisation alone"
+  },
+  "numerical": {
+    "status": "NOT_ATTEMPTED"
+  },
+  "reference_selfcheck": "NOT_ATTEMPTED",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "SYMBOLIC_ONLY: this case declares no numerical plan, so the formula is checked by symbolic comparison alone; a disagreement here has no independent numerical adjudication",
+    "symbolic equality by algebra alone"
+  ],
+  "adjudication": {
+    "formula_agreement": "EXACT_REFERENCE_FORM",
+    "numerical_evidence": "NOT_ATTEMPTED",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:40:55+00:00"
+  }
+}

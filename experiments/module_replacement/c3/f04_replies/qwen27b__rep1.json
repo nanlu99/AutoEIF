@@ -1,0 +1,12 @@
+{
+ "case": "F04_infinite_discounted",
+ "model": "Qwen3.8-27B",
+ "model_tag": "qwen27b",
+ "rep": 1,
+ "seed": 101,
+ "raw_record_sha256": "cacbb95bb4efc47e1d364192c41c73c9084ea7f8f62d9082e06a4348a97dc6ec",
+ "prompt_sha256": "19b521f78b5c42b00b73505e6c1fe02c08ccc17a272596abc90fb51676bb8cd2",
+ "finish_reason": "stop",
+ "raw_text": "\n\n{\"phi\": \"(R_star - Expectation(R, A_star, S_star))*d_e(S_star, A_star)/f_S_A(S_star, A_star) + (v(S_next_star) - Expectation(v(S_next), A_star, S_star))*d_e(S_star, A_star)/(2*f_S_A(S_star, A_star))\"}",
+ "phi": "(R_star - Expectation(R, A_star, S_star))*d_e(S_star, A_star)/f_S_A(S_star, A_star) + (v(S_next_star) - Expectation(v(S_next), A_star, S_star))*d_e(S_star, A_star)/(2*f_S_A(S_star, A_star))"
+}

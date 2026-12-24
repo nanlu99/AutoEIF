@@ -1,0 +1,1 @@
+(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (nuisance y (obs X))) (* (indicator (obs R) 1/1) (nuisance p_0 (obs X)) (obs Y))) (^ (nuisance f_X_R (obs X) (const 1/1)) -1))

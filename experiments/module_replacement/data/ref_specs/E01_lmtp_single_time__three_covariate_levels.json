@@ -1,0 +1,40 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_mean",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "L",
+  "levels": [
+   0,
+   1,
+   2
+  ],
+  "covariate_levels": [
+   0,
+   1,
+   2
+  ],
+  "policy": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "A",
+   "L"
+  ]
+ }
+}

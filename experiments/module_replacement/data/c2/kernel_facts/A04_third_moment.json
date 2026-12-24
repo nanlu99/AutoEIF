@@ -1,0 +1,22 @@
+{
+ "case": "A04_third_moment",
+ "kind": "moment",
+ "model": "nonparametric",
+ "observation": [
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.2024393081665039,
+ "raw": "Y_star**3 - Expectation(Y**3)",
+ "raw_srepr": "Add(Pow(Symbol('Y_star', real=True), Integer(3)), Mul(Integer(-1), Expectation(Pow(Symbol('Y', real=True), Integer(3)))))",
+ "compiled": "Y_star**3 - Expectation(Y**3)",
+ "compiled_srepr": "Add(Pow(Symbol('Y_star', real=True), Integer(3)), Mul(Integer(-1), Expectation(Pow(Symbol('Y', real=True), Integer(3)))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

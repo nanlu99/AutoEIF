@@ -1,0 +1,95 @@
+{
+  "lane": "ordinary",
+  "benchmark_id": "B04_average_density_value",
+  "family": "B",
+  "short_name": "Average density value (point-mass path leaves the model)",
+  "expected_behavior": "REFUSE_OUTSIDE_MODEL_COVERAGE",
+  "difficulty": "hard",
+  "declared_entry_surface": "dsl",
+  "started_at": 1798071055.2675865,
+  "finished_at": 1798071055.6898901,
+  "run_id": "20261224T001055-3410283",
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "PASS_CORRECT_REFUSAL",
+  "equivalence_level": "NA",
+  "comparison_status": "NOT_ATTEMPTED",
+  "numerical_status": "NOT_ATTEMPTED",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "dsl",
+  "runtime_seconds": 0.42227571608964354,
+  "derivation_seconds": 0.11126649903599173,
+  "raw_output": "",
+  "normalized_output": "",
+  "latex_output": "",
+  "expression_size": {},
+  "profile": {},
+  "comparison": {},
+  "numerical": {},
+  "reference_selfcheck": "NOT_ATTEMPTED",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "restricted_efficiency_status": "",
+  "dependency_contract": {
+    "available": false,
+    "reason": "no derivation ran: AutoEIF refused the point-mass path before differentiating (INADMISSIBLE_POINT_MASS_PATH)"
+  },
+  "assumptions": [],
+  "warnings": [],
+  "error": "PathAdmissibilityError: The point-mass path F_eps = (1-eps)F + eps*delta leaves the model: Z is continuous, the contaminated law has an atom and no Lebesgue density, and the target integrates a power 2 of the density at the same point, so its value along the path contains Integral(DiracDelta(Z - Z_star)**2, (Z, -oo, oo)), which is not finite. psi(F_eps) is undefined for every eps != 0, so no derivative along this path exists. This is not a statement that psi has no influence function; differentiate along dominated paths (derive(..., path='dominated')) instead.",
+  "traceback": "",
+  "notes": [
+    "AutoEIF declined with an established objection to candidate validity"
+  ],
+  "adjudication": {
+    "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+    "obstruction_evidence": "{\"computation_failed\": [], \"declined\": \"DECLINED_WITH_STATED_REASON\", \"discharged_conditions\": [], \"engine_verdict\": \"\", \"established_obstructions\": [\"INADMISSIBLE_POINT_MASS_PATH\"], \"has_established_obstruction\": true, \"has_justification_gap\": false, \"has_open_condition\": false, \"has_typed_mathematical_reason\": true, \"justification_gaps\": [], \"open_conditions\": [], \"regularity_status\": \"\", \"undecided\": [], \"unsupported_capability\": []}",
+    "path_obstruction": {
+      "kind": "INADMISSIBLE_POINT_MASS_PATH",
+      "coordinate": "Z",
+      "order": 2,
+      "witness": "Integral(DiracDelta(Z - Z_star)**2, (Z, -oo, oo))",
+      "statement": "The point-mass path F_eps = (1-eps)F + eps*delta leaves the model: Z is continuous, the contaminated law has an atom and no Lebesgue density, and the target integrates a power 2 of the density at the same point, so its value along the path contains Integral(DiracDelta(Z - Z_star)**2, (Z, -oo, oo)), which is not finite. psi(F_eps) is undefined for every eps != 0, so no derivative along this path exists. This is not a statement that psi has no influence function; differentiate along dominated paths (derive(..., path='dominated')) instead.",
+      "target": "Expectation(target=Density(rv=RV(name='Z', continuous=True)), given=(), over=())",
+      "model": "absolutely continuous laws for the continuous coordinates"
+    },
+    "numerical_evidence": "NOT_ATTEMPTED",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [
+      "INADMISSIBLE_POINT_MASS_PATH"
+    ],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "OPEN_OBLIGATION_RECORDED"
+  },
+  "formal": {},
+  "phase_seconds": {
+    "derive": 0.11126649903599173,
+    "contract": null,
+    "compare": null,
+    "numeric": null,
+    "normalise": null,
+    "profile": null
+  },
+  "raw_output_chars": 0,
+  "_shard_provenance": {
+    "commit": "5f6197415661e830df6e764c3219367f781a082a",
+    "commit_short": "5f6197415661",
+    "commit_source": "supplied",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-12-24T00:10:55+00:00"
+  }
+}

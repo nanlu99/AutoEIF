@@ -1,0 +1,166 @@
+{
+ "estimand": {
+  "kind": "expression",
+  "program": {
+   "version": 1,
+   "definitions": {
+    "source_population_outcome_regression": {
+     "op": "expectation",
+     "body": {
+      "op": "conditional_expectation",
+      "body": {
+       "op": "ref",
+       "name": "Y"
+      },
+      "given": [
+       "W",
+       "M",
+       "Z"
+      ],
+      "law": "P"
+     },
+     "over": [
+      "S"
+     ],
+     "law": "P"
+    },
+    "mediator_law_target": {
+     "op": "expectation",
+     "body": {
+      "op": "conditional_expectation",
+      "body": {
+       "op": "ref",
+       "name": "M"
+      },
+      "given": [
+       "W"
+      ],
+      "law": "P"
+     },
+     "over": [
+      "A"
+     ],
+     "law": "P"
+    },
+    "intermediate_law_target": {
+     "op": "expectation",
+     "body": {
+      "op": "conditional_expectation",
+      "body": {
+       "op": "ref",
+       "name": "Z"
+      },
+      "given": [
+       "W"
+      ],
+      "law": "P"
+     },
+     "over": [
+      "A"
+     ],
+     "law": "P"
+    },
+    "b_P": {
+     "op": "ref",
+     "name": "source_population_outcome_regression"
+    },
+    "mediator_law_given_A_and_W": {
+     "op": "ref",
+     "name": "mediator_law_target"
+    },
+    "intermediate_law_given_A_and_W": {
+     "op": "ref",
+     "name": "intermediate_law_target"
+    },
+    "integral_over_W": {
+     "op": "expectation",
+     "over": [
+      "S"
+     ],
+     "body": {
+      "op": "mul",
+      "args": [
+       {
+        "op": "parameter",
+        "name": "b_P"
+       },
+       {
+        "op": "parameter",
+        "name": "mediator_law_given_A_and_W"
+       },
+       {
+        "op": "parameter",
+        "name": "intermediate_law_given_A_and_W"
+       }
+      ]
+     },
+     "law": "P"
+    }
+   },
+   "body": {
+    "op": "parameter",
+    "name": "integral_over_W"
+   }
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "S",
+   "W",
+   "A",
+   "Z",
+   "M",
+   "SY"
+  ],
+  "assumptions": [
+   "The observations are i.i.d. draws from P.",
+   "E_P[S Y^2] < ∞.",
+   "P(S = 0) > 0.",
+   "P(A = a | W, S = 0) ≥ c > 0 almost surely on {S = 0} for a in {a', a*}.",
+   "P(S = 1 | W, A = a', Z, M) ≥ c > 0 almost surely on {A = a'}.",
+   "For P(⋅|S = 0)-almost every w, the product measure P(dz | A = a', W = w, S = 0) ⊗ P(dm | A = a*, W = w, S = 0) is dominated by C times the joint law P(dz, dm | A = a', W = w, S = 0), with C the constant of condition 2."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "other",
+    "text": "The observations are i.i.d. draws from P."
+   },
+   {
+    "kind": "positivity",
+    "Indicator": "S",
+    "given": [
+     "W"
+    ]
+   },
+   {
+    "kind": "positivity",
+    "treatment": "A",
+    "given": [
+     "W",
+     "S"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "E_P[S Y^2] < ∞."
+   },
+   {
+    "kind": "other",
+    "text": "P(S = 0) > 0."
+   },
+   {
+    "kind": "other",
+    "text": "There are constants c > 0 and C < ∞ such that P(A = a | W, S = 0) ≥ c > 0 almost surely on {S = 0} for a in {a', a*}."
+   },
+   {
+    "kind": "other",
+    "text": "P(S = 1 | W, A = a', Z, M) ≥ c > 0 almost surely on {A = a'}."
+   },
+   {
+    "kind": "other",
+    "text": "For P(⋅|S = 0)-almost every w, the product measure P(dz | A = a', W = w, S = 0) ⊗ P(dm | A = a*, W = w, S = 0) is dominated by C times the joint law P(dz, dm | A = a', W = w, S = 0), with C the constant of condition 2."
+   }
+  ]
+ }
+}

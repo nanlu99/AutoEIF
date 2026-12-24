@@ -1,0 +1,574 @@
+version: 1
+description: >
+  Family F - reinforcement learning / off-policy evaluation, against Kallus &
+  Uehara's efficiency results. The question is narrow: it does not ask what
+  AutoEIF's MDP surface can and cannot do, but whether the thing it does produce
+  EQUALS the published formula.
+
+  Two conventions have to be right before any row means anything.
+
+  (1) THEOREM NUMBERING. arXiv v3 of 1908.08526 and the published JMLR article
+  number their theorems differently - JMLR inserts a Theorem 2 (model M_1r) that
+  arXiv v3 lacks - so the central MDP result is arXiv Theorem 2 but **JMLR
+  Theorem 3**. Every row here cites the published JMLR numbering.
+
+  (2) HORIZON AND REWARD. The paper indexes t = 0..T inclusive, so H = T+1, and
+  carries a per-step reward r_t at every t including t=0 and t=T. AutoEIF's
+  finite-horizon MDP surface carries a SINGLE UNDISCOUNTED TERMINAL reward R and
+  no per-step reward at all. That is a real convention mismatch, and it is
+  handled explicitly rather than papered over: every finite-horizon row below is
+  compared on the submodel r_0 = ... = r_{T-1} = 0, r_T = R, which is a
+  legitimate member of each of the paper's models and leaves the EIF's algebraic
+  shape untouched. Nothing in this corpus tests AutoEIF against the per-step
+  reward estimand, because AutoEIF cannot state it. At H=1 the restriction is
+  vacuous - there, the terminal reward IS r_0.
+
+  Paper 1 (the JMLR paper, finite horizon) has NO discount and NO (1-gamma)
+  normalisation; only the infinite-horizon row (F04, from Paper 2, the
+  Operations Research paper) has either. Neither paper has an
+  average-reward result, so this family contains no average-reward row - and
+  AutoEIF's average-reward rung, which returns a hard-coded Liu-Li-Tang-Zhou
+  literal, has no Kallus-Uehara reference to be scored against.
+
+  lambda_{-1} and mu_{-1} appear in JMLR Eqs. (1) and (3) but are NEVER DEFINED
+  in the published paper. The value 1 follows from three
+  independent internal consistency checks, and every reference formula that
+  relies on it is flagged [DERIVED] in its LaTeX.
+
+_shared:
+  ku_jmlr: &ku_jmlr
+    bibkey: kallus2020double
+    text: "N. Kallus and M. Uehara, Double Reinforcement Learning for Efficient Off-Policy Evaluation in Markov Decision Processes, Journal of Machine Learning Research 21(167):1-63, 2020."
+    location: "PUBLISHED JMLR numbering. Theorem 3, p. 10, Eq. (3): the EIF of rho^{pi^e} under the Markov model M_2 is -rho^{pi^e} + sum_{t=0}^{T} ( mu_t (r_t - q_t) + mu_{t-1} v_t ), with v_{T+1} = 0. This is Theorem 2 in the arXiv v3 source."
+    url: "https://jmlr.org/papers/v21/19-827.html"
+    verification: VERIFIED_PRIMARY
+  ku_jmlr_thm1: &ku_jmlr_thm1
+    bibkey: kallus2020double
+    text: "N. Kallus and M. Uehara, Double Reinforcement Learning for Efficient Off-Policy Evaluation in Markov Decision Processes, Journal of Machine Learning Research 21(167):1-63, 2020."
+    location: "PUBLISHED JMLR numbering. Theorem 1, p. 9, Eq. (1): the EIF of rho^{pi^e} under the non-Markov model M_1 is -rho^{pi^e} + sum_{t=0}^{T} ( lambda_t (r_t - q_t) + lambda_{t-1} v_t ), with v_{T+1} = 0 and lambda_t = prod_{k=0}^{t} eta_k."
+    url: "https://jmlr.org/papers/v21/19-827.html"
+    verification: VERIFIED_PRIMARY
+  ku_or: &ku_or
+    bibkey: kallus2022efficiently
+    text: "N. Kallus and M. Uehara, Efficiently Breaking the Curse of Horizon in Off-Policy Evaluation with Double Reinforcement Learning, Operations Research 70(6):3282-3302, 2022."
+    location: "Theorem 3, arXiv v6 p. 16 (the EIF display is unnumbered; Eq. (3) is the efficiency bound EB(M_3)): the EIF in either of M_3 or M_{3,b} is phi_eff(s,a,r,s') = w(s) eta(s,a) ( r + gamma v(s') - q(s,a) ). Theorems 1 and 2 of the same paper give bounds only and print no EIF."
+    url: "https://arxiv.org/abs/1909.05850"
+    verification: VERIFIED_PRIMARY
+
+benchmarks:
+
+  - benchmark_id: F01_bandit_h1
+    short_name: Contextual bandit / H=1 OPE
+    source_type: modern_paper
+    source_citation: *ku_jmlr
+    source_location: "JMLR Thm. 3, Eq. (3), p. 10, specialised to T=0 by substitution (the paper prints no H=1 formula)."
+    observed_data: "O = (s_0, a_0, r_0), n i.i.d. trajectories of length one drawn under the behaviour policy pi^b."
+    statistical_model: "Locally nonparametric: any strictly positive joint on (s_0, a_0, r_0). At T=0 the Markov restriction is vacuous, so M_1 and M_2 coincide and the tangent space is all of L^2_0(P)."
+    estimand: "rho^{pi^e} = E_{pi^e}[r_0], the value of a known evaluation policy pi^e."
+    model_restrictions: []
+    nuisance_functions:
+      "q_0(s_0,a_0)": "E[r_0 | s_0, a_0] - the outcome regression"
+      "v_0(s_0)": "sum_a pi^e(a|s_0) q_0(s_0,a) - the policy value function"
+      "eta_0": "pi^e_0(a_0|s_0) / pi^b_0(a_0|s_0) - the action density ratio"
+    reference_eif:
+      latex: "\\phi^{\\mathcal M_2}_{\\mathrm{eff}}\\big|_{T=0} = -\\rho^{\\pi^e} + \\eta_0\\,(r_0 - q_0(s_0,a_0)) + v_0(s_0)"
+      centered: true
+      machine_readable: H1
+      citation: *ku_jmlr
+      transcription_note: >
+        SPECIALISATION BY SUBSTITUTION, not a quoted formula. Obtained from Eq.
+        (3) with T=0, v_1=0, mu_{-1}=1 [DERIVED - the paper never defines
+        mu_{-1}] and mu_0 = lambda_0 = eta_0 [DERIVED from the fact that P_{s_0}
+        is policy-independent]. The same substitution into Theorem 1 gives the
+        identical formula: at H=1 the Markov assumption buys nothing, consistent
+        with Theorem 4's strictness condition needing some t with t-1 >= 0. The
+        authors themselves print the corresponding H=1 bound in Remark 4 of the
+        2022 paper (gamma=0 case) and attribute it to Robins, Rotnitzky & Zhao
+        (1994).
+      notation_map:
+        "r_0": "R_star"
+        "eta_0": "rho_0(A0_star, S0_star)"
+        "q_0(s_0,a_0)": "Q(S0_star, A0_star)"
+        "v_0(s_0)": "U(S0_star)"
+        "rho^{pi^e}": "psi"
+    assumptions:
+      - "Sequential overlap (JMLR Assumption 1): 'The density ratios eta_t, mu_t satisfy 0 <= eta_t <= C, 0 <= mu_t <= C′ for all t = 0, . . . , T.' At T = 0, mu_0 = eta_0 = pi^e_0(a_0|s_0)/pi^b_0(a_0|s_0), so the mu-clause adds nothing (the qualitative 'pi^b_0 > 0 wherever pi^e_0 > 0' is the paper's informal gloss, not the assumption)."
+      - "Bounded rewards (JMLR Assumption 2, p. 5): 'The reward r_t satisfies 0 <= r_t <= R_max for all t = 0, . . . , T.' So the EIF is square-integrable."
+      - "pi^e is known."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - inverse_probability_weight
+      - doubly_robust_structure
+      - conditional_expectation_nesting
+      - inverse_density_weight
+    difficulty: medium
+    entry_surface: mdp
+    autoeif_input_file: benchmarks/literature_eif/specs/F01_bandit_h1.py
+    case_module: benchmarks.literature_eif.specs.F01_bandit_h1
+    reference_module: benchmarks.literature_eif.references.F_rl
+    proof_scope: >
+      MDP surface. The ordinary lane compares AutoEIF's refolded output against the
+      paper in the paper's notation, with this corpus's exact tabular oracle as the
+      numerical layer. Lean layer: the MDP input is lifted to the general
+      typed kind trajectory_policy_value with one stage (structure: the joint
+      density and one declared-Fixed evaluation policy of arity two, no free scalar;
+      functional: exactly one of the six (state, action, reward) role assignments
+      lowers to the production builder, which is the MDP add-on's own construction),
+      the refolded candidate is aligned with the typed derivation by the stage
+      rules' own definitions (rho_0, Q, U, and psi by the tower property), the
+      candidate is falsified exactly on strictly positive finite laws over the project's
+      policy family (stochastic state-dependent, deterministic, state-independent,
+      fixed at the behaviour policy, a seeded random batch, near-boundary policies
+      attaining the bound of eta_0) under two reference measures for the state, and it
+      is certified relative to the compiled derivative by lean/proofs/PolicyValue.lean,
+      the candidate bound almost surely. The certificate's law hypotheses are Kallus
+      and Uehara's own assumptions , stated clause by
+      clause as the paper prints them: Assumption 1 (0 <= eta_0 <= C, stated without
+      dividing as 0 <= pi^e f_S <= C f_SA; at one stage mu_0 = eta_0) and Assumption 2
+      (0 <= R <= R_max, almost surely); the bounds the
+      proof uses (|pi^e| f_S <= C f_SA, |R| <= R_max), the weight's bound and R in L2
+      are derived in Lean (dom_abs, weight_abs_le, R_abs_le, R_L2), never assumed. The
+      paper's efficiency theorems do not assume Assumptions 1 and 2 ("Note that we do
+      not assume Assumptions 1 and 2 in the above", arXiv v3 p. 9), so the
+      certificate covers the sub-class of the theorem's laws that satisfy both, as
+      the design chose. The theorem is general in the state
+      space and in the action space with their reference measures . The nonvacuity witness lean/proofs/PolicyValueWitness.lean exhibits a law
+      satisfying every hypothesis, non-degenerately, at which the eight mutants
+      fail.
+    tags: [slow, rl, ope]
+    notes: >
+      The rewriting rules are written once per stage and generated from the
+      model's coordinate record (src/autoeif/mdp/_identities/stagewise.py). At one
+      stage (F01) the generated set is used; at two stages the Markov-reading
+      bundle is used and only the pi^b aliases are generated, because the
+      two-stage readings depend on the model, which F05 (non-Markov) and F02
+      (Markov) separate; three or more stages are refused.
+      The case module passes model.identities() as F02 does; the output is
+      R_star*rho_0 - psi - Q*rho_0 + U, each name carrying its definition in the
+      result's assumptions, and the notation map above is the case module's. The
+      derivation itself is unchanged (same lowered target, same raw derivative), and
+      the numerical layer checks both the refolded formula (each name read at its
+      definition) and the derivative before refolding (read literally); the row
+      passes only if both agree with the reference. NO
+      reward-convention mismatch arises here: at T=0 the paper's per-step r_0 is the
+      only reward, so AutoEIF's single terminal R is the same object.
+
+  - benchmark_id: F02_finite_h2_mdp
+    short_name: Finite-horizon MDP H=2 (Theorem 3)
+    source_type: modern_paper
+    source_citation: *ku_jmlr
+    source_location: "JMLR Thm. 3, Eq. (3), p. 10, specialised to T=1 by substitution."
+    observed_data: "O = (s_0, a_0, s_1, a_1, R), n i.i.d. two-step trajectories under pi^b, with the reward emitted at the final step only."
+    statistical_model: "M_2: the Markov model (JMLR p. 3: 'A (time-varying) Markov decision process (MDP) is an NMDP where transitions and emissions depend only on the recent state and action and the time index t, P_{st}(st | H_{at−1}) = P_{st}(st | st−1, at−1) and P_{rt}(rt | H_{at}) = P_{rt}(rt | st, at), and where we restrict to policies that depend only on the recent state, πt(at | H_{st}) = πt(at | st).') - P(s_1|s_0,a_0), P(R|s_1,a_1) and pi^b_t(a_t|s_t) depend on the history only through the recent state and action. Nonparametric within that restriction: the tangent space is T_M2 = B(s_0) + B(a_0|s_0) + B(s_1|s_0,a_0) + B(a_1|s_1) + B(R|s_1,a_1) (p. 44), DERIVED by the factorisation compiler from the factorisation."
+    estimand: "rho^{pi^e} = E_{pi^e}[R] (the paper's E_{pi^e}[sum_t r_t] restricted to r_0 = 0, r_1 = R)."
+    model_restrictions:
+      - "Markov transitions, Markov rewards, Markov behaviour policy (JMLR p. 3 definition of an MDP, quoted under statistical_model)."
+      - "Terminal reward only: r_0 = 0. A submodel of M_2; the EIF's algebraic shape is unchanged."
+    nuisance_functions:
+      "q_t(s_t,a_t)": "E_{pi^e}[ sum_{k>=t} r_k | s_t, a_t ]: q_1 = E[R | s_1, a_1] and q_0 = E[v_1(s_1) | s_0, a_0] = E_{pi^e}[R | s_0, a_0] (the reading 'here E[R | s_t, a_t] after the terminal-reward restriction' is wrong: p. 4 takes an unsubscripted E under pi^b, and for t < T the behaviour-policy regression E[R | s_t, a_t] is not q_t)"
+      "v_t(s_t)": "sum_a pi^e(a|s_t) q_t(s_t,a); v_2 = 0"
+      "eta_t": "pi^e_t(a_t|s_t) / pi^b_t(a_t|s_t)"
+      "mu_1(s_1,a_1)": "E[lambda_1 | s_1, a_1] = eta_1 * E[eta_0 | s_1] - the MARGINALIZED density ratio (JMLR Table 4, p. 36: 'μ_t Marginal density ratio E[λ_t | s_t, a_t]'; Eq. (5), p. 20)"
+    reference_eif:
+      latex: "\\phi^{\\mathcal M_2}_{\\mathrm{eff}}\\big|_{T=1} = -\\rho^{\\pi^e} + v_0(s_0) + \\eta_0\\bigl(r_0 + v_1(s_1) - q_0(s_0,a_0)\\bigr) + \\mu_1(s_1,a_1)\\bigl(r_1 - q_1(s_1,a_1)\\bigr),\\ \\mu_1 = \\eta_1\\,\\mathrm E[\\eta_0\\mid s_1]"
+      centered: true
+      machine_readable: H2_MDP
+      citation: *ku_jmlr
+      transcription_note: >
+        SPECIALISATION BY SUBSTITUTION into Eq. (3): T=1, v_2=0, mu_{-1}=1
+        [DERIVED], mu_0 = eta_0 [DERIVED], and the terminal-reward restriction
+        r_0 = 0, r_1 = R. Eq. (3) itself is quoted verbatim in Appendix B.3 of the
+        paper.
+      notation_map:
+        "r_1": "R_star"
+        "eta_0": "rho_0(A0_star, S0_star)"
+        "mu_1(s_1,a_1)": "mu_1(S1_star, A1_star)"
+        "q_0(s_0,a_0)": "Q_0(S0_star, A0_star)"
+        "q_1(s_1,a_1)": "Q_1(S1_star, A1_star)"
+        "v_0(s_0)": "U(S0_star)"
+        "v_1(s_1)": "V_1(S1_star)"
+        "rho^{pi^e}": "psi"
+        "eta_1": "inside mu_1's definition only (rho_1(A1_star, S1_star) in the refold before the projection)"
+    assumptions:
+      - "Sequential overlap (JMLR Assumption 1, p. 5): 'The density ratios η_t, μ_t satisfy 0 ≤ η_t ≤ C, 0 ≤ μ_t ≤ C′ for all t = 0, . . . , T.' The eta-clause at t = 0, 1; the mu-clause (mu_1 = E[lambda_1 | s_1, a_1]) follows from it (C at t = 0, C^2 at t = 1, so C′ = max(C, C^2)) and is derived, not assumed (the qualitative 'Overlap at both stages' is not the assumption)."
+      - "Bounded rewards (JMLR Assumption 2, p. 5): 'The reward r_t satisfies 0 ≤ r_t ≤ R_max for all t = 0, . . . , T.' (including the nonnegativity)."
+      - "The Markov model M_2 (JMLR p. 3, quoted under statistical_model): the policy clause pi^b_1(a_1 | H_{s_1}) = pi^b_1(a_1 | s_1) and the emission clause P(R | H_{a_1}) = P(R | s_1, a_1); at T = 1 the transition clause and the stage-0 policy clause are vacuous. The builder declares M_2 on the estimand, generates its factorisation from the stage record, and the efficient influence function is the projection onto its tangent space."
+      - "pi^e is known and Markov (JMLR p. 4: 'a given (known) target evaluation policy'; M_2 restricts policies to the recent state, p. 3)."
+      - "Theorem 3 itself assumes neither Assumption 1 nor 2 ('Again, we do not assume Assumptions 1 and 2 in the above', p. 11); the certificate assumes both , so it covers the sub-class of the theorem's laws that satisfy them."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - restricted_tangent_projection
+      - cumulative_importance_ratio
+      - occupancy_density_ratio
+      - sequential_regression_recursion
+      - doubly_robust_structure
+      - bellman_recursion
+    difficulty: frontier
+    entry_surface: mdp
+    autoeif_input_file: benchmarks/literature_eif/specs/F02_finite_h2_mdp.py
+    case_module: benchmarks.literature_eif.specs.F02_finite_h2_mdp
+    reference_module: benchmarks.literature_eif.references.F_rl
+    proof_scope: >
+      MDP surface. The ordinary lane compares AutoEIF's output against the
+      paper in the paper's notation, with this corpus's exact tabular oracle as the
+      numerical layer: three Markov laws, every atom read at its Markov definition
+      (mu_1 = E[lambda_1 | s_1, a_1] from the oracle), the derivative's
+      representation along a full BASIS of T_M2 (13 directions; the point-mass
+      path is illegal, it leaves M_2). Direction counts: dim T_M2 = sum over the
+      five blocks B(v | pa) of (|v| - 1) x (number of parent cells) = 1 + 2 + 4 +
+      2 + 4(k - 1) for binary S0, A0, S1, A1 and k reward levels -- 13 here (this
+      oracle's binary rewards, k = 2) and 17 in the typed falsifier below (three
+      reward levels, k = 3). Lean layer: the MDP input --
+      mdp_dr_ope_model(horizon=2), whose estimand DECLARES Kallus and Uehara's
+      Markov model M_2 with its stage record -- is lifted to the typed kind
+      trajectory_policy_value with two stages and model mdp (the Markov
+      factorisation generated from the trajectory order, its tangent space T_M2
+      DERIVED by the factorisation compiler from the declared conditional
+      independences); the typed derivation is F05's (the same compiled derivative)
+      and the per-stage projection replaces lambda_1 by mu_1 = CondExp(lambda_1 |
+      S1, A1) on the canonical IR; the refolded output is aligned with the typed
+      candidate under the stage rules' definitions, M_2's almost-sure identities
+      and mu_1's definition; the typed candidate is falsified exactly over the
+      policy family at laws of M_2 along a basis of T_M2, with its membership in
+      T_M2 checked exactly; and it is certified relative to the compiled
+      derivative by lean/proofs/MDP2Value.lean via candidate_isEIF_of_membership
+      on T_M2 -- the projection step (lambda_1 - mu_1)(R - q_1) in T_M2-perp
+      DERIVED from the M_2 clauses (MarkovTangent.stage_resid_perp), never
+      assumed -- and on the closure of T_M2 through the tangent connection proved
+      for the bounded block tilts (every one a QMD path of laws satisfying the M_2
+      clauses; the maximal tangent set of M_2 is not claimed). The law hypotheses
+      are the M_2 clauses as printed (p. 3) and Kallus and Uehara's Assumptions 1
+      (eta-clause per stage, without division) and 2 ; the
+      mu-clause, every bound and every L^2 are derived.
+    tags: [slow, rl, ope, centrepiece]
+    notes: >
+      The centrepiece. This row has its OWN builder, model
+      and rule set: mdp_dr_ope_model(horizon=2) (history="markov") DECLARES the
+      Markov model M_2 on the estimand with the stage record its factorisation is
+      generated from; the rule set is the stage-generic refold plus M_2's
+      almost-sure identities (rho_1(a_1, H_s1) = rho_1(a_1, s_1), Q_1(H_a1) =
+      Q_1(s_1, a_1), V_1(H_s1) = V_1(s_1)); and derive then PROJECTS the result onto
+      the tangent space T_M2 the factorisation compiler derives, replacing the
+      cumulative ratio lambda_1 = rho_0 rho_1 by mu_1 = E[lambda_1 | s_1, a_1] -- a
+      projection with proof obligations, never an equality rewrite (the identity
+      loop refuses every rewrite DECLARED non-function-preserving, refuses a
+      model-scoped rule outside its model, and refuses any rewrite that introduces
+      mu_t on a model-declaring estimand; the projection pass projects only a
+      weight that is exactly the compiled lambda_t, each rho_k on stage k's own
+      coordinates, and otherwise leaves the result unprojected with an
+      [unverified] note; centring is an obligation the formal and numerical lanes
+      guard). The output is R_star mu_1 - psi -
+      Q_0 rho_0 - Q_1 mu_1 + U + V_1 rho_0, JMLR Theorem 3 after renaming. Without the projection the output would be
+      R rho_0 rho_1 - psi - EV_S0A0 rho_0 - Q rho_0 rho_1 + U + V rho_0:
+      Theorem 1's function read in Markov names, an influence function of M_2 but
+      not its efficient one (level E). F05 (Theorem 1, the non-Markov model
+      M_1) shares the lowered target and the compiled derivative (hashes
+      1050ea8f..., 1277ab3f...) and is never projected: the pair localises the
+      Markov restriction to one factor, the weight lambda_1 versus mu_1, and the
+      smallest horizon at which it appears. Note on Theorem 4 (as on F05):
+      Theorem 4 (p. 12) states strictness "if there exists t ≤ T such that both
+      λ_{t−1} and r_{t−1} + v_t are not constant given s_{t−1}, a_{t−1}", a condition
+      that can never hold at T = 1 (its proof, p. 46, sums to T+1); the variance gap
+      at a Markov law is Var phi_1 - Var phi_3 = E[eta_1^2 var(eta_0|s_1)
+      var(R|s_1,a_1)], strictly positive exactly when eta_0 varies given s_1 (the
+      strictness control) and zero at the equality controls (pi^b_0 = pi^e; s_1
+      encoding (s_0, a_0)). Terminal-vs-per-step reward: the comparison is on the
+      r_0 = 0 submodel, stated in transcription_note and in the case module.
+
+  - benchmark_id: F03_finite_h3_mdp
+    short_name: Finite-horizon MDP H=3
+    source_type: modern_paper
+    source_citation: *ku_jmlr
+    source_location: "JMLR Thm. 3, Eq. (3), p. 10, specialised to T=2 by substitution."
+    observed_data: "O = (s_0, a_0, s_1, a_1, s_2, a_2, R), n i.i.d. three-step trajectories under pi^b, terminal reward only."
+    statistical_model: "M_2, the Markov model (JMLR p. 3: 'A (time-varying) Markov decision process (MDP) is an NMDP where transitions and emissions depend only on the recent state and action and the time index t, P_{st}(st | H_{at-1}) = P_{st}(st | st-1, at-1) and P_{rt}(rt | H_{at}) = P_{rt}(rt | st, at), and where we restrict to policies that depend only on the recent state, pi_t(at | H_{st}) = pi_t(at | st)'), restricted to the terminal-reward submodel."
+    estimand: "rho^{pi^e} = E_{pi^e}[R]."
+    model_restrictions:
+      - "Markov transitions, rewards and behaviour policy."
+      - "Terminal reward only: r_0 = r_1 = 0."
+    nuisance_functions:
+      "q_t(s_t,a_t), v_t(s_t)": "q_t = E_{pi^e}[sum_{k>=t} r_k | s_t, a_t] = E_{pi^e}[R | s_t, a_t] and v_t = sum_a pi^e(a|s_t) q_t(s_t,a), with v_3 = 0: q_2 = E[R | s_2, a_2] and, for t < 2, q_t = E[v_{t+1} | s_t, a_t] -- NOT the behaviour-policy regression E[R | s_t, a_t] (the wording 'here E[R | s_t, a_t]' used for F02 is right only at the last stage; JMLR p. 4: an unsubscripted E is taken under pi^b). The corpus oracle (F00 Traj) computes the right objects."
+      "mu_1, mu_2": "mu_t = E[lambda_t | s_t, a_t] (JMLR Table 4, p. 36), lambda_t = eta_0 ... eta_t: mu_1 = eta_1 E[eta_0|s_1]; mu_2 = eta_2 E[eta_0 eta_1|s_2] (JMLR Eq. (5), p. 20)"
+    reference_eif:
+      latex: "\\phi^{\\mathcal M_2}_{\\mathrm{eff}}\\big|_{T=2} = -\\rho^{\\pi^e} + v_0(s_0) + \\eta_0\\bigl(v_1(s_1) - q_0\\bigr) + \\mu_1\\bigl(v_2(s_2) - q_1\\bigr) + \\mu_2\\bigl(r_2 - q_2\\bigr)"
+      centered: true
+      machine_readable: H3_MDP
+      citation: *ku_jmlr
+      transcription_note: >
+        SPECIALISATION BY SUBSTITUTION into Eq. (3): T=2, v_3=0, mu_{-1}=1
+        [DERIVED], mu_0 = eta_0 [DERIVED], terminal-reward restriction r_0 = r_1
+        = 0, r_2 = R.
+      notation_map:
+        "r_2": "R_star"
+        "eta_0": "rho_0(A0_star, S0_star)"
+        "mu_1": "mu_1(S1_star, A1_star)"
+        "mu_2": "mu_2(S2_star, A2_star)"
+        "q_0": "Q_0(S0_star, A0_star)"
+        "q_1": "Q_1(S1_star, A1_star)"
+        "q_2": "Q_2(S2_star, A2_star)"
+        "v_0(s_0)": "U(S0_star)"
+        "v_1(s_1)": "V_1(S1_star)"
+        "v_2(s_2)": "V_2(S2_star)"
+        "rho^{pi^e}": "psi"
+        "scope": "The map reads the PROJECTED output in M_2's names: mu_t is the projection's marginal ratio E[lambda_t | s_t, a_t] (Table 4), and the Markov readings Q_t(s_t, a_t), V_t(s_t) are the paper's objects only at laws of M_2 -- the map is valid only inside M_2: the case module refuses a non-Markov law and an estimand that does not declare M_2. On the unprojected full-history output (eta_1, eta_2 as rho_1, rho_2 at the full history) mu_1, mu_2 would have no counterpart."
+    assumptions:
+      - "Sequential overlap (JMLR Assumption 1, p. 5): 'The density ratios η_t, μ_t satisfy 0 ≤ η_t ≤ C, 0 ≤ μ_t ≤ C′ for all t = 0, . . . , T.' At T = 2: eta_t = pi^e_t(a_t|s_t)/pi^b_t(a_t|s_t) for t = 0, 1, 2; the mu-clause (mu_t = E[lambda_t | s_t, a_t]) follows from the eta-clause with the bound C^{t+1} (the qualitative 'Overlap at all three stages' is not the assumption)."
+      - "Bounded rewards (JMLR Assumption 2, p. 5): 'The reward r_t satisfies 0 ≤ r_t ≤ R_max for all t = 0, . . . , T.' (including the nonnegativity)."
+      - "pi^e is known (JMLR p. 4: 'a given (known) target evaluation policy') and, in M_2, Markov."
+      - "The Markov property (the model M_2 above). Theorem 3 itself assumes neither Assumption 1 nor 2 ('Again, we do not assume Assumptions 1 and 2 in the above', p. 11); the design maps them to the paper's working assumptions."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - restricted_tangent_projection
+      - cumulative_importance_ratio
+      - sequential_regression_recursion
+      - longitudinal_product_of_ratios
+      - bellman_recursion
+    difficulty: frontier
+    entry_surface: mdp
+    autoeif_input_file: benchmarks/literature_eif/specs/F03_finite_h3_mdp.py
+    case_module: benchmarks.literature_eif.specs.F03_finite_h3_mdp
+    reference_module: benchmarks.literature_eif.references.F_rl
+    proof_scope: >
+      MDP surface. The ordinary lane compares AutoEIF's projected output against the
+      paper in the paper's notation, with this corpus's exact tabular oracle as the
+      numerical layer: three Markov laws (F03's model M_2), every atom read at its
+      Markov definition (valid inside M_2 only; a non-Markov law is refused), and a
+      full basis of the Markov tangent space T_M2 (19 model-preserving tilts per law;
+      the point-mass path leaves M_2). Formal lane: F03's input lifts to the
+      typed kind trajectory_policy_value at three stages with model 'mdp'; the shared
+      compiled derivative (Theorem 1's representer, built from the estimand and bound
+      outside the artifact) is projected on the canonical IR (lambda_1, lambda_2 ->
+      mu_1, mu_2 = CondExp(lambda_t | S_t, A_t)) and certified through
+      lean/proofs/MDP3Value.lean: the projected candidate lies in T_M2, the
+      projected-away residual is orthogonal to it (stage_resid_perp at t = 1, 2,
+      derived from M_2's clauses), hence the EIF relative to the compiled derivative on
+      T_M2 and on its closure (tangent connection proved for the bounded block tilts as
+      QMD paths). Hypotheses, every family: M_2's clauses in event form (p. 3: the
+      policy clauses at t = 1, 2, the transition clause at t = 2, the emission clause);
+      Assumption 1 (eta-clause at t = 0, 1, 2, without division) and Assumption 2 as
+      printed (p. 5); the density bindings of the derivation's heads (the joint
+      densities of (S0, A0), (S0..A1), (S0..A2) w.r.t. products of nu x muA and their
+      marginals f0, f012, f01234); the bindings of the derivation's atoms as the IR reads
+      them (q2 = E[R | H_a2], f01234 g2 = E[eta2 R | H_s2], q1 = E[v2 | H_a1], f012 g1 =
+      E[eta1 v2 | H_s1], and the flat q0 = E[eta1 eta2 R | H_a0], f0 g0 = E[eta0 eta1
+      eta2 R | S0]); measurability of the coordinates, densities, policy and regressions;
+      and s-finite reference measures nu, muA (the standard condition for Tonelli). The
+      mu-clause, every L2, the nested Theorem-1 towers and the Markov property of the
+      stage-2 value (v2_markov, via the importance-ratio identity) are derived. Not
+      claimed: the maximal tangent set; that the tilted laws keep the density, overlap
+      and reward-bound hypotheses.
+    tags: [slow, rl, ope]
+    notes: >
+      Encoded as a live benchmark on purpose, NOT as INPUT_UNSUPPORTED: the model
+      builds and derive() completes in seconds. The joint density is laid out as
+      (S0, A0, S1, A1, S2, A2, R) and the derivation reads it positionally, so the
+      builder registers the coordinates in trajectory order and refuses any other
+      registry loudly (CoordinateContractError). The raw
+      three-stage derivative is then coherent and equals JMLR Theorem 1 at every
+      support point of Markov and history-dependent laws, and the stage-generic
+      full-history rules, generated at t = 0, 1, 2 from the coordinate record, refold
+      it to R_star rho_0 rho_1 rho_2 - psi - Q_0 rho_0 - Q_1 rho_0 rho_1 - Q_2 rho_0
+      rho_1 rho_2 + U + V_1 rho_0 + V_2 rho_0 rho_1 (full-history arguments): Theorem
+      1 after renaming, the UNPROJECTED gradient. In M_2 it is an influence function
+      but not the efficient one (Remark 6, p. 11); Theorem 3 is its tangent-space
+      projection, which replaces lambda_1, lambda_2 by mu_1, mu_2 -- a projection
+      pass (as for F02), never a renaming. The expected label is DERIVE_AND_MATCH;
+      the unprojected gradient would give REFERENCE_MISMATCH, with the symbolic
+      difference (lambda_1 - mu_1)(v_2 - q_1) + (lambda_2 - mu_2)(R
+      - q_2), the projection gap (the gap F02 shows at two stages).
+      The atom evaluator still reads AutoEIF's output LITERALLY; the raw derivative's
+      Theorem 1 check is in tests/test_policy_value_three_stage.py, not in this row (Theorem 3
+      must not match the unprojected gradient pointwise).
+      The builder DECLARES M_2 at three stages, as at two; the bundle is the
+      stage-generic refold followed by M_2's almost-sure identities at t = 1, 2, and
+      derive() projects the result onto the compiled T_M2 stage by stage, giving R_star
+      mu_2 - psi - Q_0 rho_0 - Q_1 mu_1 - Q_2 mu_2 + U + V_1 rho_0 + V_2 mu_1 (Markov
+      arguments): Theorem 3 at T = 2 after renaming. The projected output carries no
+      [unverified] unprojected-gradient statement; a shape the projection cannot read
+      (the raw derivative) keeps an [unverified] statement that it is not projected.
+      The target, the expected label and the reference are unchanged.
+
+  - benchmark_id: F04_infinite_discounted
+    short_name: Infinite-horizon discounted OPE (Theorem 3, 2022)
+    source_type: modern_paper
+    source_citation: *ku_or
+    source_location: "Kallus & Uehara (2022), Theorem 3, arXiv v6 p. 16 - the EIF display (unnumbered; Eq. (3) there is the efficiency bound EB(M_3)) - VERBATIM, not a specialisation."
+    observed_data: "Transition-sampling setting (p. 5 only): n i.i.d. quadruples (s, a, r, s') drawn from p_{pi^b}(J_{s_1}); stationarity is not assumed."
+    statistical_model: "M_3 (Definition 3, p. 16): all laws p(s) pi^b(a|s) p(r|s,a) p(s'|s,a) on (s,a,r,s') with s' independent of r given (s,a), each variable with a density given the past w.r.t. its base measure, the base measure of s absolutely continuous w.r.t. the distribution of s; p(s) p(a|s) > 0 (proof, p. 53). M_{3,b}: p^{(0)}_{pi^b} and pi^b fixed at their known value. The base-measure clause and M_{3,b}'s definition are part of the model; time-invariance is p. 4, not Definition 3."
+    estimand: "rho^{pi^e} = (1-gamma) E_{p^{(0)}_{pi^e}}[ v(s_0) ] (p. 5, the limit of c_T(gamma) E[sum_{t<=T} gamma^t r_t]), gamma = 1/2 as handed to AutoEIF, pi^e and p^{(0)}_{pi^e} KNOWN."
+    model_restrictions:
+      - "s' independent of r given (s,a) (Definition 3), declared as parents (s,a) for both r and s'."
+      - "p^{(0)}_{pi^e} is assumed known (p. 5), so Theorem 3's EIF has no initial-state term; Remark 4's design (s_0 sampled with the data) adds (1-gamma)(v(s_0) - E v) and is a different design (not this case)."
+    nuisance_functions:
+      "q(s,a), v(s)": "the UN-normalised discounted value functions, E_{pi^e}[sum_k gamma^k r_k | .] (p. 6); q is the unique bounded solution of q = r-bar + gamma P^{pi^e} q"
+      "eta(s,a)": "pi^e(a|s)/pi^b(a|s)"
+      "w(s)": "p^{(infinity)}_{pi^e,gamma}(s) / p^{(0)}_{pi^b}(s) - a gamma-DISCOUNTED average visitation frequency divided by an UNDISCOUNTED marginal, as the paper itself flags on p. 6. Note: w(s) eta(s,a) has no name in the paper (mu_t is the time-t marginal ratio)."
+    reference_eif:
+      latex: "\\phi_{\\mathrm{eff}}(s,a,r,s') = w(s)\\,\\eta(s,a)\\bigl(r + \\gamma v(s') - q(s,a)\\bigr)"
+      centered: true
+      machine_readable: INF_MDP
+      citation: *ku_or
+      transcription_note: >
+        VERBATIM from Theorem 3's EIF display (unnumbered; Eq. (3) in the OR paper
+        is the efficiency bound).
+        NOT centred by -rho and none is needed: mean zero by the Bellman equation.
+        The (1-gamma) normalisation sits INSIDE w. The
+        piece (1-gamma) E_{p^{(0)}_{pi^e}}[v(s_0)] is rho itself (unknown, not
+        random), not "a known constant". AutoEIF DERIVES
+        w(S) eta(S,A)(R + gamma v(S_next) - q(S,A)) from the input through the
+        Bellman fixed point; the notation map holds definitional renamings only.
+      notation_map:
+        "w(s)": "w(S_star)"
+        "eta(s,a)": "eta(S_star, A_star)"
+        "q(s,a)": "q(S_star, A_star)"
+        "v(s')": "v(S_next_star)"
+        "r": "R_star"
+    assumptions:
+      - "gamma in [0,1) (p. 5)."
+      - "Rewards in [0, R_max] (p. 4: 'reward space R subset of [0, R_max]')."
+      - "Positivity p(s) p(a|s) > 0 (proof of Theorem 3, p. 53)."
+      - "Overlap: existence of w(s), 'the analogue of overlap for the MDP setting' (p. 16). ('Overlap / weak coverage' is the M_1 term, p. 13)."
+      - "Certificate overlap condition : w <= C_w (Theorems 6 and 10) and eta <= C_eta (the same authors' JMLR 2020 Assumption 1), stated without division, because the paper's proof concludes only 'a gradient, if the L_2-norm is finite' (p. 56) and its stated conditions do not ensure that. Theorem 6's next-state bound is not assumed."
+      - "pi^e and p^{(0)}_{pi^e} are known (p. 5)."
+      - "The densities of Definition 3 and the base-measure clause (part of the model)."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - occupancy_density_ratio
+      - inverse_probability_weight
+      - doubly_robust_structure
+      - bellman_recursion
+      - fixed_point_differentiation
+    difficulty: frontier
+    entry_surface: mdp
+    autoeif_input_file: benchmarks/literature_eif/specs/F04_infinite_discounted.py
+    case_module: benchmarks.literature_eif.specs.F04_infinite_discounted
+    reference_module: benchmarks.literature_eif.references.F_rl
+    proof_scope: "MDP surface, lifted to the typed kind discounted_policy_value (model M_3: factorized, declared parents, declared conditional independence). Exact independent falsifier (autoeif.numeric_discounted: full tangent basis, stochastic rewards, overlap controls, a family of pi^e, nu0). Lean: lean/proofs/DiscountedOPE.lean (route discounted_policy_value), hRepr rendered from the derivation's compiled derivative, candidate bound, tangent connection PROVED; hypotheses = the paper's clauses + the design."
+    tags: [slow, rl, ope, infinite_horizon]
+    notes: >
+      AutoEIF derives this expression from the input. The
+      DiscountedValueEstimand (infinite_horizon_dr_ope_model) is differentiated
+      through its Bellman fixed point (src/autoeif/fixed_point.py): the
+      implicit-function rule for the affine fixed point, the adjoint rule with
+      the known initial law (Lemma 1, Eq. (11); the p. 23 display with
+      p^{(0)}_{pi^b} is a typo), the ordinary Gateaux engine, sifter and
+      recogniser on the Bellman operator, then definitional renaming (the fixed
+      point's defining relation, d_e = d_S x pi^e, w = d_S/f_S, eta = pi^e
+      f_S/f_SA). The observed reward is in the Bellman residual and no initial
+      state appears. Changing the reward or the normalisation changes the
+      output; a policy or initial law that moves with P, gamma = 1 and gamma
+      outside [0,1) are refused. gamma = 0 gives the known-initial-law bandit
+      form (nu0/f_S) eta (R - E[R|S,A]).
+
+  - benchmark_id: F05_finite_h2_nmdp
+    short_name: Finite-horizon NMDP H=2 (Theorem 1) - the unrestricted-history control for F02
+    source_type: modern_paper
+    source_citation: *ku_jmlr_thm1
+    source_location: "JMLR Thm. 1, Eq. (1), p. 9, specialised to T=1 by substitution."
+    observed_data: "O = (s_0, a_0, s_1, a_1, R), n i.i.d. two-step trajectories under pi^b, terminal reward only. Identical data to F02."
+    statistical_model: "M_1, the non-Markov model (JMLR p. 4: 'We let M1 denote the nonparametric model where each distribution is unknown and free'): every factor of P(s_0) pi^b_0(a_0|s_0) P(s_1|s_0,a_0) pi^b_1(a_1|H_s1) P(R|H_a1) is free and may read the whole state-action history. Remark 4 (p. 10): 'Our definition of NMDP does not allow for transitions, rewards, and policies to depend on past rewards'; with r_0 = 0 there is no past reward, so here M_1 is every law on O. Locally nonparametric over the trajectory: the tangent space is all of L^2_0(P)."
+    estimand: "rho^{pi^e} = E_{pi^e}[R] (r_0 = 0, r_1 = R)."
+    model_restrictions:
+      - "Terminal reward only: r_0 = 0."
+    nuisance_functions:
+      "q_1(H_{a_1}), v_1(H_{s_1})": "FULL-HISTORY regression and value: q_1 = E[R | H_{a_1}], v_1 = E[eta_1 R | H_{s_1}]; at a Markov law they equal q_1(s_1,a_1), v_1(s_1)"
+      "q_0(s_0,a_0), v_0(s_0)": "q_0 = E[v_1 | s_0, a_0], v_0 = E[eta_0 v_1 | s_0] (p. 4: q_t = E_pi[sum_{k>=t} r_k | H_{a_t}], v_t = E_pi[q_t | H_{s_t}])"
+      "lambda_1": "eta_0 * eta_1 - the CUMULATIVE PRODUCT of density ratios (the printed definition on p. 4 has a typo, prod_k eta_t for prod_k eta_k; corrected per Remark 8, p. 12: '= Π_{k=0}^{t} η_k(H_{a_k}) = λ_t(H_{a_t})'. The notation table is Table 4 on p. 36 and repeats the same slip)"
+    reference_eif:
+      latex: "\\phi^{\\mathcal M_1}_{\\mathrm{eff}}\\big|_{T=1} = -\\rho^{\\pi^e} + v_0(s_0) + \\eta_0\\bigl(r_0 + v_1(\\mathcal H_{s_1}) - q_0(s_0,a_0)\\bigr) + \\eta_0\\eta_1\\bigl(r_1 - q_1(\\mathcal H_{a_1})\\bigr)"
+      centered: true
+      machine_readable: H2_NMDP
+      citation: *ku_jmlr_thm1
+      transcription_note: >
+        SPECIALISATION BY SUBSTITUTION into Eq. (1): T=1, v_2=0, lambda_{-1}=1
+        [DERIVED], lambda_0 = eta_0 [DERIVED], terminal-reward restriction r_0 =
+        0, r_1 = R. Differs from the Theorem 3 specialisation (F02) in exactly
+        two places, per JMLR Remark 6: the weight lambda_1 = eta_0 eta_1 (a
+        product) rather than mu_1 (a conditional average), and full-history
+        rather than Markov q_1 and v_1.
+      notation_map:
+        "r_1": "R_star"
+        "eta_0": "rho_0(A0_star, S0_star)"
+        "eta_1": "rho_1(A1_star, S0_star, A0_star, S1_star)"
+        "q_0(s_0,a_0)": "Q_0(S0_star, A0_star)"
+        "q_1(H_{a_1})": "Q_1(S0_star, A0_star, S1_star, A1_star)"
+        "v_0(s_0)": "U(S0_star)"
+        "v_1(H_{s_1})": "V_1(S0_star, A0_star, S1_star)"
+        "rho^{pi^e}": "psi"
+    assumptions:
+      - "Sequential overlap (JMLR Assumption 1, p. 5): 'The density ratios η_t, μ_t satisfy 0 ≤ η_t ≤ C, 0 ≤ μ_t ≤ C′ for all t = 0, . . . , T.' At T = 1, eta_0 = pi^e_0/pi^b_0(a_0|s_0) and eta_1 = pi^e_1/pi^b_1(a_1|H_{s_1}); the mu-clause (mu_t = E[lambda_t | s_t, a_t], Table 4, p. 36) follows from the eta-clause, with the bound C at t = 0 and C^2 at t = 1, so C′ = max(C, C^2) (the qualitative 'Overlap at both stages' is not the assumption)."
+      - "Bounded rewards (JMLR Assumption 2, p. 5): 'The reward r_t satisfies 0 ≤ r_t ≤ R_max for all t = 0, . . . , T.' (including the nonnegativity)."
+      - "pi^e is known (JMLR p. 4: 'a given (known) target evaluation policy')."
+      - "NO Markov assumption is needed for Theorem 1 - that is the point of the pairing. Theorem 1 itself assumes neither Assumption 1 nor 2 ('Note that we do not assume Assumptions 1 and 2 in the above', p. 9); the certificate assumes both , so it covers the sub-class of the theorem's laws that satisfy them."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - cumulative_importance_ratio
+      - longitudinal_product_of_ratios
+      - sequential_regression_recursion
+      - doubly_robust_structure
+      - bellman_recursion
+    difficulty: frontier
+    entry_surface: mdp
+    autoeif_input_file: benchmarks/literature_eif/specs/F05_finite_h2_nmdp.py
+    case_module: benchmarks.literature_eif.specs.F05_finite_h2_nmdp
+    reference_module: benchmarks.literature_eif.references.F_rl
+    proof_scope: >
+      MDP surface. The ordinary lane compares AutoEIF's refolded output against the
+      paper in the paper's notation, with this corpus's exact tabular oracle as the
+      numerical layer: F02's three Markov laws (the paired control) and three
+      history-dependent laws (pi^b_1, the transition and the reward reading (s_0,
+      a_0)), every atom read at its full-history definition, the point-mass path and
+      a full basis of L^2_0(P), and the derivative before renaming read literally.
+      Lean layer: the MDP input -- mdp_dr_ope_model(horizon=2,
+      history="full"), whose estimand DECLARES Kallus and Uehara's model M1 -- is
+      lifted to the typed kind trajectory_policy_value with two stages and model
+      nmdp (structure: the joint density and one declared-Fixed policy, the
+      registry in trajectory order; functional: the production two-stage builder,
+      the MDP add-on's own construction, lowers to the same functional; the
+      tangent space DERIVED from the M1 factorisation, every factor free, all of
+      L^2_0); the refolded candidate is aligned with the typed derivation by the
+      stage rules' own definitions (rho_0, rho_1, Q_1, V_1, Q_0, U, psi); the typed
+      candidate is falsified exactly over the policy family on history-dependent
+      laws and a stationary Markov control; and it is certified relative to the
+      compiled derivative by lean/proofs/NMDP2Value.lean, the candidate bound
+      almost surely. The certificate's law hypotheses are Kallus and Uehara's own
+      assumptions , clause by clause as printed: Assumption 1's
+      eta-clause at both stages (0 <= pi^e f_0 <= C f_01 and 0 <= pi^e f_012 <= C
+      f_0123, without dividing) and Assumption 2 (0 <= R <= R_max, almost surely);
+      the mu-clause (mu_t <= C^{t+1}), the ratio and cumulative-ratio bounds, |R| <=
+      R_max and every L^2 are derived in Lean (mu_clause, lam_bounds, R_abs_le,
+      R_L2), never assumed. Theorem 1 does not assume Assumptions 1 and 2 ("Note
+      that we do not assume Assumptions 1 and 2 in the above", JMLR p. 9), so the
+      certificate covers the sub-class of the theorem's laws that satisfy both. The
+      theorem is general in the state and action spaces with their reference
+      measures and allows a history-reading evaluation policy at stage 1 . The nonvacuity witness lean/proofs/NMDP2ValueWitness.lean
+      exhibits a 32-atom law satisfying every hypothesis OUTSIDE the Markov model
+      (lambda_1 is not mu_1 there), at which eight mutants fail. This is the
+      unprojected M1 certificate; F02's Markov efficiency claim (a projection of the
+      same compiled derivative) is the two-stage Markov projection and is not claimed here.
+    tags: [slow, rl, ope, control]
+    notes: >
+      The paired control for F02. F05 has its OWN public
+      builder, model and identity bundle: mdp_dr_ope_model(horizon=2,
+      history="full"), Kallus and Uehara's M1, with the stage-generic full-history
+      rules (the stage-generic rules) plus two definitional per-stage rules (the intermediate
+      regression Q_0 := E[V_1 | S0, A0] and the sequential value U := E[rho_0 V_1 |
+      S0]); no Markov statement appears in its output. The output is R_star rho_0
+      rho_1 - psi - Q_0 rho_0 - Q_1 rho_0 rho_1 + V_1 rho_0 + U with full-history
+      arguments, Theorem 1 after renaming. The lowered target and the compiled
+      derivative are F02's (hashes 1050ea8f..., 1277ab3f...): one derivation, two
+      models. The row runs on Markov and history-dependent laws, since the
+      Markov-named atoms equal the full-history ones only on Markov laws. Note on
+      Theorem 4: it does not say that the variance is strictly larger whenever
+      E[eta_0|s_1] is not degenerate. Theorem 4 (p. 12) says: "strict if there exists t ≤ T such that both λ_{t−1} and r_{t−1} + v_t
+      are not constant given s_{t−1}, a_{t−1}" - a condition that can never hold at
+      T = 1 (its proof, p. 46, sums to T+1); the true gap at a Markov law is
+      E[eta_1^2 var(eta_0|s_1) var(R|s_1,a_1)], and a law with s_1 = (s_0, a_0)
+      has a non-degenerate E[eta_0|s_1] and a zero gap (a probe law with s_1 = (s_0, a_0)). In
+      the Markov model the M1 function is still an influence function, just not
+      the efficient one; projecting it is what F02 does.

@@ -1,0 +1,86 @@
+{
+ "estimand": {
+  "kind": "discounted_policy_value",
+  "gamma": "1/2",
+  "state": "S",
+  "action": "A",
+  "reward": "R",
+  "next_state": "S_next",
+  "policy": "pi_e",
+  "initial_law": "nu_0",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "R",
+   "S_next"
+  ],
+  "factors": [
+   {
+    "of": "S",
+    "given": [],
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "given": [
+     "S"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "R",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   },
+   {
+    "of": "S_next",
+    "given": [
+     "S",
+     "A"
+    ],
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are i.i.d. transitions from P.",
+   "R and S' are conditionally independent given (S, A); the state density p, behaviour density pi^b, reward kernel P_R and transition density k are all unknown and otherwise unrestricted.",
+   "The law of S is not required to be stationary or related to the initial distribution nu_0.",
+   "Positivity: p(s) > 0 for almost every s, and pi^b(a | s) > 0 for almost every (s, a).",
+   "Bounded rewards: 0 <= R <= R_max almost surely, for a known constant R_max < infinity.",
+   "Overlap: pi^e(a | s) <= C pi^b(a | s) for almost every (s, a), and (1 - gamma) sum_t gamma^t Pr(S^e_t in B) <= C P(S in B) for every measurable B.",
+   "pi^e (time-invariant Markov kernel), nu_0 and gamma = 1/2 are known, fixed and do not depend on P."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "R and S' are conditionally independent given (S, A); all factors unrestricted."
+   },
+   {
+    "kind": "other",
+    "text": "Positivity: p(s) > 0 a.e. and pi^b(a | s) > 0 a.e."
+   },
+   {
+    "kind": "other",
+    "text": "Bounded rewards: 0 <= R <= R_max a.s., R_max known."
+   },
+   {
+    "kind": "other",
+    "text": "Overlap: pi^e <= C pi^b a.e., and the discounted occupancy of pi^e is dominated by C times the law of S."
+   },
+   {
+    "kind": "other",
+    "text": "The law of S is not required to be stationary or related to nu_0."
+   }
+  ]
+ }
+}

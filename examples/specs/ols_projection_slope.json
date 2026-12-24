@@ -1,0 +1,52 @@
+{
+  "_comment": [
+    "Psi(P) = Cov(X,Y) / Var(X): the population least-squares projection slope",
+    "of Y on X with an intercept.",
+    "",
+    "Reference: Buja, Berk, Brown, George, Pitkin, Traskin, Zhang & Zhao,",
+    "'Models as approximations I: consequences illustrated with linear",
+    "regression', Statistical Science 34(4), 2019.",
+    "",
+    "WHY THIS ONE IS INTERESTING, and not just another ratio. The functional is",
+    "perfectly well defined whether or not E[Y|X] is linear -- it is the",
+    "coefficient of the L2 projection, full stop. Its influence function is",
+    "",
+    "    phi = [ (X - EX)(Y - EY) - beta * (X - EX)^2 ] / Var(X)",
+    "",
+    "which is the sandwich form. It is NOT the influence function you get by",
+    "assuming the linear model is correct, and classical OLS standard errors",
+    "assume the latter. A derivation that quietly imported a linearity",
+    "assumption would produce the wrong one here, so this is a good test of",
+    "whether the engine derives what was asked rather than what is customary.",
+    "",
+    "Var(X) != 0 is surfaced as an assumption AND bound inside the generated",
+    "theorem as `hden`. It has to be bound: `ring` cannot cancel a denominator,",
+    "because B * B^-1 = 1 is false at B = 0."
+  ],
+  "estimand": {
+    "kind": "ratio_of_polynomials",
+    "numerator": {
+      "_comment": "Cov(X,Y) = E[XY] - E[X]E[Y]",
+      "terms": [
+        {"coeff": 1, "moments": [{"X": 1, "Y": 1}]},
+        {"coeff": -1, "moments": [{"X": 1}, {"Y": 1}]}
+      ]
+    },
+    "denominator": {
+      "_comment": "Var(X) = E[X^2] - E[X]E[X]",
+      "terms": [
+        {"coeff": 1, "moments": [{"X": 2}]},
+        {"coeff": -1, "moments": [{"X": 1}, {"X": 1}]}
+      ]
+    }
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y", "X"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "Var_P(X) != 0, so the projection slope is defined and pathwise differentiable.",
+      "NO linear model is assumed. Psi is the L2 projection coefficient whatever E[Y|X] is."
+    ]
+  }
+}

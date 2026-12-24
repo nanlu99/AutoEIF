@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y",
+  "model": {
+   "kind": "nonparametric"
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "assumptions": [
+   "E_P[Y^2] < ∞",
+   "P is a probability distribution on ℝ"
+  ]
+ }
+}

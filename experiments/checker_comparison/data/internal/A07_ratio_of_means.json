@@ -1,0 +1,56 @@
+{
+ "case": "A07_ratio_of_means",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A07_ratio_of_means#sys",
+  "ir": "(* (+ (* (E (obs Y)) (const -1/1) (obs Z)) (* (E (obs Z)) (obs Y))) (^ (E (obs Z)) -2))",
+  "ir_sha": "5716635950f42aeb231b94d10a145c9dc3a8662a0684bbfb003aa5cf102f0897",
+  "run_candidate_sha": "5716635950f42aeb231b94d10a145c9dc3a8662a0684bbfb003aa5cf102f0897",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{Y_{star} \\mathbb{E}\\!\\left[Z\\right] - Z_{star} \\mathbb{E}\\!\\left[Y\\right]}{\\left(\\mathbb{E}\\!\\left[Z\\right]\\right)^{2}}",
+  "sstr": "(Y_star*Expectation(Z) - Z_star*Expectation(Y))/Expectation(Z)**2",
+  "text_sha256": "c1edb79dcb909c31771f41849a9901f2eeef427acc0a0c754aab0b966c65a523",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A07_ratio_of_means#ctl:missing_denominator_term",
+   "key": "3938d4e02c9c86441ff6",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E (obs Y)) (const -1/1)) (obs Y)) (^ (E (obs Z)) -1))",
+   "ir_sha": "0fa83c444113140d9be3d4d8d31789528bb9bbd7017d2ac20eb1f2ea07f82bda",
+   "latex": "\\frac{Y_{star} - \\mathbb{E}\\!\\left[Y\\right]}{\\mathbb{E}\\!\\left[Z\\right]}",
+   "sstr": "(Y_star - Expectation(Y))/Expectation(Z)",
+   "text_sha256": "f9e3234bfdbd05582ead506e67260efcd640b1d687b77aa1a24e26ae69087950"
+  },
+  {
+   "cand_id": "A07_ratio_of_means#ctl:sign_flipped_Z_term",
+   "key": "e49e5c3c86b6c46bbddf",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E (obs Y)) (^ (E (obs Z)) -1) (obs Z)) (obs Y)) (^ (E (obs Z)) -1))",
+   "ir_sha": "b3759a6895b6726ac287031a1dba0430a7b563ab253f601dddb2276de772b33d",
+   "latex": "\\frac{Y_{star} + \\frac{Z_{star} \\mathbb{E}\\!\\left[Y\\right]}{\\mathbb{E}\\!\\left[Z\\right]}}{\\mathbb{E}\\!\\left[Z\\right]}",
+   "sstr": "(Y_star + Z_star*Expectation(Y)/Expectation(Z))/Expectation(Z)",
+   "text_sha256": "c4fbfd7a7ffa794563e7790f052e8745f3fe7baa4c3f651573192bc3d94b0941"
+  },
+  {
+   "cand_id": "A07_ratio_of_means#ctl:ratio_of_ifs",
+   "key": "0d2c1e25254274b17042",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E (obs Y)) (const -1/1)) (obs Y)) (^ (+ (* (E (obs Z)) (const -1/1)) (obs Z)) -1))",
+   "ir_sha": "7ddc3200d7cd26604e8733f96b2c6b1992976db867b9b595e2cff2950edb0359",
+   "latex": "\\frac{Y_{star} - \\mathbb{E}\\!\\left[Y\\right]}{Z_{star} - \\mathbb{E}\\!\\left[Z\\right]}",
+   "sstr": "(Y_star - Expectation(Y))/(Z_star - Expectation(Z))",
+   "text_sha256": "ab3b9a89ebad03266c7a373c3cad13da5b3e772f6a66eed3d0ecdab81b3cc1bd"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_longitudinal",
+  "outcome": "Y",
+  "stages": [
+   [
+    "L_1",
+    "A_1"
+   ],
+   [
+    "L_2",
+    "A_2"
+   ]
+  ],
+  "policy": "[[[1, 1], 1], [[1, 0], 0], [[0, 1], 1], [[0, 0], 0]]"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L_1",
+   "A_1",
+   "L_2",
+   "A_2",
+   "Y"
+  ],
+  "assumptions": [
+   "E[Y^2] < infinity.",
+   "P(A_t = 1 | H_t, B_t = 1) >= c > 0 for t = 1, 2 almost surely."
+  ]
+ }
+}

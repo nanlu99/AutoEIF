@@ -1,0 +1,55 @@
+{
+ "estimand": {
+  "kind": "cox_ph_score_operator",
+  "time": "Y",
+  "event": "delta",
+  "covariate": "Z",
+  "parameter": "theta"
+ },
+ "model": {
+  "kind": "cox_proportional_hazards",
+  "observation": [
+   "Y",
+   "delta",
+   "Z"
+  ],
+  "assumptions": [
+   "Z is bounded: |Z| ≤ K almost surely for some finite K.",
+   "P(T^* > τ) > 0 and Λ(τ) > 0."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "Z",
+    "given": []
+   },
+   {
+    "kind": "positivity",
+    "treatment": "delta",
+    "given": [
+     "Z"
+    ],
+    "levels": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "unconfoundedness",
+    "treatment": "delta",
+    "outcome": "Y",
+    "given": [
+     "Z"
+    ]
+   },
+   {
+    "kind": "iid",
+    "when": "delta = 1"
+   },
+   {
+    "kind": "iid",
+    "when": "delta = 0"
+   }
+  ]
+ }
+}

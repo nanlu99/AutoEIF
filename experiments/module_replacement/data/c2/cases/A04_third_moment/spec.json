@@ -1,0 +1,26 @@
+{
+ "_comment": [
+  "Psi(P) = E_P[Y^3], the third raw moment.",
+  "",
+  "Written for the benchmark rather than taken from examples/specs/, which",
+  "carries the second moment but not the third. It exercises the same",
+  "'moment' estimand kind at a higher power, which is the point: the corpus",
+  "should show whether the linear-functional route is uniform in the power",
+  "or only tuned for the cases that already had tests."
+ ],
+ "estimand": {
+  "kind": "moment",
+  "of": "Y",
+  "power": 3
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^6] < infinity, so the influence function is square-integrable."
+  ]
+ }
+}

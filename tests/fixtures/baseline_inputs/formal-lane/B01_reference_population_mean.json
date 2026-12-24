@@ -1,0 +1,97 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:39:55+00:00",
+  "tree_digest": "2580e6ae1a7b1431"
+ },
+ "benchmark_id": "B01_reference_population_mean",
+ "comparison_status": "EXACT_REFERENCE_FORM",
+ "declared_entry_surface": "dsl",
+ "entry_surface": "dsl",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "A",
+ "error": "",
+ "expression_size": {
+  "chars": 113,
+  "nodes": 23,
+  "ops": 12
+ },
+ "family": "B",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "none needed: both derivations use the same atoms"
+    ]
+   },
+   "checks": [
+    "structure: E_X[p_0(X) \u00b7 y(X) / f_X(X)] with p_0 a declared fixed object, y := E[Y | R = 1, X], R discrete, observation exactly (X, R, Y); reference measure lebesgue from the covariate's declared type",
+    "semantic normalization: E_P[(p0(X)/p_P(X))*h_P(X)] = integral h_P dG0; required premises: G0 is fixed and has density p_0 with respect to Lebesgue on X; P_X has current-law density f_X with respect to the same Lebesgue; G0 is absolutely continuous with respect to P_X; y(X) is integrable with respect to G0 and its weighted P-expectation is integrable; source SHA256 69b38331381cf2f470fe9cff8753058e903db55fa0f0a0e94769f9c4daf5d387; marginal binding SHA256 c75594d8fffe4458dcd2c001a8b45b97ac305027c6404e77146123faa05d44f4",
+    "functional: compiler.lower(DSL) == compiler.lower(fixed-reference mean) up to bound-variable names",
+    "provenance: density_table_sha256 recomputed from the derivation's sealed density-binding table, to be bound in the certificate as densityTableSha"
+   ],
+   "spec": {
+    "estimand": {
+     "covariate": "X",
+     "density_table_sha256": "069f22b1bee49d39d41f473b785b7d3e16c35b0da2f29be74f9caba978656c70",
+     "indicator": "R",
+     "kind": "fixed_reference_selected_mean",
+     "outcome": "Y",
+     "reference_density": "p_0",
+     "reference_measure": "lebesgue",
+     "regression": "y"
+    },
+    "model": {
+     "kind": "nonparametric",
+     "observation": [
+      "X",
+      "R",
+      "Y"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": "PASS",
+   "finite": "UNSUPPORTED"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "fixed_reference_selected_mean",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": null
+ },
+ "numerical_status": "NOT_ATTEMPTED",
+ "raw_output": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+ "raw_output_chars": 113,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_REFERENCE_MATCH"
+}

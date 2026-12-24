@@ -1,0 +1,24 @@
+diff --git a/src/autoeif/pipeline.py b/src/autoeif/pipeline.py
+index e8d70ea..86b31ba 100644
+--- a/src/autoeif/pipeline.py
++++ b/src/autoeif/pipeline.py
+@@ -63,6 +63,9 @@ from .tangent_verify import TangentResult, verify_tangent
+ 
+ _automatic_model: ContextVar[Any] = ContextVar("autoeif_pipeline_automatic_model", default=None)
+ 
++#: C2 EXPERIMENT HOOK (scratch copy only, never committed): None, or a callable (spec, raw, res) -> (raw, compiled).
++DERIVATIVE_REPLACEMENT = None
++
+ 
+ def _derive(*args, **kwargs):
+     """Route the named adapters through their ordinary DSL derivations."""
+@@ -1896,6 +1899,9 @@ def _run_checked(
+         return _refused(PipelineResult(spec=spec, verdict=Verdict.DERIVATION_FAILED,
+                                        error=f"{type(exc).__name__}: {exc}"),
+                         "DERIVATION_EXCEPTION_" + type(exc).__name__)
++    if DERIVATIVE_REPLACEMENT is not None:  # C2 EXPERIMENT HOOK: the model's h replaces the compiled derivative
++        raw, _res.compiled_derivative = DERIVATIVE_REPLACEMENT(spec, raw, _res)
++        _res.raw = raw
+ 
+     # A compositional source path has no compact-form binding. This remains
+     # raw even when the caller requested only cosmetic refolding.

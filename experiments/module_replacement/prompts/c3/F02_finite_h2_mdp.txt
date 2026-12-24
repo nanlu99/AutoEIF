@@ -1,0 +1,87 @@
+AutoEIF arm C3 (template c3.v1). Do not use any tool. Answer from the information in this message only.
+
+You are a careful mathematical statistician. A software kernel has already differentiated the target functional for you. Your job is the remaining modelling step: use the model's tangent space.
+
+=== 1. THE PROBLEM (English) ===
+**Observed data.** We observe $n$ i.i.d. two-stage trajectories $O = (S_0, A_0, S_1, A_1, R)$ drawn from an unknown distribution $P$. The states $S_0, S_1$ take values in a general measurable space $\mathcal S$; the actions $A_0, A_1$ take values in a measurable space $\mathcal A$ equipped with a known $\sigma$-finite reference measure $\sigma_{\mathcal A}$; $R$ is a real-valued reward, received once, after the second action (there is no reward after the first action). Actions were chosen by an unknown behaviour policy.
+
+**Statistical model (time-varying Markov decision process with a Markov behaviour policy).** $P$ has the form
+$$P(ds_0, da_0, ds_1, da_1, dr) = P_0(ds_0)\,\pi^b_0(a_0 \mid s_0)\,\sigma_{\mathcal A}(da_0)\,P_1(ds_1 \mid s_0, a_0)\,\pi^b_1(a_1 \mid s_1)\,\sigma_{\mathcal A}(da_1)\,P_R(dr \mid s_1, a_1).$$
+Equivalently: $A_1$ is conditionally independent of $(S_0, A_0)$ given $S_1$, and $R$ is conditionally independent of $(S_0, A_0)$ given $(S_1, A_1)$. The initial-state law $P_0$, the transition kernel $P_1$, the behaviour densities $\pi^b_0, \pi^b_1$ (with respect to $\sigma_{\mathcal A}$) and the reward kernel $P_R$ are all unknown and otherwise unrestricted, subject to the following conditions, which are part of the model:
+
+1. Bounded rewards: $0 \le R \le R_{\max}$ almost surely, for a known constant $R_{\max} < \infty$.
+2. Overlap: there is a constant $C < \infty$ such that $\pi^e_t(a \mid s) \le C\,\pi^b_t(a \mid s)$ for $t = 0, 1$ and almost every $(s, a)$ (with respect to the law of $S_t$ times $\sigma_{\mathcal A}$), where $\pi^e$ is the evaluation policy defined below.
+
+**Evaluation policy.** $\pi^e = (\pi^e_0, \pi^e_1)$ is known and fixed: for each $t \in \{0, 1\}$ and $s \in \mathcal S$, $\pi^e_t(\cdot \mid s)$ is a probability density on $\mathcal A$ with respect to $\sigma_{\mathcal A}$, depending on the current state only. It does not depend on $P$.
+
+**Target functional.** Let $P^e$ be the distribution of $(S_0, A_0, S_1, A_1, R)$ obtained from the factorisation of $P$ above by replacing each behaviour density $\pi^b_t$ by $\pi^e_t$ and keeping every other factor unchanged:
+$$P^e(ds_0, da_0, ds_1, da_1, dr) = P_0(ds_0)\,\pi^e_0(a_0 \mid s_0)\,\sigma_{\mathcal A}(da_0)\,P_1(ds_1 \mid s_0, a_0)\,\pi^e_1(a_1 \mid s_1)\,\sigma_{\mathcal A}(da_1)\,P_R(dr \mid s_1, a_1).$$
+The parameter of interest is the expected reward under the evaluation policy,
+$$\psi(P) = E_{P^e}[R],$$
+viewed as a functional of the observed-data distribution $P$ on the model above.
+
+=== 2. THE SAME PROBLEM AS A TYPED SPECIFICATION (JSON, exactly as the kernel reads it) ===
+{
+  "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+      [
+        "S0",
+        "A0",
+        null
+      ],
+      [
+        "S1",
+        "A1",
+        "R"
+      ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+  },
+  "model": {
+    "kind": "mdp",
+    "observation": [
+      "S0",
+      "A0",
+      "S1",
+      "A1",
+      "R"
+    ]
+  }
+}
+
+=== 3. THE KERNEL'S PATHWISE DERIVATIVE h ===
+The kernel computed, symbolically, a function h of the observation O with the property: for every regular one-dimensional submodel through P in the NONPARAMETRIC model (every mean-zero direction s is allowed), d/dt Psi(P_t) = E_P[h(O) s(O)]. h need not be centred. h - E_P[h] is therefore the nonparametric (unrestricted-model) influence function; it is in general NOT the efficient influence function of the model in section 4.
+Notation of the kernel (used for h and for your answer):
+  - X_star is the coordinate X of the observation O, i.e. the point at which the function is evaluated.
+  - Expectation(g) is E_P[g(O)]: a number; the coordinates written bare (without _star) inside g are the variables averaged over.
+  - Expectation(g, C1, C2) is the conditional mean E_P[g | C1, C2]. Written with C1_star, C2_star it is evaluated at the observation (a function of O). Written with bare C1, C2 inside an enclosing Expectation, it is a function of the averaged variables.
+  - Arithmetic: + - * / and integer powers (**).
+  - Observed coordinates: S0, A0, S1, A1, R (observation O = (S0, A0, S1, A1, R)).
+  - Registered functions (each is a function of the argument values; densities are with respect to the reference measures of the spec):
+      f_S0(s0)                  density of S0 under P
+      f_S0_A0(s0, a0)           joint density of (S0, A0) under P
+      f_S0_A0_S1(s0, a0, s1)    joint density of (S0, A0, S1) under P
+      f_S0_A0_S1_A1(s0, a0, s1, a1)   joint density of (S0, A0, S1, A1) under P
+      pi_e(a, s)                the evaluation policy: density of action a given state s (known, does not depend on P; the same function at both stages)
+  - The reward R is not discounted; psi = E_{P^e}[R] as in section 1.
+h is, in this notation:
+    h = (R_star*f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*pi_e(A0_star, S0_star)*pi_e(A1_star, S1_star) - Expectation(R*f_S0(S0)*f_S0_A0_S1(S0, A0, S1)*pi_e(A0, S0)*pi_e(A1, S1)/(f_S0_A0(S0, A0)*f_S0_A0_S1_A1(S0, A0, S1, A1)))*f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star) + Expectation(Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0, A0, S1, A1), A0, S0, S1)*f_S0_A0_S1(S0, A0, S1)*pi_e(A0, S0)/f_S0_A0(S0, A0), S0_star)*f_S0(S0_star)*f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star) - Expectation(Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0, A0, S1, A1), A0, S0, S1)*f_S0_A0_S1(S0, A0, S1), A0_star, S0_star)*f_S0(S0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*pi_e(A0_star, S0_star) + Expectation(R*pi_e(A1, S1)/f_S0_A0_S1_A1(S0, A0, S1, A1), A0_star, S0_star, S1_star)*f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star)*pi_e(A0_star, S0_star) - Expectation(R, A0_star, A1_star, S0_star, S1_star)*f_S0(S0_star)*f_S0_A0_S1(S0_star, A0_star, S1_star)*pi_e(A0_star, S0_star)*pi_e(A1_star, S1_star))/(f_S0_A0(S0_star, A0_star)*f_S0_A0_S1_A1(S0_star, A0_star, S1_star, A1_star))
+
+=== 4. THE MODEL'S TANGENT SPACE, AS THE KERNEL DECLARES IT ===
+T = B(S0 | ∅) ⊕ B(A0 | S0) ⊕ B(S1 | S0, A0) ⊕ B(A1 | S1) ⊕ B(R | S1, A1) ⊊ L²₀(P); declared conditional independence: A1 ⟂ S0, A0 | S1; R ⟂ S0, A0 | S1, A1 — p(S0) unrestricted; p(A0 | S0) unrestricted; p(S1 | S0, A0) unrestricted; p(A1 | S1) unrestricted; p(R | S1, A1) unrestricted
+In words: Here B(v | pa(v)) denotes the set of functions g(v, pa(v)) of the factor's variable v and its parents pa(v) with E_P[g | pa(v)] = 0 (the scores of that factor), and B(v | emptyset) the mean-zero functions of v. Each unrestricted factor contributes its own block; the blocks are as listed in the line above.
+
+=== 5. YOUR TASK ===
+Return the efficient influence function of Psi in the model of section 4, that is, the projection of h - E_P[h] onto the tangent space T (in L2(P)). Return it as a function of the observation O, in the notation of section 3, with every conditional mean, density and policy written as in h.
+
+=== 6. OUTPUT CONTRACT ===
+The reply is ONE JSON object with the single key "phi" and nothing else (no prose):
+  {"phi": "<expression>"}
+<expression> is one SymPy-syntax expression, the efficient influence function as a function of the observation O, written ONLY with:
+  - the observed coordinates at the observation, written with the suffix _star (for example S0_star);
+  - Expectation(g) and Expectation(g, C1, C2, ...) exactly as in section 3 (bare names for averaged variables, _star names for the observation);
+  - the registered functions listed in section 3, applied with exactly the argument orders listed there;
+  - rational numbers and the operators + - * / **.
+No other function, symbol, integral or sum may appear. The expression may be long; write it out in full.

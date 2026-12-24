@@ -1,0 +1,6 @@
+case_id=S2F02
+node=benchmarks/regression_suite/runner/test_registered_cases.py::test_frozen_variant[S2F02]
+array_task_id=21
+slurm_job_id=4755545
+src_tree=285e4dd1c4ed0f053ee67564be6b954c506d8ca3
+runner_tree=69a8394952ac73ce53db3d9864f47f7c8ee45a2f

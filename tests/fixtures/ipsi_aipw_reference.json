@@ -1,0 +1,22 @@
+{
+ "id": "D01_ipsi_aipw_reference",
+ "note": "the textbook AIPW arrangement of the D01 efficient influence function; it certifies through the pole-form route",
+ "spec": {
+  "estimand": {
+   "kind": "incremental_propensity_mean",
+   "outcome": "Y",
+   "treatment": "A",
+   "covariate": "X",
+   "delta": "delta"
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "Y",
+    "A",
+    "X"
+   ]
+  }
+ },
+ "candidate_ir": "(+ (* (+ (* (+ (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (obs Y)) (+ (* (const -1/1) (obs A)) (const 1/1)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1)) -1)) (nuisance mu0 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (const 1/1))) (* (+ (* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (obs A)) (nuisance mu1 (obs X))) (nuisance pi (obs X)) (param delta))) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -1)) (* (+ (* (const -1/1) (nuisance mu0 (obs X))) (nuisance mu1 (obs X))) (+ (* (const -1/1) (nuisance pi (obs X))) (obs A)) (^ (+ (* (const -1/1) (nuisance pi (obs X))) (* (nuisance pi (obs X)) (param delta)) (const 1/1)) -2) (param delta)) (* (const -1/1) (param psi_plug)))"
+}

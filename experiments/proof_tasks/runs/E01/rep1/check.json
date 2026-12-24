@@ -1,0 +1,49 @@
+{
+  "schema": "autoeif_target_derivative_proof_check_v1",
+  "accepted": true,
+  "reason": "accepted",
+  "stage": "accepted",
+  "task_sha256": "6945635ebaae4ec9a31dffadfd656854937e1ad9089c2bbf6901362536051691",
+  "kind": "modified_treatment_policy_mean",
+  "proof_sha256": "9be0c57b0cf6d606afae49c4b4d4951221728169ca99967637c28be880a92497",
+  "certificate_sha256": "9be0c57b0cf6d606afae49c4b4d4951221728169ca99967637c28be880a92497",
+  "scope": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+  "proof_body": "proposal",
+  "lean_status": "VERIFIED",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "bound_to_spec": true,
+  "contained": true,
+  "containment": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+  "unavailable": false,
+  "lint": false,
+  "lint_ok": false,
+  "stages": [
+    {
+      "step": "task directory equals the task regenerated from the spec",
+      "result": "PASS",
+      "detail": "task 6945635ebaae4ec9"
+    },
+    {
+      "step": "outside-region byte identity",
+      "result": "PASS",
+      "detail": "everything outside the proof region equals the frozen statement"
+    },
+    {
+      "step": "runner audit (restricted language, pinned preludes, one compile, kernel replay, declared type re-elaborated outside the file, axiom allow-list)",
+      "result": "PASS",
+      "detail": "VERIFIED"
+    },
+    {
+      "step": "containment (the proof file executes code at check time)",
+      "result": "PASS",
+      "detail": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)"
+    }
+  ]
+}

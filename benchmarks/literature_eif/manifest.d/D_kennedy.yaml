@@ -1,0 +1,370 @@
+version: 1
+description: >
+  Family D - Kennedy (2019) incremental propensity score interventions (IPSI).
+
+  This family exists to ask one question, and it is a question no other family
+  in the corpus asks: the target functional psi(delta) = E(Y^{Q(delta)}) is
+  defined through an intervention that is itself a functional of the UNKNOWN
+  propensity score. Differentiating it therefore requires a chain rule through
+  the nuisance, and produces an efficient influence function with a term that
+  has no analogue in E(Y^a) or the ATE. Kennedy states the consequence plainly
+  (p. 9): "If the propensity scores were known, the efficient influence function
+  would just be the first weighted average term in Corollary 2."
+
+  The predicted failure mode is a deriver that treats the intervention density
+  as fixed and known, silently returns the Lemma-2 answer, and omits that term.
+  Every row below is scored on whether the extra term appears.
+
+  All formulas are transcribed from the arXiv LaTeX SOURCE of 1704.00211v3
+  (manuscript.tex), cross-checked against pdftotext of the compiled v3 PDF;
+  Citations are therefore VERIFIED_PRIMARY.
+
+  Structural note repeated on every row because it is easy to get wrong: the
+  paper is longitudinal-first. The single-time-point EIF is COROLLARY 2, a
+  corollary of Theorem 2. There is no standalone point-exposure theorem, and a
+  pipeline keyed on "find the theorem" will either find nothing or wrongly
+  return Theorem 2.
+
+_shared:
+  kennedy_cor2: &kennedy_cor2
+    bibkey: kennedy2019incremental
+    text: >
+      E. H. Kennedy, Nonparametric causal effects based on incremental propensity
+      score interventions, Journal of the American Statistical Association
+      114(526):645-656, 2019 (arXiv:1704.00211v3).
+    location: >
+      Corollary 2, p. 9 (PDF p. 10) of the arXiv v3 manuscript - the T=1
+      specialization of Theorem 2. Displayed CENTERED (it ends in "- psi(delta)").
+      The building block phi_a(Z) = 1(A=a)/pi(a|X) {Y - mu(X,a)} + mu(X,a) is
+      described in the same sentence as the UNCENTERED efficient influence
+      function for E{mu(X,a)}; the two conventions are not the same object.
+    url: https://arxiv.org/abs/1704.00211
+    verification: VERIFIED_PRIMARY
+  kennedy_cor1: &kennedy_cor1
+    bibkey: kennedy2019incremental
+    text: >
+      E. H. Kennedy, Nonparametric causal effects based on incremental propensity
+      score interventions, Journal of the American Statistical Association
+      114(526):645-656, 2019 (arXiv:1704.00211v3).
+    location: >
+      Corollary 1, p. 6 (PDF p. 7) - identification at T=1:
+      psi(delta) = E[ {delta pi(X) mu(X,1) + (1-pi(X)) mu(X,0)} /
+      {delta pi(X) + 1 - pi(X)} ], with mu(x,a) = E(Y | X=x, A=a). Equation (1),
+      p. 3, defines the intervention q(x;delta,pi) = delta pi / (delta pi + 1 - pi)
+      for 0 < delta < infinity.
+    url: https://arxiv.org/abs/1704.00211
+    verification: VERIFIED_PRIMARY
+  kennedy_thm2: &kennedy_thm2
+    bibkey: kennedy2019incremental
+    text: >
+      E. H. Kennedy, Nonparametric causal effects based on incremental propensity
+      score interventions, Journal of the American Statistical Association
+      114(526):645-656, 2019 (arXiv:1704.00211v3).
+    location: >
+      Theorem 2, pp. 7-8 (PDF pp. 8-9) - the longitudinal EIF under a
+      nonparametric model with unknown propensity scores, with the
+      pseudo-regressions m_t defined in the same statement and recursively in
+      Remark 2, p. 8. Displayed CENTERED. The factor "delta/(1-delta)" appears in
+      the DENOMINATOR of the first bracket; it is printed that way in the
+      compiled PDF, repeated in Algorithm 2 (App. p. 3), and verified by
+      reducing Theorem 2 at T=1 to Corollary 2 identically - it is NOT a typo.
+    url: https://arxiv.org/abs/1704.00211
+    verification: VERIFIED_PRIMARY
+  kennedy_delta1: &kennedy_delta1
+    bibkey: kennedy2019incremental
+    text: >
+      E. H. Kennedy, Nonparametric causal effects based on incremental propensity
+      score interventions, Journal of the American Statistical Association
+      114(526):645-656, 2019 (arXiv:1704.00211v3).
+    location: >
+      p. 3 ("if delta = 1 then q_t = pi_t so the treatment process is left
+      unchanged") together with Corollary 2, p. 9, evaluated at delta = 1; the
+      same fact underwrites the null hypothesis H_0: psi(delta) = E(Y) for all
+      delta in D, p. 15.
+    url: https://arxiv.org/abs/1704.00211
+    verification: VERIFIED_PRIMARY
+
+benchmarks:
+
+  - benchmark_id: D01_ipsi_single
+    short_name: IPSI, single time point (Kennedy Corollary 2)
+    source_type: modern_paper
+    source_citation: *kennedy_cor2
+    source_location: "Corollary 2, p. 9 (arXiv:1704.00211v3, PDF p. 10)"
+    observed_data: >
+      Z = (X, A, Y), n i.i.d. draws from P. A is binary with support {0,1}; Z is
+      completely observed (no missingness or dropout). This is Theorem 2's data
+      structure at T = 1, where H_1 = X_1 = X.
+    statistical_model: >
+      Nonparametric, allowing P to be infinite-dimensional; the propensity score
+      pi is UNKNOWN. (Kennedy gives the known-propensity bound separately, in
+      Lemma 2, and the two bounds differ - that difference is the point of this
+      row.)
+    estimand: >
+      psi(delta) = E(Y^{Q(delta)}), the mean outcome under the incremental
+      propensity score intervention that multiplies the treatment odds by delta:
+      q(x; delta, pi) = delta pi(x) / {delta pi(x) + 1 - pi(x)}, Equation (1).
+      Identified by Corollary 1 as
+      psi(delta) = E[{delta pi(X) mu(X,1) + (1-pi(X)) mu(X,0)} /
+      {delta pi(X) + 1 - pi(X)}].
+      delta in (0, infinity) is a fixed user-specified constant of the estimand,
+      not a coordinate of the law.
+    model_restrictions: []
+    nuisance_functions:
+      "pi(x)": "P(A = 1 | X = x), the observational propensity score (p. 3)."
+      "pi(a | X)": >
+        the conditional pmf of A at the value a; pi(1|X) = pi(X) and
+        pi(0|X) = 1 - pi(X). Used ONLY inside phi_a. A different object from
+        pi(X) despite the shared letter (Cor. 2, p. 9).
+      "mu(x, a)": "E(Y | X = x, A = a), one two-argument regression (Cor. 1, p. 6)."
+      "gamma(x)": "mu(x,1) - mu(x,0), the CATE (Cor. 2, p. 9)."
+    reference_eif:
+      latex: >
+        \frac{ \delta \pi(\mathbf{X})  \phi_1(\mathbf{Z}) + \{1-\pi(\mathbf{X})\}
+        \phi_0(\mathbf{Z}) }{ \delta \pi(\mathbf{X}) + \{1 - \pi(\mathbf{X})\} }
+        + \frac{ \delta \gamma(\mathbf{X}) \{ A - \pi(\mathbf{X})\} }{ \{ \delta
+        \pi(\mathbf{X}) + 1 - \pi(\mathbf{X}) \}^2 }  - \psi(\delta), \quad
+        \gamma(\mathbf{x})=\mu(\mathbf{x},1)-\mu(\mathbf{x},0), \quad
+        \phi_a(\mathbf{Z})=\frac{\mathbb{1}(A=a)}{\pi(a \mid \mathbf{X})}
+        \{Y-\mu(\mathbf{X},a)\} + \mu(\mathbf{X},a)
+      centered: true
+      machine_readable: COROLLARY_2
+      citation: *kennedy_cor2
+      notation_map:
+        "pi(X)": "pi_x"
+        "mu(X,1)": "mu1_x"
+        "mu(X,0)": "mu0_x"
+        "gamma(X)": "mu1_x - mu0_x"
+        "delta": "delta"
+        "psi(delta)": "delta*E_mu1_pi_over_D + E_mu0_over_D - E_mu0_pi_over_D"
+      transcription_note: >
+        Two adaptations, both deliberate and both visible in the case module's
+        notation_map. (1) psi(delta) is written out in Corollary 1's form and
+        split by linearity of expectation into the three scalar functionals
+        AutoEIF actually emits - E[mu1 pi / D], E[mu0 / D], E[mu0 pi / D] with
+        D = delta pi + 1 - pi - because AutoEIF has no reason to know the
+        paper's name for their combination and keeping psi opaque would
+        manufacture a naming-only mismatch. The numerical layer does NOT use
+        that decomposition: it recomputes psi by direct summation from
+        Corollary 1. (2) phi_a's indicators 1(A=a) are written A and 1-A, valid
+        because A is binary by the paper's own setup.
+        Rejected variant: manuscript.tex contains a COMMENTED-OUT expanded form
+        of Corollary 2 reading "(delta A + 1 - delta)" where the rest of the
+        paper has "(delta A + 1 - A)". It is not in the compiled paper and is
+        not used here.
+    assumptions:
+      - "Assumption 1 (Consistency): Y = Y^{a} if A = a."
+      - "Assumption 2 (Exchangeability): A independent of Y^{a} given X."
+      - "delta in D = [delta_l, delta_u] with 0 < delta_l <= delta_u < infinity (Theorem 1)."
+      - >
+        NO positivity assumption. Kennedy is explicit (p. 5): "identification of
+        incremental intervention effects requires no conditions on the propensity
+        scores pi_t, since propensity scores that equal zero or one are not
+        shifted." The weak positivity of Lemma 1 is satisfied automatically by
+        this choice of dQ_t. A deriver that emits a positivity side-condition is
+        being safe, but it is not stating this paper's result.
+      - >
+        Double robustness is NOT available and must not be used as a sanity
+        check: "double robustness is not possible (though second-order bias
+        still is)" (p. 8-9); the Theorem 3 rate condition contains a
+        pi-against-pi product, not the usual pi-against-mu product.
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - stochastic_intervention
+      - parameter_dependent_intervention
+      - inverse_probability_weight
+      - conditional_expectation_nesting
+      - quotient_rule
+      - nonlinear_smooth_functional
+    difficulty: hard
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/D01_ipsi_single.py
+    case_module: benchmarks.literature_eif.specs.D01_ipsi_single
+    reference_module: benchmarks.literature_eif.references.D_kennedy
+    proof_scope: >
+      Lean: the DSL input is lifted to the typed kind
+      incremental_propensity_mean with symbolic delta > 0, and
+      lean/proofs/IncrementalPropensity.lean certifies the candidate relative to
+      the compiled derivative, bound to candidate and derivative, with no
+      positivity hypothesis on the propensity. Symbolic evidence (layers 1-3)
+      and this corpus's independent finite-law layers 4-5 are unchanged.
+    tags: [slow]
+    notes: >
+      The estimand is stated through AutoEIF's own public
+      IncrementalPropensityShift construct, which is documented as syntactic
+      sugar returning delta*pi/(delta*pi + 1 - pi) - the chain rule through pi is
+      left to the engine's Mul/Pow Gateaux rules, which is exactly the mechanism
+      under test.
+      pi is declared as Nuisance("pi", E(A | X)), which for binary A equals
+      P(A = 1 | X).
+      delta is a free SymPy symbol, so the symbolic comparison holds for generic
+      delta; the numerical layer pins delta in {1/2, 1, 2, 5}, one per law.
+
+  - benchmark_id: D02_ipsi_longitudinal
+    short_name: IPSI, longitudinal T=2 (Kennedy Theorem 2)
+    source_type: modern_paper
+    source_citation: *kennedy_thm2
+    source_location: "Theorem 2, pp. 7-8 (arXiv:1704.00211v3, PDF pp. 8-9), at T = 2"
+    observed_data: >
+      Z = (X_1, A_1, X_2, A_2, Y), n i.i.d. draws from P; A_t binary; no
+      missingness or dropout; H_1 = X_1 and H_2 = (X_1, A_1, X_2).
+    statistical_model: >
+      Nonparametric; propensity scores pi_1, pi_2 unknown.
+    estimand: >
+      psi(delta) = E(Y^{Q(delta)}) under the SEQUENTIAL incremental intervention
+      that applies q_t(h_t; delta, pi_t) at each of t = 1, 2. Identified by
+      Theorem 1. Note psi is a one-dimensional curve in delta regardless of T -
+      the paper's headline claim.
+    model_restrictions: []
+    nuisance_functions:
+      "pi_t(h_t)": "P(A_t = 1 | H_t = h_t), t = 1, 2."
+      "mu(h_2, a_2)": "E(Y | H_2 = h_2, A_2 = a_2); equals m_2."
+      "m_1(h_1, a_1)": >
+        the pseudo-regression E[{delta pi_2 m_2(H_2,1) + (1-pi_2) m_2(H_2,0)} /
+        {delta pi_2 + 1 - pi_2} | H_1 = h_1, A_1 = a_1] (Remark 2, p. 8). It is
+        NOT an ordinary sequential regression of Y: it depends on delta and on
+        pi_2, a dependence the paper suppresses from the notation.
+    reference_eif:
+      latex: >
+        \sum_{t=1}^{2} \left[ \{A_t (1-\pi_t) - (1-A_t)\delta\pi_t\}\,
+        \frac{1-\delta}{\delta} \right]\left[\frac{\delta\pi_t m_t(\mathbf{H}_t,1)
+        + (1-\pi_t) m_t(\mathbf{H}_t,0)}{\delta\pi_t + 1-\pi_t}\right]
+        \prod_{s=1}^{t}\frac{\delta A_s + 1 - A_s}{\delta\pi_s + 1-\pi_s}
+        \;+\; \left\{\prod_{t=1}^{2}\frac{\delta A_t + 1-A_t}{\delta\pi_t + 1-\pi_t}\right\} Y
+        \;-\; \psi(\delta)
+      centered: true
+      machine_readable: THEOREM_2_T2
+      citation: *kennedy_thm2
+      notation_map: {}
+      transcription_note: >
+        Theorem 2 prints the first bracket DIVIDED BY delta/(1-delta). That is
+        correct as printed (confirmed in the compiled PDF, repeated in Algorithm
+        2, and verified by reducing T=1 to Corollary 2 identically), but it
+        creates a REMOVABLE SINGULARITY at delta = 1: coded literally it raises
+        ZeroDivisionError there. The latex above therefore uses the
+        algebraically identical multiplicative form, [...] * (1-delta)/delta,
+        which evaluates cleanly and gives the correct delta -> 1 limit (every
+        augmentation summand vanishes, leaving the IPW term, which at delta = 1
+        is exactly Y). A deriver that "corrects" delta/(1-delta) to delta or to
+        (delta - 1) produces a WRONG answer.
+        The outcome multiplies the weight product ONCE. The paper's Theorem 2
+        display writes prod_t (delta A_t + 1 - A_t) Y / (...), which read
+        literally is Y^T prod_t W_t; the lemma it is derived from
+        (lem:eif_qknown in manuscript.tex: prod_s dQ_s/dP_s Y) and Algorithm 2
+        (phi = W~_T Y + ...) multiply Y once, and so does the executable
+        Algorithm-2 evaluator in the case module. Corrected here as a
+        transcription defect, not a change of
+        theorem or target; binary-Y laws cannot tell the two apart, and
+        tests/test_longitudinal_incremental_propensity.py checks the difference on a
+        three-level Y. The machine-readable form is THEOREM_2_T2 in the
+        reference module, checked point by point against the case's own
+        Algorithm-2 evaluator.
+    assumptions:
+      - "Assumption 1 (Consistency) and Assumption 2 (Exchangeability), sequential versions."
+      - "delta in D = [delta_l, delta_u], 0 < delta_l <= delta_u < infinity."
+      - "No positivity; weak positivity holds automatically for this dQ_t (Lemma 1)."
+      - "Theorem 2 itself carries no further explicit assumption list; the boundedness and rate conditions live in Theorem 3."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - stochastic_intervention
+      - parameter_dependent_intervention
+      - sequential_regression_recursion
+      - longitudinal_product_of_ratios
+      - conditional_expectation_nesting
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/D02_ipsi_longitudinal.py
+    case_module: benchmarks.literature_eif.specs.D02_ipsi_longitudinal
+    reference_module: benchmarks.literature_eif.references.D_kennedy
+    proof_scope: >
+      Symbolic layer: no notation map; the comparison declares the generic
+      identity declared_conditional_means, which interprets every atom against
+      the problem's own registered definitions with its binders kept (see the
+      case module). Lean layer: the DSL input is lifted to the typed kind
+      incremental_propensity_longitudinal (structure read off the nuisance
+      definitions, lowering equality with the production builder, candidate
+      alignment after the same closure) and certified relative to the compiled
+      derivative by lean/proofs/IncrementalPropensityLongitudinal.lean: the
+      telescoping of Theorem 2's representer through sigma(H2, A2), sigma(H2),
+      sigma(H1, A1), sigma(H1), with bounded weights and no positivity; both
+      stages' propensity terms are part of the representer.
+    tags: [slow]
+    notes: >
+      The estimand IS expressible on the public DSL surface - the Theorem-1 T=2
+      g-formula written as nested E(...) over Nuisance atoms, with Remark 2's
+      pseudo-regressions m_1(.,a_1) declared as Nuisances of their own and both
+      time points shifted by IncrementalPropensityShift. So this row is NOT
+      INPUT_UNSUPPORTED. AutoEIF returns a ~144,000-character rational function
+      of 39 distinct conditional-mean atoms and the generated density heads.
+      The laws are hand-built with small-denominator masses rather than drawn by
+      random_laws, to keep the exact EIF values clear of a harness defect
+      (sp.nsimplify in layer 4 can turn an exact Rational into an irrational
+      closed form, after which sp.Rational raises and the row is recorded as a
+      numerical ERROR). The harness is not modified for it.
+
+  - benchmark_id: D03_ipsi_delta_one
+    short_name: IPSI at delta = 1 (degenerate check)
+    source_type: modern_paper
+    source_citation: *kennedy_delta1
+    source_location: "p. 3 with Corollary 2, p. 9, evaluated at delta = 1 (arXiv:1704.00211v3)"
+    observed_data: "Z = (X, A, Y), n i.i.d. draws from P; A binary."
+    statistical_model: "Nonparametric; propensity score unknown."
+    estimand: >
+      psi(1) = E(Y^{Q(1)}). At delta = 1 the shifted propensity is q = pi, so the
+      treatment process is left unchanged and psi(1) = E(Y).
+    model_restrictions: []
+    nuisance_functions:
+      "pi(x)": "P(A = 1 | X = x)."
+      "mu(x, a)": "E(Y | X = x, A = a)."
+    reference_eif:
+      latex: >
+        \left.\left[\frac{ \delta \pi(\mathbf{X}) \phi_1(\mathbf{Z}) +
+        \{1-\pi(\mathbf{X})\} \phi_0(\mathbf{Z}) }{ \delta \pi(\mathbf{X}) +
+        \{1 - \pi(\mathbf{X})\} } + \frac{ \delta \gamma(\mathbf{X})
+        \{ A - \pi(\mathbf{X})\} }{ \{ \delta \pi(\mathbf{X}) + 1 -
+        \pi(\mathbf{X}) \}^2 } - \psi(\delta)\right]\right|_{\delta=1}
+        \;=\; Y - \mathbb{E}(Y)
+      centered: true
+      machine_readable: COROLLARY_2_AT_DELTA_1
+      citation: *kennedy_delta1
+      notation_map:
+        "Y": "Y"
+        "E(Y)": "E_mu1_pi + E_mu0 - E_mu0_pi"
+      transcription_note: >
+        As at D01, psi is written in the form AutoEIF emits: at delta = 1 the
+        denominator D = 1, so the three scalar atoms are E[mu1 pi], E[mu0] and
+        E[mu0 pi], whose combination is E[pi mu1 + (1-pi) mu0] = E(Y) by iterated
+        expectation. The numerical layer does NOT use that route - it computes
+        psi as E_P[Y] directly - so the equality is checked rather than assumed.
+    assumptions:
+      - "Assumption 1 (Consistency) and Assumption 2 (Exchangeability)."
+      - "delta = 1, which is interior to any admissible D = [delta_l, delta_u]."
+      - "No positivity assumption."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - stochastic_intervention
+      - parameter_dependent_intervention
+      - conditional_expectation_nesting
+    difficulty: easy
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/D03_ipsi_delta_one.py
+    case_module: benchmarks.literature_eif.specs.D03_ipsi_delta_one
+    reference_module: benchmarks.literature_eif.references.D_kennedy
+    proof_scope: >
+      Lean: lifted to incremental_propensity_mean with delta = 1 and
+      certified through the shared prelude, bound to candidate and derivative;
+      the certificate also proves the WHOLE candidate equals Y - E[Y]
+      (candidateRaw_at_one), not a term-by-term match.
+    tags: [fast]
+    notes: >
+      The cheapest falsifier in the family. At delta = 1 the intervention still
+      DEPENDS on pi (q = pi is a non-constant functional of P), so the chain-rule
+      term is still generated and must cancel exactly, leaving Y - E(Y). A
+      deriver that drops the term, or carries a wrong version of it, cannot land
+      here. delta is handed to AutoEIF as the literal integer 1, so the collapse
+      happens inside AutoEIF's pipeline rather than by substitution afterwards.
+      Corollary 2 is regular at delta = 1; the removable singularity belongs
+      to the Theorem 2 display, not here.

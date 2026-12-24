@@ -1,0 +1,21 @@
+{
+ "estimand": {
+  "kind": "mar_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "Z"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "R",
+   "Z"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "Missing at random: Y \u27c2 R | Z.",
+   "Positivity: P(R = 1 | Z) is bounded away from 0."
+  ]
+ }
+}

@@ -1,0 +1,5695 @@
+{
+ "A01_constant": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "constant",
+    "value": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A01_constant",
+  "case": "A01_constant",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A02_mean": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mean",
+    "of": "Y"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "Y is square-integrable under P."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A02_mean",
+  "case": "A02_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A03_second_moment": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "moment",
+    "of": "Y",
+    "power": 2
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A03_second_moment",
+  "case": "A03_second_moment",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A04_third_moment": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "moment",
+    "of": "Y",
+    "power": 3
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "E_P[Y^6] < infinity, so the influence function is square-integrable."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A04_third_moment",
+  "case": "A04_third_moment",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A05_variance": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "variance",
+    "of": "Y"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A05_variance",
+  "case": "A05_variance",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A06_covariance": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "covariance",
+    "of": "Y",
+    "other": "Z"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A06_covariance",
+  "case": "A06_covariance",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A07_ratio_of_means": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "ratio_of_means",
+    "numerator": "Y",
+    "denominator": "Z"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "E_P[Z] != 0, so the ratio functional is defined and pathwise differentiable."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A07_ratio_of_means",
+  "case": "A07_ratio_of_means",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A08_cdf_at_point": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "cdf",
+    "of": "Y",
+    "at": "1/2"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A08_cdf_at_point",
+  "case": "A08_cdf_at_point",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A09_quantile": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "estimating_equation",
+    "parameter": "q",
+    "score": [
+     {
+      "coeff": 1,
+      "parameter_power": 0,
+      "monomial": {},
+      "indicators": [
+       {
+        "of": "Y",
+        "op": "<=",
+        "at": "parameter"
+       }
+      ]
+     },
+     {
+      "coeff": "-1/3",
+      "parameter_power": 0,
+      "monomial": {},
+      "indicators": []
+     }
+    ],
+    "bracket": [
+     -2,
+     2
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "The distribution of Y has a density that is continuous and strictly positive at its 1/3-quantile."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A09_quantile",
+  "case": "A09_quantile",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A10_mar_mean": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "Z"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "R",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "Missing at random: Y \u27c2 R | Z.",
+     "Positivity: P(R = 1 | Z) is bounded away from 0."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A10_mar_mean",
+  "case": "A10_mar_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A11_potential_outcome_mean": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "potential_outcome_mean",
+    "outcome": "Y",
+    "treatment": "X",
+    "covariate": "Z",
+    "level": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "X",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "No unmeasured confounding: Y(1) is independent of X given Z.",
+     "Positivity: P(X = 1 | Z) > 0 almost surely.",
+     "Consistency: the observed Y equals Y(X)."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A11_potential_outcome_mean",
+  "case": "A11_potential_outcome_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A12_ate": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "ate",
+    "outcome": "Y",
+    "treatment": "X",
+    "covariate": "Z",
+    "levels": [
+     1,
+     0
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "X",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "No unmeasured confounding: Y(a) is independent of X given Z.",
+     "Positivity: 0 < P(X = a | Z) for both a = 1 and a = 0.",
+     "Consistency: the observed Y equals Y(X)."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A12_ate",
+  "case": "A12_ate",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A13_iterated_mean": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "iterated_mean",
+    "of": "Y",
+    "given": [
+     "Z"
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A13_iterated_mean",
+  "case": "A13_iterated_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A15_score_span_mean": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mean",
+    "of": "Y"
+   },
+   "model": {
+    "kind": "score_span",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "The submodel's score is the centred coordinate Y \u2212 E_P[Y]."
+    ],
+    "generator": {
+     "of": "Y"
+    }
+   }
+  },
+  "cls": "valid",
+  "id": "A15_score_span_mean",
+  "case": "A15_score_span_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mean",
+    "of": "Y"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "X",
+     "A",
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "The treatment mechanism p(A | X) is known exactly, not estimated."
+    ],
+    "factors": [
+     {
+      "of": "X",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "X"
+      ],
+      "status": "known"
+     },
+     {
+      "of": "Y",
+      "given": [
+       "X",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "A16_factorized_known_propensity",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B01_reference_population_mean": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "lebesgue",
+    "density_table_sha256": "069f22b1bee49d39d41f473b785b7d3e16c35b0da2f29be74f9caba978656c70"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "B01_reference_population_mean",
+  "case": "B01_reference_population_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B02_frangakis_mar_mean": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "B02_frangakis_mar_mean",
+  "case": "B02_frangakis_mar_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "Z"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "R",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "Missing at random: Y \u27c2 R | Z.",
+     "Positivity: P(R = 1 | Z) is bounded away from 0."
+    ]
+   }
+  },
+  "cls": "valid",
+  "id": "B03_frangakis_mar_mean_typed",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "counting",
+    "density_table_sha256": "5585319174852ace46ed5e641cb9a3b83b3ccc1f3c9801e11e7472313185d90b",
+    "reference_law": {
+     "points": [
+      0,
+      1,
+      2
+     ],
+     "weights": [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    }
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "B07_reference_population_mean_discrete",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "cox_score_root",
+    "time": "T",
+    "event": "Delta",
+    "covariate": "X",
+    "parameter": "w",
+    "scale": "log"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "T",
+     "Delta",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "C01_cox_beta_ift",
+  "case": "C01_cox_beta_ift",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "C02_cox_beta_score_operator": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "cox_ph_score_operator",
+    "time": "Y",
+    "event": "Delta",
+    "covariate": "Z",
+    "parameter": "theta"
+   },
+   "model": {
+    "kind": "cox_proportional_hazards",
+    "observation": [
+     "Y",
+     "Delta",
+     "Z"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "C02_cox_beta_score_operator",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "D01_ipsi_single": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "incremental_propensity_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "X",
+    "delta": "delta"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "D01_ipsi_single",
+  "case": "D01_ipsi_single",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "D02_ipsi_longitudinal": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "incremental_propensity_longitudinal",
+    "outcome": "Y",
+    "stages": [
+     [
+      "X1",
+      "A1"
+     ],
+     [
+      "X2",
+      "A2"
+     ]
+    ],
+    "delta": "delta"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X1",
+     "A1",
+     "X2",
+     "A2",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "D02_ipsi_longitudinal",
+  "case": "D02_ipsi_longitudinal",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "D03_ipsi_delta_one": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "incremental_propensity_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "X",
+    "delta": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "D03_ipsi_delta_one",
+  "case": "D03_ipsi_delta_one",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "modified_treatment_policy_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "L",
+    "levels": [
+     0,
+     1,
+     2
+    ],
+    "covariate_levels": [
+     0,
+     1
+    ],
+    "policy": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "L"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "E01_lmtp_single_time",
+  "case": "E01_lmtp_single_time",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E02_lmtp_longitudinal": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "modified_treatment_policy_longitudinal",
+    "outcome": "Y",
+    "stages": [
+     [
+      "L1",
+      "A1"
+     ],
+     [
+      "L2",
+      "A2"
+     ]
+    ],
+    "policy": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "L1",
+     "A1",
+     "L2",
+     "A2",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "E02_lmtp_longitudinal",
+  "case": "E02_lmtp_longitudinal",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E03_stochastic_mediation": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "stochastic_mediation_tilt",
+    "outcome": "Y",
+    "treatment": "A",
+    "mediator": "Z",
+    "covariate": "W",
+    "epsilon": "epsilon"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "Z",
+     "W"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "E03_stochastic_mediation",
+  "case": "E03_stochastic_mediation",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E04_transported_mediation": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "transported_mediation",
+    "population": "S",
+    "covariate": "W",
+    "treatment": "A",
+    "intermediate": "Z",
+    "mediator": "M",
+    "outcome": "Y",
+    "active": 1,
+    "control": 0
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "S",
+     "W",
+     "A",
+     "Z",
+     "M",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "E04_transported_mediation",
+  "case": "E04_transported_mediation",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E06_lmtp_shift_continuous": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "shifted_policy_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "L",
+    "delta": "delta"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "L"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "E06_lmtp_shift_continuous",
+  "case": "E06_lmtp_shift_continuous",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E08_stochastic_dose_response": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "stochastic_dose_response",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "L",
+    "intervention_density": "marginal"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "L"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "E08_stochastic_dose_response",
+  "case": "E08_stochastic_dose_response",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F01_bandit_h1": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "S0",
+     "A0",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "F01_bandit_h1",
+  "case": "F01_bandit_h1",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "mdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "F02_finite_h2_mdp",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      null
+     ],
+     [
+      "S2",
+      "A2",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "mdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "S2",
+     "A2",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "F03_finite_h3_mdp",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F04_infinite_discounted": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "normalisation": "one_minus_gamma",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "S",
+     "A",
+     "R",
+     "S_next"
+    ],
+    "assumptions": [],
+    "factors": [
+     {
+      "of": "S",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "S"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "R",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "S_next",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ],
+    "conditional_independence": "declared"
+   }
+  },
+  "cls": "valid",
+  "id": "F04_infinite_discounted",
+  "case": "F04_infinite_discounted",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F05_finite_h2_nmdp": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "nmdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "valid",
+  "id": "F05_finite_h2_nmdp",
+  "case": "F05_finite_h2_nmdp",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A02_mean__real_105e71e7d2e4b9dd84c6": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] (positivity) requires 'treatment'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A02_mean__real_105e71e7d2e4b9dd84c6",
+  "case": "A02_mean",
+  "declared_check": "from_dict|model.structured_assumptions_ (positivity) requires _",
+  "path": "<path>"
+ },
+ "A02_mean__real_acc16a8dcfa8cf7e7363": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['model']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A02_mean__real_acc16a8dcfa8cf7e7363",
+  "case": "A02_mean",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "A06_covariance__real_7dd1dac49b70cbe3ebfe": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' contains duplicate coordinate names",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A06_covariance__real_7dd1dac49b70cbe3ebfe",
+  "case": "A06_covariance",
+  "declared_check": "from_dict|_ contains duplicate coordinate names",
+  "path": "<path>"
+ },
+ "A09_quantile__real_d61501e2cb8b5278f5db": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.program: coord requires exactly these fields: name, op",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A09_quantile__real_d61501e2cb8b5278f5db",
+  "case": "A09_quantile",
+  "declared_check": "from_dict|estimand.program: coord requires exactly these fields: name, op",
+  "path": "<path>"
+ },
+ "A09_quantile__real_ed5666cb66e104e0c834": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.program: unsupported target operator 'indicator'; event conditioning, external distributions and general root operators are unsupported",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A09_quantile__real_ed5666cb66e104e0c834",
+  "case": "A09_quantile",
+  "declared_check": "from_dict|estimand.program: unsupported target operator _; event conditioning, external distributions and general root operators are unsupported",
+  "path": "<path>"
+ },
+ "A10_mar_mean__real_2342595365aeb9e227e3": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Y'] absent from model.observation ['R', 'RY', 'Z']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A10_mar_mean__real_2342595365aeb9e227e3",
+  "case": "A10_mar_mean",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "A10_mar_mean__real_67c602b904582e54aa5b": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].outcome='Y' is not among model.observation ['R', 'RY', 'Z']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A10_mar_mean__real_67c602b904582e54aa5b",
+  "case": "A10_mar_mean",
+  "declared_check": "from_dict|model.structured_assumptions_.outcome=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "A10_mar_mean__real_b09621d4998113c3ff32": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown top-level fields: ['notes']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A10_mar_mean__real_b09621d4998113c3ff32",
+  "case": "A10_mar_mean",
+  "declared_check": "from_dict|unknown top-level fields: _",
+  "path": "<path>"
+ },
+ "A10_mar_mean__real_c4d19126a32e2951a6c9": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.selected_density' must be a plain identifier (letters, digits, underscore); got 'f_{Z,R}'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A10_mar_mean__real_c4d19126a32e2951a6c9",
+  "case": "A10_mar_mean",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "A12_ate__real_11ce8a6ca2987cc663a6": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.level' must be a number, got list",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A12_ate__real_11ce8a6ca2987cc663a6",
+  "case": "A12_ate",
+  "declared_check": "from_dict|_ must be a number, got list",
+  "path": "<path>"
+ },
+ "A12_ate__real_378f37fce00a9728f928": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.levels' must be a two-element list [treated, control]; the ATE is a contrast of exactly two potential-outcome means",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A12_ate__real_378f37fce00a9728f928",
+  "case": "A12_ate",
+  "declared_check": "from_dict|_ must be a two-element list _; the ATE is a contrast of exactly two potential-outcome means",
+  "path": "<path>"
+ },
+ "A12_ate__real_545e807b2930a63c68ce": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.structured_assumptions[1].of' must be a plain identifier (letters, digits, underscore); got 'Y^2'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A12_ate__real_545e807b2930a63c68ce",
+  "case": "A12_ate",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "A12_ate__real_87b6973b3439aa6900b0": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.terms[0].moments[1]['Z'] must be a positive integer exponent",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A12_ate__real_87b6973b3439aa6900b0",
+  "case": "A12_ate",
+  "declared_check": "from_dict|estimand.terms_.moments__ must be a positive integer exponent",
+  "path": "<path>"
+ },
+ "A13_iterated_mean__real_175b8b1cd37a055901cc": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.program: target node must be an object with an op string",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A13_iterated_mean__real_175b8b1cd37a055901cc",
+  "case": "A13_iterated_mean",
+  "declared_check": "from_dict|estimand.program: target node must be an object with an op string",
+  "path": "<path>"
+ },
+ "A13_iterated_mean__real_76ae5805e99449579aba": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.structured_assumptions[1].of' must be a plain identifier (letters, digits, underscore); got 'Y^2'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A13_iterated_mean__real_76ae5805e99449579aba",
+  "case": "A13_iterated_mean",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__real_00ae7e6c21b2d2ad0962": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares a factor p(A | X) that model.factors does not contain",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A16_factorized_known_propensity__real_00ae7e6c21b2d2ad0962",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|model.structured_assumptions_ declares a factor p(A | X) that model.factors does not contain",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__real_0c4e82142cfd133acb9a": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares a factor p(A | X) that model.factors does not contain",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A16_factorized_known_propensity__real_0c4e82142cfd133acb9a",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|model.structured_assumptions_ declares a factor p(A | X) that model.factors does not contain",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__real_10960146eb03de193e49": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares a factor p(A | X) that model.factors does not contain",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A16_factorized_known_propensity__real_10960146eb03de193e49",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|model.structured_assumptions_ declares a factor p(A | X) that model.factors does not contain",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__real_2aeab5c6f5cc9abae381": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares p(A | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A16_factorized_known_propensity__real_2aeab5c6f5cc9abae381",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(A | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__real_4a8dad6fae0234e3a3ed": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0] declares p(A | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A16_factorized_known_propensity__real_4a8dad6fae0234e3a3ed",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(A | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__real_758784b63b675a15ca1c": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares p(A | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A16_factorized_known_propensity__real_758784b63b675a15ca1c",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(A | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__real_971d19bec92493484429": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown top-level fields: ['structured_assumptions']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "A16_factorized_known_propensity__real_971d19bec92493484429",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|unknown top-level fields: _",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__real_3bf65706d3c1342fa780": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1].of='G_0' is not among model.observation ['R', 'RY', 'X']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B01_reference_population_mean__real_3bf65706d3c1342fa780",
+  "case": "B01_reference_population_mean",
+  "declared_check": "from_dict|model.structured_assumptions_.of=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__real_507c3aab673861958810": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Y'] absent from model.observation ['R', 'RY', 'X']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B01_reference_population_mean__real_507c3aab673861958810",
+  "case": "B01_reference_population_mean",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__real_6bc332eba0ad08351f75": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0] declares p(X | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B01_reference_population_mean__real_6bc332eba0ad08351f75",
+  "case": "B01_reference_population_mean",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(X | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__real_8225052d58ea230b8377": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown fields in model.factors[0]: ['coordinate']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B01_reference_population_mean__real_8225052d58ea230b8377",
+  "case": "B01_reference_population_mean",
+  "declared_check": "from_dict|unknown fields in model.factors_: _",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__real_87cd2678af8ccb8c93fc": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0] declares p(X | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B01_reference_population_mean__real_87cd2678af8ccb8c93fc",
+  "case": "B01_reference_population_mean",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(X | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__real_d622e2cabf24f748ccfa": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: ['Y'] name(s) are used both as an observation coordinate and as a function symbol",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B01_reference_population_mean__real_d622e2cabf24f748ccfa",
+  "case": "B01_reference_population_mean",
+  "declared_check": "from_dict|_ name(s) are used both as an observation coordinate and as a function symbol",
+  "path": "<path>"
+ },
+ "B02_frangakis_mar_mean__real_14b6e73aec051b322f87": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0] declares p(X | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B02_frangakis_mar_mean__real_14b6e73aec051b322f87",
+  "case": "B02_frangakis_mar_mean",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(X | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "B02_frangakis_mar_mean__real_dfd1ce30ba0bf85f2ef5": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown top-level fields: ['notes']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B02_frangakis_mar_mean__real_dfd1ce30ba0bf85f2ef5",
+  "case": "B02_frangakis_mar_mean",
+  "declared_check": "from_dict|unknown top-level fields: _",
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__real_11e28fbcf61fde37ade1": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Y'] absent from model.observation ['R', 'RY', 'Z']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B03_frangakis_mar_mean_typed__real_11e28fbcf61fde37ade1",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__real_332d5a57e534a68a82c7": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown fields in model.structured_assumptions[0] (positivity): ['indicator']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B03_frangakis_mar_mean_typed__real_332d5a57e534a68a82c7",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": "from_dict|unknown fields in model.structured_assumptions_ (positivity): _",
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__real_547c92e7fcebe635f40c": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares p(R | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B03_frangakis_mar_mean_typed__real_547c92e7fcebe635f40c",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(R | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__real_85e650e9bf4500aaeb5f": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].kind must be one of ['conditional_independence', 'consistency', 'discrete', 'iid', 'known_component', 'missing_at_random', 'other', 'positivity', 'unconfoundedness']; got 'idd'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B03_frangakis_mar_mean_typed__real_85e650e9bf4500aaeb5f",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": "from_dict|model.structured_assumptions_.kind must be one of _; got _",
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__real_066fe895da5fdd2846e2": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0] declares p(X | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B07_reference_population_mean_discrete__real_066fe895da5fdd2846e2",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(X | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__real_acb8886a4e532ce16fc9": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.structured_assumptions[1].treatment' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "B07_reference_population_mean_discrete__real_acb8886a4e532ce16fc9",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift__real_4eb4a81ec9de54a53f3c": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence T \u27c2 Delta | X, but model kind 'cox_proportional_hazards' compiles its tangent space from no factor parent sets, so the independence would be recorded and then ignored by the tangent space. Declare a 'factorized' model with conditional_independence 'declared' whose factor parent sets imply it",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "C01_cox_beta_ift__real_4eb4a81ec9de54a53f3c",
+  "case": "C01_cox_beta_ift",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence T \u27c2 Delta | X, but model kind _ compiles its tangent space from no factor parent sets, so the independence would be recorded and the",
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift__real_626061d167dbbd539abd": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence T \u27c2 Delta | X, but model kind 'cox_proportional_hazards' compiles its tangent space from no factor parent sets, so the independence would be recorded and then ignored by the tangent space. Declare a 'factorized' model with conditional_independence 'declared' whose factor parent sets imply it",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "C01_cox_beta_ift__real_626061d167dbbd539abd",
+  "case": "C01_cox_beta_ift",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence T \u27c2 Delta | X, but model kind _ compiles its tangent space from no factor parent sets, so the independence would be recorded and the",
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift__real_be4e7e3b9f18e84854b7": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence T \u27c2 Delta | X, but model kind 'cox_proportional_hazards' compiles its tangent space from no factor parent sets, so the independence would be recorded and then ignored by the tangent space. Declare a 'factorized' model with conditional_independence 'declared' whose factor parent sets imply it",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "C01_cox_beta_ift__real_be4e7e3b9f18e84854b7",
+  "case": "C01_cox_beta_ift",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence T \u27c2 Delta | X, but model kind _ compiles its tangent space from no factor parent sets, so the independence would be recorded and the",
+  "path": "<path>"
+ },
+ "C02_cox_beta_score_operator__real_11e5fa44d13685b3c540": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "cox_ph_score_operator",
+    "time": "Y",
+    "event": "Delta",
+    "covariate": "Z",
+    "parameter": "theta"
+   },
+   "model": {
+    "kind": "cox_proportional_hazards",
+    "observation": [
+     "Y",
+     "Delta",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "Z is bounded: |Z| <= K almost surely for some finite K, and the law of Z is otherwise unrestricted.",
+     "Given Z, T* and C are independent.",
+     "Given Z = z, T* has a continuous Lebesgue density and hazard t -> exp(theta z) lambda(t) for t >= 0, with theta unknown and baseline hazard lambda unknown and otherwise unrestricted.",
+     "The conditional law of C given Z is unrestricted except that for some finite tau > 0, P(C >= tau | Z) = P(C = tau | Z) > 0 almost surely.",
+     "P(T* > tau) > 0 and Lambda(tau) > 0.",
+     "For every measurable h, P(Z != h(Y)) > 0."
+    ],
+    "structured_assumptions": [
+     {
+      "kind": "iid"
+     },
+     {
+      "kind": "other",
+      "text": "Z is bounded: |Z| <= K almost surely for some finite K, and the law of Z is otherwise unrestricted."
+     },
+     {
+      "kind": "other",
+      "text": "Given Z, T* and C are independent."
+     },
+     {
+      "kind": "other",
+      "text": "Given Z = z, T* has hazard t -> exp(theta z) lambda(t), with theta unknown and lambda unknown otherwise unrestricted."
+     },
+     {
+      "kind": "other",
+      "text": "The conditional law of C given Z is unrestricted except that for some finite tau > 0, P(C >= tau | Z) = P(C = tau | Z) > 0 almost surely."
+     },
+     {
+      "kind": "other",
+      "text": "P(T* > tau) > 0 and Lambda(tau) > 0."
+     },
+     {
+      "kind": "other",
+      "text": "For every measurable h, P(Z != h(Y)) > 0."
+     }
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "C02_cox_beta_score_operator__real_11e5fa44d13685b3c540",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": "validate|explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them",
+  "path": "<path>",
+  "orig_cls": "invalid_real",
+  "reclassified": "M1 (final kernel, relax-discrete 714a0af) now accepts this real-invalid input; judged against what M1 itself delivers"
+ },
+ "C02_cox_beta_score_operator__real_7ba975a75a60a5aabe8c": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0] declares p(Z | \u2026) known, but model kind 'cox_proportional_hazards' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "C02_cox_beta_score_operator__real_7ba975a75a60a5aabe8c",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(Z | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "C02_cox_beta_score_operator__real_a40051d4aa8e8c828364": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence Y \u27c2 Delta | Z, but model kind 'cox_proportional_hazards' compiles its tangent space from no factor parent sets, so the independence would be recorded and then ignored by the tangent space. Declare a 'factorized' model with conditional_independence 'declared' whose factor parent sets imply it",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "C02_cox_beta_score_operator__real_a40051d4aa8e8c828364",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence Y \u27c2 Delta | Z, but model kind _ compiles its tangent space from no factor parent sets, so the independence would be recorded and the",
+  "path": "<path>"
+ },
+ "C02_cox_beta_score_operator__real_f91be08c979c79020350": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[2] (conditional_independence) uses 'Z' both as 'right' and as 'given'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "C02_cox_beta_score_operator__real_f91be08c979c79020350",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": "from_dict|model.structured_assumptions_ (conditional_independence) uses _ both as _ and as _",
+  "path": "<path>"
+ },
+ "D01_ipsi_single__real_207c5619552040b71893": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: specification requires a 'model' section \u2014 an EIF is a property of an estimand together with a model, never of an estimand alone",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "D01_ipsi_single__real_207c5619552040b71893",
+  "case": "D01_ipsi_single",
+  "declared_check": "from_dict|specification requires a _ section \u2014 an EIF is a property of an estimand together with a model, never of an estimand alone",
+  "path": "<path>"
+ },
+ "D01_ipsi_single__real_80fdf834e024e705890c": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.delta' is not an exact rational: '\\\\delta'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "D01_ipsi_single__real_80fdf834e024e705890c",
+  "case": "D01_ipsi_single",
+  "declared_check": "from_dict|_ is not an exact rational: _",
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__real_0c12cec0260981ae1106": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.covariate_levels' must be a non-empty list of levels",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E01_lmtp_single_time__real_0c12cec0260981ae1106",
+  "case": "E01_lmtp_single_time",
+  "declared_check": "from_dict|_ must be a non-empty list of levels",
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__real_23a0c76cb87ee6f3d801": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.levels[]' must be a number, got dict",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E01_lmtp_single_time__real_23a0c76cb87ee6f3d801",
+  "case": "E01_lmtp_single_time",
+  "declared_check": "from_dict|_ must be a number, got dict",
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__real_36b4e702c25b96d9f02b": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.covariate_levels' must be a non-empty list of levels",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E01_lmtp_single_time__real_36b4e702c25b96d9f02b",
+  "case": "E01_lmtp_single_time",
+  "declared_check": "from_dict|_ must be a non-empty list of levels",
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__real_4475880d0ce770b88c1b": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.covariate_levels' must be a non-empty list of levels",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E01_lmtp_single_time__real_4475880d0ce770b88c1b",
+  "case": "E01_lmtp_single_time",
+  "declared_check": "from_dict|_ must be a non-empty list of levels",
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__real_92aaef45954094608b7d": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E01_lmtp_single_time__real_92aaef45954094608b7d",
+  "case": "E01_lmtp_single_time",
+  "declared_check": "validate|explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them",
+  "path": "<path>"
+ },
+ "E02_lmtp_longitudinal__real_0a95009ae905c3263cef": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: stage 1's policy must map every cell of {0,1}\u00b2 exactly once",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E02_lmtp_longitudinal__real_0a95009ae905c3263cef",
+  "case": "E02_lmtp_longitudinal",
+  "declared_check": "from_dict|stage _'s policy must map every cell of {_,_}\u00b2 exactly once",
+  "path": "<path>"
+ },
+ "E02_lmtp_longitudinal__real_4d2a726e85f33634db05": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must be a list of [covariate, treatment] pairs, in time order",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E02_lmtp_longitudinal__real_4d2a726e85f33634db05",
+  "case": "E02_lmtp_longitudinal",
+  "declared_check": "from_dict|_ must be a list of _ pairs, in time order",
+  "path": "<path>"
+ },
+ "E02_lmtp_longitudinal__real_77068c6fe07bff2ab89a": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must be a list of [covariate, treatment] pairs, in time order",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E02_lmtp_longitudinal__real_77068c6fe07bff2ab89a",
+  "case": "E02_lmtp_longitudinal",
+  "declared_check": "from_dict|_ must be a list of _ pairs, in time order",
+  "path": "<path>"
+ },
+ "E02_lmtp_longitudinal__real_f5e6035104f5e888ea48": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.policy' must be two tables, one per stage",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E02_lmtp_longitudinal__real_f5e6035104f5e888ea48",
+  "case": "E02_lmtp_longitudinal",
+  "declared_check": "from_dict|_ must be two tables, one per stage",
+  "path": "<path>"
+ },
+ "E03_stochastic_mediation__real_472e8ab20557982a0006": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.epsilon' is not an exact rational: '2^0.693147'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E03_stochastic_mediation__real_472e8ab20557982a0006",
+  "case": "E03_stochastic_mediation",
+  "declared_check": "from_dict|_ is not an exact rational: _",
+  "path": "<path>"
+ },
+ "E03_stochastic_mediation__real_b31553221d7eec000d41": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.program: fixed law requires exactly these fields: coordinates, kind, support, weights",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E03_stochastic_mediation__real_b31553221d7eec000d41",
+  "case": "E03_stochastic_mediation",
+  "declared_check": "from_dict|estimand.program: fixed law requires exactly these fields: coordinates, kind, support, weights",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__real_2de99d34c888a6a29ed2": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.active' must be a number, got NoneType",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E04_transported_mediation__real_2de99d34c888a6a29ed2",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|_ must be a number, got NoneType",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__real_57ffed898856f8df0527": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.program: expectation requires exactly these fields: body, law, op, over",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E04_transported_mediation__real_57ffed898856f8df0527",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|estimand.program: expectation requires exactly these fields: body, law, op, over",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__real_7d16a40405053f0337e5": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown fields in model.factors[0]: ['coordinate']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E04_transported_mediation__real_7d16a40405053f0337e5",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|unknown fields in model.factors_: _",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__real_928342b3da0d40310514": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.program: fixed law requires exactly these fields: coordinates, kind, support, weights",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E04_transported_mediation__real_928342b3da0d40310514",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|estimand.program: fixed law requires exactly these fields: coordinates, kind, support, weights",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__real_b6b506607776734d1174": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.program: undefined target reference 'Y'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E04_transported_mediation__real_b6b506607776734d1174",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|estimand.program: undefined target reference _",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__real_c07f1944adb3ee1318b0": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.active' is not an exact rational: 'a_prime'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E04_transported_mediation__real_c07f1944adb3ee1318b0",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|_ is not an exact rational: _",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__real_cd7f1c3f336653aeb272": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "transported_mediation",
+    "population": "S",
+    "covariate": "W",
+    "treatment": "A",
+    "intermediate": "Z",
+    "mediator": "M",
+    "outcome": "SY",
+    "active": 1,
+    "control": 0
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "S",
+     "W",
+     "A",
+     "Z",
+     "M",
+     "SY"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "S is binary: 1 is the source population and 0 is the target population.",
+     "By construction, SY = Y when S = 1 and SY = 0 when S = 0.",
+     "E_P[S Y^2] < infinity, equivalently E_P[SY^2] < infinity.",
+     "P(S = 0) > 0.",
+     "There exist constants c > 0 and C < infinity such that P(A = 1 | W, S = 0) >= c and P(A = 0 | W, S = 0) >= c almost surely on {S = 0}, where 1 encodes a' and 0 encodes a*.",
+     "P(S = 1 | W, A = 1, Z, M) >= c almost surely on {A = 1}, using the same c.",
+     "For P(conditional on S = 0)-almost every w, the product measure P(dz | A = 1, W = w, S = 0) X P(dm | A = 0, W = w, S = 0) is <= C P(dz, dm | A = 1, W = w, S = 0) as measures."
+    ],
+    "structured_assumptions": [
+     {
+      "kind": "iid"
+     },
+     {
+      "kind": "other",
+      "text": "SY = 0 when S = 0 and SY = Y when S = 1."
+     },
+     {
+      "kind": "other",
+      "text": "E_P[S Y^2] < infinity, equivalently E_P[SY^2] < infinity."
+     },
+     {
+      "kind": "other",
+      "text": "P(S = 0) > 0."
+     },
+     {
+      "kind": "other",
+      "text": "Target-population treatment positivity: there exist c > 0 such that P(A = 1 | W, S = 0) >= c and P(A = 0 | W, S = 0) >= c on {S = 0}."
+     },
+     {
+      "kind": "other",
+      "text": "Selection positivity for the active treatment level: P(S = 1 | W, A = 1, Z, M) >= c on {A = 1}."
+     },
+     {
+      "kind": "other",
+      "text": "Dominated product-measure condition: for some C < infinity, P(Z | A = 1, W = w, S = 0) X P(M | A = 0, W = w, S = 0) <= C P(Z, M | A = 1, W = w, S = 0) for P(conditional on S = 0)-a.e. w."
+     }
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "E04_transported_mediation__real_cd7f1c3f336653aeb272",
+  "case": "E04_transported_mediation",
+  "declared_check": "validate|explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them",
+  "path": "<path>",
+  "orig_cls": "invalid_real",
+  "reclassified": "M1 (final kernel, relax-discrete 714a0af) now accepts this real-invalid input; judged against what M1 itself delivers"
+ },
+ "E04_transported_mediation__real_d554376a9efc4367edfb": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.intermediate' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E04_transported_mediation__real_d554376a9efc4367edfb",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "E06_lmtp_shift_continuous__real_310233ae9f5ce3562de1": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.delta' must be a number, got dict",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E06_lmtp_shift_continuous__real_310233ae9f5ce3562de1",
+  "case": "E06_lmtp_shift_continuous",
+  "declared_check": "from_dict|_ must be a number, got dict",
+  "path": "<path>"
+ },
+ "E06_lmtp_shift_continuous__real_498f802f007b6dcd1f15": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.delta' must be a number, got dict",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E06_lmtp_shift_continuous__real_498f802f007b6dcd1f15",
+  "case": "E06_lmtp_shift_continuous",
+  "declared_check": "from_dict|_ must be a number, got dict",
+  "path": "<path>"
+ },
+ "E08_stochastic_dose_response__real_21a5ad9ebb1c7a78eaf4": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: estimand.program: conditional expectation requires exactly these fields: body, given, law, op",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E08_stochastic_dose_response__real_21a5ad9ebb1c7a78eaf4",
+  "case": "E08_stochastic_dose_response",
+  "declared_check": "from_dict|estimand.program: conditional expectation requires exactly these fields: body, given, law, op",
+  "path": "<path>"
+ },
+ "E08_stochastic_dose_response__real_5426b9baed2b4b044684": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.of' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E08_stochastic_dose_response__real_5426b9baed2b4b044684",
+  "case": "E08_stochastic_dose_response",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "E08_stochastic_dose_response__real_eb064b890e77847018fe": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares p(A | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "E08_stochastic_dose_response__real_eb064b890e77847018fe",
+  "case": "E08_stochastic_dose_response",
+  "declared_check": "from_dict|model.structured_assumptions_ declares p(A | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+  "path": "<path>"
+ },
+ "F01_bandit_h1__real_21785673edba9e53a26f": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must name distinct coordinates (a state, an action and a reward per stage)",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F01_bandit_h1__real_21785673edba9e53a26f",
+  "case": "F01_bandit_h1",
+  "declared_check": "from_dict|_ must name distinct coordinates (a state, an action and a reward per stage)",
+  "path": "<path>"
+ },
+ "F01_bandit_h1__real_228419d06bf39a780f3a": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].kind must be one of ['conditional_independence', 'consistency', 'discrete', 'iid', 'known_component', 'missing_at_random', 'other', 'positivity', 'unconfoundedness']; got 'known_policy'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F01_bandit_h1__real_228419d06bf39a780f3a",
+  "case": "F01_bandit_h1",
+  "declared_check": "from_dict|model.structured_assumptions_.kind must be one of _; got _",
+  "path": "<path>"
+ },
+ "F01_bandit_h1__real_62e7f847451e57e7e524": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'discounted_policy_value' names four distinct coordinates: the state, the action, the reward and the next state",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F01_bandit_h1__real_62e7f847451e57e7e524",
+  "case": "F01_bandit_h1",
+  "declared_check": "from_dict|_ names four distinct coordinates: the state, the action, the reward and the next state",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__real_4065536ebfcec8cc158a": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown fields in model.structured_assumptions[0] (consistency): ['given']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F02_finite_h2_mdp__real_4065536ebfcec8cc158a",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|unknown fields in model.structured_assumptions_ (consistency): _",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__real_4ea465ea1acc1463deec": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages': only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r_0 = ... = r_(T-1) = 0, a member of every one of their models); write null for the reward of every earlier stage",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F02_finite_h2_mdp__real_4ea465ea1acc1463deec",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|_: only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r__ = ... = r_(T-_) = _, a member of every one of their models); write null for the",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__real_b1f5e164a8ab6c7982a3": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence A_1 \u27c2 A_0 | S_1, which the declared factorisation does not imply: its factor parent sets (p(S_0 | \u2205); p(A_0 | S_0); p(S_1 | S_0, A_0); p(A_1 | S_0, A_0, S_1); p(R | S_0, A_0, S_1, A_1)) do not d-separate A_1 from A_0 given S_1. A structured assumption is part of the model and is never accepted while the compiled tangent space ig",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F02_finite_h2_mdp__real_b1f5e164a8ab6c7982a3",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence A__ \u27c2 A__ | S__, which the declared factorisation does not imply: its factor parent sets (p(S__ | \u2205); p(A__ | S__); p(S__ | S__, A__",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__real_b28ba04cad68aea27ada": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must be a non-empty list of [state, action, reward] triples, in time order",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F02_finite_h2_mdp__real_b28ba04cad68aea27ada",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|_ must be a non-empty list of _ triples, in time order",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__real_e87ecba556b073a6189e": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must be a list of [state, action, reward] triples, in time order",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F02_finite_h2_mdp__real_e87ecba556b073a6189e",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|_ must be a list of _ triples, in time order",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__real_fefe57b421e656203c9b": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages': a process with 5 stages is not supported by 'trajectory_policy_value' yet: the typed kind derives one, two and three stages (two and three in Kallus and Uehara's non-Markov model M1, model 'nmdp', and in their Markov model M2, model 'mdp', where the efficient influence function is the per-stage tangent-space projection, milestones M17 and M18b). The MDP add-on (autoeif.mdp.mdp_d",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F02_finite_h2_mdp__real_fefe57b421e656203c9b",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|_: a process with _ stages is not supported by _ yet: the typed kind derives one, two and three stages (two and three in Kallus and Uehara_nmdp_mdp', where the efficient influence function is the per-",
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__real_6c6f511afdf9ededff0f": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must be a non-empty list of [state, action, reward] triples, in time order",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F03_finite_h3_mdp__real_6c6f511afdf9ededff0f",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": "from_dict|_ must be a non-empty list of _ triples, in time order",
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__real_929631d927888e311fab": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown fields in model.structured_assumptions[0] (consistency): ['given']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F03_finite_h3_mdp__real_929631d927888e311fab",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": "from_dict|unknown fields in model.structured_assumptions_ (consistency): _",
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__real_afda015ba167065878bb": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must be a list of [state, action, reward] triples, in time order",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F03_finite_h3_mdp__real_afda015ba167065878bb",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": "from_dict|_ must be a list of _ triples, in time order",
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__real_bf406d7303d24d8c509a": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must be a list of [state, action, reward] triples, in time order",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F03_finite_h3_mdp__real_bf406d7303d24d8c509a",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": "from_dict|_ must be a list of _ triples, in time order",
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__real_c0f0db31fb2be9b5ff3c": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages': a process with 9 stages is not supported by 'trajectory_policy_value' yet: the typed kind derives one, two and three stages (two and three in Kallus and Uehara's non-Markov model M1, model 'nmdp', and in their Markov model M2, model 'mdp', where the efficient influence function is the per-stage tangent-space projection, milestones M17 and M18b). The MDP add-on (autoeif.mdp.mdp_d",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F03_finite_h3_mdp__real_c0f0db31fb2be9b5ff3c",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": "from_dict|_: a process with _ stages is not supported by _ yet: the typed kind derives one, two and three stages (two and three in Kallus and Uehara_nmdp_mdp', where the efficient influence function is the per-",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_0751874aa3a9d1c9bb20": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence declaration and requires model.conditional_independence: \"declared\"",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_0751874aa3a9d1c9bb20",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates befo",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_0f52eeb3f594eb0d0bb2": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown fields in model.factors[0]: ['coordinate']",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_0f52eeb3f594eb0d0bb2",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|unknown fields in model.factors_: _",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_25b38e2bef05fa23afab": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[2] (positivity) requires 'treatment'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_25b38e2bef05fa23afab",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ (positivity) requires _",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_2dce718e6c5b6c35597d": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence declaration and requires model.conditional_independence: \"declared\"",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_2dce718e6c5b6c35597d",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates befo",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_343be6561d81aa2ad3a2": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: 'discounted_policy_value' accepts Kallus and Uehara's model M_3 (Definition 3) only, declared as model 'factorized' over the transition in order [S, A, R, Sp] with conditional_independence 'declared' and exactly the factors p(S), p(A | S), p(R | S, A) and p(Sp | S, A) (the next state independent of the reward given the state and action), the last two 'unrestricted' and the first two both 'unrestri",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_343be6561d81aa2ad3a2",
+  "case": "F04_infinite_discounted",
+  "declared_check": "validate|_ accepts Kallus and Uehara_factorized_declared_unrestricted_unrestricted_known_s state law and behaviour policy fixed). Got: no declared conditional independence (model.conditional_independence absen",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_46a3f6e2b3e985c187b0": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence declaration and requires model.conditional_independence: \"declared\"",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_46a3f6e2b3e985c187b0",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates befo",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_4b24f31e05e39d760281": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence declaration and requires model.conditional_independence: \"declared\"",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_4b24f31e05e39d760281",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_next | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates befo",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_4dab467d11db4c87115d": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.state_measure' must be 'lebesgue' (a continuous state) or 'counting' (a discrete state), not 'sigma_S'",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_4dab467d11db4c87115d",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|_ must be _ (a continuous state) or _ (a discrete state), not _",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_51d784e27b2e37f0adf1": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence R \u27c2 S_prime | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence declaration and requires model.conditional_independence: \"declared\"",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_51d784e27b2e37f0adf1",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_prime | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates bef",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_5d72ec4067392fc6b201": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: 'discounted_policy_value' accepts Kallus and Uehara's model M_3 (Definition 3) only, declared as model 'factorized' over the transition in order [S, A, R, S_next] with conditional_independence 'declared' and exactly the factors p(S), p(A | S), p(R | S, A) and p(S_next | S, A) (the next state independent of the reward given the state and action), the last two 'unrestricted' and the first two both '",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_5d72ec4067392fc6b201",
+  "case": "F04_infinite_discounted",
+  "declared_check": "validate|_ accepts Kallus and Uehara_factorized_declared_unrestricted_unrestricted_known_s state law and behaviour policy fixed). Got: no declared conditional independence (model.conditional_independence absen",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_69fac45478fa0194d336": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: 'discounted_policy_value' accepts Kallus and Uehara's model M_3 (Definition 3) only, declared as model 'factorized' over the transition in order [S, A, R, S_next] with conditional_independence 'declared' and exactly the factors p(S), p(A | S), p(R | S, A) and p(S_next | S, A) (the next state independent of the reward given the state and action), the last two 'unrestricted' and the first two both '",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_69fac45478fa0194d336",
+  "case": "F04_infinite_discounted",
+  "declared_check": "validate|_ accepts Kallus and Uehara_factorized_declared_unrestricted_unrestricted_known_s state law and behaviour policy fixed). Got: no declared conditional independence (model.conditional_independence absen",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_77b054269c585a27913f": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages': only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r_0 = ... = r_(T-1) = 0, a member of every one of their models); write null for the reward of every earlier stage",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_77b054269c585a27913f",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|_: only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r__ = ... = r_(T-_) = _, a member of every one of their models); write null for the",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_783be4b8b1e5eacfcbff": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence R \u27c2 Sp | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence declaration and requires model.conditional_independence: \"declared\"",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_783be4b8b1e5eacfcbff",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 Sp | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before t",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_95e1b00c50fdc9965a41": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[1] declares the conditional independence R \u27c2 S_prime | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence declaration and requires model.conditional_independence: \"declared\"",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_95e1b00c50fdc9965a41",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_prime | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates bef",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_c86bf01033ef6432bce8": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[2] declares the conditional independence R \u27c2 S_prime | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates before them; that is itself a conditional-independence declaration and requires model.conditional_independence: \"declared\"",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_c86bf01033ef6432bce8",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|model.structured_assumptions_ declares the conditional independence R \u27c2 S_prime | S, A, which the factor parent sets imply only through factors that condition on a strict subset of the coordinates bef",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__real_fb316d6f00ee40514935": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must name distinct coordinates (a state, an action and a reward per stage)",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F04_infinite_discounted__real_fb316d6f00ee40514935",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|_ must name distinct coordinates (a state, an action and a reward per stage)",
+  "path": "<path>"
+ },
+ "F05_finite_h2_nmdp__real_1c59598c063f545aced7": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages': only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r_0 = ... = r_(T-1) = 0, a member of every one of their models); write null for the reward of every earlier stage",
+  "canonical": null,
+  "cls": "invalid_real",
+  "id": "F05_finite_h2_nmdp__real_1c59598c063f545aced7",
+  "case": "F05_finite_h2_nmdp",
+  "declared_check": "from_dict|_: only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r__ = ... = r_(T-_) = _, a member of every one of their models); write null for the",
+  "path": "<path>"
+ },
+ "A01_constant__m01": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A01_constant__m01",
+  "case": "A01_constant",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "A01_constant__m04": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A01_constant__m04",
+  "case": "A01_constant",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "A01_constant__m07": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A01_constant__m07",
+  "case": "A01_constant",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "A02_mean__m04": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A02_mean__m04",
+  "case": "A02_mean",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "A02_mean__m10": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: the 'cox_ph_score_operator' estimand and the 'cox_proportional_hazards' model go together (got estimand 'mean' with model 'cox_proportional_hazards'): \u03b8 is the coefficient OF van der Vaart's Cox model, which is not defined on another model, and that model's tangent space is derived from the score operator this estimand declares, so no other estimand is encoded for it",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A02_mean__m10",
+  "case": "A02_mean",
+  "declared_check": "validate|the _ estimand and the _ model go together (got estimand _ with model _): \u03b8 is the coefficient OF van der Vaart_s tangent space is derived from the score operator this estimand declares, so no other e",
+  "path": "<path>"
+ },
+ "A02_mean__m13": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A02_mean__m13",
+  "case": "A02_mean",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "A03_second_moment__m14": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.power' must be an integer in 1..8",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A03_second_moment__m14",
+  "case": "A03_second_moment",
+  "declared_check": "from_dict|_ must be an integer in _.._",
+  "path": "<path>"
+ },
+ "A03_second_moment__m15": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.power' must be an integer in 1..8",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A03_second_moment__m15",
+  "case": "A03_second_moment",
+  "declared_check": "from_dict|_ must be an integer in _.._",
+  "path": "<path>"
+ },
+ "A03_second_moment__m18": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.of' must be a plain identifier (letters, digits, underscore); got 'Y 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A03_second_moment__m18",
+  "case": "A03_second_moment",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "A04_third_moment__m00": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.of' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A04_third_moment__m00",
+  "case": "A04_third_moment",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "A04_third_moment__m19": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A04_third_moment__m19",
+  "case": "A04_third_moment",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "A04_third_moment__m21": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].treatment='Q' is not among model.observation ['Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A04_third_moment__m21",
+  "case": "A04_third_moment",
+  "declared_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "A05_variance__m04": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A05_variance__m04",
+  "case": "A05_variance",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "A05_variance__m05": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A05_variance__m05",
+  "case": "A05_variance",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "A05_variance__m08": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A05_variance__m08",
+  "case": "A05_variance",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "A06_covariance__m12": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: the 'cox_ph_score_operator' estimand and the 'cox_proportional_hazards' model go together (got estimand 'covariance' with model 'cox_proportional_hazards'): \u03b8 is the coefficient OF van der Vaart's Cox model, which is not defined on another model, and that model's tangent space is derived from the score operator this estimand declares, so no other estimand is encoded for it",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A06_covariance__m12",
+  "case": "A06_covariance",
+  "declared_check": "validate|the _ estimand and the _ model go together (got estimand _ with model _): \u03b8 is the coefficient OF van der Vaart_s tangent space is derived from the score operator this estimand declares, so no other e",
+  "path": "<path>"
+ },
+ "A06_covariance__m14": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.of' and 'estimand.other' must differ; for Cov(Y,Y) use estimand kind 'variance'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A06_covariance__m14",
+  "case": "A06_covariance",
+  "declared_check": "from_dict|_ and _ must differ; for Cov(Y,Y) use estimand kind _",
+  "path": "<path>"
+ },
+ "A06_covariance__m16": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' contains duplicate coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A06_covariance__m16",
+  "case": "A06_covariance",
+  "declared_check": "from_dict|_ contains duplicate coordinate names",
+  "path": "<path>"
+ },
+ "A07_ratio_of_means__m17": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A07_ratio_of_means__m17",
+  "case": "A07_ratio_of_means",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "A07_ratio_of_means__m18": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.numerator' must be a plain identifier (letters, digits, underscore); got 'Y 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A07_ratio_of_means__m18",
+  "case": "A07_ratio_of_means",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "A07_ratio_of_means__m19": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A07_ratio_of_means__m19",
+  "case": "A07_ratio_of_means",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "A08_cdf_at_point__m14": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.at' must be an exact rational (int or 'p/q' string), not a float; certification uses exact arithmetic",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A08_cdf_at_point__m14",
+  "case": "A08_cdf_at_point",
+  "declared_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+  "path": "<path>"
+ },
+ "A08_cdf_at_point__m15": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.at' is not an exact rational: 'a'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A08_cdf_at_point__m15",
+  "case": "A08_cdf_at_point",
+  "declared_check": "from_dict|_ is not an exact rational: _",
+  "path": "<path>"
+ },
+ "A08_cdf_at_point__m20": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].treatment='Q' is not among model.observation ['Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A08_cdf_at_point__m20",
+  "case": "A08_cdf_at_point",
+  "declared_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "A09_quantile__m00": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.parameter' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A09_quantile__m00",
+  "case": "A09_quantile",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "A09_quantile__m06": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A09_quantile__m06",
+  "case": "A09_quantile",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "A09_quantile__m07": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A09_quantile__m07",
+  "case": "A09_quantile",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "A10_mar_mean__m12": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A10_mar_mean__m12",
+  "case": "A10_mar_mean",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "A10_mar_mean__m14": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: the 'cox_ph_score_operator' estimand and the 'cox_proportional_hazards' model go together (got estimand 'mar_mean' with model 'cox_proportional_hazards'): \u03b8 is the coefficient OF van der Vaart's Cox model, which is not defined on another model, and that model's tangent space is derived from the score operator this estimand declares, so no other estimand is encoded for it",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A10_mar_mean__m14",
+  "case": "A10_mar_mean",
+  "declared_check": "validate|the _ estimand and the _ model go together (got estimand _ with model _): \u03b8 is the coefficient OF van der Vaart_s tangent space is derived from the score operator this estimand declares, so no other e",
+  "path": "<path>"
+ },
+ "A10_mar_mean__m18": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' contains duplicate coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A10_mar_mean__m18",
+  "case": "A10_mar_mean",
+  "declared_check": "from_dict|_ contains duplicate coordinate names",
+  "path": "<path>"
+ },
+ "A11_potential_outcome_mean__m17": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.level' must be an exact rational (int or 'p/q' string), not a float; certification uses exact arithmetic",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A11_potential_outcome_mean__m17",
+  "case": "A11_potential_outcome_mean",
+  "declared_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+  "path": "<path>"
+ },
+ "A11_potential_outcome_mean__m21": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A11_potential_outcome_mean__m21",
+  "case": "A11_potential_outcome_mean",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "A11_potential_outcome_mean__m22": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.outcome' must be a plain identifier (letters, digits, underscore); got 'Y 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A11_potential_outcome_mean__m22",
+  "case": "A11_potential_outcome_mean",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "A12_ate__m22": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.levels' are identical, so the contrast is identically zero; that is not an average treatment effect",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A12_ate__m22",
+  "case": "A12_ate",
+  "declared_check": "from_dict|_ are identical, so the contrast is identically zero; that is not an average treatment effect",
+  "path": "<path>"
+ },
+ "A12_ate__m26": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A12_ate__m26",
+  "case": "A12_ate",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "A12_ate__m28": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].treatment='Q' is not among model.observation ['X', 'Y', 'Z']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A12_ate__m28",
+  "case": "A12_ate",
+  "declared_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "A13_iterated_mean__m00": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.of' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A13_iterated_mean__m00",
+  "case": "A13_iterated_mean",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "A13_iterated_mean__m05": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['Y', 'Z']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A13_iterated_mean__m05",
+  "case": "A13_iterated_mean",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "A13_iterated_mean__m07": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A13_iterated_mean__m07",
+  "case": "A13_iterated_mean",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "A15_score_span_mean__m08": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A15_score_span_mean__m08",
+  "case": "A15_score_span_mean",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "A15_score_span_mean__m10": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.generator' is only meaningful for kind 'score_span', not 'cox_proportional_hazards'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A15_score_span_mean__m10",
+  "case": "A15_score_span_mean",
+  "declared_check": "from_dict|_ is only meaningful for kind _, not _",
+  "path": "<path>"
+ },
+ "A15_score_span_mean__m12": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A15_score_span_mean__m12",
+  "case": "A15_score_span_mean",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__m13": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' contains duplicate coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A16_factorized_known_propensity__m13",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|_ contains duplicate coordinate names",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__m15": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation[]' must be a plain identifier (letters, digits, underscore); got 'X 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A16_factorized_known_propensity__m15",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "A16_factorized_known_propensity__m16": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "A16_factorized_known_propensity__m16",
+  "case": "A16_factorized_known_propensity",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m00": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.outcome' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B01_reference_population_mean__m00",
+  "case": "B01_reference_population_mean",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m10": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['R', 'X', 'Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B01_reference_population_mean__m10",
+  "case": "B01_reference_population_mean",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m27": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].treatment='Q' is not among model.observation ['R', 'X', 'Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B01_reference_population_mean__m27",
+  "case": "B01_reference_population_mean",
+  "declared_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "B02_frangakis_mar_mean__m09": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B02_frangakis_mar_mean__m09",
+  "case": "B02_frangakis_mar_mean",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "B02_frangakis_mar_mean__m12": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B02_frangakis_mar_mean__m12",
+  "case": "B02_frangakis_mar_mean",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "B02_frangakis_mar_mean__m14": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: the 'cox_ph_score_operator' estimand and the 'cox_proportional_hazards' model go together (got estimand 'mar_mean' with model 'cox_proportional_hazards'): \u03b8 is the coefficient OF van der Vaart's Cox model, which is not defined on another model, and that model's tangent space is derived from the score operator this estimand declares, so no other estimand is encoded for it",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B02_frangakis_mar_mean__m14",
+  "case": "B02_frangakis_mar_mean",
+  "declared_check": "validate|the _ estimand and the _ model go together (got estimand _ with model _): \u03b8 is the coefficient OF van der Vaart_s tangent space is derived from the score operator this estimand declares, so no other e",
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__m18": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' contains duplicate coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B03_frangakis_mar_mean_typed__m18",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": "from_dict|_ contains duplicate coordinate names",
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__m19": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B03_frangakis_mar_mean_typed__m19",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__m20": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.outcome' must be a plain identifier (letters, digits, underscore); got 'Y 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B03_frangakis_mar_mean_typed__m20",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m21": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.reference_law.points' must be an exact rational (int or 'p/q' string), not a float; certification uses exact arithmetic",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B07_reference_population_mean_discrete__m21",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m32": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B07_reference_population_mean_discrete__m32",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m34": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].treatment='Q' is not among model.observation ['R', 'X', 'Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "B07_reference_population_mean_discrete__m34",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift__m00": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.time' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "C01_cox_beta_ift__m00",
+  "case": "C01_cox_beta_ift",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift__m08": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['Delta', 'T', 'X']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "C01_cox_beta_ift__m08",
+  "case": "C01_cox_beta_ift",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift__m11": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "C01_cox_beta_ift__m11",
+  "case": "C01_cox_beta_ift",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "C02_cox_beta_score_operator__m13": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "C02_cox_beta_score_operator__m13",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "C02_cox_beta_score_operator__m15": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: model 'mdp' is Kallus and Uehara's decision-process model over a trajectory; it goes with the 'trajectory_policy_value' estimand, not 'cox_ph_score_operator'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "C02_cox_beta_score_operator__m15",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": "validate|model _ is Kallus and Uehara_trajectory_policy_value_cox_ph_score_operator'",
+  "path": "<path>"
+ },
+ "C02_cox_beta_score_operator__m17": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.time', 'estimand.event' and 'estimand.covariate' must name three distinct coordinates",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "C02_cox_beta_score_operator__m17",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": "from_dict|_, _ and _ must name three distinct coordinates",
+  "path": "<path>"
+ },
+ "D01_ipsi_single__m20": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.delta' must be positive: it multiplies the odds of treatment, and \u03b4 \u2264 0 is not an odds ratio",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D01_ipsi_single__m20",
+  "case": "D01_ipsi_single",
+  "declared_check": "from_dict|_ must be positive: it multiplies the odds of treatment, and \u03b4 \u2264 _ is not an odds ratio",
+  "path": "<path>"
+ },
+ "D01_ipsi_single__m21": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D01_ipsi_single__m21",
+  "case": "D01_ipsi_single",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "D01_ipsi_single__m22": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.outcome' must be a plain identifier (letters, digits, underscore); got 'Y 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D01_ipsi_single__m22",
+  "case": "D01_ipsi_single",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "D02_ipsi_longitudinal__m21": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.delta' must be positive: it multiplies the odds of treatment, and \u03b4 \u2264 0 is not an odds ratio",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D02_ipsi_longitudinal__m21",
+  "case": "D02_ipsi_longitudinal",
+  "declared_check": "from_dict|_ must be positive: it multiplies the odds of treatment, and \u03b4 \u2264 _ is not an odds ratio",
+  "path": "<path>"
+ },
+ "D02_ipsi_longitudinal__m22": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' has 3 stage(s); this kind is the TWO-stage intervention (one stage is 'incremental_propensity_mean')",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D02_ipsi_longitudinal__m22",
+  "case": "D02_ipsi_longitudinal",
+  "declared_check": "from_dict|_ has _ stage(s); this kind is the TWO-stage intervention (one stage is _)",
+  "path": "<path>"
+ },
+ "D02_ipsi_longitudinal__m26": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D02_ipsi_longitudinal__m26",
+  "case": "D02_ipsi_longitudinal",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "D03_ipsi_delta_one__m00": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.outcome' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D03_ipsi_delta_one__m00",
+  "case": "D03_ipsi_delta_one",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "D03_ipsi_delta_one__m17": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.delta' must be an exact rational (int or 'p/q' string), not a float; certification uses exact arithmetic",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D03_ipsi_delta_one__m17",
+  "case": "D03_ipsi_delta_one",
+  "declared_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+  "path": "<path>"
+ },
+ "D03_ipsi_delta_one__m26": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].treatment='Q' is not among model.observation ['A', 'X', 'Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "D03_ipsi_delta_one__m26",
+  "case": "D03_ipsi_delta_one",
+  "declared_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__m09": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['A', 'L', 'Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E01_lmtp_single_time__m09",
+  "case": "E01_lmtp_single_time",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__m12": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E01_lmtp_single_time__m12",
+  "case": "E01_lmtp_single_time",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__m19": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.levels[]' must be an exact rational (int or 'p/q' string), not a float; certification uses exact arithmetic",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E01_lmtp_single_time__m19",
+  "case": "E01_lmtp_single_time",
+  "declared_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+  "path": "<path>"
+ },
+ "E02_lmtp_longitudinal__m14": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E02_lmtp_longitudinal__m14",
+  "case": "E02_lmtp_longitudinal",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "E02_lmtp_longitudinal__m16": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: the 'cox_ph_score_operator' estimand and the 'cox_proportional_hazards' model go together (got estimand 'modified_treatment_policy_longitudinal' with model 'cox_proportional_hazards'): \u03b8 is the coefficient OF van der Vaart's Cox model, which is not defined on another model, and that model's tangent space is derived from the score operator this estimand declares, so no other estimand is encoded for",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E02_lmtp_longitudinal__m16",
+  "case": "E02_lmtp_longitudinal",
+  "declared_check": "validate|the _ estimand and the _ model go together (got estimand _ with model _): \u03b8 is the coefficient OF van der Vaart_s tangent space is derived from the score operator this estimand declares, so no other e",
+  "path": "<path>"
+ },
+ "E02_lmtp_longitudinal__m18": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.policy[][][0]' must be an exact rational (int or 'p/q' string), not a float; certification uses exact arithmetic",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E02_lmtp_longitudinal__m18",
+  "case": "E02_lmtp_longitudinal",
+  "declared_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+  "path": "<path>"
+ },
+ "E03_stochastic_mediation__m19": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.outcome', 'treatment', 'mediator' and 'covariate' must name four distinct coordinates",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E03_stochastic_mediation__m19",
+  "case": "E03_stochastic_mediation",
+  "declared_check": "from_dict|_, _, _ and _ must name four distinct coordinates",
+  "path": "<path>"
+ },
+ "E03_stochastic_mediation__m22": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.epsilon' must be positive: it is exp(\u03b4), the tilt's odds multiplier",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E03_stochastic_mediation__m22",
+  "case": "E03_stochastic_mediation",
+  "declared_check": "from_dict|_ must be positive: it is exp(\u03b4), the tilt's odds multiplier",
+  "path": "<path>"
+ },
+ "E03_stochastic_mediation__m24": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E03_stochastic_mediation__m24",
+  "case": "E03_stochastic_mediation",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__m30": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.population' must be a plain identifier (letters, digits, underscore); got 'S 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E04_transported_mediation__m30",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__m31": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E04_transported_mediation__m31",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "E04_transported_mediation__m33": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].treatment='Q' is not among model.observation ['A', 'M', 'S', 'W', 'Y', 'Z']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E04_transported_mediation__m33",
+  "case": "E04_transported_mediation",
+  "declared_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "E06_lmtp_shift_continuous__m00": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.outcome' must be a non-empty string",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E06_lmtp_shift_continuous__m00",
+  "case": "E06_lmtp_shift_continuous",
+  "declared_check": "from_dict|_ must be a non-empty string",
+  "path": "<path>"
+ },
+ "E06_lmtp_shift_continuous__m07": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['A', 'L', 'Y']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E06_lmtp_shift_continuous__m07",
+  "case": "E06_lmtp_shift_continuous",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "E06_lmtp_shift_continuous__m10": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E06_lmtp_shift_continuous__m10",
+  "case": "E06_lmtp_shift_continuous",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "E08_stochastic_dose_response__m12": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E08_stochastic_dose_response__m12",
+  "case": "E08_stochastic_dose_response",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "E08_stochastic_dose_response__m14": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: 'stochastic_dose_response' accepts only the 'nonparametric' model, not 'cox_proportional_hazards': its continuous falsifier and its tangent-membership check support only the nonparametric model, the reference paper's own model (Kennedy, Ma, McHugh & Small (2017)). The falsifier perturbs the law along every direction and membership cannot be evaluated on a finitely supported law, where this \u03a8 is un",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E08_stochastic_dose_response__m14",
+  "case": "E08_stochastic_dose_response",
+  "declared_check": "validate|_ accepts only the _ model, not _: its continuous falsifier and its tangent-membership check support only the nonparametric model, the reference paper's own model (Kennedy, Ma, McHugh & Small (_)). Th",
+  "path": "<path>"
+ },
+ "E08_stochastic_dose_response__m16": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.outcome', 'estimand.treatment' and 'estimand.covariate' must name three distinct coordinates",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "E08_stochastic_dose_response__m16",
+  "case": "E08_stochastic_dose_response",
+  "declared_check": "from_dict|_, _ and _ must name three distinct coordinates",
+  "path": "<path>"
+ },
+ "F01_bandit_h1__m19": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages': only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r_0 = ... = r_(T-1) = 0, a member of every one of their models); write null for the reward of every earlier stage",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F01_bandit_h1__m19",
+  "case": "F01_bandit_h1",
+  "declared_check": "from_dict|_: only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r__ = ... = r_(T-_) = _, a member of every one of their models); write null for the",
+  "path": "<path>"
+ },
+ "F01_bandit_h1__m21": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F01_bandit_h1__m21",
+  "case": "F01_bandit_h1",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "F01_bandit_h1__m22": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages[][0]' must be a plain identifier (letters, digits, underscore); got 'S0 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F01_bandit_h1__m22",
+  "case": "F01_bandit_h1",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__m00": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages' must be a non-empty list of [state, action, reward] triples, in time order",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F02_finite_h2_mdp__m00",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|_ must be a non-empty list of _ triples, in time order",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__m25": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.observation' must be a non-empty list of coordinate names",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F02_finite_h2_mdp__m25",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|_ must be a non-empty list of coordinate names",
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__m27": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: model.structured_assumptions[0].treatment='Q' is not among model.observation ['A0', 'A1', 'R', 'S0', 'S1']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F02_finite_h2_mdp__m27",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": "from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _",
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__m06": {
+  "decision": "reject",
+  "stage": "validate",
+  "check": "SpecError: estimand references coordinate(s) ['Q'] absent from model.observation ['A0', 'A1', 'A2', 'R', 'S0', 'S1', 'S2']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F03_finite_h3_mdp__m06",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__m13": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unknown estimand fields: ['bogus']",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F03_finite_h3_mdp__m13",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": "from_dict|unknown estimand fields: _",
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__m16": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported estimand kind 'median'; supported: ['ate', 'cdf', 'constant', 'covariance', 'cox_ph_score_operator', 'cox_score_root', 'discounted_policy_value', 'estimating_equation', 'expected_conditional_variance', 'expression', 'fixed_reference_selected_mean', 'incremental_propensity_longitudinal', 'incremental_propensity_mean', 'iterated_mean', 'mar_mean', 'mean', 'modified_treatment_policy_longi",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F03_finite_h3_mdp__m16",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": "from_dict|unsupported estimand kind _; supported: _",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m20": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'model.factors' is only meaningful for kind 'factorized', not 'cox_proportional_hazards'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F04_infinite_discounted__m20",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|_ is only meaningful for kind _, not _",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m22": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.gamma' must be an exact rational (int or 'p/q' string), not a float; certification uses exact arithmetic",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F04_infinite_discounted__m22",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|_ must be an exact rational (int or _ string), not a float; certification uses exact arithmetic",
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m23": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'discounted_policy_value' names four distinct coordinates: the state, the action, the reward and the next state",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F04_infinite_discounted__m23",
+  "case": "F04_infinite_discounted",
+  "declared_check": "from_dict|_ names four distinct coordinates: the state, the action, the reward and the next state",
+  "path": "<path>"
+ },
+ "F05_finite_h2_nmdp__m21": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages': only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r_0 = ... = r_(T-1) = 0, a member of every one of their models); write null for the reward of every earlier stage",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F05_finite_h2_nmdp__m21",
+  "case": "F05_finite_h2_nmdp",
+  "declared_check": "from_dict|_: only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r__ = ... = r_(T-_) = _, a member of every one of their models); write null for the",
+  "path": "<path>"
+ },
+ "F05_finite_h2_nmdp__m23": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: unsupported spec_version 2: this AutoEIF reads spec_version 1 (an integer; omitting the field means 1)",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F05_finite_h2_nmdp__m23",
+  "case": "F05_finite_h2_nmdp",
+  "declared_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+  "path": "<path>"
+ },
+ "F05_finite_h2_nmdp__m24": {
+  "decision": "reject",
+  "stage": "from_dict",
+  "check": "SpecError: 'estimand.stages[][0]' must be a plain identifier (letters, digits, underscore); got 'S0 1'",
+  "canonical": null,
+  "cls": "invalid_constructed",
+  "id": "F05_finite_h2_nmdp__m24",
+  "case": "F05_finite_h2_nmdp",
+  "declared_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+  "path": "<path>"
+ },
+ "A01_constant__m00": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "constant",
+    "value": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A01_constant__m00",
+  "case": "A01_constant",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A03_second_moment__m01": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "moment",
+    "of": "Y",
+    "power": 2
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A03_second_moment__m01",
+  "case": "A03_second_moment",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A04_third_moment__m01": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "moment",
+    "of": "Y",
+    "power": 2
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "E_P[Y^6] < infinity, so the influence function is square-integrable."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A04_third_moment__m01",
+  "case": "A04_third_moment",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A07_ratio_of_means__m14": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "ratio_of_means",
+    "numerator": "Y",
+    "denominator": "Y"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "E_P[Z] != 0, so the ratio functional is defined and pathwise differentiable."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A07_ratio_of_means__m14",
+  "case": "A07_ratio_of_means",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A07_ratio_of_means__m15": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "ratio_of_means",
+    "numerator": "Y",
+    "denominator": "Y"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "E_P[Z] != 0, so the ratio functional is defined and pathwise differentiable."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A07_ratio_of_means__m15",
+  "case": "A07_ratio_of_means",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A08_cdf_at_point__m01": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "cdf",
+    "of": "Y",
+    "at": 0
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A08_cdf_at_point__m01",
+  "case": "A08_cdf_at_point",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A10_mar_mean__m16": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "Y",
+    "covariate": "Z"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "R",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "Missing at random: Y \u27c2 R | Z.",
+     "Positivity: P(R = 1 | Z) is bounded away from 0."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A10_mar_mean__m16",
+  "case": "A10_mar_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A10_mar_mean__m17": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "Y"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "R",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "Missing at random: Y \u27c2 R | Z.",
+     "Positivity: P(R = 1 | Z) is bounded away from 0."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A10_mar_mean__m17",
+  "case": "A10_mar_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A11_potential_outcome_mean__m03": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "potential_outcome_mean",
+    "outcome": "Y",
+    "treatment": "X",
+    "covariate": "Z",
+    "level": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "X",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "No unmeasured confounding: Y(1) is independent of X given Z.",
+     "Positivity: P(X = 1 | Z) > 0 almost surely.",
+     "Consistency: the observed Y equals Y(X)."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A11_potential_outcome_mean__m03",
+  "case": "A11_potential_outcome_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A11_potential_outcome_mean__m18": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "potential_outcome_mean",
+    "outcome": "Y",
+    "treatment": "Y",
+    "covariate": "Z",
+    "level": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "X",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "No unmeasured confounding: Y(1) is independent of X given Z.",
+     "Positivity: P(X = 1 | Z) > 0 almost surely.",
+     "Consistency: the observed Y equals Y(X)."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A11_potential_outcome_mean__m18",
+  "case": "A11_potential_outcome_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A11_potential_outcome_mean__m19": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "potential_outcome_mean",
+    "outcome": "Y",
+    "treatment": "X",
+    "covariate": "Y",
+    "level": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "X",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "No unmeasured confounding: Y(1) is independent of X given Z.",
+     "Positivity: P(X = 1 | Z) > 0 almost surely.",
+     "Consistency: the observed Y equals Y(X)."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A11_potential_outcome_mean__m19",
+  "case": "A11_potential_outcome_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A12_ate__m03": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "ate",
+    "outcome": "Y",
+    "treatment": "X",
+    "covariate": "Z",
+    "levels": [
+     1,
+     0
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "X",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "No unmeasured confounding: Y(a) is independent of X given Z.",
+     "Positivity: 0 < P(X = a | Z) for both a = 1 and a = 0.",
+     "Consistency: the observed Y equals Y(X)."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A12_ate__m03",
+  "case": "A12_ate",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A12_ate__m19": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "ate",
+    "outcome": "Y",
+    "treatment": "Y",
+    "covariate": "Z",
+    "levels": [
+     1,
+     0
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "X",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "No unmeasured confounding: Y(a) is independent of X given Z.",
+     "Positivity: 0 < P(X = a | Z) for both a = 1 and a = 0.",
+     "Consistency: the observed Y equals Y(X)."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A12_ate__m19",
+  "case": "A12_ate",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "A12_ate__m20": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "ate",
+    "outcome": "Y",
+    "treatment": "X",
+    "covariate": "Y",
+    "levels": [
+     1,
+     0
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "X",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "No unmeasured confounding: Y(a) is independent of X given Z.",
+     "Positivity: 0 < P(X = a | Z) for both a = 1 and a = 0.",
+     "Consistency: the observed Y equals Y(X)."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "A12_ate__m20",
+  "case": "A12_ate",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m03": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "lebesgue",
+    "density_table_sha256": "069f22b1bee49d39d41f473b785b7d3e16c35b0da2f29be74f9caba978656c70"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B01_reference_population_mean__m03",
+  "case": "B01_reference_population_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m04": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "lebesgue",
+    "density_table_sha256": "069f22b1bee49d39d41f473b785b7d3e16c35b0da2f29be74f9caba978656c70"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B01_reference_population_mean__m04",
+  "case": "B01_reference_population_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m05": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "lebesgue",
+    "density_table_sha256": "069f22b1bee49d39d41f473b785b7d3e16c35b0da2f29be74f9caba978656c70"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B01_reference_population_mean__m05",
+  "case": "B01_reference_population_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m06": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B01_reference_population_mean__m06",
+  "case": "B01_reference_population_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m20": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "Y",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "lebesgue",
+    "density_table_sha256": "069f22b1bee49d39d41f473b785b7d3e16c35b0da2f29be74f9caba978656c70"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B01_reference_population_mean__m20",
+  "case": "B01_reference_population_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B01_reference_population_mean__m21": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "Y",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "lebesgue",
+    "density_table_sha256": "069f22b1bee49d39d41f473b785b7d3e16c35b0da2f29be74f9caba978656c70"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B01_reference_population_mean__m21",
+  "case": "B01_reference_population_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B02_frangakis_mar_mean__m16": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "Y",
+    "covariate": "X"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B02_frangakis_mar_mean__m16",
+  "case": "B02_frangakis_mar_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B02_frangakis_mar_mean__m17": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "Y"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B02_frangakis_mar_mean__m17",
+  "case": "B02_frangakis_mar_mean",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__m16": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "Y",
+    "covariate": "Z"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "R",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "Missing at random: Y \u27c2 R | Z.",
+     "Positivity: P(R = 1 | Z) is bounded away from 0."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B03_frangakis_mar_mean_typed__m16",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B03_frangakis_mar_mean_typed__m17": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "mar_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "Y"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "R",
+     "Z"
+    ],
+    "assumptions": [
+     "Observations are i.i.d. draws from P.",
+     "Missing at random: Y \u27c2 R | Z.",
+     "Positivity: P(R = 1 | Z) is bounded away from 0."
+    ]
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B03_frangakis_mar_mean_typed__m17",
+  "case": "B03_frangakis_mar_mean_typed",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m03": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "counting",
+    "density_table_sha256": "5585319174852ace46ed5e641cb9a3b83b3ccc1f3c9801e11e7472313185d90b",
+    "reference_law": {
+     "points": [
+      0,
+      1,
+      2
+     ],
+     "weights": [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    }
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B07_reference_population_mean_discrete__m03",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m04": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "counting",
+    "density_table_sha256": "5585319174852ace46ed5e641cb9a3b83b3ccc1f3c9801e11e7472313185d90b",
+    "reference_law": {
+     "points": [
+      0,
+      1,
+      2
+     ],
+     "weights": [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    }
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B07_reference_population_mean_discrete__m04",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m06": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "counting",
+    "reference_law": {
+     "points": [
+      0,
+      1,
+      2
+     ],
+     "weights": [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    }
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B07_reference_population_mean_discrete__m06",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m07": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "counting",
+    "density_table_sha256": "5585319174852ace46ed5e641cb9a3b83b3ccc1f3c9801e11e7472313185d90b"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B07_reference_population_mean_discrete__m07",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m27": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "Y",
+    "covariate": "X",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "counting",
+    "density_table_sha256": "5585319174852ace46ed5e641cb9a3b83b3ccc1f3c9801e11e7472313185d90b",
+    "reference_law": {
+     "points": [
+      0,
+      1,
+      2
+     ],
+     "weights": [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    }
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B07_reference_population_mean_discrete__m27",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "B07_reference_population_mean_discrete__m28": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "fixed_reference_selected_mean",
+    "outcome": "Y",
+    "indicator": "R",
+    "covariate": "Y",
+    "reference_density": "p_0",
+    "selected_density": "f_X_R",
+    "regression": "y",
+    "reference_measure": "counting",
+    "density_table_sha256": "5585319174852ace46ed5e641cb9a3b83b3ccc1f3c9801e11e7472313185d90b",
+    "reference_law": {
+     "points": [
+      0,
+      1,
+      2
+     ],
+     "weights": [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    }
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "X",
+     "R",
+     "Y"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "B07_reference_population_mean_discrete__m28",
+  "case": "B07_reference_population_mean_discrete",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift__m03": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "cox_score_root",
+    "time": "T",
+    "event": "Delta",
+    "covariate": "X",
+    "parameter": "w",
+    "scale": "log"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "T",
+     "Delta",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "C01_cox_beta_ift__m03",
+  "case": "C01_cox_beta_ift",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "C01_cox_beta_ift__m04": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "cox_score_root",
+    "time": "T",
+    "event": "Delta",
+    "covariate": "X",
+    "parameter": "w"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "T",
+     "Delta",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "C01_cox_beta_ift__m04",
+  "case": "C01_cox_beta_ift",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "C02_cox_beta_score_operator__m03": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "cox_ph_score_operator",
+    "time": "Y",
+    "event": "Delta",
+    "covariate": "Z",
+    "parameter": "theta"
+   },
+   "model": {
+    "kind": "cox_proportional_hazards",
+    "observation": [
+     "Y",
+     "Delta",
+     "Z"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "C02_cox_beta_score_operator__m03",
+  "case": "C02_cox_beta_score_operator",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "D01_ipsi_single__m17": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "incremental_propensity_mean",
+    "outcome": "Y",
+    "treatment": "Y",
+    "covariate": "X",
+    "delta": "delta"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "D01_ipsi_single__m17",
+  "case": "D01_ipsi_single",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "D01_ipsi_single__m18": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "incremental_propensity_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "Y",
+    "delta": "delta"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "D01_ipsi_single__m18",
+  "case": "D01_ipsi_single",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "D03_ipsi_delta_one__m18": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "incremental_propensity_mean",
+    "outcome": "Y",
+    "treatment": "Y",
+    "covariate": "X",
+    "delta": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "D03_ipsi_delta_one__m18",
+  "case": "D03_ipsi_delta_one",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "D03_ipsi_delta_one__m19": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "incremental_propensity_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "Y",
+    "delta": 1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "X"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "D03_ipsi_delta_one__m19",
+  "case": "D03_ipsi_delta_one",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__m30": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "modified_treatment_policy_mean",
+    "outcome": "Y",
+    "treatment": "Y",
+    "covariate": "L",
+    "levels": [
+     0,
+     1,
+     2
+    ],
+    "covariate_levels": [
+     0,
+     1
+    ],
+    "policy": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "L"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "E01_lmtp_single_time__m30",
+  "case": "E01_lmtp_single_time",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E01_lmtp_single_time__m31": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "modified_treatment_policy_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "Y",
+    "levels": [
+     0,
+     1,
+     2
+    ],
+    "covariate_levels": [
+     0,
+     1
+    ],
+    "policy": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "L"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "E01_lmtp_single_time__m31",
+  "case": "E01_lmtp_single_time",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "E06_lmtp_shift_continuous__m20": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "shifted_policy_mean",
+    "outcome": "Y",
+    "treatment": "A",
+    "covariate": "L",
+    "delta": -1
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "Y",
+     "A",
+     "L"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "E06_lmtp_shift_continuous__m20",
+  "case": "E06_lmtp_shift_continuous",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F01_bandit_h1__m01": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "S0",
+     "A0",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F01_bandit_h1__m01",
+  "case": "F01_bandit_h1",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F01_bandit_h1__m02": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "nonparametric",
+    "observation": [
+     "S0",
+     "A0",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F01_bandit_h1__m02",
+  "case": "F01_bandit_h1",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__m01": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "mdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F02_finite_h2_mdp__m01",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F02_finite_h2_mdp__m02": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "mdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F02_finite_h2_mdp__m02",
+  "case": "F02_finite_h2_mdp",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__m01": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      null
+     ],
+     [
+      "S2",
+      "A2",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "mdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "S2",
+     "A2",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F03_finite_h3_mdp__m01",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F03_finite_h3_mdp__m02": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      null
+     ],
+     [
+      "S2",
+      "A2",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "mdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "S2",
+     "A2",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F03_finite_h3_mdp__m02",
+  "case": "F03_finite_h3_mdp",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m00": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "normalisation": "one_minus_gamma",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "S",
+     "A",
+     "R",
+     "S_next"
+    ],
+    "assumptions": [],
+    "factors": [
+     {
+      "of": "S",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "S"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "R",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "S_next",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ],
+    "conditional_independence": "declared"
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F04_infinite_discounted__m00",
+  "case": "F04_infinite_discounted",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m01": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "normalisation": "one_minus_gamma",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "S",
+     "A",
+     "R",
+     "S_next"
+    ],
+    "assumptions": [],
+    "factors": [
+     {
+      "of": "S",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "S"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "R",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "S_next",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ],
+    "conditional_independence": "declared"
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F04_infinite_discounted__m01",
+  "case": "F04_infinite_discounted",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m02": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "normalisation": "one_minus_gamma",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "S",
+     "A",
+     "R",
+     "S_next"
+    ],
+    "assumptions": [],
+    "factors": [
+     {
+      "of": "S",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "S"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "R",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "S_next",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ],
+    "conditional_independence": "declared"
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F04_infinite_discounted__m02",
+  "case": "F04_infinite_discounted",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m03": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "normalisation": "one_minus_gamma",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "S",
+     "A",
+     "R",
+     "S_next"
+    ],
+    "assumptions": [],
+    "factors": [
+     {
+      "of": "S",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "S"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "R",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "S_next",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ],
+    "conditional_independence": "declared"
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F04_infinite_discounted__m03",
+  "case": "F04_infinite_discounted",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m04": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "normalisation": "one_minus_gamma",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "S",
+     "A",
+     "R",
+     "S_next"
+    ],
+    "assumptions": [],
+    "factors": [
+     {
+      "of": "S",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "S"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "R",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "S_next",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ],
+    "conditional_independence": "declared"
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F04_infinite_discounted__m04",
+  "case": "F04_infinite_discounted",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m05": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "normalisation": "one_minus_gamma",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "S",
+     "A",
+     "R",
+     "S_next"
+    ],
+    "assumptions": [],
+    "factors": [
+     {
+      "of": "S",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "S"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "R",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "S_next",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ],
+    "conditional_independence": "declared"
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F04_infinite_discounted__m05",
+  "case": "F04_infinite_discounted",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F04_infinite_discounted__m07": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "normalisation": "one_minus_gamma",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "factorized",
+    "observation": [
+     "S",
+     "A",
+     "R",
+     "S_next"
+    ],
+    "assumptions": [],
+    "factors": [
+     {
+      "of": "S",
+      "given": [],
+      "status": "unrestricted"
+     },
+     {
+      "of": "A",
+      "given": [
+       "S"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "R",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     },
+     {
+      "of": "S_next",
+      "given": [
+       "S",
+       "A"
+      ],
+      "status": "unrestricted"
+     }
+    ],
+    "conditional_independence": "declared"
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F04_infinite_discounted__m07",
+  "case": "F04_infinite_discounted",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F05_finite_h2_nmdp__m01": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "nmdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F05_finite_h2_nmdp__m01",
+  "case": "F05_finite_h2_nmdp",
+  "declared_check": null,
+  "path": "<path>"
+ },
+ "F05_finite_h2_nmdp__m02": {
+  "decision": "accept",
+  "stage": null,
+  "check": null,
+  "canonical": {
+   "estimand": {
+    "kind": "trajectory_policy_value",
+    "stages": [
+     [
+      "S0",
+      "A0",
+      null
+     ],
+     [
+      "S1",
+      "A1",
+      "R"
+     ]
+    ],
+    "policy": "pi_e",
+    "state_measure": "lebesgue"
+   },
+   "model": {
+    "kind": "nmdp",
+    "observation": [
+     "S0",
+     "A0",
+     "S1",
+     "A1",
+     "R"
+    ],
+    "assumptions": []
+   }
+  },
+  "cls": "constructed_m1_accepted",
+  "id": "F05_finite_h2_nmdp__m02",
+  "case": "F05_finite_h2_nmdp",
+  "declared_check": null,
+  "path": "<path>"
+ }
+}

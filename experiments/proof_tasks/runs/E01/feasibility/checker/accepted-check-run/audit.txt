@@ -1,0 +1,24 @@
+Audit.lean:11:46: warning: unused variable `m₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:17:5: warning: unused variable `hrep`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:18:14: warning: unused variable `hpositive`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:18:35: warning: unused variable `hbound`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:19:5: warning: unused variable `hmeas`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:19:28: warning: unused variable `hintegrable`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:20:5: warning: unused variable `hzero`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+AUDIT_AXIOMS AutoEIF.Generated.autoeif_certificate_joined [propext, Classical.choice, Quot.sound]
+AUDIT_AXIOMS AutoEIF.Generated.audit_joined_type [propext, Classical.choice, Quot.sound]
+AUDIT_AXIOMS AutoEIF.Generated.target_derivative [propext, Classical.choice, Quot.sound]

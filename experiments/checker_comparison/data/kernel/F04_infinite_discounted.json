@@ -1,0 +1,408 @@
+{
+ "case": "F04_infinite_discounted",
+ "correct": {
+  "cand_id": "F04_infinite_discounted#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 193.38144516944885,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "discounted_policy_value",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+   "candidate_ir": "(* (+ (* (const -1/1) (nuisance q (obs S) (obs A))) (* (const 1/2) (nuisance v (obs S_next))) (obs R)) (nuisance eta (obs S) (obs A)) (nuisance w (obs S)))",
+   "warnings": [],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": null,
+   "tangent_status": "TANGENT_UNVERIFIED",
+   "tangent_membership": "IN_TANGENT",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516"
+ },
+ "wrong": {
+  "F04_infinite_discounted#ctl:F04_missing_one_minus_gamma": {
+   "outcome": "rejected_numerical",
+   "seconds": 122.72025632858276,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "discounted_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "cd74598672910739cf8933152791c7b277897d90a086c5436926dc6565a1f25b",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 3's w(S) \u03b7(S, A)(R + \u03b3 v(S') \u2212 q(S, A)), or the compiled derivative is not its weighted Bellman residual almost surely. Usual causes: \u03b3 v(S') dropped, w read at the next state, the occupancy started from the data's state law (the p. 23 display) or under the behaviour policy, the action ratio inverted, an unnormalised occupancy, the reward regression in place of the observed reward, or an initial-state term added (Remark 4's design, a different estimand)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "918 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(0, 1), 'A': Fraction(0, 1)}, R = 0: d\u03c1/dt = -8537683/124771288 \u2260 E[\u03c6 g] = -8537683/62385644",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(0, 1), 'A': Fraction(0, 1)}, R = 1: d\u03c1/dt = -1219669/374313864 \u2260 E[\u03c6 g] = -1219669/187156932",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(0, 1), 'A': Fraction(1, 1)}, R = 0: d\u03c1/dt = -2439338/46789233 \u2260 E[\u03c6 g] = -4878676/46789233",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(1, 1), 'A': Fraction(0, 1)}, R = 0: d\u03c1/dt = -15878616/764224139 \u2260 E[\u03c6 g] = -31757232/764224139",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(1, 1), 'A': Fraction(0, 1)}, R = 1: d\u03c1/dt = -19848270/764224139 \u2260 E[\u03c6 g] = -39696540/764224139"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "cd74598672910739cf8933152791c7b277897d90a086c5436926dc6565a1f25b",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "cd74598672910739cf8933152791c7b277897d90a086c5436926dc6565a1f25b",
+   "reused_pool_run": false
+  },
+  "F04_infinite_discounted#ctl:F04_missing_gamma_next_value": {
+   "outcome": "rejected_numerical",
+   "seconds": 119.66259908676147,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "discounted_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "636c7bbf70df40d2b4d972449b2c3601aa73a334b410b71ab561c4f3ae4cf7be",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 3's w(S) \u03b7(S, A)(R + \u03b3 v(S') \u2212 q(S, A)), or the compiled derivative is not its weighted Bellman residual almost surely. Usual causes: \u03b3 v(S') dropped, w read at the next state, the occupancy started from the data's state law (the p. 23 display) or under the behaviour policy, the action ratio inverted, an unnormalised occupancy, the reward regression in place of the observed reward, or an initial-state term added (Remark 4's design, a different estimand)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "808 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] E_P[\u03c6] = 92464659030995793/74920395112923668 \u2260 0",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(S | \u2205) at {}, S = 0: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -55621608856970701/374601975564618340",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(S | \u2205) at {}, S = 1: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -14326711351628633/187300987782309170",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(A | S) at {'S': Fraction(0, 1)}, A = 0: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -91663532253556/2189232324728289",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(A | S) at {'S': Fraction(1, 1)}, A = 0: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -1891938464607412/18730098778230917"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "636c7bbf70df40d2b4d972449b2c3601aa73a334b410b71ab561c4f3ae4cf7be",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "636c7bbf70df40d2b4d972449b2c3601aa73a334b410b71ab561c4f3ae4cf7be",
+   "reused_pool_run": false
+  },
+  "F04_infinite_discounted#ctl:F04_initial_state_term": {
+   "outcome": "rejected_numerical",
+   "seconds": 17.315244674682617,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "",
+    "error": "",
+    "route_unsupported_reason": "declared conditional-independence (DAG) tangent T = \u2295 B(v | pa(v)) [S_next \u27c2 R | S, A]: no encoded Lean route certified membership or representation on this DAG block decomposition. The conditional DAG-block projection route (dag_block_projection) did not apply (its reason follows); the retained-chain projection route covers only factorisations whose every factor conditions on all preceding coordinates. The candidate is checked numerically against the DECLARED DAG tangent (TANGENT_UNVERIFIED) and is not certified; dag_block_projection: the DAG route is wired for typed expression estimands only; estimand kind 'discounted_policy_value' keeps its own route; retained_chain_projection_geometry: only a full conditioning chain has a retained-block proof; DAGs are unsupported; constant_functional_full_tangent: estimand kind 'discounted_policy_value' is not 'constant'; scalar_estimating_equation_threshold: estimand kind 'discounted_policy_value' is not 'estimating_equation'; scalar_estimating_equation_smooth: estimand kind 'discounted_policy_value' is not 'estimating_equation'; representer_spanned_tangent: model kind 'factorized' is not 'score_span'; projected_spanned_tangent: model kind 'factorized' is not 'score_span'; representer_full_tangent: model tangent space is not the full L\u00b2\u2080(P); expression_representer_full_tangent: the estimand is not an expression program; mar_mean_library_adapter: estimand kind 'discounted_policy_value' is not 'mar_mean'; contrast_of_arms: estimand kind 'discounted_policy_value' is not 'ate'; this route composes exactly two potential-outcome arms; nuisance_representer_full_tangent: model tangent space is not the full L\u00b2\u2080(P); fixed_reference_selected_mean: estimand kind 'discounted_policy_value' is not the fixed-reference selected mean; optimal_rule_value_strict: estimand kind 'discounted_policy_value' is not the optimal-rule value; incremental_propensity_mean: estimand kind 'discounted_policy_value' is not the incremental propensity mean; modified_treatment_policy_mean: estimand kind 'discounted_policy_value' is not the single-time modified-treatment-policy mean; incremental_propensity_longitudinal: estimand kind 'discounted_policy_value' is not the two-stage incremental propensity mean; modified_treatment_policy_longitudinal: estimand kind 'discounted_policy_value' is not the two-stage modified treatment policy; stochastic_mediation_tilt: estimand kind 'discounted_policy_value' is not the stochastic mediation parameter under a tilt; transported_mediation: estimand kind 'discounted_policy_value' is not the transported mediation parameter; shifted_policy_mean: estimand kind 'discounted_policy_value' is not the continuous shifted-policy mean; stochastic_dose_response: estimand kind 'discounted_policy_value' is not the stochastic dose-response surrogate; cox_score_root: estimand kind 'discounted_policy_value' is not the Cox score root; cox_score_operator: estimand kind 'discounted_policy_value' is not the Cox coefficient through the score operator; trajectory_policy_value: estimand kind 'discounted_policy_value' is not the value of a fixed evaluation policy over a trajectory; discounted_policy_value: the candidate mentions nu0(S), which this route has no meaning for (it binds w, eta, q, v, d_e and the (state, action) density)",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "8b02c9fe93a108f4e663130c6151922bfc935913776eab63571d813ec2c89c30",
+    "candidate_ir": "",
+    "warnings": [
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "220 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] E_P[\u03c6] = 5493551193/4803694588 \u2260 0",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(S | \u2205) at {}, S = 0: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -240651786/6004618235",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(S | \u2205) at {}, S = 1: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -223606008/6004618235",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] \u03c6 is NOT in the model's tangent space (\u2016\u03c6 \u2212 \u03a0\u03c6\u2016\u00b2 = 30179104710111723249/23075481694780489744)",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] the compiled derivative differs from the candidate at 54 support point(s), e.g. (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): -9191357434994625/13621890020531576 \u2260 55241216076835587/149840790225847336"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": null,
+    "formal_reason": null,
+    "formal_type_checked": null,
+    "formal_artifact_path": null,
+    "certification_basis": null,
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "8b02c9fe93a108f4e663130c6151922bfc935913776eab63571d813ec2c89c30",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "8b02c9fe93a108f4e663130c6151922bfc935913776eab63571d813ec2c89c30",
+   "reused_pool_run": false
+  },
+  "F04_infinite_discounted#ctl:F04_minus_psi": {
+   "outcome": "rejected_numerical",
+   "seconds": 17.253437757492065,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "",
+    "error": "",
+    "route_unsupported_reason": "declared conditional-independence (DAG) tangent T = \u2295 B(v | pa(v)) [S_next \u27c2 R | S, A]: no encoded Lean route certified membership or representation on this DAG block decomposition. The conditional DAG-block projection route (dag_block_projection) did not apply (its reason follows); the retained-chain projection route covers only factorisations whose every factor conditions on all preceding coordinates. The candidate is checked numerically against the DECLARED DAG tangent (TANGENT_UNVERIFIED) and is not certified; dag_block_projection: the DAG route is wired for typed expression estimands only; estimand kind 'discounted_policy_value' keeps its own route; retained_chain_projection_geometry: only a full conditioning chain has a retained-block proof; DAGs are unsupported; constant_functional_full_tangent: estimand kind 'discounted_policy_value' is not 'constant'; scalar_estimating_equation_threshold: estimand kind 'discounted_policy_value' is not 'estimating_equation'; scalar_estimating_equation_smooth: estimand kind 'discounted_policy_value' is not 'estimating_equation'; representer_spanned_tangent: model kind 'factorized' is not 'score_span'; projected_spanned_tangent: model kind 'factorized' is not 'score_span'; representer_full_tangent: model tangent space is not the full L\u00b2\u2080(P); expression_representer_full_tangent: the estimand is not an expression program; mar_mean_library_adapter: estimand kind 'discounted_policy_value' is not 'mar_mean'; contrast_of_arms: estimand kind 'discounted_policy_value' is not 'ate'; this route composes exactly two potential-outcome arms; nuisance_representer_full_tangent: model tangent space is not the full L\u00b2\u2080(P); fixed_reference_selected_mean: estimand kind 'discounted_policy_value' is not the fixed-reference selected mean; optimal_rule_value_strict: estimand kind 'discounted_policy_value' is not the optimal-rule value; incremental_propensity_mean: estimand kind 'discounted_policy_value' is not the incremental propensity mean; modified_treatment_policy_mean: estimand kind 'discounted_policy_value' is not the single-time modified-treatment-policy mean; incremental_propensity_longitudinal: estimand kind 'discounted_policy_value' is not the two-stage incremental propensity mean; modified_treatment_policy_longitudinal: estimand kind 'discounted_policy_value' is not the two-stage modified treatment policy; stochastic_mediation_tilt: estimand kind 'discounted_policy_value' is not the stochastic mediation parameter under a tilt; transported_mediation: estimand kind 'discounted_policy_value' is not the transported mediation parameter; shifted_policy_mean: estimand kind 'discounted_policy_value' is not the continuous shifted-policy mean; stochastic_dose_response: estimand kind 'discounted_policy_value' is not the stochastic dose-response surrogate; cox_score_root: estimand kind 'discounted_policy_value' is not the Cox score root; cox_score_operator: estimand kind 'discounted_policy_value' is not the Cox coefficient through the score operator; trajectory_policy_value: estimand kind 'discounted_policy_value' is not the value of a fixed evaluation policy over a trajectory; discounted_policy_value: the candidate mentions nu0(S), which this route has no meaning for (it binds w, eta, q, v, d_e and the (state, action) density)",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "8adfcd41f3310e8d1d4964d3f4fdea0e392b8a581f805eda1250de3fc2ee6568",
+    "candidate_ir": "",
+    "warnings": [
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "132 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] E_P[\u03c6] = -6192778847/4803694588 \u2260 0",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] \u03c6 is NOT in the model's tangent space (\u2016\u03c6 \u2212 \u03a0\u03c6\u2016\u00b2 = 38350509847850649409/23075481694780489744)",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] the compiled derivative differs from the candidate at 54 support point(s), e.g. (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): -9191357434994625/13621890020531576 \u2260 -294275180044777109/149840790225847336",
+     "[generic/stochastic/\u03b3=1/2 / rescaled reference measure] E_P[\u03c6] = -6192778847/4803694588 \u2260 0",
+     "[generic/stochastic/\u03b3=1/2 / rescaled reference measure] \u03c6 is NOT in the model's tangent space (\u2016\u03c6 \u2212 \u03a0\u03c6\u2016\u00b2 = 38350509847850649409/23075481694780489744)"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": null,
+    "formal_reason": null,
+    "formal_type_checked": null,
+    "formal_artifact_path": null,
+    "certification_basis": null,
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "8adfcd41f3310e8d1d4964d3f4fdea0e392b8a581f805eda1250de3fc2ee6568",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "8adfcd41f3310e8d1d4964d3f4fdea0e392b8a581f805eda1250de3fc2ee6568",
+   "reused_pool_run": false
+  },
+  "F04_infinite_discounted#ctl:F04_no_state_ratio": {
+   "outcome": "rejected_numerical",
+   "seconds": 108.78959584236145,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "discounted_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "3544d94f3c0ee37a9f11c18047c6d28b53579c54d5d6bd3a6a3383e22ad6589c",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 3's w(S) \u03b7(S, A)(R + \u03b3 v(S') \u2212 q(S, A)), or the compiled derivative is not its weighted Bellman residual almost surely. Usual causes: \u03b3 v(S') dropped, w read at the next state, the occupancy started from the data's state law (the p. 23 display) or under the behaviour policy, the action ratio inverted, an unnormalised occupancy, the reward regression in place of the observed reward, or an initial-state term added (Remark 4's design, a different estimand)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "872 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "IN_TANGENT",
+    "numerical_failures": [
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(0, 1), 'A': Fraction(0, 1)}, R = 0: d\u03c1/dt = -8537683/124771288 \u2260 E[\u03c6 g] = -1/10",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(0, 1), 'A': Fraction(0, 1)}, R = 1: d\u03c1/dt = -1219669/374313864 \u2260 E[\u03c6 g] = -1/210",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(0, 1), 'A': Fraction(1, 1)}, R = 0: d\u03c1/dt = -2439338/46789233 \u2260 E[\u03c6 g] = -8/105",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(1, 1), 'A': Fraction(0, 1)}, R = 0: d\u03c1/dt = -15878616/764224139 \u2260 E[\u03c6 g] = -6/245",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(R | S, A) at {'S': Fraction(1, 1), 'A': Fraction(0, 1)}, R = 1: d\u03c1/dt = -19848270/764224139 \u2260 E[\u03c6 g] = -3/98"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "3544d94f3c0ee37a9f11c18047c6d28b53579c54d5d6bd3a6a3383e22ad6589c",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "3544d94f3c0ee37a9f11c18047c6d28b53579c54d5d6bd3a6a3383e22ad6589c",
+   "reused_pool_run": false
+  },
+  "F04_infinite_discounted#ctl:F04_behaviour_regression_q": {
+   "outcome": "rejected_numerical",
+   "seconds": 107.63758850097656,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "discounted_policy_value",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "44d3e2699a7f8c472958f22846436258bee063b3df4caa08b16446c9eea00371",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 3's w(S) \u03b7(S, A)(R + \u03b3 v(S') \u2212 q(S, A)), or the compiled derivative is not its weighted Bellman residual almost surely. Usual causes: \u03b3 v(S') dropped, w read at the next state, the occupancy started from the data's state law (the p. 23 display) or under the behaviour policy, the action ratio inverted, an unnormalised occupancy, the reward regression in place of the observed reward, or an initial-state term added (Remark 4's design, a different estimand)",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, TANGENT_NOT_IN_TANGENT"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "352 identity check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": null,
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "tangent_membership": "NOT_IN_TANGENT",
+    "numerical_failures": [
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] E_P[\u03c6] = 92464659030995793/74920395112923668 \u2260 0",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(S | \u2205) at {}, S = 0: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -55621608856970701/374601975564618340",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(S | \u2205) at {}, S = 1: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -14326711351628633/187300987782309170",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(A | S) at {'S': Fraction(0, 1)}, A = 0: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -91663532253556/2189232324728289",
+     "[generic/stochastic/\u03b3=1/2 / counting reference measure] tangent direction p(A | S) at {'S': Fraction(1, 1)}, A = 0: d\u03c1/dt = 0 \u2260 E[\u03c6 g] = -1891938464607412/18730098778230917"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "TANGENT_NOT_IN_TANGENT"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "TANGENT_NOT_IN_TANGENT"
+     ],
+     "candidate_sha256": "44d3e2699a7f8c472958f22846436258bee063b3df4caa08b16446c9eea00371",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "44d3e2699a7f8c472958f22846436258bee063b3df4caa08b16446c9eea00371",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

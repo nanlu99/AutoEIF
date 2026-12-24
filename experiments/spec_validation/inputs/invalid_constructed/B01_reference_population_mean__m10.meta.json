@@ -1,0 +1,6 @@
+{
+ "case": "B01_reference_population_mean",
+ "violated_check": "validate|estimand references coordinate(s) _ absent from model.observation _",
+ "intended": "undeclared_coordinate",
+ "desc": "estimand.outcome := Q"
+}

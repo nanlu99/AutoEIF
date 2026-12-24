@@ -1,0 +1,44 @@
+{
+ "case": "C01_cox_beta_ift",
+ "kind": "cox_score_root",
+ "model": "nonparametric",
+ "observation": [
+  "T",
+  "Delta",
+  "X"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 15.11766505241394,
+ "raw": "(-Delta_star*X_star*S0(T_star) + Delta_star*S1(T_star) - S0(T_star)*kappa(T_star, X_star))/(Expectation(-Delta*S2(T)/S0(T) + Delta*S1(T)**2/S0(T)**2)*S0(T_star))",
+ "raw_srepr": "Mul(Add(Mul(Integer(-1), Symbol('Delta_star', real=True), Symbol('X_star', real=True), Function('S0')(Symbol('T_star', real=True))), Mul(Symbol('Delta_star', real=True), Function('S1')(Symbol('T_star', real=True))), Mul(Integer(-1), Function('S0')(Symbol('T_star', real=True)), Function('kappa')(Symbol('T_star', real=True), Symbol('X_star', real=True)))), Pow(Expectation(Add(Mul(Integer(-1), Symbol('Delta', real=True), Pow(Function('S0')(Symbol('T', real=True)), Integer(-1)), Function('S2')(Symbol('T', real=True))), Mul(Symbol('Delta', real=True), Pow(Function('S0')(Symbol('T', real=True)), Integer(-2)), Pow(Function('S1')(Symbol('T', real=True)), Integer(2))))), Integer(-1)), Pow(Function('S0')(Symbol('T_star', real=True)), Integer(-1)))",
+ "compiled": "(-Delta_star*X_star*S0(T_star) + Delta_star*S1(T_star) - S0(T_star)*kappa(T_star, X_star))/(Expectation(-Delta*S2(T)/S0(T) + Delta*S1(T)**2/S0(T)**2)*S0(T_star))",
+ "compiled_srepr": "Mul(Add(Mul(Integer(-1), Symbol('Delta_star', real=True), Symbol('X_star', real=True), Function('S0')(Symbol('T_star', real=True))), Mul(Symbol('Delta_star', real=True), Function('S1')(Symbol('T_star', real=True))), Mul(Integer(-1), Function('S0')(Symbol('T_star', real=True)), Function('kappa')(Symbol('T_star', real=True), Symbol('X_star', real=True)))), Pow(Expectation(Add(Mul(Integer(-1), Symbol('Delta', real=True), Pow(Function('S0')(Symbol('T', real=True)), Integer(-1)), Function('S2')(Symbol('T', real=True))), Mul(Symbol('Delta', real=True), Pow(Function('S0')(Symbol('T', real=True)), Integer(-2)), Pow(Function('S1')(Symbol('T', real=True)), Integer(2))))), Integer(-1)), Pow(Function('S0')(Symbol('T_star', real=True)), Integer(-1)))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "S0",
+  "S1",
+  "S2",
+  "kappa"
+ ],
+ "param_names": [],
+ "nuisances": [
+  {
+   "name": "S0",
+   "expr": "Expectation(target=w**X*Heaviside(T - t, 1), given=(), over=())",
+   "params": [
+    "t"
+   ]
+  },
+  {
+   "name": "S1",
+   "expr": "Expectation(target=X*w**X*Heaviside(T - t, 1), given=(), over=())",
+   "params": [
+    "t"
+   ]
+  }
+ ],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

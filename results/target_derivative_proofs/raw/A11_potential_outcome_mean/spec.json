@@ -1,0 +1,23 @@
+{
+  "estimand": {
+    "covariate": "Z",
+    "kind": "potential_outcome_mean",
+    "level": 1,
+    "outcome": "Y",
+    "treatment": "X"
+  },
+  "model": {
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "No unmeasured confounding: Y(1) is independent of X given Z.",
+      "Positivity: P(X = 1 | Z) > 0 almost surely.",
+      "Consistency: the observed Y equals Y(X)."
+    ],
+    "kind": "nonparametric",
+    "observation": [
+      "Y",
+      "X",
+      "Z"
+    ]
+  }
+}

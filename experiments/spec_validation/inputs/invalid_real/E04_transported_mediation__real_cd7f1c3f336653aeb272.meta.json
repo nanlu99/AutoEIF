@@ -1,0 +1,7 @@
+{
+ "case": "E04_transported_mediation",
+ "violated_check": "validate|explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them",
+ "src": "E04_transported_mediation__cd7f1c3f336653aeb272",
+ "model": "Qwen3.8-27B",
+ "orig_detail": "the translated specification is not valid: explicit discrete coordinate declarations currently require an expression estimand; named estimands do not consume them"
+}

@@ -1,0 +1,7 @@
+{
+ "case": "A10_mar_mean",
+ "violated_check": "from_dict|unknown top-level fields: _",
+ "src": "A10_mar_mean__b09621d4998113c3ff32",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: unknown top-level fields: ['notes']"
+}

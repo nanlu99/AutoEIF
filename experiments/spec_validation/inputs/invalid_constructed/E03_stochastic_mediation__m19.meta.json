@@ -1,0 +1,6 @@
+{
+ "case": "E03_stochastic_mediation",
+ "violated_check": "from_dict|_, _, _ and _ must name four distinct coordinates",
+ "intended": "wrong_role",
+ "desc": "estimand.treatment := Y (same coordinate in two roles)"
+}

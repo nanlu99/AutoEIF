@@ -1,0 +1,6 @@
+{
+ "case": "D02_ipsi_longitudinal",
+ "violated_check": "from_dict|_ must be positive: it multiplies the odds of treatment, and \u03b4 \u2264 _ is not an odds ratio",
+ "intended": "out_of_range_parameter",
+ "desc": "estimand.delta := '-1'"
+}

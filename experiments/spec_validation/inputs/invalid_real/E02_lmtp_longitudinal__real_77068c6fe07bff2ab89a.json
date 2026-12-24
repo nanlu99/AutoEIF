@@ -1,0 +1,109 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_longitudinal",
+  "outcome": "Y",
+  "stages": [
+   [
+    "B1",
+    "A1",
+    "X1"
+   ],
+   [
+    "B2",
+    "A2",
+    "X2"
+   ]
+  ],
+  "treatment": "A1",
+  "covariate": "L1",
+  "policy": {
+   "stage": 1,
+   "B": [
+    [
+     "0",
+     "B1"
+    ],
+    [
+     "1",
+     "A1"
+    ]
+   ],
+   "A": [
+    [
+     0,
+     [
+      "A",
+      "B1"
+     ]
+    ],
+    [
+     1,
+     [
+      "A",
+      "A1"
+     ]
+    ],
+    [
+     0,
+     [
+      "A",
+      "A2"
+     ]
+    ],
+    [
+     1,
+     [
+      "A",
+      "A2"
+     ]
+    ]
+   ],
+   "D": [
+    [
+     0,
+     [
+      "A2",
+      "0"
+     ]
+    ],
+    [
+     1,
+     [
+      "A2",
+      "A2"
+     ]
+    ]
+   ]
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L1",
+   "A1",
+   "X1",
+   "L2",
+   "A2",
+   "X2",
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^2] is finite.",
+   "Positivity: P(A = 1 | H_t) ≥ c almost surely on the event {B_t = 1}."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] is finite."
+   },
+   {
+    "kind": "other",
+    "text": "Positivity: P(A = 1 | H_t) ≥ c almost surely on the event {B_t = 1}."
+   }
+  ]
+ }
+}

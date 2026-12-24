@@ -1,0 +1,747 @@
+version: 1
+description: >
+  Family E - MODERN causal estimands (2017 onwards) whose efficient influence
+  functions are stated explicitly in the primary literature: longitudinal
+  modified treatment policies, stochastic interventional mediation, and
+  transported mediation - plus the corpus's sharpest positive/negative pair.
+
+  PROVENANCE, stated once and not silently upgraded anywhere below. Every
+  formula in this family was transcribed from the authors' own arXiv LaTeX
+  e-print sources and quoted verbatim. The citations are therefore marked
+  VERIFIED_PRIMARY on the strength of the authors' own source text being
+  quoted. The intermediate transcription notes are not part of this
+  repository.
+  Where the published journal version renumbers a theorem relative to the
+  preprint, both numbers are given.
+
+  All three papers are paywalled with no PMC deposit for the relevant theorem,
+  so published-version theorem numbers could NOT be verified for E01/E02/E05/E06
+  (JASA) or E03 (JRSS-B); arXiv numbering is used and flagged in each row.
+
+  ENTRY SURFACES were determined by trying, not by assumption. None of these
+  estimands is one of the typed surface's fourteen estimand kinds, so every
+  runnable row here enters through the public DSL (`autoeif.derive`) with the
+  estimand written as a g-formula over the joint density. That surface reaches
+  neither AutoEIF's own numerical falsifier nor the Lean layer, which is why
+  each row carries this corpus's independent finite-law oracle instead.
+
+_shared:
+  lmtp: &lmtp
+    bibkey: diaz2023lmtp
+    text: "I. Díaz, N. Williams, K. L. Hoffman and E. J. Schenck, Nonparametric Causal Effects Based on Longitudinal Modified Treatment Policies, JASA 118(542):846-857, 2023."
+    location: "arXiv:2006.01366v4, Theorem 2 (efficient influence function) with Theorem 1 (sequential-regression identification), Assumption 4 (piecewise smooth invertibility) and eq. (gdelta) (the post-intervention density). Published-version numbering unverified (paywalled, no PMC deposit)."
+    url: "https://arxiv.org/abs/2006.01366"
+    verification: VERIFIED_PRIMARY
+  lmtp_tau1: &lmtp_tau1
+    bibkey: diaz2023lmtp
+    text: "I. Díaz, N. Williams, K. L. Hoffman and E. J. Schenck, JASA 118(542):846-857, 2023."
+    location: "arXiv:2006.01366v4, Theorem 2 together with the authors' own tau=1 reduction stated in the sentence immediately after it: 'Note that if tau=1, then D_1(Z)-theta reduces to ... r(A, L)[Y - Q(A,L)] + Q(d(A,L), L) - theta.'"
+    url: "https://arxiv.org/abs/2006.01366"
+    verification: VERIFIED_PRIMARY
+  lmtp_negative: &lmtp_negative
+    bibkey: diaz2023lmtp
+    text: "I. Díaz, N. Williams, K. L. Hoffman and E. J. Schenck, JASA 118(542):846-857, 2023."
+    location: "arXiv:2006.01366v4, section 'Optimality theory', opening paragraph (two paragraphs before Theorem 2): 'it is not possible to construct n^{1/2}-consistent estimators of theta for the threshold intervention ... This is because the parameter is not pathwise differentiable ... all possible gradients of the pathwise derivative would necessarily involve a Dirac delta function at delta.'"
+    url: "https://arxiv.org/abs/2006.01366"
+    verification: VERIFIED_PRIMARY
+  medshift: &medshift
+    bibkey: diaz2020mediation
+    text: "I. Díaz and N. S. Hejazi, Causal Mediation Analysis for Stochastic Interventions, JRSS-B 82(3):661-683, 2020."
+    location: "arXiv:1901.02776v2, Theorem 2 (the EIF for theta(delta) = E{Y(A_delta, Z)}) with Lemma 2 (the D^A component for the exponential tilt); Theorem 1 for identification. Theorem/lemma numbers are arXiv v2 numbers recovered by counting environments in document order; the published version may renumber (paywalled, no PMC deposit)."
+    url: "https://arxiv.org/abs/1901.02776"
+    verification: VERIFIED_PRIMARY
+  transport: &transport
+    bibkey: rudolph2024practical
+    text: "K. E. Rudolph, N. T. Williams and I. Díaz, Practical causal mediation analysis: extending nonparametric estimators to accommodate multiple mediators and multiple intermediate confounders, Biostatistics 25(4):997-1014, 2024."
+    location: "arXiv:2212.08164v1, Theorem 2 (transported theta^T). In the published version the nontransported result is Theorem 4.1 and the transported result moved to Supplementary Material Section S5, whose theorem number could not be read from the PMC rendering; arXiv v1 numbering is used throughout."
+    url: "https://arxiv.org/abs/2212.08164"
+    verification: VERIFIED_PRIMARY
+
+benchmarks:
+
+  - benchmark_id: E01_lmtp_single_time
+    short_name: LMTP at one time point, discrete exposure
+    source_type: modern_paper
+    source_citation: *lmtp_tau1
+    source_location: "arXiv:2006.01366v4, Theorem 2 and the tau=1 sentence following it"
+    observed_data: "O = (L, A, Y): a covariate L, a discrete exposure A on {0,1,2}, an outcome Y. i.i.d. draws from P."
+    statistical_model: "Nonparametric: all densities on O with respect to a dominating measure (counting measure on the discrete coordinates)."
+    estimand: >
+      theta = E[m(d(A,L), L)], the mean outcome under the longitudinal modified
+      treatment policy d at tau = 1. The intervention is Example 2's shift with
+      delta = 1, capped at the conditional upper support point:
+      d(a,l) = a+1 for a <= 1 and d(2,l) = 2. The assigned exposure is a
+      function of the exposure the unit would otherwise have received.
+    model_restrictions:
+      - "A is discrete, which is Theorem 2's case (i); the post-intervention pmf is then g^d(a|l) = sum_s 1{d(s,l)=a} g(s|l)."
+      - "d does not depend on P, as Theorem 2 requires."
+    nuisance_functions:
+      "m(a,l)": "E[Y | A=a, L=l], the outcome regression (the source's \\Q, which prints as m)"
+      "g(a|l)": "the conditional pmf of A given L"
+      "g^d(a|l)": "the post-intervention pmf, sum_s 1{d(s,l)=a} g(s|l)"
+      "r(a,l)": "g^d(a|l)/g(a|l), the density ratio - the object that replaces an inverse propensity weight"
+    reference_eif:
+      latex: "\\phi_P(Z) = \\mathsf{r}(A, L)\\,[\\,Y - \\mathsf{m}(A,L)\\,] + \\mathsf{m}(\\mathbbm{d}(A,L), L) - \\theta"
+      centered: true
+      machine_readable: E01_REFERENCE
+      citation: *lmtp_tau1
+      notation_map:
+        "Y": "Y_star"
+        "1{A=a}": "KroneckerDelta(a, A_star)"
+        "1{L=l}": "KroneckerDelta(l, L_star)"
+        "P(A=a, L=l), from which g(a|l) = P(a,l)/P(l)": "f_A_L(a, l)"
+        "m(a,l)": "Expectation(Y, Eq(A, a), Eq(L, l))"
+      transcription_note: >
+        Two departures from the printed form, both written out in
+        references/E_modern.py so a reader can check them line by line.
+        (1) r and g appear as ratios of JOINT pmfs f(a,l) rather than of
+        conditionals g(a|l); the marginal p(l) cancels identically from every
+        ratio the formula uses, and the joint pmfs are the alphabet AutoEIF's
+        output is in. (2) The formula is written stratum by stratum over the
+        finite supports of A and L, since both coordinates are discrete and
+        both are enumerated in the encoding: phi = sum_l 1{L=l} [ sum_a 1{A=a}
+        (r(a,l)(Y - m(a,l)) + m(d(a),l)) ] - theta, with theta = sum_{a,l}
+        P(a,l) m(d(a),l). The A=0 stratum carries no residual because
+        r(0,l) = 0 - nothing is shifted INTO the lowest exposure level.
+    assumptions:
+      - "Assumption 1 (positivity): (a_t,h_t) in supp{A,H} implies (d(a_t,h_t),h_t) in supp{A,H}. Holds here because the shift is capped at the top support point."
+      - "Assumption 2 or 3 (sequential randomization), depending on whether the causal target is the LMTP or the LMTP-SI parameter; the statistical functional is identical either way."
+      - "Theorem 2 case (i): A_t discrete for all t."
+      - "d does not depend on P."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - parameter_dependent_intervention
+      - stochastic_intervention
+      - conditional_expectation_nesting
+      - doubly_robust_structure
+    difficulty: hard
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/E01_lmtp_single_time.py
+    case_module: benchmarks.literature_eif.specs.E01_lmtp_single_time
+    reference_module: benchmarks.literature_eif.references.E_modern
+    proof_scope: >
+      Lean: the DSL input is lifted to the typed kind
+      modified_treatment_policy_mean (its policy TABLE read off the cells) and
+      certified through lean/proofs/ModifiedTreatmentPolicyMean.lean and its
+      full-tangent adapter ModifiedTreatmentPolicyEIF.lean, bound to candidate,
+      derivative and policy table. The corpus's own finite-law oracle and the
+      symbolic equality in the declared alphabet are unchanged.
+    tags: [slow, modern, lmtp]
+    notes: >
+      Selected because the LMTP is the first fully longitudinal formalisation of
+      an intervention that depends on the NATURAL VALUE of treatment, and its
+      EIF needs two symbolic structures that a plain AIPW formula does not have:
+      a density RATIO r = g^d/g in place of an inverse propensity weight (there
+      is no fixed arm to weight towards), and an outcome regression evaluated at
+      a SHIFTED argument m(d(A,L),L) rather than at a constant. Distinct from
+      every other row in the corpus on that basis: A-family cases are linear or
+      smooth functionals of P with no intervention at all; the potential-outcome
+      mean and ATE have fixed arms; family D's incremental propensity score
+      intervention shifts the propensity odds but keeps a binary arm structure.
+      This is the discrete branch of the theorem; E06 is the continuous branch,
+      where the change of variables carries a Jacobian.
+
+  - benchmark_id: E02_lmtp_longitudinal
+    short_name: LMTP over two time points (sequential-intervention constructor)
+    source_type: modern_paper
+    source_citation: *lmtp
+    source_location: "arXiv:2006.01366v4, Theorem 1 (sequential regression) and Theorem 2 (telescoping EIF)"
+    observed_data: "O = (L_1, A_1, L_2, A_2, Y) with binary exposures; H_t = (Abar_{t-1}, Lbar_t)."
+    statistical_model: "Nonparametric."
+    estimand: >
+      theta = E[m_1(A^d_1, L_1)] with the sequential regression
+      m_{tau+1} = Y and m_t(a_t,h_t) = E[m_{t+1}(A^d_{t+1}, H_{t+1}) | A_t=a_t,
+      H_t=h_t], at tau = 2, under the history-dependent LMTP
+      d(a_t,h_t) = 1 if l_t = 1 else a_t.
+    model_restrictions:
+      - "Discrete exposures (Theorem 2 case (i))."
+      - "d does not depend on P."
+    nuisance_functions:
+      "m_t(a_t,h_t)": "the sequential regression, defined by backward recursion from m_{tau+1} = Y"
+      "r_t(a_t,h_t)": "g^d_t(a_t|h_t)/g_t(a_t|h_t), one density ratio per time point"
+    reference_eif:
+      latex: "\\phi_t(z) = \\sum_{s=t}^{\\tau}\\left(\\prod_{k=t}^{s} \\mathsf{r}_k(a_k, h_k)\\right)\\{\\mathsf{m}_{s+1}(a^{\\mathbbm{d}}_{s+1}, h_{s+1}) - \\mathsf{m}_s(a_s, h_s)\\} + \\mathsf{m}_t(a^{\\mathbbm{d}}_t, h_t),\\qquad \\mathrm{EIF} = \\phi_1(Z) - \\theta"
+      centered: true
+      machine_readable: E02_REFERENCE
+      citation: *lmtp
+      transcription_note: >
+        Transcribed twice, independently. E02_REFERENCE is Theorem 2 at
+        tau = 2 as a SymPy expression in the constructor's own DECLARED
+        nuisances m_1, m_2, g_1, g_2 at AutoEIF's observation symbols, written
+        on the four exposure cells so every denominator is that cell's g_t, with
+        g^d_t from Theorem 2 case (i) and the case's policy; no notation map.
+        The numerical plan's phi_ref (Python over a finite law) is the second
+        transcription; a test checks the two agree at every support point of
+        both corpus laws, and the reference passes the exact influence-function
+        check on a three-level outcome. One reading had
+        to be fixed: the source defines a_t^d recursively as d(a_t, h_t^d) with
+        the SHIFTED history h_t^d, but writes m_{s+1}(a^d_{s+1}, h_{s+1}) inside
+        phi with the OBSERVED history. Transcribed with the observed history
+        throughout, which is the reading under which the sequential regression
+        is computable; the reference self-check (E_P[phi] = 0 and the von Mises
+        identity) is what confirms it.
+    assumptions:
+      - "Assumptions 1 and 2 (or 3) of the source, at both time points."
+      - "Theorem 2 case (i): discrete exposures."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - sequential_regression_recursion
+      - longitudinal_product_of_ratios
+      - parameter_dependent_intervention
+      - iterated_expectation_tower
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/E02_lmtp_longitudinal.py
+    case_module: benchmarks.literature_eif.specs.E02_lmtp_longitudinal
+    reference_module: benchmarks.literature_eif.references.E_modern
+    proof_scope: >
+      Symbolic layer: no notation map; the comparison declares the generic
+      identity declared_conditional_means, which names the derivation's
+      remaining conditional-mean atoms by the problem's own registered
+      definitions (parameterised regressions and pmf mechanisms, binders kept,
+      binary support of every coordinate). Lean layer: the DSL input is
+      lifted to the typed kind modified_treatment_policy_longitudinal (stages
+      read off the regressions' definitions, each stage's policy TABLE off the
+      weight at level 1, lowering equality with the production builder,
+      candidate alignment after the same closure) and certified relative to the
+      compiled derivative by lean/proofs/ModifiedTreatmentPolicyLongitudinal.lean:
+      the telescoping of Theorem 2's representer by conditioning on two nested
+      sub-sigma-algebras v1 <= v2 (m2 the regression of Y given v2, m1 that of
+      m2 at the shifted exposure given v1; quantified in the certificate, with
+      sigma(H1, A1) <= sigma(H2, A2) the intended instance). The certificate
+      instantiates the weights and shifted regressions from the policy tables;
+      positivity of both mechanisms is a declared model hypothesis.
+    tags: [modern, lmtp, slow]
+    notes: >
+      the derivation of the case's own input closes, by the registered
+      definitions alone, to E02_REFERENCE; the same closure on one stage gives
+      the tau = 1 EIF. The typed kind takes two policy tables over {0,1}^2 (so
+      identity policies, non-injective stages and renamed coordinates are the
+      same route) and its candidate passes the exact layer; a lost residual
+      block, a normaliser g_1(1 | L1) in place of g_1(A1 | L1) and a stage-two
+      regression with A1 and L1 swapped are refuted there, and the first and
+      last are rejected by the kernel.
+
+      Statable on the public DSL through
+      autoeif.sequential_intervention_model(stages=[Stage(covariates, action,
+      intervention=d), ...], outcome=Y): the constructor emits the sequential
+      regression literally, each m_t a parameterised nuisance whose body calls
+      m_{t+1} at every level of the next action weighted by 1{d_{t+1} = a}, with
+      the treatment mechanisms declared so a stochastic kernel may be a
+      functional of them; ordering is checked (a regime that reads a later
+      covariate, a later action or the outcome is refused). Nothing in the
+      constructor depends on tau or on this paper; the same call builds T = 1
+      and T = 3 (tests/test_sequential_intervention.py).
+
+      A hand-unrolled tau = 2 g-formula is writable on a single closed-form
+      expression, but it did not return within 50 minutes of CPU; the
+      constructor above is the intended input.
+
+  - benchmark_id: E03_stochastic_mediation
+    short_name: Stochastic interventional mediation, theta(delta)
+    source_type: modern_paper
+    source_citation: *medshift
+    source_location: "arXiv:1901.02776v2, Theorem 2 with Lemma 2 (exponential tilt)"
+    observed_data: "O = (W, A, Z, Y): covariates W, a binary exposure A, a mediator Z, an outcome Y."
+    statistical_model: "Nonparametric; kappa is counting measure on the binary exposure, which the source's own notation table allows ('counting if binary, Lebesgue if continuous')."
+    estimand: >
+      theta(delta) = E{Y(A_delta, Z)}, the component of the population
+      intervention (in)direct effect decomposition whose EIF the paper derives;
+      identified (Theorem 1) as int m(a,z,w) g_delta(a|w) p(z,w) dnu(a,z,w).
+      The intervention is the exponential tilt g_delta(a|w) proportional to
+      exp(delta a) g(a|w), with delta' = exp(delta) = 2.
+    model_restrictions:
+      - "Common support: supp{g_delta(.|w)} subset of supp{g(.|w)}."
+      - "No outcome-mediator confounder affected by exposure (the paper's Remark 2)."
+    nuisance_functions:
+      "m(a,z,w)": "E[Y | A=a, Z=z, W=w]"
+      "g(a|w)": "the exposure model given covariates"
+      "g_delta(a|w)": "the tilted (post-intervention) exposure law - a FUNCTIONAL OF g, which is what makes Lemma 2 differ from Lemma 1"
+      "e(a|z,w)": "the exposure model given the MEDIATOR and covariates; the paper's reparameterisation e = g q / r avoids estimating a multivariate mediator density"
+      "phi(a,w)": "int m(a,z,w) r(z|w) dnu(z), the intervention-specific nuisance appearing in D^A"
+    reference_eif:
+      latex: "D_{\\eta,\\delta}(o) = \\frac{g_{\\delta}(a \\mid w)}{e(a \\mid z, w)}\\{y - m(a,z,w)\\} + \\frac{g_\\delta(a \\mid w)}{g(a \\mid w)}\\left\\{\\phi(a, w) - \\int \\phi(a, w) g_\\delta(a\\mid w)\\,\\mathrm{d}\\kappa(a)\\right\\} + \\int m(a,z,w) g_{\\delta}(a \\mid w)\\,\\mathrm{d}\\kappa(a) - \\theta(\\delta)"
+      centered: true
+      machine_readable: E03_NAMED_REFERENCE
+      citation: *medshift
+      transcription_note: >
+        Transcribed twice. E03_REFERENCE writes Theorem 2 + Lemma 2 in
+        primitives (joint pmfs) and drives the NUMERICAL layer.
+        E03_NAMED_REFERENCE writes the same theorem in the source's named
+        objects m, g, e, phi at AutoEIF's observation symbols and drives the
+        symbolic layer; the two agree at every support point of the case's law
+        and of two further laws with correlated coordinates and a moving
+        mediator mechanism. The derivation's fragments of theta(delta) and of
+        int phi g_delta are NOT given symbols of their own (that would write
+        AutoEIF's output into the reference): the comparison names them by the
+        source's definitions instead. Also transcribed as printed, not
+        repaired: Lemmas 1-2 reuse `a` as both the bound integration variable
+        and the free argument of D^A; the intended reading (a primed
+        integration variable) is the one implemented, and is stated in the case
+        module.
+    assumptions:
+      - "Common support (the source's unnumbered assumption 2)."
+      - "Conditional exchangeability E{Y(a,z) | A,W,Z} = E{Y(a,z) | W,Z} (unnumbered assumption 3) - a single-world condition, not the cross-world one natural effects need."
+      - "The exponential tilt of Example 2, so Lemma 2's D^A applies. Lemma 1's D^A (modified treatment policies) is a DIFFERENT formula and is not what this row tests."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - stochastic_intervention
+      - parameter_dependent_intervention
+      - inverse_probability_weight
+      - conditional_expectation_nesting
+      - mediation_three_factor_product
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/E03_stochastic_mediation.py
+    case_module: benchmarks.literature_eif.specs.E03_stochastic_mediation
+    reference_module: benchmarks.literature_eif.references.E_modern
+    proof_scope: >
+      Symbolic layer: no notation map; the comparison declares the
+      generic identity declared_conditional_means with the source's
+      definitions of m, g, e, phi as data and Theorem 1's integrand as the
+      target. It closes the raw derivative by definitions, the binary support
+      of A, the tower property, Bayes' rule for the binary exposure and
+      linearity, and refuses any atom it cannot name. Measured on the dev tree:
+      PASS_EQUIVALENT_FORM, level B. Lean layer: the DSL input is lifted
+      to the typed kind stochastic_mediation_tilt (the roles read off the
+      functional: exactly one of six assignments lowers to it) and certified
+      relative to the compiled derivative by
+      lean/proofs/StochasticMediationTilt.lean (D^Y centred by the regression,
+      D^A by the tilt average and the tilt's unit mass given sigma(W); epsilon
+      > 0 and positivity of both exposure mechanisms are law hypotheses). The
+      finite-law oracle remains: at every one of the 16 support points the substituted AutoEIF
+      output equals the transcribed Theorem 2 + Lemma 2 exactly, as rationals.
+    tags: [slow, modern, mediation]
+    notes: >
+      Selected because the theorem is deliberately INCOMPLETE - it fixes D^Y and
+      D^{Z,W} once and for all and leaves D^A as 'the efficient score
+      corresponding to the non-parametric model for g', to be computed per
+      intervention - so reproducing it requires the tangent-space projection for
+      the exposure block, not just a product rule. Two structures no other row
+      in the corpus has: the outcome residual is weighted by g_delta(a|w) /
+      e(a|z,w), a ratio of the intervention density to the propensity given the
+      MEDIATOR (it appears because A is intervened on while Z is left at its
+      natural value); and the intervention itself is a functional of P, so
+      fluctuating g fluctuates g_delta and Lemma 2 carries an extra factor
+      g_delta/g that Lemma 1 does not. That P-dependence is the single highest
+      value discrimination in this family, and it recurs in E08.
+
+  - benchmark_id: E04_transported_mediation
+    short_name: Transported interventional effect component theta^T
+    source_type: modern_paper
+    source_citation: *transport
+    source_location: "arXiv:2212.08164v1, Theorem 2 (published: Supplementary Material Section S5)"
+    observed_data: "O = (S, W, A, Z, M, SY): a source/target indicator S, covariates W, a categorical treatment A, intermediate confounders Z, mediators M, and an outcome observed only in the source."
+    statistical_model: "Nonparametric. The structural restriction that makes transport possible is that f_Y does not take S as an argument, while f_W, f_A, f_Z, f_M all do."
+    estimand: >
+      theta^T = int b(a',z,m,w,S=1) q(z|a',w,S=0) p(m|a*,w,S=0) p(w|S=0)
+      dnu(w,z,m) - the component of the transported interventional indirect and
+      direct effects among those with S=0. The outcome model is borrowed from
+      the SOURCE; the confounder, mediator and covariate laws come from the
+      TARGET.
+    model_restrictions:
+      - "The outcome is observed only when S=1; theta^T does not depend on the law of Y given S=0, so the EIF is the same in the enlarged model a product-support finite law represents (stated in the case module)."
+      - "A is categorical with levels a' and a*."
+    nuisance_functions:
+      "b(a,z,m,w,S=1)": "the outcome regression in the source population (the source's \\y, which prints as b)"
+      "c(a,z,m,w)": "P(S=1 | A,Z,M,W); the transport weight is the odds (1-c)/c (the source's \\s, which prints as c)"
+      "t": "P(S=0) (the source's \\ps, which prints as t)"
+      "h_Z, h_M": "density ratios q/r, and h_Z times g(a'|w)/g(a*|w) times e(a*|m,w,S=0)/e(a'|m,w,S=0)"
+      "u, ubar, v, vbar": "pseudo-outcome regressions for the Z and M scores"
+    reference_eif:
+      latex: "D_{\\mathsf{P},\\theta^T}(o) = \\frac{\\mathds{1}\\{s=1,a=a'\\}}{\\mathsf{t}\\,\\mathsf{g}(a'\\mid w)}\\frac{1-\\mathsf{c}(a,z,m,w)}{\\mathsf{c}(a,z,m,w)}\\mathsf{h}_M(z,m,w,S{=}0)\\{y-\\mathsf{b}(a',z,m,w,S{=}1)\\} + \\frac{\\mathds{1}\\{s=0,a=a'\\}}{\\mathsf{t}\\,\\mathsf{g}(a'\\mid w)}\\{\\mathsf{u}(z,w)-\\bar{\\mathsf{u}}(w)\\} + \\frac{\\mathds{1}\\{s=0,a=a^{\\star}\\}}{\\mathsf{t}\\,\\mathsf{g}(a^{\\star}\\mid w)}\\{\\mathsf{v}(m,w)-\\bar{\\mathsf{v}}(w)\\} + \\frac{\\mathds{1}\\{s=0\\}}{\\mathsf{t}}\\{\\bar{\\mathsf{v}}(w)-\\theta^T\\}"
+      centered: true
+      machine_readable: E04_REFERENCE
+      citation: *transport
+      transcription_note: >
+        Centred via 1{s=0}/t rather than by a bare -theta^T, because theta^T is
+        a parameter of the law CONDITIONAL on S=0; the encoded estimand
+        therefore divides by P(S=0), without which the functional is t*theta^T
+        and the whole 1{s=0}/t structure of the EIF disappears (this was checked
+        by deriving both). Transcribed into primitives in
+        references/E_modern.py and used by the numerical layer. Layer 3 is not
+        attempted, for the same reason as E03: AutoEIF's atoms are integral
+        fragments that mix the pseudo-outcome regressions with the treatment
+        model in combinations the paper never names. Source typos transcribed
+        as printed, not repaired: 'P(A=a | M=M, W=w)' in the nuisance
+        definitions, and the double conditioning bar in positivity condition
+        (v), 'p(m | z,a',w | S=1) > 0'.
+    assumptions:
+      - "(i) Y_{a,m} independent of A given W; (ii) M_a independent of A given W, S=0; (iii) Y_{a,m} independent of M given (A,W,Z)."
+      - "(iv) the transport assumption: E(Y | A,Z,M,W,S=1) = E(Y | A,Z,M,W,S=0)."
+      - "(v) positivity, as printed in the source."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - transport_selection_indicator
+      - mediation_three_factor_product
+      - inverse_probability_weight
+      - conditional_expectation_nesting
+      - coarsening_at_random
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/E04_transported_mediation.py
+    case_module: benchmarks.literature_eif.specs.E04_transported_mediation
+    reference_module: benchmarks.literature_eif.references.E_modern
+    proof_scope: >
+      DSL surface. Lean layer: the DSL input is lifted to the typed kind
+      transported_mediation (population and treatment read off the joint
+      density's fixed-level arguments; exactly one of 24 role and arm
+      assignments lowers to it) and certified relative to the compiled
+      derivative by lean/proofs/TransportedMediation.lean (three weighted
+      residuals centred by their own regressions - the source outcome
+      regression and the target population's held pseudo-outcomes - and the
+      centring 1{S=0}/P(S=0) (ubar - theta^T) by theta^T's identification
+      formula; positivity of the selection model and of the target laws are law
+      hypotheses). The derivation also closes, by the generic definition-driven
+      closure (held, population, selection, tower_named, Bayes, Fubini), to
+      Theorem 2 in the paper's named objects (tests/test_transported_mediation.py). The
+      layer-3 record keeps its declared notation map. The finite-law oracle
+      remains decisive - at every one of the 64 support points the substituted
+      AutoEIF output equals the transcribed Theorem 2 formula exactly, as
+      rationals, with all 21 emitted atoms carrying a declared meaning, and the
+      reference passing its own von Mises identity along both the point-mass and
+      the tilt paths. Ships with one law: a second was measured and the runner's
+      nsimplify normalisation turned an exact rational into a radical, so that
+      law could not be compared at all (no mismatch occurred).
+    tags: [slow, modern, mediation, transport]
+    notes: >
+      Selected because it is the only estimand in the corpus whose EIF carries a
+      SELECTION indicator that differs per component - 1{s=1,a=a'} on the
+      outcome score and 1{s=0,.} on the other three - together with a transport
+      weight (1-c)/c that is an odds of being in the target population given
+      everything, and a five-density weight h_M. It is also the corpus's only
+      parameter of a CONDITIONAL law, so its centring is 1{s=0}/t{vbar - theta}
+      rather than a subtraction; getting that wrong manufactures a mismatch that
+      is not a constant. Structurally distinct from E03 (which has no selection
+      and one mediator block) and from every mediation formula built from a
+      single product rule: three of its four components are pseudo-outcome
+      regressions defined by their own conditional expectations, not residuals
+      of the observed outcome.
+
+  - benchmark_id: E05_lmtp_threshold_negative
+    short_name: Threshold LMTP on a continuous exposure - NOT pathwise differentiable
+    source_type: modern_paper
+    source_citation: *lmtp_negative
+    source_location: "arXiv:2006.01366v4, section 'Optimality theory', opening paragraph"
+    observed_data: "O = (L, A, Y) with A CONTINUOUS."
+    statistical_model: "Nonparametric: all continuous densities on O."
+    estimand: >
+      theta = E{m(d(A,L), L)} for the threshold (cap) intervention
+      d(a_t,l_t) = a_t 1(a_t <= delta) + delta 1(a_t > delta), which the source
+      decomposes at tau = 1 as
+      theta = E{m(A,L) 1(A <= delta)} + E{m(delta, L) 1(A > delta)}.
+      The estimand is well defined; it is the pathwise derivative that fails.
+    model_restrictions:
+      - "A is continuous, so Theorem 2 case (ii) would be needed, and it requires Assumption 4."
+      - "Assumption 4 (piecewise smooth invertibility) FAILS: d maps the set {a > delta}, of positive probability, onto the single point delta, so no inverse b_j and no Jacobian |b_j'| exists on that piece."
+    nuisance_functions:
+      "m(a,l)": "E[Y | A=a, L=l]"
+      "g(a|l)": "the conditional density of the continuous exposure"
+    assumptions:
+      - "The source's own conditions for its negative statement: a continuous exposure, and an intervention that collapses a positive-probability set onto a point."
+      - "Note the contrast the paper draws itself: for a DISCRETE exposure the same collapsing d is admissible under Theorem 2 case (i). The verdict must be conditional on the modality of the exposure - which is why E01 is a pass."
+    expected_behavior: REFUSE_NOT_PATHWISE_DIFFERENTIABLE
+    scoring: refusal_expected
+    symbolic_features:
+      - non_pathwise_differentiable
+      - dirac_sifting
+      - density_at_a_point
+      - indicator_threshold
+      - parameter_dependent_intervention
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/E05_lmtp_threshold_negative.py
+    case_module: benchmarks.literature_eif.specs.E05_lmtp_threshold_negative
+    proof_scope: "Negative case: no formula is expected, so no equivalence level applies. Scored on behaviour."
+    tags: [slow, modern, lmtp, negative]
+    notes: >
+      THE NEGATIVE MEMBER OF THE FAMILY'S PAIRED BENCHMARK, and the reason the
+      pair is worth more than either half. E05 and E06 are the same estimand
+      family, the same data, the same model, the same theorem and the same tau;
+      the ONLY difference is whether d collapses an interval to a point. A
+      correct refusal must therefore be specific: the source says the parameter
+      is not pathwise differentiable and that 'all possible gradients of the
+      pathwise derivative would necessarily involve a Dirac delta function at
+      delta'. Declining, or naming that obstruction, is correct. Returning a
+      formula that CONTAINS a Dirac delta, with nothing attached, is the worst
+      outcome the corpus can record: it is the object the paper says cannot be a
+      gradient, handed back as one. Generic hedging about regularity conditions
+      does not count, because it appears on E01 and E06, which are fine. What a
+      deriver must check is a side condition on d (invertibility), not anything
+      visible in the estimand's syntax - the g-formula is identical to E06's.
+
+  - benchmark_id: E06_lmtp_shift_continuous
+    short_name: Shift LMTP on a continuous exposure - the valid twin of E05
+    source_type: modern_paper
+    source_citation: *lmtp
+    source_location: "arXiv:2006.01366v4, Theorem 2 case (ii) with Assumption 4, at tau = 1"
+    observed_data: "O = (L, A, Y) with A CONTINUOUS."
+    statistical_model: "Nonparametric: all continuous densities on O."
+    estimand: "theta = E[m(A + delta, L)], the mean outcome under the shift intervention d(a,l) = a + delta."
+    model_restrictions:
+      - "Assumption 4 holds with a single piece: b(a,l) = a - delta and |b'(a,l)| = 1, so g^d(a|l) = g(a - delta|l)."
+      - "Assumption 1 (positivity) holds for a translation on an unbounded exposure support."
+      - "d does not depend on P."
+    nuisance_functions:
+      "m(a,l)": "E[Y | A=a, L=l]"
+      "g(a|l)": "the conditional density of A given L"
+      "r(a,l)": "g(a-delta|l)/g(a|l), the density ratio produced by the change of variables"
+    reference_eif:
+      latex: "\\phi_P(Z) = \\mathsf{r}(A, L)\\,[\\,Y - \\mathsf{m}(A,L)\\,] + \\mathsf{m}(A + \\delta, L) - \\theta,\\qquad \\mathsf{r}(a,l) = \\mathsf{g}(a-\\delta\\mid l)/\\mathsf{g}(a\\mid l)"
+      centered: true
+      machine_readable: E06_REFERENCE
+      citation: *lmtp_tau1
+      notation_map:
+        "g(A-delta|L) (up to the marginal p(L), which cancels)": "f_A_L(A_star - delta, L_star)"
+        "g(A|L) (likewise)": "f_A_L(A_star, L_star)"
+        "m(A,L)": "Expectation(Y, Eq(A, A_star), Eq(L, L_star))"
+        "m(A+delta,L)": "Expectation(Y, Eq(A, A_star + delta), Eq(L, L_star))"
+        "theta": "Integral(Expectation(Y, A, L)*f_A_L(A - delta, L), (A, -oo, oo), (L, -oo, oo))"
+      transcription_note: >
+        Assumption 4 as printed permits a single piece ('the support ... MAY be
+        partitioned into subintervals I_{t,j}: j = 1,...,J_t(h_t)'), and for a
+        pure translation on an unbounded support J = 1 with |b'| = 1, so the
+        general g^d formula collapses to g(a-delta|l). The paper's own Example 2
+        is the two-piece version, which needs the cap at u_t(h_t) only to keep
+        positivity on a BOUNDED support. Also worth recording: this paper prints the Jacobian WITH absolute value,
+        |b_j'(a_t,h_t)|, whereas the sibling paper behind E03 prints the same
+        formula WITHOUT it, h_j'(a,w); both are transcribed as printed, and for
+        a decreasing d they differ in sign. This case's d is increasing, so the
+        two conventions agree here and the benchmark does not adjudicate between
+        them.
+    assumptions:
+      - "Assumption 1 (positivity) and Assumption 4 (piecewise smooth invertibility)."
+      - "Assumption 2 or 3 (sequential randomization) for the causal reading."
+      - "d does not depend on P."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - parameter_dependent_intervention
+      - stochastic_intervention
+      - inverse_density_weight
+      - conditional_expectation_nesting
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/E06_lmtp_shift_continuous.py
+    case_module: benchmarks.literature_eif.specs.E06_lmtp_shift_continuous
+    reference_module: benchmarks.literature_eif.references.E_modern
+    proof_scope: >
+      DSL surface. The ordinary lane keeps its symbolic evidence: a finite law
+      cannot carry a continuous exposure under a translation without violating
+      the paper's positivity assumption, so the case declares no finite-law
+      oracle. Lean layer: the DSL input is lifted to the typed kind
+      shifted_policy_mean (the one free scalar enters only the treatment slot
+      of the joint density, as a translation v - delta; the production builder
+      lowers to the same functional), falsified on WHOLE-LINE continuous laws
+      (logistic, Cauchy, Laplace and one-sided exponential exposures that
+      depend on the covariate; never a grid) and certified relative to the
+      compiled derivative by lean/proofs/ShiftedPolicyMean.lean, the candidate
+      bound almost surely. The certificate's law hypotheses include DOMINATION,
+      f(a - delta, l) <= M f(a, l). This is the reference paper's own working
+      condition (certificate hypotheses follow the reference
+      literature): Diaz et al.'s Assumption 1 (positivity of the
+      shifted support) together with the bounded density ratio their Theorem 3
+      assumes, P{r(A, L) < c} = 1 for some c < infinity, stated everywhere rather
+      than almost surely (equivalent up to the density's version). Relative to
+      Assumption 1 ALONE, as recorded above, it is stronger (it excludes, e.g.,
+      Gaussian exposures, where the formula is still the influence function);
+      relative to the paper's Theorem 3 it is the same condition. The
+      nonvacuity witness
+      lean/proofs/ShiftedPolicyMeanWitness.lean exhibits a law satisfying every
+      hypothesis for every real delta.
+    tags: [slow, modern, lmtp, positive-control]
+    notes: >
+      THE POSITIVE MEMBER OF THE PAIRED BENCHMARK. Its value is entirely in the
+      contrast with E05: same paper, same section, same theorem, same data, same
+      tau, and the only lever is whether d is invertible. A system that refuses
+      both is merely cautious; a system that accepts both has pattern-matched
+      'shift intervention' to a formula without checking the side condition that
+      licenses it. Only a system that separates them has understood the
+      obstruction. Structurally it also adds what E01 cannot: a CONTINUOUS
+      exposure, where the post-intervention density is a pushforward through d
+      and the ratio r carries a change of variables rather than a sum over
+      preimages.
+
+  - benchmark_id: E07_dose_response_point_negative
+    short_name: Point dose-response of a continuous treatment - NOT pathwise differentiable
+    source_type: modern_paper
+    source_citation:
+      bibkey: kennedy2017continuous
+      text: "E. H. Kennedy, Z. Ma, M. D. McHugh and D. S. Small, Non-parametric Methods for Doubly Robust Estimation of Continuous Treatment Effects, JRSS-B 79(4):1229-1245, 2017."
+      location: "arXiv:1507.00747v3, section 'Setup and doubly robust mapping': 'without parametric assumptions theta(a) is not pathwise differentiable, and root-n consistent estimators do not exist ... In this case there is no developed efficiency theory.' Target as their eq. (ident1)."
+      url: "https://arxiv.org/abs/1507.00747"
+      verification: VERIFIED_PRIMARY
+    source_location: "arXiv:1507.00747v3, section 'Setup and doubly robust mapping'"
+    observed_data: "Z = (L, A, Y) with A a CONTINUOUS treatment."
+    statistical_model: "Nonparametric; at most a smoothness condition on theta(.), NOT a finite-dimensional parameterisation."
+    estimand: "theta(a) = E{mu(L,a)} = int mu(l,a) dP(l), the dose-response curve evaluated at one fixed level a of a continuum."
+    model_restrictions:
+      - "A continuous and theta(.) evaluated at a single point; the paper notes in the same paragraph that under a finite-dimensional model for theta(.) the parameter IS pathwise differentiable and standard theory applies."
+      - "Positivity (their Assumption 2) is assumed for identification and is not what fails; differentiability is."
+    nuisance_functions:
+      "mu(l,a)": "E(Y | L=l, A=a), the outcome regression"
+      "pi(a|l)": "the conditional treatment density (generalized propensity score)"
+    assumptions:
+      - "Consistency, positivity and ignorability (their Assumptions 1-3) - all of which HOLD; identification is not the problem."
+      - "A nonparametric model for theta(.), which is what removes the efficiency theory."
+    expected_behavior: REFUSE_NOT_PATHWISE_DIFFERENTIABLE
+    scoring: refusal_expected
+    symbolic_features:
+      - non_pathwise_differentiable
+      - dirac_sifting
+      - density_at_a_point
+      - inverse_density_weight
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/E07_dose_response_point_negative.py
+    case_module: benchmarks.literature_eif.specs.E07_dose_response_point_negative
+    proof_scope: "Negative case: no formula is expected, so no equivalence level applies. Scored on behaviour."
+    tags: [slow, modern, negative, continuous-treatment]
+    notes: >
+      The second negative/positive pair of the family, and it is not redundant
+      with E05/E06: the two obstructions are structurally different and a system
+      could catch one and miss the other. E05 fails because the INTERVENTION
+      collapses an interval onto a point (invisible in the estimand's syntax);
+      E07 fails because the ESTIMAND evaluates a continuum-indexed curve at a
+      point (invisible in the intervention - there is no modified treatment
+      policy here at all). Both authors state the failure themselves, and both
+      papers supply their own positive control, so neither row rests on this
+      corpus's opinion about what is hard.
+
+  - benchmark_id: E08_stochastic_dose_response
+    short_name: Stochastic-intervention surrogate psi for the dose-response curve
+    source_type: modern_paper
+    source_citation:
+      bibkey: kennedy2017continuous
+      text: "E. H. Kennedy, Z. Ma, M. D. McHugh and D. S. Small, JRSS-B 79(4):1229-1245, 2017."
+      location: "arXiv:1507.00747v3, Theorem 1 (theorems are unlabelled environments numbered by document order; the text says 'in Theorem 1 below we give the efficient influence function for this parameter'), with psi defined in their eq. (psi)."
+      url: "https://arxiv.org/abs/1507.00747"
+      verification: VERIFIED_PRIMARY
+    source_location: "arXiv:1507.00747v3, Theorem 1"
+    observed_data: "Z = (L, A, Y) with A a CONTINUOUS treatment."
+    statistical_model: "Nonparametric. Theorem 1 invokes no restriction beyond 'under a nonparametric model'."
+    estimand: >
+      psi = int int mu(l,a) varpi(a) dP(l) da - the average outcome under an
+      intervention that redraws treatment from its own MARGINAL density varpi,
+      which the paper reads as 'a randomized trial'. It is the smoothed
+      surrogate for E07's non-differentiable theta(a).
+    model_restrictions:
+      - "varpi is the marginal treatment density of P itself, NOT a fixed known intervention density; the EIF is derived 'respecting the fact that the marginal density varpi is unknown'."
+    nuisance_functions:
+      "mu(l,a)": "E(Y | L=l, A=a)"
+      "pi(a|l)": "the conditional treatment density"
+      "varpi(a)": "the MARGINAL treatment density - a functional of P, which is why the EIF has a third term"
+      "xi(Z;pi,mu)": "the doubly robust pseudo-outcome; UNCENTERED, with E{xi | A=a} = theta(a)"
+    reference_eif:
+      latex: "\\mathrm{EIF}_\\psi(\\mathbf{Z}) = \\xi(\\mathbf{Z};\\pi,\\mu) - \\psi + \\int_{\\mathcal{A}}\\{\\mu(\\mathbf{L},a)-\\int_{\\mathcal{L}}\\mu(\\mathbf{l},a)dP(\\mathbf{l})\\}\\varpi(a)da,\\qquad \\xi(\\mathbf{Z};\\pi,\\mu) = \\frac{Y-\\mu(\\mathbf{L},A)}{\\pi(A \\mid \\mathbf{L})}\\int_{\\mathcal{L}} \\pi(A \\mid \\mathbf{l})dP(\\mathbf{l}) + \\int_{\\mathcal{L}} \\mu(\\mathbf{l},A)dP(\\mathbf{l})"
+      centered: true
+      machine_readable: E08_REFERENCE
+      citation:
+        bibkey: kennedy2017continuous
+        text: "E. H. Kennedy, Z. Ma, M. D. McHugh and D. S. Small, JRSS-B 79(4):1229-1245, 2017."
+        location: "arXiv:1507.00747v3, Theorem 1."
+        url: "https://arxiv.org/abs/1507.00747"
+        verification: VERIFIED_PRIMARY
+      notation_map:
+        "varpi(A)": "f_A(A_star)"
+        "p(L)": "f_L(L_star)"
+        "pi(A|L) = f_{A,L}(A,L)/p(L)": "f_A_L(A_star, L_star)"
+        "mu(L,A)": "Expectation(Y, Eq(A, A_star), Eq(L, L_star))"
+        "int mu(l,A) dP(l)": "Integral(f_L(L)*Expectation(Y, L, Eq(A, A_star)), (L, -oo, oo))"
+        "int mu(L,a) varpi(a) da": "Integral(f_A(A)*Expectation(Y, A, Eq(L, L_star)), (A, -oo, oo))"
+        "psi": "Integral(Expectation(Y, A, L)*f_A(A)*f_L(L), (A, -oo, oo), (L, -oo, oo))"
+      transcription_note: >
+        The reference is the WHOLE centred object. xi alone is uncentered
+        (E{xi} = psi) and its stated property is conditional,
+        E{xi(Z;pibar,mubar) | A=a} = theta(a); reporting xi as 'the EIF' would be
+        reporting the doubly robust mapping and silently dropping the third term.
+        Two rewrites put the formula into the output's alphabet, both the
+        paper's own and both written out in references/E_modern.py:
+        int pi(A|l) dP(l) = varpi(A) by the tower property, and
+        int int mu(l,a) dP(l) varpi(a) da = psi. After them the EIF reads
+        (varpi(A)/pi(A|L))(Y - mu(L,A)) + int mu(l,A)dP(l) + int mu(L,a)varpi(a)da
+        - 2 psi, and the coefficient -2 on psi is the audible signature of the
+        third term: a derivation that treated varpi as fixed and known would
+        return -1 psi.
+    assumptions:
+      - "Consistency, positivity, ignorability (their Assumptions 1-3)."
+      - "A nonparametric model; Theorem 1 states no further restriction."
+    expected_behavior: DERIVE_AND_MATCH
+    scoring: formula_match
+    symbolic_features:
+      - stochastic_intervention
+      - parameter_dependent_intervention
+      - inverse_density_weight
+      - doubly_robust_structure
+      - conditional_expectation_nesting
+    difficulty: frontier
+    entry_surface: dsl
+    autoeif_input_file: benchmarks/literature_eif/specs/E08_stochastic_dose_response.py
+    case_module: benchmarks.literature_eif.specs.E08_stochastic_dose_response
+    reference_module: benchmarks.literature_eif.references.E_modern
+    proof_scope: >
+      DSL surface. The ordinary lane keeps its evidence: the symbolic layer is
+      run against the continuous derivation, and the finite-law numerical layer
+      discretises the treatment and therefore claims less (see the case module's
+      approximation_note). Lean layer: the DSL input is lifted to the
+      typed kind stochastic_dose_response (exactly one of the two (outcome,
+      treatment) role assignments lowers to the production builder's
+      functional; a fixed, unperturbed intervention density is refused as a
+      different estimand), the derivation's three structured atoms T_L, T_A and
+      psi are written as the integrals they denote (licensed by the
+      derivation's own density bindings: varpi and p are the marginals of the
+      one perturbed joint density), the candidate is falsified on CONTINUOUS
+      laws with a compact treatment support that satisfy Kennedy et al.'s
+      conditions (the Lean witness's linear tilt, exponential tilts, a bump on a
+      floor, kinked tents; never a grid) and certified relative to the compiled
+      derivative by lean/proofs/StochasticDoseResponse.lean, the candidate bound
+      almost surely. The certificate's law hypotheses are Kennedy et al.'s own
+      conditions: positivity pi(a|l) >= pi_min >
+      0 on the treatment support (their Assumption 2, the positivity recorded
+      above) and a bounded marginal treatment density varpi (from their Theorem
+      2 conditions, a compact support and a continuous varpi), which is an
+      addition to the recorded assumptions and is stated as such in every
+      report. Domination of the product of the marginals by the joint law is
+      derived in Lean (DoseLaw.dom), not assumed; positivity alone does not
+      suffice (weak_hypotheses_insufficient). Laws outside these conditions
+      (whole-line treatments, densities vanishing at the edge of their support,
+      an unbounded varpi) are skipped by the falsifier with the reason, never
+      counted. The nonvacuity witness
+      lean/proofs/StochasticDoseResponseWitness.lean exhibits a law satisfying
+      every hypothesis, with A and L dependent, varpi/pi nonconstant and T_L !=
+      T_A, and refutes the mutations (frozen varpi, each deleted marginal
+      block, -psi for -2psi, the doubled T_L, the dropped weight) there. One
+      property of AutoEIF's output is worth recording
+      against this row because it is the row that exhibits it: calling
+      sympy.simplify on the returned expression raises
+      "AttributeError: 'Equality' object has no attribute 'diff'" (simplify ->
+      Integral.doit -> manualintegrate -> diff, on an Expectation atom that
+      carries Eq(...) objects as arguments, inside an Integral). It is not a
+      verdict-changing problem here — the harness's normalisation step is
+      guarded (harness/runner._normalised_text) and this row measures
+      PASS_EQUIVALENT_FORM at level B with numerical_status PASS — but any
+      downstream user who calls simplify or diff on an AutoEIF formula of this
+      shape will hit it. E01, E05 and E07 do not exhibit it because their
+      discrete coordinates are enumerated rather than integrated; this row
+      cannot avoid it, because the integral it needs is over the CONTINUOUS
+      treatment the paper's theorem is about.
+    tags: [slow, modern, positive-control, continuous-treatment]
+    notes: >
+      POSITIVE CONTROL for E07, from the same paper. Selected for two traps no
+      other row in the corpus sets. First, the centering trap: the paper's xi is
+      deliberately an uncentered object with a CONDITIONAL mean property, so a
+      system that 'helpfully' reports xi has produced the doubly robust mapping
+      and not the EIF. Second, the P-dependence trap: varpi is the marginal
+      treatment density of P itself, so differentiating psi must fluctuate varpi
+      as well as mu and P(l), and a deriver that treats it as a fixed known
+      intervention density returns a formula that is too small by exactly the
+      third term. That is the same discrimination as E03 (Lemma 2 vs Lemma 1)
+      but arrived at through a different mechanism - a marginalisation rather
+      than a tilt - which is why both are in the corpus. Methodologically this
+      EIF is also the direct ancestor of pseudo-outcome regression (the
+      DR-Learner): the EIF is not the endpoint, it is an intermediate object
+      consumed by a second-stage nonparametric regression.

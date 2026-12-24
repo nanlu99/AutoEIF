@@ -1,0 +1,1 @@
+(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance mu1 (obs Z))) (* (const -1/1) (nuisance pi (obs Z)) (param psi_plug)) (* (indicator (obs R) 1/1) (obs Y)) (* (nuisance mu1 (obs Z)) (nuisance pi (obs Z)))) (^ (nuisance pi (obs Z)) -1))

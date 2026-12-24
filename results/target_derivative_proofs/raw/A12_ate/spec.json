@@ -1,0 +1,26 @@
+{
+  "estimand": {
+    "covariate": "Z",
+    "kind": "ate",
+    "levels": [
+      1,
+      0
+    ],
+    "outcome": "Y",
+    "treatment": "X"
+  },
+  "model": {
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "No unmeasured confounding: Y(a) is independent of X given Z.",
+      "Positivity: 0 < P(X = a | Z) for both a = 1 and a = 0.",
+      "Consistency: the observed Y equals Y(X)."
+    ],
+    "kind": "nonparametric",
+    "observation": [
+      "Y",
+      "X",
+      "Z"
+    ]
+  }
+}

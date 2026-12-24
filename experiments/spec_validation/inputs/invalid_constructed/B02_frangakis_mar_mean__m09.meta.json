@@ -1,0 +1,6 @@
+{
+ "case": "B02_frangakis_mar_mean",
+ "violated_check": "from_dict|unknown estimand fields: _",
+ "intended": "unknown_field",
+ "desc": "estimand.bogus added"
+}

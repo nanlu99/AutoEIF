@@ -1,0 +1,67 @@
+% Family F - reinforcement learning / off-policy evaluation.
+%
+% Both entries were read as primary sources: the published JMLR PDF and the
+% authors' own arXiv LaTeX e-print for Paper 1, and the arXiv v6 PDF plus
+% e-print source for Paper 2.
+%
+% THEOREM NUMBERING. arXiv v3 of 1908.08526 and the published JMLR article are
+% numbered DIFFERENTLY: JMLR inserts a Theorem 2 (model M_1r) that arXiv v3 does
+% not contain, so the central MDP result is Theorem 2 on arXiv and **Theorem 3
+% in JMLR**. Every citation in this family uses the PUBLISHED JMLR numbering and
+% says so. Assumptions 3 and 4 also changed text between the two versions.
+
+@article{kallus2020double,
+  author  = {Kallus, Nathan and Uehara, Masatoshi},
+  title   = {Double Reinforcement Learning for Efficient Off-Policy Evaluation
+             in {M}arkov Decision Processes},
+  journal = {Journal of Machine Learning Research},
+  volume  = {21},
+  number  = {167},
+  pages   = {1--63},
+  year    = {2020},
+  url     = {https://jmlr.org/papers/v21/19-827.html},
+  note    = {Preprint: arXiv:1908.08526 (v1 2019-08-22, v2 2019-10-15,
+             v3 2020-06-05), LaTeX source file DRL-MDP.tex. All theorem numbers
+             cited in this corpus are the PUBLISHED JMLR numbers: Thm 1 = EIF
+             under the non-Markov model M_1 (Eq. (1), p. 9); Thm 2 = EIF under
+             the unrestricted model M_1r (p. 10, absent from arXiv v3); Thm 3 =
+             EIF under the Markov model M_2 (Eq. (3), p. 10), which is Theorem 2
+             on arXiv v3; Thm 4 = the ordering EffBd(M_2) <= EffBd(M_1).
+             Horizon convention t = 0..T inclusive, so H = T+1; there is NO
+             discount factor and NO (1-gamma) normalisation in this paper.
+             lambda_{-1} and mu_{-1} are used in Eqs. (1) and (3). The only
+             statement of a value is in the proof of Thm 5, p. 46: "letting
+             r_{-1} = 0, lambda_0 = 1", an index slip for lambda_{-1} = 1 (in that
+             shifted sum the boundary weight is lambda_{-1}); mu_{-1} is defined
+             nowhere. The value 1 is forced (Eq. (5) at t = 0, Remarks 3 and 7).
+             The printed definition of lambda_t on p. 4 carries a typo (prod_k
+             eta_t instead of prod_k eta_k); the notation table (Table 4, p. 36)
+             repeats the same slip, and the correction is supported by Remark 8,
+             p. 12: "= prod_{k=0}^{t} eta_k(H_{a_k}) = lambda_t(H_{a_t})".
+             This paper contains NO average-reward result.}
+}
+
+@article{kallus2022efficiently,
+  author  = {Kallus, Nathan and Uehara, Masatoshi},
+  title   = {Efficiently Breaking the Curse of Horizon in Off-Policy Evaluation
+             with Double Reinforcement Learning},
+  journal = {Operations Research},
+  volume  = {70},
+  number  = {6},
+  pages   = {3282--3302},
+  year    = {2022},
+  doi     = {10.1287/opre.2021.2249},
+  note    = {Preprint: arXiv:1909.05850 (v6, 2023-01-15), LaTeX source file
+             main_arxiv_ver.tex. Page numbers cited in this corpus are arXiv v6
+             pages; the final Operations Research pagination was not obtained.
+             The infinite-horizon efficient influence function is **Theorem 3**
+             (p. 16, Eq. (3)) under the time-invariant MDP model M_3; Theorems 1
+             and 2 give efficiency bounds only and print NO influence function.
+             This paper DOES carry a discount gamma in [0,1) and DOES normalise
+             the estimand by (1-gamma); the normalisation sits inside w, whose
+             numerator is the gamma-discounted average visitation frequency, and
+             does not multiply the EIF. The initial distribution p^(0)_{pi^e} is
+             assumed KNOWN, which is why no var(v_0) term appears in Eq. (3);
+             Remark 4 (p. 17) gives the unknown-p^(0) variant. This paper
+             contains NO average-reward result either.}
+}

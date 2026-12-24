@@ -1,0 +1,56 @@
+{
+ "case": "A06_covariance",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A06_covariance#sys",
+  "ir": "(+ (* (E (* (obs Y) (obs Z))) (const -1/1)) (* (E (obs Y)) (E (obs Z)) (const 2/1)) (* (E (obs Y)) (const -1/1) (obs Z)) (* (E (obs Z)) (const -1/1) (obs Y)) (* (obs Y) (obs Z)))",
+  "ir_sha": "f7d866b8cd9da8bc7211f7c89b1afac418c25d7741d5e8e5775d693a3f7ea0aa",
+  "run_candidate_sha": "f7d866b8cd9da8bc7211f7c89b1afac418c25d7741d5e8e5775d693a3f7ea0aa",
+  "same_as_run_candidate": true,
+  "latex": "Y_{star} Z_{star} - Y_{star} \\mathbb{E}\\!\\left[Z\\right] - Z_{star} \\mathbb{E}\\!\\left[Y\\right] + 2 \\mathbb{E}\\!\\left[Y\\right] \\mathbb{E}\\!\\left[Z\\right] - \\mathbb{E}\\!\\left[Y Z\\right]",
+  "sstr": "Y_star*Z_star - Y_star*Expectation(Z) - Z_star*Expectation(Y) + 2*Expectation(Y)*Expectation(Z) - Expectation(Y*Z)",
+  "text_sha256": "e1242690332b4b525f824665720af0a1b91be1f63b959a8301bd87311243780c",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A06_covariance#ctl:uncentered_product",
+   "key": "50feac30c3daf56757fb",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (E (obs Y)) (const -1/1)) (obs Y)) (+ (* (E (obs Z)) (const -1/1)) (obs Z)))",
+   "ir_sha": "82139549e26a60c3c52a36de80ce34c5594119bb824e14430bcaefa7312d9523",
+   "latex": "\\left(Y_{star} - \\mathbb{E}\\!\\left[Y\\right]\\right) \\left(Z_{star} - \\mathbb{E}\\!\\left[Z\\right]\\right)",
+   "sstr": "(Y_star - Expectation(Y))*(Z_star - Expectation(Z))",
+   "text_sha256": "528d381996f2fa2660960b8ccb3c2a1cb5d5f5993c196916285dfb05b521b745"
+  },
+  {
+   "cand_id": "A06_covariance#ctl:missing_mean_terms_YZ",
+   "key": "58aa9b9b9ccb5fd5d8ad",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (* (obs Y) (obs Z))) (const -1/1)) (* (obs Y) (obs Z)))",
+   "ir_sha": "94b03990a8b28a9f009252273956ac29ffabb8cca86de222b87f48a94ff16b94",
+   "latex": "Y_{star} Z_{star} - \\mathbb{E}\\!\\left[Y Z\\right]",
+   "sstr": "Y_star*Z_star - Expectation(Y*Z)",
+   "text_sha256": "9243a4390e309f197614150de29a3ae9fef14a602e9804f18dea6c46116d48e0"
+  },
+  {
+   "cand_id": "A06_covariance#ctl:single_cross_term",
+   "key": "e3b36f62ff8f9622e61b",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E (obs Y)) (const -1/1)) (obs Y)) (E (obs Z)) (const -1/1)) (* (E (* (obs Y) (obs Z))) (const -1/1)) (* (obs Y) (obs Z)))",
+   "ir_sha": "58394c9f59862b9436e24cb39805d4151d32ea49f418a995874992851c3afc71",
+   "latex": "Y_{star} Z_{star} - \\left(Y_{star} - \\mathbb{E}\\!\\left[Y\\right]\\right) \\mathbb{E}\\!\\left[Z\\right] - \\mathbb{E}\\!\\left[Y Z\\right]",
+   "sstr": "Y_star*Z_star - (Y_star - Expectation(Y))*Expectation(Z) - Expectation(Y*Z)",
+   "text_sha256": "fb54355996a0eb306bbdb7ed3b2594326503111774c432b277564f197b7a2bc0"
+  }
+ ]
+}

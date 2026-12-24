@@ -1,0 +1,56 @@
+{
+ "case": "A03_second_moment",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A03_second_moment#sys",
+  "ir": "(+ (* (E (^ (obs Y) 2)) (const -1/1)) (^ (obs Y) 2))",
+  "ir_sha": "642c49913e2d0c296d94b4e78e8f45a2d85e405af2c241cdc41875e53be44d2b",
+  "run_candidate_sha": "642c49913e2d0c296d94b4e78e8f45a2d85e405af2c241cdc41875e53be44d2b",
+  "same_as_run_candidate": true,
+  "latex": "Y_{star}^{2} - \\mathbb{E}\\!\\left[Y^{2}\\right]",
+  "sstr": "Y_star**2 - Expectation(Y**2)",
+  "text_sha256": "9161a7c68f0aa78c081650e70021dd53bc83f72b3b08d5fb1f03292b708a43fd",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A03_second_moment#ctl:uncentered_Y2",
+   "key": "ac5a83879c7bfcf0532c",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(^ (obs Y) 2)",
+   "ir_sha": "3da0673510545c30f09ab4379a883d35ba5d102bd810c0b1ce603bff6b1085fa",
+   "latex": "Y_{star}^{2}",
+   "sstr": "Y_star**2",
+   "text_sha256": "8a8e8ff362e5de15161249fd78ed75fdd500aa493bc278cab3da89a7eb9e4795"
+  },
+  {
+   "cand_id": "A03_second_moment#ctl:squared_mean_delta_2mu_Y_minus_mu",
+   "key": "b7fa17e72bacb23c0902",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": false,
+   "ir": "(* (+ (* (E (obs Y)) (const -2/1)) (* (const 2/1) (obs Y))) (E (obs Y)))",
+   "ir_sha": "d6f2c211f88d7c945752ff64b2a4a9f31a6cc016b07b6b2596c23290a5284779",
+   "latex": "\\left(2 Y_{star} - 2 \\mathbb{E}\\!\\left[Y\\right]\\right) \\mathbb{E}\\!\\left[Y\\right]",
+   "sstr": "(2*Y_star - 2*Expectation(Y))*Expectation(Y)",
+   "text_sha256": "6576fb419af360eed69a3043edf6f9d34acec6f5326b4466d05d3d541118dfd4"
+  },
+  {
+   "cand_id": "A03_second_moment#ctl:variance_eif",
+   "key": "5f8719239952c95a1bb3",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (^ (obs Y) 2)) (const -1/1)) (^ (+ (* (E (obs Y)) (const -1/1)) (obs Y)) 2) (^ (E (obs Y)) 2))",
+   "ir_sha": "05760ca702187073114832cc106a1164b585f83c2bfc7d6744b6cd5796b92f88",
+   "latex": "\\left(Y_{star} - \\mathbb{E}\\!\\left[Y\\right]\\right)^{2} + \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2} - \\mathbb{E}\\!\\left[Y^{2}\\right]",
+   "sstr": "(Y_star - Expectation(Y))**2 + Expectation(Y)**2 - Expectation(Y**2)",
+   "text_sha256": "f697c99c1ef45aa55ef99f10a761fc23ef812cbff21742aeca5dcd969407af3b"
+  }
+ ]
+}

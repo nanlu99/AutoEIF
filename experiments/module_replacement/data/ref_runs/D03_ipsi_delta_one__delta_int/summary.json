@@ -1,0 +1,73 @@
+{
+ "spec_file": "ref_specs/D03_ipsi_delta_one__delta_int.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "incremental_propensity_mean",
+   "outcome": "Y",
+   "treatment": "A",
+   "covariate": "X",
+   "delta": 1
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "Y",
+    "A",
+    "X"
+   ]
+  }
+ },
+ "seconds": 212.68176865577698,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "incremental_propensity_mean",
+ "candidate_sha": "00c25d8c12efdfcf6af6c05f54e492875f89cd710af94d67a23b55234a642086",
+ "derivative_sha": "00c25d8c12efdfcf6af6c05f54e492875f89cd710af94d67a23b55234a642086",
+ "candidate_sympy": "Y_star - psi_plug",
+ "candidate_latex": "Y_{star} - \\psi_{plug}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'incremental_propensity_mean'; the continuous layer covers these estimand kinds: cdf, constant, covariance, estimating_equation, expected_conditional_variance, iterated_mean, mean, moment, polynomial_moment, ratio_of_means, variance"
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose propensity (law-dependent policy) term is part of the representer built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled up to a constant, which defines the same functional on mean-zero scores (binding: EQUAL_MOD_CONSTANT). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms mu0, mu1, pi identified BY NAME within the typed kind's builder vocabulary (no definition check for this route); cells of the binary coordinates A declared by the estimand kind and stated as Lean law hypotheses."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

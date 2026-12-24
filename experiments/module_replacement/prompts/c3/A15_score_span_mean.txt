@@ -1,0 +1,72 @@
+AutoEIF arm C3 (template c3.v1). Do not use any tool. Answer from the information in this message only.
+
+You are a careful mathematical statistician. A software kernel has already differentiated the target functional for you. Your job is the remaining modelling step: use the model's tangent space.
+
+=== 1. THE PROBLEM (English) ===
+**Observed data.** We observe $n$ independent and identically distributed copies of a real-valued random variable $Y$, drawn from an unknown probability distribution $P$ belonging to a statistical model $\mathcal{M}$.
+
+**Statistical model.** $\mathcal{M}$ is a collection of distributions on $\mathbb{R}$, each with $E_P[Y^2] < \infty$ and $\mathrm{Var}_P(Y) > 0$, with the following local structure. At every $P \in \mathcal{M}$, the one-dimensional regular (differentiable in quadratic mean) submodels $\{P_t : |t| < \varepsilon\} \subset \mathcal{M}$ with $P_{t=0} = P$ have scores exactly of the form
+$$a\,\big(Y - E_P[Y]\big), \qquad a \in \mathbb{R},$$
+and every value of $a \in \mathbb{R}$ is attained by some such submodel. No other directions of perturbation of $P$ stay inside $\mathcal{M}$.
+
+**Target functional.**
+$$\Psi(P) = E_P[Y], \qquad P \in \mathcal{M}.$$
+
+=== 2. THE SAME PROBLEM AS A TYPED SPECIFICATION (JSON, exactly as the kernel reads it) ===
+{
+  "estimand": {
+    "kind": "mean",
+    "of": "Y"
+  },
+  "model": {
+    "kind": "score_span",
+    "observation": [
+      "Y"
+    ],
+    "generator": {
+      "of": "Y"
+    },
+    "assumptions": [
+      "Observations are i.i.d. draws from P.",
+      "The submodel's score is the centred coordinate Y \u2212 E_P[Y]."
+    ]
+  }
+}
+
+=== 3. THE KERNEL'S PATHWISE DERIVATIVE h ===
+The kernel computed, symbolically, a function h of the observation O with the property: for every regular one-dimensional submodel through P in the NONPARAMETRIC model (every mean-zero direction s is allowed), d/dt Psi(P_t) = E_P[h(O) s(O)]. h need not be centred. h - E_P[h] is therefore the nonparametric (unrestricted-model) influence function; it is in general NOT the efficient influence function of the model in section 4.
+Notation of the kernel (used for h and for your answer):
+  - X_star is the coordinate X of the observation O, i.e. the point at which the function is evaluated.
+  - Expectation(g) is E_P[g(O)]: a number; the coordinates written bare (without _star) inside g are the variables averaged over.
+  - Expectation(g, C1, C2) is the conditional mean E_P[g | C1, C2]. Written with C1_star, C2_star it is evaluated at the observation (a function of O). Written with bare C1, C2 inside an enclosing Expectation, it is a function of the averaged variables.
+  - Arithmetic: + - * / and integer powers (**).
+  - Observed coordinate: Y. There are no registered functions in this problem.
+h is, in this notation:
+    h = Y_star - Expectation(Y)
+
+=== 4. THE MODEL'S TANGENT SPACE, AS THE KERNEL DECLARES IT ===
+T = closure span{Y_centred} ⊊ L²₀(P) (score span of Y; restricted model)
+In words: Y_centred = Y - E_P[Y]; T is the one-dimensional space of multiples a (Y - E_P[Y]), a real.
+
+=== 5. YOUR TASK ===
+Return the efficient influence function of Psi in the model of section 4, that is, the projection of h - E_P[h] onto the tangent space T (in L2(P)). Return it as a function of the observation O, in the notation of section 3, with every conditional mean, density and policy written as in h.
+
+=== 6. OUTPUT CONTRACT ===
+The reply is a JSON object with exactly the two keys "task_sha256" and "candidate_ir":
+  {"task_sha256": "<the 64 hex characters given below, copied exactly>", "candidate_ir": {"version": 1, "node": <node>}}
+(the optional key "sha256" inside candidate_ir may be left out). Reply with the JSON object and nothing else.
+<node> is built only from these constructors (every field is required; numbers are JSON strings):
+  {"op": "const", "value": "<integer, p/q or decimal>"}
+  {"op": "obs", "name": "<observed coordinate>"}
+  {"op": "add", "args": [<node>, ...]}      {"op": "mul", "args": [<node>, ...]}
+  {"op": "pow", "base": <node>, "power": <integer>}                (division: power -1)
+  {"op": "indicator", "target": <node>, "value": "<number>"}      (1{target = value})
+  {"op": "expectation", "law": "P", "body": <body>}                (E_P[body], a number)
+  {"op": "condexp", "law": "P", "body": <body>, "given": ["<coordinate>", ...]}   (E_P[body | given coordinates], a function of the observation)
+A <body> inside expectation/condexp is a node built only from const, obs, add, mul, pow, indicator (no nested expectation/condexp).
+The model's observed coordinates are the only allowed "obs" names. There are no registered functions in this task (registered_functions is absent), so no other function may appear.
+Example of the format: the derivative h of section 3 is, as a candidate_ir:
+{"node":{"args":[{"args":[{"body":{"name":"Y","op":"obs"},"law":"P","op":"expectation"},{"op":"const","value":"-1"}],"op":"mul"},{"name":"Y","op":"obs"}],"op":"add"},"sha256":"074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050","version":1}
+task_sha256 = 827785af98f5a5b89034c4e462974debcb0f3800051d2140ff6af59b6ca8a69e
+The frozen task (source and the kernel's derivative) is:
+{"allowed_change":"candidate_ir only; source, support, model and derivative are fixed","retained_derivative_ir":{"node":{"args":[{"args":[{"body":{"name":"Y","op":"obs"},"law":"P","op":"expectation"},{"op":"const","value":"-1"}],"op":"mul"},{"name":"Y","op":"obs"}],"op":"add"},"sha256":"074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050","version":1},"retained_derivative_sha256":"074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050","schema":"autoeif_candidate_task_v1","source_spec":{"estimand":{"kind":"mean","of":"Y"},"model":{"assumptions":["Observations are i.i.d. draws from P.","The submodel's score is the centred coordinate Y \u2212 E_P[Y]."],"generator":{"of":"Y"},"kind":"score_span","observation":["Y"]}},"source_spec_sha256":"27a49b02098b14ccfa997dfcf613bdcd5d07518cb1d6c88c3697af3197e451ce","task_sha256":"827785af98f5a5b89034c4e462974debcb0f3800051d2140ff6af59b6ca8a69e"}

@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "iterated_mean",
+  "given": "Z"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "Z"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P."
+  ]
+ }
+}

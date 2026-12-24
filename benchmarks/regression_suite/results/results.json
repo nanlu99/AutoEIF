@@ -1,0 +1,1423 @@
+{
+ "suite": "M2-S2-FROZEN-01",
+ "execution": "Execution on the release tree, one Slurm array task per case (the Slurm job and the git tree ids of `src/` and `runner/` of every case are recorded in `cases/<id>/source.txt`)",
+ "case_list": "cases.json",
+ "summary": {
+  "matrix": {
+   "cases": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "NO_RECORD": 0
+  },
+  "boundary": {
+   "cases": 8,
+   "PASS": 8,
+   "FAIL": 0,
+   "NO_RECORD": 0
+  },
+  "sampling": {
+   "cases": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "NO_RECORD": 0
+  },
+  "total": {
+   "cases": 40,
+   "PASS": 40,
+   "FAIL": 0,
+   "NO_RECORD": 0
+  }
+ },
+ "cases": [
+  {
+   "id": "M2F01",
+   "group": "matrix",
+   "category": "supported",
+   "family": "mean_upper",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_actual",
+    "mutation_input",
+    "mutation_actual",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 2,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F02",
+   "group": "matrix",
+   "category": "supported",
+   "family": "mean_lower",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F03",
+   "group": "matrix",
+   "category": "supported",
+   "family": "rational_basis",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F04",
+   "group": "matrix",
+   "category": "supported",
+   "family": "moment_matrix",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F05",
+   "group": "matrix",
+   "category": "supported",
+   "family": "moment_affine_lower",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F06",
+   "group": "matrix",
+   "category": "supported",
+   "family": "nonlinear_entries",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F07",
+   "group": "matrix",
+   "category": "supported",
+   "family": "nonlinear_trace_lower",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F08",
+   "group": "matrix",
+   "category": "supported",
+   "family": "covariance_entries",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F09",
+   "group": "matrix",
+   "category": "supported",
+   "family": "covariance_lower_basis",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F10",
+   "group": "matrix",
+   "category": "supported",
+   "family": "positive_denominator",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F11",
+   "group": "matrix",
+   "category": "supported",
+   "family": "original_products",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F12",
+   "group": "matrix",
+   "category": "supported",
+   "family": "common_law_shift",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F13",
+   "group": "matrix",
+   "category": "supported",
+   "family": "equivalent_mean_syntax",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F14",
+   "group": "matrix",
+   "category": "supported",
+   "family": "outer_composition",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F15",
+   "group": "matrix",
+   "category": "supported",
+   "family": "trace_scaled_lower",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F16",
+   "group": "matrix",
+   "category": "supported",
+   "family": "small_positive_gap_scale",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F17",
+   "group": "boundary",
+   "category": "specifically_invalid",
+   "family": "gap_collapse",
+   "expected": {
+    "expected_status": "ERROR",
+    "expected_reason": "interior root"
+   },
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "actual_baseline",
+    "expected_boundary",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "observed": {
+    "status": "ERROR",
+    "reason": "matrix source/check error (RootSelectionUndefined): root 'spectralRoot': bracket (0, 500) has no interior root under current P; boundary roots are excluded"
+   },
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F18",
+   "group": "boundary",
+   "category": "valid_but_deferred",
+   "family": "restricted_model",
+   "expected": {
+    "expected_status": "UNSUPPORTED",
+    "expected_reason": "nonparametric"
+   },
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "actual_baseline",
+    "expected_boundary",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "observed": {
+    "status": "UNSUPPORTED",
+    "reason": "matrix source/check unsupported (_Unsupported): matrix checks require expression targets and a nonparametric model"
+   },
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F19",
+   "group": "boundary",
+   "category": "engineering_resource",
+   "family": "cell_budget",
+   "expected": {
+    "expected_status": "UNSUPPORTED",
+    "expected_reason": "cell limit"
+   },
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "actual_baseline",
+    "expected_boundary",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "observed": {
+    "status": "UNSUPPORTED",
+    "reason": "matrix source/check unsupported (_Unsupported): RESOURCE/UNSUPPORTED: finite-law cell limit exceeded"
+   },
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "M2F20",
+   "group": "boundary",
+   "category": "specifically_invalid",
+   "family": "wrong_open_branch",
+   "expected": {
+    "expected_status": "ERROR",
+    "expected_reason": "interior root"
+   },
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "actual_baseline",
+    "expected_boundary",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "observed": {
+    "status": "ERROR",
+    "reason": "matrix source/check error (RootSelectionUndefined): root 'spectralRoot': bracket (0, 1/100) has 0 interior roots under current P (exact Sturm count); a unique interior root is required"
+   },
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F01",
+   "group": "sampling",
+   "category": "supported",
+   "family": "iid_one_round",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F02",
+   "group": "sampling",
+   "category": "supported",
+   "family": "reward_adaptation",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F03",
+   "group": "sampling",
+   "category": "supported",
+   "family": "three_actions_context_singleton",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F04",
+   "group": "sampling",
+   "category": "supported",
+   "family": "three_contexts",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F05",
+   "group": "sampling",
+   "category": "supported",
+   "family": "three_outcomes",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F06",
+   "group": "sampling",
+   "category": "supported",
+   "family": "singleton_three_rounds",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F07",
+   "group": "sampling",
+   "category": "supported",
+   "family": "one_action",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F08",
+   "group": "sampling",
+   "category": "supported",
+   "family": "three_action_eta",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F09",
+   "group": "sampling",
+   "category": "supported",
+   "family": "reversed_level_order",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F10",
+   "group": "sampling",
+   "category": "supported",
+   "family": "whole_history_h3",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F11",
+   "group": "sampling",
+   "category": "supported",
+   "family": "three_actions_three_outcomes",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F12",
+   "group": "sampling",
+   "category": "supported",
+   "family": "context_target_binding",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F13",
+   "group": "sampling",
+   "category": "supported",
+   "family": "larger_h3_full_experiment",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F14",
+   "group": "sampling",
+   "category": "supported",
+   "family": "thirteen_direction_tangent",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F15",
+   "group": "sampling",
+   "category": "supported",
+   "family": "observational_mass_invariance",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_actual",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 1,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F16",
+   "group": "sampling",
+   "category": "supported",
+   "family": "one_round_multioutcome",
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "independent_oracle",
+    "actual_baseline",
+    "baseline_replay",
+    "mutation_input",
+    "mutation_rejected",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "baseline_replay": "PASS",
+   "mutations_rejected": 1,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F17",
+   "group": "boundary",
+   "category": "valid_but_deferred",
+   "family": "support_face",
+   "expected": {
+    "expected_exception": "FiniteExperimentError",
+    "expected_reason": "full-support"
+   },
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "actual_boundary",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "observed": {
+    "exception": "FiniteExperimentError",
+    "reason": "full-support p(X) and q(Y|X,A) required; zero-support faces unsupported"
+   },
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F18",
+   "group": "boundary",
+   "category": "specifically_invalid",
+   "family": "exploration_violation",
+   "expected": {
+    "expected_exception": "FiniteHistoryContractError",
+    "expected_reason": "exploration lower bound"
+   },
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "actual_boundary",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "observed": {
+    "exception": "FiniteHistoryContractError",
+    "reason": "behavior[0]: declared exploration lower bound is violated"
+   },
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F19",
+   "group": "boundary",
+   "category": "valid_but_deferred",
+   "family": "additional_population_restriction",
+   "expected": {
+    "expected_exception": "FiniteExperimentError",
+    "expected_reason": "additional population assumptions"
+   },
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "actual_boundary",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "observed": {
+    "exception": "FiniteExperimentError",
+    "reason": "additional population assumptions require a separate legal-path contract; unsupported by this full-simplex adapter"
+   },
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  },
+  {
+   "id": "S2F20",
+   "group": "boundary",
+   "category": "engineering_resource",
+   "family": "trajectory_budget",
+   "expected": {
+    "expected_exception": "FiniteHistoryResourceLimit",
+    "expected_reason": "terminal leaves exceed"
+   },
+   "events": [
+    "start",
+    "packet_identity",
+    "packet_identity",
+    "production_modules",
+    "inputs",
+    "actual_boundary",
+    "complete"
+   ],
+   "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "pytest_exit": 0,
+   "modules": {
+    "autoeif.matrix_pipeline": "8aa4d24a021a88e0a3e5f43bdff81e46c5191ec8eb8be4dfda704ac207462d85",
+    "autoeif.sampling_experiment": "b79a8e4e4220a6e8f54458a1e9b35ff6af4d2b380d8968684ce60b289a2a8673"
+   },
+   "observed": {
+    "exception": "FiniteHistoryResourceLimit",
+    "reason": "finite-history engineering resource limit: terminal leaves exceed max_leaves"
+   },
+   "mutations_rejected": 0,
+   "mutations_actual_failed_or_changed": 0,
+   "mutations_unexpectedly_accepted": 0,
+   "outcome": "PASS"
+  }
+ ]
+}

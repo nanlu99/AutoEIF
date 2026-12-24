@@ -1,0 +1,40 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "X 1",
+   "A",
+   "Y"
+  ],
+  "factors": [
+   {
+    "of": "X 1",
+    "given": [],
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "given": [
+     "X 1"
+    ],
+    "status": "known"
+   },
+   {
+    "of": "Y",
+    "given": [
+     "X 1",
+     "A"
+    ],
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "The treatment mechanism p(A | X) is known exactly, not estimated."
+  ]
+ }
+}

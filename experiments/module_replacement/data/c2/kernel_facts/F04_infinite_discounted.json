@@ -1,0 +1,50 @@
+{
+ "case": "F04_infinite_discounted",
+ "kind": "discounted_policy_value",
+ "model": "factorized",
+ "observation": [
+  "S",
+  "A",
+  "R",
+  "S_next"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.3680586814880371,
+ "raw": "(R_star - q(S_star, A_star) + v(S_next_star)/2)*eta(S_star, A_star)*w(S_star)",
+ "raw_srepr": "Mul(Add(Symbol('R_star', real=True), Mul(Integer(-1), Function('q')(Symbol('S_star', real=True), Symbol('A_star', real=True))), Mul(Rational(1, 2), Function('v')(Symbol('S_next_star', real=True)))), Function('eta')(Symbol('S_star', real=True), Symbol('A_star', real=True)), Function('w')(Symbol('S_star', real=True)))",
+ "compiled": "d_e(S_star, A_star)*(2*R_star + v(S_next_star) - 2*Expectation(R, Eq(S, S_star), Eq(A, A_star)) - Expectation(v(S_next), Eq(S, S_star), Eq(A, A_star)))/(2*f_S_A(S_star, A_star))",
+ "compiled_srepr": "Mul(Rational(1, 2), Function('d_e')(Symbol('S_star', real=True), Symbol('A_star', real=True)), Pow(Function('f_S_A')(Symbol('S_star', real=True), Symbol('A_star', real=True)), Integer(-1)), Add(Mul(Integer(2), Symbol('R_star', real=True)), Function('v')(Symbol('S_next_star', real=True)), Mul(Integer(-1), Integer(2), Expectation(Symbol('R', real=True), Equality(Symbol('S', real=True), Symbol('S_star', real=True)), Equality(Symbol('A', real=True), Symbol('A_star', real=True)))), Mul(Integer(-1), Expectation(Function('v')(Symbol('S_next', real=True)), Equality(Symbol('S', real=True), Symbol('S_star', real=True)), Equality(Symbol('A', real=True), Symbol('A_star', real=True))))))",
+ "raw_is_compiled": false,
+ "nuisance_names": [
+  "d_S",
+  "d_e",
+  "eta",
+  "nu0",
+  "pi_e",
+  "q",
+  "v",
+  "w"
+ ],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {
+  "f_S_A": {
+   "coordinates": [
+    "S",
+    "A"
+   ],
+   "modality": [
+    "continuous",
+    "discrete"
+   ],
+   "integrated_out": [
+    "R",
+    "S_next"
+   ],
+   "role": "partial_marginal_of_joint"
+  }
+ },
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

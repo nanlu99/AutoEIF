@@ -1,0 +1,12 @@
+{
+ "case": "F04_infinite_discounted",
+ "model": "Llama 3.1 70B",
+ "model_tag": "llama70b",
+ "rep": 0,
+ "seed": 100,
+ "raw_record_sha256": "ef6daceb09ec8be0466f6122723953b8ad8360c1bf4751597b2564b3bbcdc5ff",
+ "prompt_sha256": "19b521f78b5c42b00b73505e6c1fe02c08ccc17a272596abc90fb51676bb8cd2",
+ "finish_reason": "stop",
+ "raw_text": "{\"phi\": \"4*R_star - 2*Expectation(R, A_star, S_star) - 2*d_S(S_star)*eta(S_star, A_star) + 2*d_e(S_star, A_star)/(f_S_A(S_star, A_star)) - w(S_star)*q(S_star, A_star) + v(S_star) + 2*d_e(S_star, A_star)*Expectation(R + gamma*v(S_next), A_star, S_star)/(2*f_S_A(S_star, A_star)) - w(S_star)*Expectation(gamma*v(S_next), S_star) - d_e(S_star, A_star)*Expectation(v(S_next), A_star, S_star)/f_S_A(S_star, A_star)\" + d_e(S_star, A_star)*v(S_next_star)/f_S_A(S_star, A_star)}",
+ "phi": null
+}

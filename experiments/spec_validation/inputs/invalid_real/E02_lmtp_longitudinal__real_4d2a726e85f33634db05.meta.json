@@ -1,0 +1,7 @@
+{
+ "case": "E02_lmtp_longitudinal",
+ "violated_check": "from_dict|_ must be a list of _ pairs, in time order",
+ "src": "E02_lmtp_longitudinal__4d2a726e85f33634db05",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'estimand.stages' must be a list of [covariate, treatment] pairs, in time order"
+}

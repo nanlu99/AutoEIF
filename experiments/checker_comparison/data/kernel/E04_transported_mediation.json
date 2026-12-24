@@ -1,0 +1,469 @@
+{
+ "case": "E04_transported_mediation",
+ "correct": {
+  "cand_id": "E04_transported_mediation#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 278.4132559299469,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "transported_mediation",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "4e413c9878b7d28d1eb05a3cea97b57395dbd17b3fb904d1d2f2471c6b12d5eb",
+   "candidate_ir": "(+ (* (+ (* (+ (const -1/1) (nuisance c (const 1/1) (const 1/1) (obs Z) (obs M) (obs W))) (+ (const -1/1) (nuisance e (const 1/1) (obs M) (obs W))) (^ (+ (const -1/1) (nuisance g (const 1/1) (obs W))) -1) (^ (+ (const -1/1) (nuisance t (const 1/1))) -1) (^ (nuisance c (const 1/1) (const 1/1) (obs Z) (obs M) (obs W)) -1) (^ (nuisance e (const 1/1) (obs M) (obs W)) -1) (^ (nuisance r (obs Z) (const 1/1) (obs M) (obs W)) -1) (const -1/1) (nuisance b (const 1/1) (obs Z) (obs M) (obs W)) (nuisance q (obs Z) (const 1/1) (obs W))) (* (+ (const -1/1) (nuisance c (const 1/1) (const 1/1) (obs Z) (obs M) (obs W))) (+ (const -1/1) (nuisance e (const 1/1) (obs M) (obs W))) (^ (+ (const -1/1) (nuisance g (const 1/1) (obs W))) -1) (^ (+ (const -1/1) (nuisance t (const 1/1))) -1) (^ (nuisance c (const 1/1) (const 1/1) (obs Z) (obs M) (obs W)) -1) (^ (nuisance e (const 1/1) (obs M) (obs W)) -1) (^ (nuisance r (obs Z) (const 1/1) (obs M) (obs W)) -1) (nuisance q (obs Z) (const 1/1) (obs W)) (obs Y))) (obs A) (obs S)) (* (+ (* (+ (const -1/1) (nuisance g (const 1/1) (obs W))) (^ (+ (const -1/1) (nuisance t (const 1/1))) -1) (^ (nuisance g (const 1/1) (obs W)) -1) (const -1/1) (nuisance ubar (obs W))) (* (^ (+ (const -1/1) (nuisance t (const 1/1))) -1) (^ (nuisance g (const 1/1) (obs W)) -1) (const -1/1) (nuisance u (obs Z) (obs W))) (* (^ (+ (const -1/1) (nuisance t (const 1/1))) -1) (param psi_plug))) (+ (* (const -1/1) (obs S)) (const 1/1)) (obs A)) (* (+ (* (^ (+ (const -1/1) (nuisance g (const 1/1) (obs W))) -1) (^ (+ (const -1/1) (nuisance t (const 1/1))) -1) (const -1/1) (nuisance g (const 1/1) (obs W)) (nuisance ubar (obs W))) (* (^ (+ (const -1/1) (nuisance g (const 1/1) (obs W))) -1) (^ (+ (const -1/1) (nuisance t (const 1/1))) -1) (nuisance v (obs M) (obs W))) (* (^ (+ (const -1/1) (nuisance t (const 1/1))) -1) (param psi_plug))) (+ (* (const -1/1) (obs A)) (const 1/1)) (+ (* (const -1/1) (obs S)) (const 1/1))))",
+   "warnings": [
+    "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']"
+   ],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "UNSUPPORTED",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.01760416876585795,
+    "max_relative_error": 0.0029820120072339956
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "4e413c9878b7d28d1eb05a3cea97b57395dbd17b3fb904d1d2f2471c6b12d5eb"
+ },
+ "wrong": {
+  "E04_transported_mediation#ctl:bare_theta_centering": {
+   "outcome": "rejected_numerical",
+   "seconds": 207.4746057987213,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "transported_mediation",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "cbebfa4f60589039087fadffcb2bca1b0e9b675e4fd78f350379cbe39970762d",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 2's representer on some (population, treatment) cell. Usual causes: a bare \u2212\u03b8^T centring instead of 1{S=0}/P(S=0)(\u016b \u2212 \u03b8^T), the transport odds (1 \u2212 c)/c missing, a marginal intermediate-confounder law where the one given the mediator belongs, a held pseudo-outcome replaced by a conditional one, or the arms or the populations exchanged",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "271 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] E_P[phi] = 1.231e-04 != 0",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.004216 vs phi=0.001708 (err 2.429e-03, errors ['2.43e-03', '2.47e-03', '2.50e-03', '2.51e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.004216 vs phi=0.001708 (err 2.429e-03, errors ['2.43e-03', '2.47e-03', '2.50e-03', '2.51e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=0.004216 vs phi=0.001708 (err 2.429e-03, errors ['2.43e-03', '2.47e-03', '2.50e-03', '2.51e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=0.003461 vs phi=0.000944 (err 2.501e-03, errors ['2.50e-03', '2.51e-03', '2.52e-03', '2.52e-03'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.00012313762877093375,
+     "max_derivative_error": 0.01760416876585795,
+     "max_relative_error": 13.171775246386883
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "cbebfa4f60589039087fadffcb2bca1b0e9b675e4fd78f350379cbe39970762d",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "cbebfa4f60589039087fadffcb2bca1b0e9b675e4fd78f350379cbe39970762d",
+   "reused_pool_run": false
+  },
+  "E04_transported_mediation#ctl:theta_outside_indicator": {
+   "outcome": "rejected_numerical",
+   "seconds": 214.6339066028595,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "transported_mediation",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "be3ebf6a0b7268a5971d28ddbdad0245f7b8f64b0c0939ed1e623bbc24f4f25b",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 2's representer on some (population, treatment) cell. Usual causes: a bare \u2212\u03b8^T centring instead of 1{S=0}/P(S=0)(\u016b \u2212 \u03b8^T), the transport odds (1 \u2212 c)/c missing, a marginal intermediate-confounder law where the one given the mediator belongs, a held pseudo-outcome replaced by a conditional one, or the arms or the populations exchanged",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "977 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])",
+     "[uniform] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=0.000000 vs phi=1.000000 (err 1.000e+00, errors ['1.00e+00', '1.00e+00', '1.00e+00', '1.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 2.994964416335106,
+     "max_relative_error": 10089.193873090933
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "be3ebf6a0b7268a5971d28ddbdad0245f7b8f64b0c0939ed1e623bbc24f4f25b",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "be3ebf6a0b7268a5971d28ddbdad0245f7b8f64b0c0939ed1e623bbc24f4f25b",
+   "reused_pool_run": false
+  },
+  "E04_transported_mediation#ctl:missing_1_over_t": {
+   "outcome": "rejected_numerical",
+   "seconds": 211.100567817688,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "transported_mediation",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "90a69e669b3ff29130cb39bd3fd677c7f4a694ec7d63c9bf294f9c260679d00a",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 2's representer on some (population, treatment) cell. Usual causes: a bare \u2212\u03b8^T centring instead of 1{S=0}/P(S=0)(\u016b \u2212 \u03b8^T), the transport odds (1 \u2212 c)/c missing, a marginal intermediate-confounder law where the one given the mediator belongs, a held pseudo-outcome replaced by a conditional one, or the arms or the populations exchanged",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "351 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=-4.000716 vs phi=-2.000000 (err 2.001e+00, errors ['2.05e+00', '2.01e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=4.000716 vs phi=2.000000 (err 2.001e+00, errors ['2.05e+00', '2.01e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-4.000716 vs phi=-2.000000 (err 2.001e+00, errors ['2.05e+00', '2.01e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(2, 1)): dPsi/dt=4.000716 vs phi=2.000000 (err 2.001e+00, errors ['2.05e+00', '2.01e+00', '2.00e+00', '2.00e+00'])",
+     "[uniform] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(2, 1), Fraction(0, 1)): dPsi/dt=-4.000716 vs phi=-2.000000 (err 2.001e+00, errors ['2.05e+00', '2.01e+00', '2.00e+00', '2.00e+00'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 11.6278314136363,
+     "max_relative_error": 2.9882447973044517
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "90a69e669b3ff29130cb39bd3fd677c7f4a694ec7d63c9bf294f9c260679d00a",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "90a69e669b3ff29130cb39bd3fd677c7f4a694ec7d63c9bf294f9c260679d00a",
+   "reused_pool_run": false
+  },
+  "E04_transported_mediation#ctl:no_transport_odds": {
+   "outcome": "rejected_numerical",
+   "seconds": 239.0904998779297,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "transported_mediation",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "cce8b43aeb113a0071b5999c06b836bad03cb26ee5e660ce4541d21f76c87a1d",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 2's representer on some (population, treatment) cell. Usual causes: a bare \u2212\u03b8^T centring instead of 1{S=0}/P(S=0)(\u016b \u2212 \u03b8^T), the transport odds (1 \u2212 c)/c missing, a marginal intermediate-confounder law where the one given the mediator belongs, a held pseudo-outcome replaced by a conditional one, or the arms or the populations exchanged",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "81 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=-0.706733 vs phi=-4.654086 (err 3.942e+00, errors ['3.94e+00', '3.95e+00', '3.95e+00', '3.95e+00'])",
+     "[skewed] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=-0.002458 vs phi=-0.016188 (err 1.371e-02, errors ['1.37e-02', '1.37e-02', '1.37e-02', '1.37e-02'])",
+     "[skewed] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=0.701816 vs phi=4.621710 (err 3.914e+00, errors ['3.91e+00', '3.92e+00', '3.92e+00', '3.92e+00'])",
+     "[skewed] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=-0.885517 vs phi=-5.367777 (err 4.475e+00, errors ['4.48e+00', '4.48e+00', '4.48e+00', '4.48e+00'])",
+     "[skewed] point_mass at (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=-0.003033 vs phi=-0.018383 (err 1.533e-02, errors ['1.53e-02', '1.53e-02', '1.53e-02', '1.54e-02'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 4.892029349671134,
+     "max_relative_error": 0.846902949991896
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "cce8b43aeb113a0071b5999c06b836bad03cb26ee5e660ce4541d21f76c87a1d",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "cce8b43aeb113a0071b5999c06b836bad03cb26ee5e660ce4541d21f76c87a1d",
+   "reused_pool_run": false
+  },
+  "E04_transported_mediation#ctl:mediator_given_Z": {
+   "outcome": "rejected_numerical",
+   "seconds": 219.88873291015625,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "",
+    "error": "",
+    "route_unsupported_reason": "proof route 'transported_mediation' cannot render this candidate: the candidate contains a node of type EventCondExp that the proof route has no Lean rendering for [LEAN_RENDER_UNSUPPORTED_EVENTCONDEXP]",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "4885fb14ff857d2d0b59834c7acf6078645f7b822811d47689aa27712b673895",
+    "candidate_ir": "",
+    "warnings": [
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "27 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.004266 vs phi=0.004207 (err 3.638e-05, errors ['3.64e-05', '5.96e-05', '5.95e-05', '5.95e-05'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.004266 vs phi=0.004207 (err 3.638e-05, errors ['3.64e-05', '5.96e-05', '5.95e-05', '5.95e-05'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=0.004266 vs phi=0.004207 (err 3.638e-05, errors ['3.64e-05', '5.96e-05', '5.95e-05', '5.95e-05'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=0.004266 vs phi=0.004207 (err 3.638e-05, errors ['3.64e-05', '5.96e-05', '5.95e-05', '5.95e-05'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=0.004266 vs phi=0.004207 (err 3.638e-05, errors ['3.64e-05', '5.96e-05', '5.95e-05', '5.95e-05'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.01760416876585795,
+     "max_relative_error": 0.009833148755615521
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": null,
+    "formal_reason": null,
+    "formal_type_checked": null,
+    "formal_artifact_path": null,
+    "certification_basis": null,
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "4885fb14ff857d2d0b59834c7acf6078645f7b822811d47689aa27712b673895",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "4885fb14ff857d2d0b59834c7acf6078645f7b822811d47689aa27712b673895",
+   "reused_pool_run": false
+  },
+  "E04_transported_mediation#ctl:arms_swapped": {
+   "outcome": "rejected_numerical",
+   "seconds": 231.0223684310913,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "transported_mediation",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "2cdd0862a3e52645d9ea9ce124e762e5192212b9fd8ec925fa2494b2b0b2c95e",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 2's representer on some (population, treatment) cell. Usual causes: a bare \u2212\u03b8^T centring instead of 1{S=0}/P(S=0)(\u016b \u2212 \u03b8^T), the transport odds (1 \u2212 c)/c missing, a marginal intermediate-confounder law where the one given the mediator belongs, a held pseudo-outcome replaced by a conditional one, or the arms or the populations exchanged",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "163 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] E_P[phi] = -5.053e-06 != 0",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.004216 vs phi=0.006007 (err 1.791e-03, errors ['1.87e-03', '1.83e-03', '1.80e-03', '1.79e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.004216 vs phi=0.006007 (err 1.791e-03, errors ['1.87e-03', '1.83e-03', '1.80e-03', '1.79e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=0.004216 vs phi=0.006007 (err 1.791e-03, errors ['1.87e-03', '1.83e-03', '1.80e-03', '1.79e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=0.003461 vs phi=0.006007 (err 2.546e-03, errors ['2.56e-03', '2.55e-03', '2.55e-03', '2.55e-03'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 5.052732801889709e-06,
+     "max_derivative_error": 0.01760416876585795,
+     "max_relative_error": 9.534831485541675
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "2cdd0862a3e52645d9ea9ce124e762e5192212b9fd8ec925fa2494b2b0b2c95e",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "2cdd0862a3e52645d9ea9ce124e762e5192212b9fd8ec925fa2494b2b0b2c95e",
+   "reused_pool_run": false
+  },
+  "E04_transported_mediation#ctl:known_target_laws": {
+   "outcome": "rejected_numerical",
+   "seconds": 246.24187088012695,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "transported_mediation",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "6298e0464c161930fb0fdb71bb83caef1d95a2032f4fc49d7357801e98126352",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not Theorem 2's representer on some (population, treatment) cell. Usual causes: a bare \u2212\u03b8^T centring instead of 1{S=0}/P(S=0)(\u016b \u2212 \u03b8^T), the transport odds (1 \u2212 c)/c missing, a marginal intermediate-confounder law where the one given the mediator belongs, a held pseudo-outcome replaced by a conditional one, or the arms or the populations exchanged",
+     "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'transported_mediation'; supported: ['cdf', 'constant', 'covariance', 'estimating_equation', 'expected_conditional_variance', 'iterated_mean', 'mean', 'moment', 'polynomial_moment', 'ratio_of_means', 'variance']",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "162 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "UNSUPPORTED",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)): dPsi/dt=0.004216 vs phi=0.000000 (err 4.137e-03, errors ['4.14e-03', '4.18e-03', '4.20e-03', '4.22e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)): dPsi/dt=0.004216 vs phi=0.000000 (err 4.137e-03, errors ['4.14e-03', '4.18e-03', '4.20e-03', '4.22e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(2, 1)): dPsi/dt=0.004216 vs phi=0.000000 (err 4.137e-03, errors ['4.14e-03', '4.18e-03', '4.20e-03', '4.22e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)): dPsi/dt=0.003461 vs phi=0.000000 (err 3.444e-03, errors ['3.44e-03', '3.45e-03', '3.46e-03', '3.46e-03'])",
+     "[skewed] point_mass at (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)): dPsi/dt=0.003461 vs phi=0.000000 (err 3.444e-03, errors ['3.44e-03', '3.45e-03', '3.46e-03', '3.46e-03'])"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.01760416876585795,
+     "max_relative_error": 0.004243219224136288
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL"
+     ],
+     "candidate_sha256": "6298e0464c161930fb0fdb71bb83caef1d95a2032f4fc49d7357801e98126352",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "6298e0464c161930fb0fdb71bb83caef1d95a2032f4fc49d7357801e98126352",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

@@ -1,0 +1,7 @@
+{
+ "case": "E08_stochastic_dose_response",
+ "violated_check": "from_dict|_ must be a non-empty string",
+ "src": "E08_stochastic_dose_response__5426b9baed2b4b044684",
+ "model": "Llama 3.1 8B",
+ "orig_detail": "the translated specification is not valid: 'estimand.of' must be a non-empty string"
+}

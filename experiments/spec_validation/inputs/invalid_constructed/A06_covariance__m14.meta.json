@@ -1,0 +1,6 @@
+{
+ "case": "A06_covariance",
+ "violated_check": "from_dict|_ and _ must differ; for Cov(Y,Y) use estimand kind _",
+ "intended": "wrong_role",
+ "desc": "estimand.other := Y (same coordinate in two roles)"
+}

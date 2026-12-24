@@ -1,0 +1,77 @@
+{
+ "spec_file": "ref_specs/C01_cox_beta_ift__w_scale.json",
+ "complete": true,
+ "spec": {
+  "_comment": "SUPERSEDED reference of C01 (hazard-ratio scale, w = e^beta; candidate phi_w = w * phi_beta). Kept as a record only: it is not the reference of any arm and not an accepted alternate; a translation of this form is a different problem than the beta-scale reference of data/ref_specs/C01_cox_beta_ift.json.",
+  "estimand": {
+   "kind": "cox_score_root",
+   "time": "T",
+   "event": "Delta",
+   "covariate": "X",
+   "parameter": "w"
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "T",
+    "Delta",
+    "X"
+   ]
+  }
+ },
+ "seconds": 554.5476353168488,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "cox_score_root",
+ "candidate_sha": "326c3d96d208e4fb3a592047e0bff281e57818cb7b83663aafb2412d12621293",
+ "derivative_sha": "326c3d96d208e4fb3a592047e0bff281e57818cb7b83663aafb2412d12621293",
+ "candidate_sympy": "(-Delta_star*X_star*S0(T_star) + Delta_star*S1(T_star) - S0(T_star)*kappa(T_star, X_star))/(Expectation(-Delta*S2(T)/(w*S0(T)) + Delta*S1(T)**2/(w*S0(T)**2))*S0(T_star))",
+ "candidate_latex": "\\frac{- \\Delta_{star} X_{star} S_{0}{\\left(T_{star} \\right)} + \\Delta_{star} S_{1}{\\left(T_{star} \\right)} - S_{0}{\\left(T_{star} \\right)} \\kappa{\\left(T_{star},X_{star} \\right)}}{\\mathbb{E}\\!\\left[- \\frac{\\Delta S_{2}{\\left(T \\right)}}{w S_{0}{\\left(T \\right)}} + \\frac{\\Delta S_{1}^{2}{\\left(T \\right)}}{w S_{0}^{2}{\\left(T \\right)}}\\right] S_{0}{\\left(T_{star} \\right)}}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "continuous numerical verification not attempted: no continuous \u03a8 evaluator for estimand kind 'cox_score_root'; the continuous layer covers these estimand kinds: cdf, constant, covariance, estimating_equation, expected_conditional_variance, iterated_mean, mean, moment, polynomial_moment, ratio_of_means, variance"
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "Certified relative to the compiled derivative, whose representer is built from the estimand; \u03a8 \u2192 D\u03a8 is the compiler's symbolic step, not proved in this certificate.",
+   "The Jacobian is not an input: it is Mathlib's derivative of the estimand's score functional, computed from the risk-set definitions (hasDerivAt_scoreFun). The numerator is the distribution derivative along the tilted laws (1 + \u03c4s)\u00b7P, through the risk-set nuisance derivatives and Fubini (hasDerivAt_tiltScoreFun); the certificate's autoeif_derivative_partials states \u27eahRepr, s\u27eb = \u2212\u2202_\u03c4\u03a8/\u2202_w\u03a8 for every bounded measurable s (on the log scale, estimand.scale = 'log', \u2202_\u03b2 of \u03b2 \u21a6 \u03a8(e^\u03b2) = w\u00b7\u2202_w\u03a8, by the chain rule through exp). Only the implicit-function step is not proved.",
+   "The target is the hazard ratio w = e^\u03b2 by default, NOT the Cox coefficient \u03b2: its influence function is w\u00b7\u03c6_\u03b2. The coefficient \u03b2 = log w is the 'log' scale, whose certificate is this one composed with the derivative of log (representer hRepr_w / w; Contrast.isEfficientInfluenceFunction_smul).",
+   "The candidate is bound almost surely (Lean's x/0 = 0 differs on the null set {S0(T) = 0}); CandidateIF.toL2ZeroMean_eq_of_aeEq makes that exactly enough.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled (binding: EQUAL). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; nuisance atoms S0, S1, S2, kappa identified BY NAME within the typed kind's builder vocabulary (no definition check for this route)."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

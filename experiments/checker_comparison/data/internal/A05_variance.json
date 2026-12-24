@@ -1,0 +1,56 @@
+{
+ "case": "A05_variance",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A05_variance#sys",
+  "ir": "(+ (* (E (+ (* (E (obs Y)) (const -2/1) (obs Y)) (^ (E (obs Y)) 2) (^ (obs Y) 2))) (const -1/1)) (* (E (obs Y)) (const -2/1) (obs Y)) (^ (E (obs Y)) 2) (^ (obs Y) 2))",
+  "ir_sha": "baf18057666fa52225c108042fa8ce76787cd896d7161ee5d3730ee1deea03da",
+  "run_candidate_sha": "baf18057666fa52225c108042fa8ce76787cd896d7161ee5d3730ee1deea03da",
+  "same_as_run_candidate": true,
+  "latex": "Y_{star}^{2} - 2 Y_{star} \\mathbb{E}\\!\\left[Y\\right] + \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2} - \\mathbb{E}\\!\\left[Y^{2} - 2 Y \\mathbb{E}\\!\\left[Y\\right] + \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2}\\right]",
+  "sstr": "Y_star**2 - 2*Y_star*Expectation(Y) + Expectation(Y)**2 - Expectation(Y**2 - 2*Y*Expectation(Y) + Expectation(Y)**2)",
+  "text_sha256": "9f255edbe4d5acea7cd590c4f8241be70b734c11f4ca079c5f04e0fe2d57e0b7",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A05_variance#ctl:uncentered_square",
+   "key": "c9b64b56f300db29ff1b",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(^ (+ (* (E (obs Y)) (const -1/1)) (obs Y)) 2)",
+   "ir_sha": "68cb22ecb0e0292f8fa8415c84009e485fe206cadda6efbfe11a3074441e5550",
+   "latex": "\\left(Y_{star} - \\mathbb{E}\\!\\left[Y\\right]\\right)^{2}",
+   "sstr": "(Y_star - Expectation(Y))**2",
+   "text_sha256": "63eeccf745c7d24bc20c4b8b858c78466648c273db18195cd8c38acab5e0d5f4"
+  },
+  {
+   "cand_id": "A05_variance#ctl:missing_mean_term_Y2_minus_EY2",
+   "key": "8faa6942f313bc7be146",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (^ (obs Y) 2)) (const -1/1)) (^ (obs Y) 2))",
+   "ir_sha": "642c49913e2d0c296d94b4e78e8f45a2d85e405af2c241cdc41875e53be44d2b",
+   "latex": "Y_{star}^{2} - \\mathbb{E}\\!\\left[Y^{2}\\right]",
+   "sstr": "Y_star**2 - Expectation(Y**2)",
+   "text_sha256": "9161a7c68f0aa78c081650e70021dd53bc83f72b3b08d5fb1f03292b708a43fd"
+  },
+  {
+   "cand_id": "A05_variance#ctl:sign_flipped_mean_term",
+   "key": "3a5f4a8a09f0ebae29c3",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": false,
+   "ir": "(+ (* (+ (* (E (obs Y)) (const -2/1)) (* (const 2/1) (obs Y))) (E (obs Y))) (* (E (^ (obs Y) 2)) (const -1/1)) (^ (obs Y) 2))",
+   "ir_sha": "d999670d020a027bc54f9d149bb2d9e888bb7f1e1c784147f3b9f78bf9f73df9",
+   "latex": "Y_{star}^{2} + \\left(2 Y_{star} - 2 \\mathbb{E}\\!\\left[Y\\right]\\right) \\mathbb{E}\\!\\left[Y\\right] - \\mathbb{E}\\!\\left[Y^{2}\\right]",
+   "sstr": "Y_star**2 + (2*Y_star - 2*Expectation(Y))*Expectation(Y) - Expectation(Y**2)",
+   "text_sha256": "01285b3dbd0c131d281d358c521c69bf19e281c1979dff2deac42de5ac472c3e"
+  }
+ ]
+}

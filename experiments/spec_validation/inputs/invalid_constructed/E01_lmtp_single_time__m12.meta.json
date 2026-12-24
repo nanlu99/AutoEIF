@@ -1,0 +1,6 @@
+{
+ "case": "E01_lmtp_single_time",
+ "violated_check": "from_dict|unknown estimand fields: _",
+ "intended": "unknown_field",
+ "desc": "estimand.bogus added"
+}

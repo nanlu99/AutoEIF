@@ -1,0 +1,6 @@
+{
+ "case": "B03_frangakis_mar_mean_typed",
+ "violated_check": "from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitting the field means _)",
+ "intended": "bad_spec_version",
+ "desc": "spec_version := 2"
+}

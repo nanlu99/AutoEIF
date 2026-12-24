@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="6.361" timestamp="2026-12-23T19:10:11.285958-05:00" hostname="node"><testcase classname="benchmarks.regression_suite.runner.test_registered_cases" name="test_frozen_variant[S2F16]" time="6.160" /></testsuite></testsuites>

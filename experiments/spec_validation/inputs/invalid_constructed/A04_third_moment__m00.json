@@ -1,0 +1,16 @@
+{
+ "estimand": {
+  "kind": "moment",
+  "power": 3
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^6] < infinity, so the influence function is square-integrable."
+  ]
+ }
+}

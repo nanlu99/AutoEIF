@@ -1,0 +1,7 @@
+{
+ "case": "E06_lmtp_shift_continuous",
+ "violated_check": "from_dict|_ must be a number, got dict",
+ "src": "E06_lmtp_shift_continuous__310233ae9f5ce3562de1",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'estimand.delta' must be a number, got dict"
+}

@@ -1,0 +1,72 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_longitudinal",
+  "outcome": "Y",
+  "stages": [
+   [
+    "L1",
+    "A1"
+   ],
+   [
+    "L2",
+    "A2"
+   ]
+  ],
+  "policy": [
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "L1",
+   "A1",
+   "L2",
+   "A2",
+   "Y"
+  ]
+ }
+}

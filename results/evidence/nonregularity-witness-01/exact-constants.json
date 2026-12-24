@@ -1,0 +1,44 @@
+{
+  "scope": "Independent exact constants for an explicitly stated continuous-normal submodel. Target identities manually matched to fixture definitions; not machine proof or an automatic route bound to engine output. Does not assert nonregularity at every law.",
+  "baseline_targets": {
+    "E05": "3/8",
+    "E07": "1/2"
+  },
+  "kernel": "(1 - u**2)**2",
+  "score_norm_squared": "256/315",
+  "below_half_integral": "8/15",
+  "derivatives": {
+    "E05": "8*sqrt(h)/15 + 1/(2*sqrt(h))",
+    "E07": "1/sqrt(h)"
+  },
+  "rows": [
+    {
+      "h": "1/4",
+      "score_norm_squared": "256/315",
+      "E05_derivative": "19/15",
+      "E07_derivative": "2"
+    },
+    {
+      "h": "1/16",
+      "score_norm_squared": "256/315",
+      "E05_derivative": "32/15",
+      "E07_derivative": "4"
+    },
+    {
+      "h": "1/64",
+      "score_norm_squared": "256/315",
+      "E05_derivative": "61/15",
+      "E07_derivative": "8"
+    },
+    {
+      "h": "1/256",
+      "score_norm_squared": "256/315",
+      "E05_derivative": "241/30",
+      "E07_derivative": "16"
+    }
+  ],
+  "input_fixture_sha256": {
+    "benchmarks/literature_eif/specs/E05_lmtp_threshold_negative.py": "b2336a1a697018e146cc0db5dd4478bf56e2e2d79ba0255e5916263671d9adcf",
+    "benchmarks/literature_eif/specs/E07_dose_response_point_negative.py": "e6a2b19a0dfbbad08cd2e2b4dd7c8e674487bd6453f52b6d68a39309baeeedb3"
+  }
+}

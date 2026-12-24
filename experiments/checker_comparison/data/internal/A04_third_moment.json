@@ -1,0 +1,56 @@
+{
+ "case": "A04_third_moment",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A04_third_moment#sys",
+  "ir": "(+ (* (E (^ (obs Y) 3)) (const -1/1)) (^ (obs Y) 3))",
+  "ir_sha": "5d96f8be1b590835574000921318ce6dd55a760dffcbb2cf4a0900caa4509213",
+  "run_candidate_sha": "5d96f8be1b590835574000921318ce6dd55a760dffcbb2cf4a0900caa4509213",
+  "same_as_run_candidate": true,
+  "latex": "Y_{star}^{3} - \\mathbb{E}\\!\\left[Y^{3}\\right]",
+  "sstr": "Y_star**3 - Expectation(Y**3)",
+  "text_sha256": "1837a413791566fc8a6cf6819225bc230656ef398b8aa43c75de4b25690b90f1",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A04_third_moment#ctl:uncentered_Y3",
+   "key": "a6650eadfcf7142687ba",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(^ (obs Y) 3)",
+   "ir_sha": "8bfaaced281bad7000b01f2fcff0c66fb0b07fed13dda520155081f82e456ad6",
+   "latex": "Y_{star}^{3}",
+   "sstr": "Y_star**3",
+   "text_sha256": "936febcd48db49a51111b303cee102887cb20ed0cf87ed0c1bb33b98e084e2d5"
+  },
+  {
+   "cand_id": "A04_third_moment#ctl:cubed_mean_delta",
+   "key": "7f09d93aa33ca6e54dfd",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": false,
+   "ir": "(* (+ (* (E (obs Y)) (const -3/1)) (* (const 3/1) (obs Y))) (^ (E (obs Y)) 2))",
+   "ir_sha": "8aa7a8b678f5db08ce9a2c2467e923985b6e5130a5eacd6e2671c695d7dc977a",
+   "latex": "\\left(3 Y_{star} - 3 \\mathbb{E}\\!\\left[Y\\right]\\right) \\left(\\mathbb{E}\\!\\left[Y\\right]\\right)^{2}",
+   "sstr": "(3*Y_star - 3*Expectation(Y))*Expectation(Y)**2",
+   "text_sha256": "3d24f046d4e6eabe5001ab3259b3489bdc28caac0179d38f0fff4463b378a6b0"
+  },
+  {
+   "cand_id": "A04_third_moment#ctl:central_third_moment_confusion",
+   "key": "4c7f1dc7e978474ecb12",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (^ (+ (* (E (obs Y)) (const -1/1)) (obs Y)) 3)) (const -1/1)) (^ (+ (* (E (obs Y)) (const -1/1)) (obs Y)) 3))",
+   "ir_sha": "3b7b5b75ec37628a9e360c0182f3a75daf9ff6099d590e01e0e55ce3d768705e",
+   "latex": "\\left(Y_{star} - \\mathbb{E}\\!\\left[Y\\right]\\right)^{3} - \\mathbb{E}\\!\\left[\\left(Y - \\mathbb{E}\\!\\left[Y\\right]\\right)^{3}\\right]",
+   "sstr": "(Y_star - Expectation(Y))**3 - Expectation((Y - Expectation(Y))**3)",
+   "text_sha256": "7429cd529da9dc878838dd781e9da20943eea4cd893a8b389a666f240bb80c88"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "case": "A10_mar_mean",
+ "violated_check": "from_dict|model.structured_assumptions_.outcome=_ is not among model.observation _",
+ "src": "A10_mar_mean__67c602b904582e54aa5b",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[0].outcome='Y' is not among model.observation ['R', 'RY', 'Z']"
+}

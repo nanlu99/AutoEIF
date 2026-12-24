@@ -1,0 +1,56 @@
+{
+ "case": "A09_quantile",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "A09_quantile#sys",
+  "ir": "(* (+ (* (const -3/1) (step (+ (* (const -1/1) (obs Y)) (param q)))) (const 1/1)) (^ (density Y (param q)) -1) (const 1/3))",
+  "ir_sha": "02a211cd87143b917d83a5620ba43b67c69b6c0521692013d22d7c7f12a6bbc6",
+  "run_candidate_sha": "02a211cd87143b917d83a5620ba43b67c69b6c0521692013d22d7c7f12a6bbc6",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{1 - 3 \\theta\\left(- Y_{star} + q, 1\\right)}{3 f_{Y}{\\left(q \\right)}}",
+  "sstr": "(1 - 3*Heaviside(-Y_star + q, 1))/(3*f_Y(q))",
+  "text_sha256": "5e0d13c1d8f9717df3b968123ee5ccf5e9dd7c1e8a6157b2b36b014a7cb93ff4",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "A09_quantile#ctl:sign_flipped_quantile",
+   "key": "8abd65f470865fd3680b",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (const -1/3) (step (+ (* (const -1/1) (obs Y)) (param q)))) (^ (density Y (param q)) -1))",
+   "ir_sha": "13f7486e7c427734a56818f09caaa492be4bee70f551775048fce38a45a41647",
+   "latex": "\\frac{\\theta\\left(- Y_{star} + q, 1\\right) - \\frac{1}{3}}{f_{Y}{\\left(q \\right)}}",
+   "sstr": "(Heaviside(-Y_star + q, 1) - 1/3)/f_Y(q)",
+   "text_sha256": "5e9833ea6bd85f8060d12694891188b4f0d4e7b63e0fa1c5657679d8f2286852"
+  },
+  {
+   "cand_id": "A09_quantile#ctl:missing_density",
+   "key": "cf9d076a4da69763fec9",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (const -1/1) (step (+ (* (const -1/1) (obs Y)) (param q)))) (const 1/3))",
+   "ir_sha": "b9ea52901587d18adb1d7eb19db45843007f2112a60d9d50f4bb920d3731aeba",
+   "latex": "\\frac{1}{3} - \\theta\\left(- Y_{star} + q, 1\\right)",
+   "sstr": "1/3 - Heaviside(-Y_star + q, 1)",
+   "text_sha256": "2341f2a4132cf4b670e8442719e88232185dd4f0890e972fe16060e90a173124"
+  },
+  {
+   "cand_id": "A09_quantile#ctl:uncentered_indicator_over_density",
+   "key": "d3456962ad58907b1b80",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (^ (density Y (param q)) -1) (const -1/1) (step (+ (* (const -1/1) (obs Y)) (param q))))",
+   "ir_sha": "f448e16c211f5c54ab3a1a3217e184c709af43d7dbbdde4bcce1f5246190c8b1",
+   "latex": "- \\frac{\\theta\\left(- Y_{star} + q, 1\\right)}{f_{Y}{\\left(q \\right)}}",
+   "sstr": "-Heaviside(-Y_star + q, 1)/f_Y(q)",
+   "text_sha256": "4f59a0219c71bd4dc5f6020358cab7dcd781d872c41dbe01214b293f0314cecf"
+  }
+ ]
+}

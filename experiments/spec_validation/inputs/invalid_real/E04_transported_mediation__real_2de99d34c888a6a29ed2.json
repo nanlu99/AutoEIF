@@ -1,0 +1,46 @@
+{
+ "estimand": {
+  "kind": "transported_mediation",
+  "population": "S",
+  "covariate": "W",
+  "treatment": "A",
+  "intermediate": "Z",
+  "mediator": "M",
+  "outcome": "SY"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "S",
+   "W",
+   "A",
+   "Z",
+   "M",
+   "SY"
+  ],
+  "assumptions": [
+   "E_P[S\\,Y^2] < ∞",
+   "P(S = 0) > 0",
+   "P(A = a ∧ (A = a&#39;, W, S = 0)) ≥ c",
+   "P(S = 1 ∧ (A = a&#39;, W, Z, M)) ≥ c"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "other",
+    "text": "E_P[S\\,Y^2] < ∞"
+   },
+   {
+    "kind": "other",
+    "text": "P(S = 0) > 0"
+   },
+   {
+    "kind": "other",
+    "text": "P(A = a \\u2227 (A = a&#39;, W, S = 0)) > c"
+   },
+   {
+    "kind": "other",
+    "text": "P(S = 1 \\u2227 (A = a&#39;, W, Z, M)) > c"
+   }
+  ]
+ }
+}

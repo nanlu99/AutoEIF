@@ -1,0 +1,32 @@
+{
+ "case": "C02_cox_beta_score_operator",
+ "kind": "cox_ph_score_operator",
+ "model": "cox_proportional_hazards",
+ "observation": [
+  "Y",
+  "Delta",
+  "Z"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.6228935718536377,
+ "raw": "(Delta_star*Z_star - Delta_star*L1(Y_star, theta)/L0(Y_star, theta) + Integral((-Z_star*L0(_t, theta) + L1(_t, theta))*dLambda(_t)*exp(Z_star*theta)/L0(_t, theta), (_t, 0, Y_star)))/Integral((L0(_t, theta)*L2(_t, theta) - L1(_t, theta)**2)*dLambda(_t)/L0(_t, theta), (_t, 0, oo))",
+ "raw_srepr": "Mul(Add(Mul(Symbol('Delta_star', real=True), Symbol('Z_star', real=True)), Mul(Integer(-1), Symbol('Delta_star', real=True), Pow(Function('L0')(Symbol('Y_star', real=True), Symbol('theta', real=True)), Integer(-1)), Function('L1')(Symbol('Y_star', real=True), Symbol('theta', real=True))), Integral(Mul(Add(Mul(Integer(-1), Symbol('Z_star', real=True), Function('L0')(Dummy('t', positive=True, dummy_index=5954260), Symbol('theta', real=True))), Function('L1')(Dummy('t', positive=True, dummy_index=5954260), Symbol('theta', real=True))), Pow(Function('L0')(Dummy('t', positive=True, dummy_index=5954260), Symbol('theta', real=True)), Integer(-1)), Function('dLambda')(Dummy('t', positive=True, dummy_index=5954260)), exp(Mul(Symbol('Z_star', real=True), Symbol('theta', real=True)))), Tuple(Dummy('t', positive=True, dummy_index=5954260), Integer(0), Symbol('Y_star', real=True)))), Pow(Integral(Mul(Add(Mul(Function('L0')(Dummy('t', positive=True, dummy_index=5954261), Symbol('theta', real=True)), Function('L2')(Dummy('t', positive=True, dummy_index=5954261), Symbol('theta', real=True))), Mul(Integer(-1), Pow(Function('L1')(Dummy('t', positive=True, dummy_index=5954261), Symbol('theta', real=True)), Integer(2)))), Pow(Function('L0')(Dummy('t', positive=True, dummy_index=5954261), Symbol('theta', real=True)), Integer(-1)), Function('dLambda')(Dummy('t', positive=True, dummy_index=5954261))), Tuple(Dummy('t', positive=True, dummy_index=5954261), Integer(0), oo)), Integer(-1)))",
+ "compiled": null,
+ "compiled_srepr": null,
+ "raw_is_compiled": false,
+ "nuisance_names": [
+  "L0",
+  "L1",
+  "L2"
+ ],
+ "param_names": [
+  "theta"
+ ],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [
+  "Lambda"
+ ],
+ "tangent_projection": false,
+ "conditions": []
+}

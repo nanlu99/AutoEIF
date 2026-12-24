@@ -1,0 +1,1 @@
+(+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step (+ (* (const -1/1) (obs Y)) (const 1/2))))

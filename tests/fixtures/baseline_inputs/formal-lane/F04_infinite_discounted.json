@@ -1,0 +1,128 @@
+{
+ "_compacted": "fields read by scripts/coverage_table.py kept; raw_output truncated; hostnames and paths, traceback, profile, phase timings and full Lean text dropped",
+ "_shard_provenance": {
+  "commit": "d7fb490ecac8d3bf01a0f46b19e8acf38772064a",
+  "commit_short": "d7fb490e",
+  "dirty": true,
+  "measured_at": "2026-12-05T22:42:13+00:00",
+  "tree_digest": "2580e6ae1a7b1431"
+ },
+ "benchmark_id": "F04_infinite_discounted",
+ "comparison_status": "EXACT_REFERENCE_FORM",
+ "declared_entry_surface": "mdp",
+ "entry_surface": "mdp",
+ "environment": {
+  "lean": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "python": "3.11.13",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "sympy": "1.14.0"
+ },
+ "equivalence_level": "A",
+ "error": "",
+ "expression_size": {
+  "chars": 77,
+  "nodes": 17,
+  "ops": 9
+ },
+ "family": "F",
+ "formal": {
+  "bound_certificate": true,
+  "candidate_bound": true,
+  "candidate_sha": "d851a9ed03c2742104781c5f2f7acd3f14ec351f57e7dc055dc89d00c09dd516",
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "derivative_bound": true,
+  "lean": {
+   "candidate_bound": true,
+   "derivative_bound": true,
+   "status": "VERIFIED"
+  },
+  "lifted_from_dsl": {
+   "alignment": {
+    "aligned": true,
+    "difference": "0",
+    "identities": [
+     "none needed: both derivations print the same names"
+    ]
+   },
+   "checks": [
+    "structure: the discounted value of the declared-Fixed policy pi_e(action, state) from the declared-Fixed initial law nu0, reward the coordinate R, \u03b3 = 1/2, the paper's normalisation 1 \u2212 \u03b3; the registry is the transition (S, A, R, S_next) in order (lebesgue state reference measure); model M3 as declared by the estimand",
+    "functional: compiler.lower(target) and the lowered Bellman operator (v held) of the typed kind's estimand equal this estimand's, up to bound-variable names"
+   ],
+   "spec": {
+    "estimand": {
+     "action": "A",
+     "gamma": "1/2",
+     "initial_law": "nu0",
+     "kind": "discounted_policy_value",
+     "next_state": "S_next",
+     "policy": "pi_e",
+     "reward": "R",
+     "state": "S",
+     "state_measure": "lebesgue"
+    },
+    "model": {
+     "conditional_independence": "declared",
+     "factors": [
+      {
+       "given": [],
+       "of": "S",
+       "status": "unrestricted"
+      },
+      {
+       "given": [
+        "S"
+       ],
+       "of": "A",
+       "status": "unrestricted"
+      },
+      {
+       "given": [
+        "S",
+        "A"
+       ],
+       "of": "R",
+       "status": "unrestricted"
+      },
+      {
+       "given": [
+        "S",
+        "A"
+       ],
+       "of": "S_next",
+       "status": "unrestricted"
+      }
+     ],
+     "kind": "factorized",
+     "observation": [
+      "S",
+      "A",
+      "R",
+      "S_next"
+     ]
+    }
+   }
+  },
+  "pipeline_numerical": {
+   "continuous": null,
+   "finite": "PASS"
+  },
+  "reason": "",
+  "retained_derivative_bound": true,
+  "route": "discounted_policy_value",
+  "route_unsupported_reason": "",
+  "template_certificate": false,
+  "verdict": "FORMALLY_VERIFIED"
+ },
+ "formal_status": "FORMALLY_VERIFIED",
+ "lane": "formal",
+ "numerical": {
+  "max_abs_difference": 0.0
+ },
+ "numerical_status": "PASS",
+ "raw_output": "(R_star - q(S_star, A_star) + v(S_next_star)/2)*eta(S_star, A_star)*w(S_star)",
+ "raw_output_chars": 77,
+ "run_id": "formal-array-66469806",
+ "severity": "PASS_REFERENCE_MATCH"
+}

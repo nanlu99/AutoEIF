@@ -1,0 +1,65 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   [
+    "S_0",
+    "A_0",
+    "R"
+   ]
+  ],
+  "policy": "policy",
+  "state_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nmdp",
+  "observation": [
+   "S_0",
+   "A_0",
+   "S_1",
+   "A_1",
+   "R"
+  ],
+  "assumptions": [
+   "Bounded rewards.",
+   "Overlap.",
+   "Markov behaviour policy.",
+   "P and behaviours are mutually supported.",
+   "R is evaluated only once at the end.",
+   "A_1 is conditionally independent of A_0 given S_1.",
+   "R is conditionally independent of A_0 given S_1 and A_1."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "consistency",
+    "treatment": "A_1",
+    "outcome": "R"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "A_1"
+    ],
+    "right": [
+     "A_0"
+    ],
+    "given": [
+     "S_1"
+    ]
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "R"
+    ],
+    "right": [
+     "A_0"
+    ],
+    "given": [
+     "S_1",
+     "A_1"
+    ]
+   }
+  ]
+ }
+}

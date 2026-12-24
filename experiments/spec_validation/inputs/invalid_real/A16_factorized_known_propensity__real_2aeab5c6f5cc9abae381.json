@@ -1,0 +1,34 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "A",
+   "Y"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "E_P[Y^2] < infinity"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "known_component",
+    "of": "A",
+    "given": [
+     "X"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] < infinity"
+   }
+  ]
+ }
+}

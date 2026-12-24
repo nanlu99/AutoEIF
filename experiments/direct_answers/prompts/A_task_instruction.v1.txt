@@ -1,0 +1,30 @@
+You are given a statistical estimation problem.
+
+Determine its centered efficient influence function under the exact
+statistical model stated below.
+
+Give:
+1. Your conclusion: an EIF expression, a regularity obstruction, or
+   an explicit statement that you could not establish an answer.
+2. The mathematical expression, if available.
+3. Definitions of all nuisance quantities and additional notation.
+4. Conditions under which your conclusion holds.
+5. A concise mathematical justification.
+
+If the answer differs between regular and exceptional regimes relevant
+to the stated problem, distinguish those regimes precisely.
+
+You may use any mathematically valid derivation method. Do not change
+the target or introduce model restrictions to make the problem easier.
+Distinguish analytical regularity conditions from restrictions on the
+statistical model.
+
+If you claim that no regular EIF exists, explain the specific
+obstruction. An inability to derive the EIF is not evidence of
+nonexistence.
+
+Use readable mathematical notation. No particular software syntax is
+required.
+
+Problem:
+{problem_packet}

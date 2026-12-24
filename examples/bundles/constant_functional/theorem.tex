@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+% `fancyvrb` provides the \begin{Verbatim}[...] environment that
+% `report_pdf._verbatim` emits.
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{parskip}
+
+% Fonts: the first available of each list; see autoeif.report_pdf.
+\IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{\IfFontExistsTF{DejaVuSerif.ttf}{\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]}{\IfFontExistsTF{FreeSerif.otf}{\setmainfont{FreeSerif.otf}[BoldFont=FreeSerifBold.otf,ItalicFont=FreeSerifItalic.otf,BoldItalicFont=FreeSerifBoldItalic.otf]}{}}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.85]}{\IfFontExistsTF{DejaVuSansMono.ttf}{\setmonofont{DejaVuSansMono.ttf}[BoldFont=DejaVuSansMono-Bold.ttf,Scale=0.85]}{\IfFontExistsTF{FreeMono.otf}{\setmonofont{FreeMono.otf}[BoldFont=FreeMonoBold.otf,Scale=0.85]}{}}}
+\IfFontExistsTF{DejaVu Sans}{\newfontfamily\AEIFfbA{DejaVu Sans}}{\let\AEIFfbA\relax}
+\IfFontExistsTF{DejaVuSans.ttf}{\newfontfamily\AEIFfbB{DejaVuSans.ttf}}{\let\AEIFfbB\relax}
+\IfFontExistsTF{DejaVu Sans Mono}{\newfontfamily\AEIFfbC{DejaVu Sans Mono}}{\let\AEIFfbC\relax}
+\IfFontExistsTF{FreeSerif.otf}{\newfontfamily\AEIFfbD{FreeSerif.otf}}{\let\AEIFfbD\relax}
+\IfFontExistsTF{latinmodern-math.otf}{\newfontfamily\AEIFfbE{latinmodern-math.otf}}{\let\AEIFfbE\relax}
+\tracinglostchars=1
+\newif\ifAEIFdone
+\newif\ifAEIFneed
+\protected\def\AEIFviafont#1#2{\ifAEIFdone\else\begingroup#1%
+  \iffontchar\font#2\relax\symbol{#2}\global\AEIFdonetrue\fi\endgroup\fi}
+\protected\def\AEIFglyph#1#2{\global\AEIFdonefalse
+  \iffontchar\font#1\relax\symbol{#1}\global\AEIFdonetrue\fi
+  \ifAEIFdone\else\if\relax\detokenize{#2}\relax\else#2\global\AEIFdonetrue\fi\fi
+  \AEIFviafont\AEIFfbA{#1}\AEIFviafont\AEIFfbB{#1}\AEIFviafont\AEIFfbC{#1}\AEIFviafont\AEIFfbD{#1}\AEIFviafont\AEIFfbE{#1}%
+  \ifAEIFdone\else\symbol{#1}\fi}
+\protected\def\AEIFdeclare#1#2{\begingroup\global\AEIFneedfalse
+  {\normalfont\iffontchar\font#1\relax\else\global\AEIFneedtrue\fi}%
+  {\ttfamily\iffontchar\font#1\relax\else\global\AEIFneedtrue\fi}%
+  \ifAEIFneed\global\catcode#1=\active\lccode`\~=#1\relax
+    \lowercase{\endgroup\protected\gdef~}{\AEIFglyph{#1}{#2}}%
+  \else\endgroup\fi}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{assumptionblock}{Setup}
+
+\newcommand{\Ltwo}{L^2_0(P)}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\EIF}{\mathrm{EIF}}
+
+\setcounter{secnumdepth}{0}
+
+\AtBeginDocument{%
+\AEIFdeclare{178}{\textsuperscript{2}}%
+\AEIFdeclare{936}{\ensuremath{\Psi}}%
+\AEIFdeclare{937}{\ensuremath{\Omega}}%
+\AEIFdeclare{8320}{\textsubscript{0}}%
+\AEIFdeclare{8477}{\ensuremath{\mathbb{R}}}%
+\AEIFdeclare{8594}{\ensuremath{\to}}%
+\AEIFdeclare{8613}{}%
+\AEIFdeclare{8704}{\ensuremath{\forall}}%
+\AEIFdeclare{8868}{\ensuremath{\top}}%
+}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The efficient influence function}\\[6pt]
+{\large Ψ(P) = E\_P[1]  (constant functional)}
+\end{center}
+\vspace{6pt}
+\section{Setup}
+\noindent Let $O \sim P$ be a single observation, and let $\mathcal{M}$ be the model below. Write $T \subseteq \Ltwo$ for the tangent space of $\mathcal{M}$ at $P$, and $\langle u, v\rangle = \int u v \dd P$ for the $L^2(P)$ inner product.
+\begin{description}
+\item[Estimand] Ψ(P) = E\_P[1]  (constant functional)
+\item[Model] nonparametric model on observation (Y); T = L²₀(P) (full; locally nonparametric model)
+\end{description}
+\noindent The following are assumed throughout:
+\begin{description}\setlength\itemsep{2pt}
+\item[(A1)] Observations are i.i.d. draws from P.
+\item[(A2)] P is a probability measure on the observation space.
+\item[(A3)] The model is locally nonparametric: the tangent space is all of $L^2_0(P)$.
+\end{description}
+\noindent These are model and regularity conditions. None of them asserts the conclusion.
+\section{Result}
+\begin{theorem}
+Under (A1), (A2), (A3), the efficient influence function of $\Psi$ over $\mathcal{M}$ at $P$ is
+\begin{equation*}
+\varphi(O) \;=\; 0
+\end{equation*}
+that is, $\varphi \in T$ and $\dot\Psi_P(g) = \langle \varphi, g\rangle$ for every $g \in T$.
+\end{theorem}
+\begin{proof}
+Let $\Psi(P) = c$ for a fixed constant $c$. Along any regular parametric submodel $\{P_t\}$ through $P$ with score $g \in T$, the map $t \mapsto \Psi(P_t) = c$ is constant, so its difference quotient $(c-c)/t$ vanishes identically and $\dot\Psi_P(g) = 0$ for every $g$. The candidate is $\varphi \equiv 0$, whose class in $L^2_0(P)$ is $0$; hence $\langle \varphi, g\rangle = 0 = \dot\Psi_P(g)$ for every $g \in T$, and $\varphi \in T$ trivially. Both requirements hold, so $\varphi$ is the efficient influence function.
+
+\noindent\emph{Remark.} $\dot\Psi_P = 0$ is derived from the estimand, not defined from $\varphi$.
+\end{proof}
+\par\vspace{4pt}
+\par\noindent Target-derivative proof (-{}-prove-target-derivative, on by default in the CLI): not needed. The default certificate already proves $\Psi$ → D$\Psi$ in Lean along every path the declared model admits (functional\_derivative\_lean = PROVED\_DECLARED\_MODEL). The joined theorem itself was not produced (this route covers only estimands written as an expression program (estimand kind 'constant' is not one)).
+\section{What was checked by machine}
+\noindent The proof above summarises the argument; its machine-checked form is the Lean certificate. This section says which parts a machine checked, and the next one which it did not.
+\vspace{4pt}\noindent\textbf{The statement Lean accepted.} Re-elaborated outside the certificate, in an environment rebuilt from the pinned imports, so the file cannot supply its own verdict:
+\begin{Verbatim}[fontsize=\footnotesize]
+∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P],
+  Pathwise.IsEfficientInfluenceFunction
+    P (⊤ : Submodule ℝ ↥(L2ZeroMean P))
+    (derivative_is_zero P (⊤ : Submodule ℝ ↥(L2ZeroMean P))).derivative
+    (candidate P).toL2ZeroMean
+\end{Verbatim}
+\vspace{2pt}\noindent\textbf{Link by link.}
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{The candidate represents the derivative on $T$, and lies in $T$} --- \texttt{candidate\_representation = PROVED}, \texttt{candidate\_membership = PROVED}. This is the part of the theorem the kernel establishes.
+\item \textbf{The derivative $\Psi \to \dot\Psi_P$ was also machine-checked}, over every path the declared model admits (\texttt{PROVED\_DECLARED\_MODEL}). This is the only state in which ``Lean verified the derivation from the input estimand'' is accurate, and it holds here.
+\item \textbf{The tangent space was not derived by proof} (\texttt{tangent\_connection = STRUCTURAL}). $T$ follows from the model declaration; the compiler concludes it and no theorem is claimed for it.
+\end{itemize}
+\vspace{4pt}\noindent Checked with Lean \texttt{leanprover/lean4:v4.29.1} against StatLean \texttt{0e16c01ad98b}, resting on no axioms beyond the standard (\texttt{propext, Classical.choice, Quot.sound}) and using no \texttt{sorry}. Both the candidate and the derivative are additionally pinned by structural equations elaborated outside the artifact, so the statement is about the formulas printed here and not merely about definitions the file chose. A proof bundle (\texttt{derive-report --bundle}) ships the certificate and a script that re-checks it without trusting this document (\texttt{certificate.lean}, \texttt{verify\_bundle.sh}).
+\section{Proof scope: not proved by this certificate}
+\noindent The theorem above is exactly as strong as its proof, and no stronger. Each item states what the certificate leaves unproved:
+\begin{itemize}\setlength\itemsep{3pt}
+\item Tangent space: concluded from the model declaration (a locally nonparametric model has T = $L^2_0(P)$); no Lean theorem connects T to the model.
+\end{itemize}
+\noindent The derivative $\Psi \to \dot\Psi_P$ is not in this list: it was machine-checked over every path the declared model admits. What is not machine-checked is the rendering of the estimand into that declaration --- that the $\Psi$ Lean reasons about is the $\Psi$ stated at the top of this document. That step is the symbolic compiler's, and the statement it produced is quoted above so it can be read and compared.
+\end{document}

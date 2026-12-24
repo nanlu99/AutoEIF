@@ -1,0 +1,59 @@
+{
+ "case": "A12_ate",
+ "kind": "ate",
+ "model": "nonparametric",
+ "observation": [
+  "Y",
+  "X",
+  "Z"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.3492276668548584,
+ "raw": "(Y_star*pi0(Z_star)*KroneckerDelta(1, X_star) - Y_star*pi1(Z_star)*KroneckerDelta(0, X_star) + psi_0*pi0(Z_star)*pi1(Z_star) - psi_1*pi0(Z_star)*pi1(Z_star) - m0(Z_star)*pi0(Z_star)*pi1(Z_star) + m0(Z_star)*pi1(Z_star)*KroneckerDelta(0, X_star) + m1(Z_star)*pi0(Z_star)*pi1(Z_star) - m1(Z_star)*pi0(Z_star)*KroneckerDelta(1, X_star))/(pi0(Z_star)*pi1(Z_star))",
+ "raw_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), Function('pi0')(Symbol('Z_star', real=True)), KroneckerDelta(Integer(1), Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('Y_star', real=True), Function('pi1')(Symbol('Z_star', real=True)), KroneckerDelta(Integer(0), Symbol('X_star', real=True))), Mul(Symbol('psi_0', real=True), Function('pi0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True))), Mul(Integer(-1), Symbol('psi_1', real=True), Function('pi0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True))), Mul(Integer(-1), Function('m0')(Symbol('Z_star', real=True)), Function('pi0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True))), Mul(Function('m0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True)), KroneckerDelta(Integer(0), Symbol('X_star', real=True))), Mul(Function('m1')(Symbol('Z_star', real=True)), Function('pi0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True))), Mul(Integer(-1), Function('m1')(Symbol('Z_star', real=True)), Function('pi0')(Symbol('Z_star', real=True)), KroneckerDelta(Integer(1), Symbol('X_star', real=True)))), Pow(Function('pi0')(Symbol('Z_star', real=True)), Integer(-1)), Pow(Function('pi1')(Symbol('Z_star', real=True)), Integer(-1)))",
+ "compiled": "(Y_star*pi0(Z_star)*KroneckerDelta(1, X_star) - Y_star*pi1(Z_star)*KroneckerDelta(0, X_star) + psi_0*pi0(Z_star)*pi1(Z_star) - psi_1*pi0(Z_star)*pi1(Z_star) - m0(Z_star)*pi0(Z_star)*pi1(Z_star) + m0(Z_star)*pi1(Z_star)*KroneckerDelta(0, X_star) + m1(Z_star)*pi0(Z_star)*pi1(Z_star) - m1(Z_star)*pi0(Z_star)*KroneckerDelta(1, X_star))/(pi0(Z_star)*pi1(Z_star))",
+ "compiled_srepr": "Mul(Add(Mul(Symbol('Y_star', real=True), Function('pi0')(Symbol('Z_star', real=True)), KroneckerDelta(Integer(1), Symbol('X_star', real=True))), Mul(Integer(-1), Symbol('Y_star', real=True), Function('pi1')(Symbol('Z_star', real=True)), KroneckerDelta(Integer(0), Symbol('X_star', real=True))), Mul(Symbol('psi_0', real=True), Function('pi0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True))), Mul(Integer(-1), Symbol('psi_1', real=True), Function('pi0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True))), Mul(Integer(-1), Function('m0')(Symbol('Z_star', real=True)), Function('pi0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True))), Mul(Function('m0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True)), KroneckerDelta(Integer(0), Symbol('X_star', real=True))), Mul(Function('m1')(Symbol('Z_star', real=True)), Function('pi0')(Symbol('Z_star', real=True)), Function('pi1')(Symbol('Z_star', real=True))), Mul(Integer(-1), Function('m1')(Symbol('Z_star', real=True)), Function('pi0')(Symbol('Z_star', real=True)), KroneckerDelta(Integer(1), Symbol('X_star', real=True)))), Pow(Function('pi0')(Symbol('Z_star', real=True)), Integer(-1)), Pow(Function('pi1')(Symbol('Z_star', real=True)), Integer(-1)))",
+ "raw_is_compiled": true,
+ "nuisance_names": [
+  "fZ",
+  "m0",
+  "m1",
+  "pi0",
+  "pi1"
+ ],
+ "param_names": [
+  "psi_0",
+  "psi_1"
+ ],
+ "nuisances": [
+  {
+   "name": "fZ",
+   "expr": "('marginal', (RV(name='Z', continuous=True),))",
+   "params": []
+  },
+  {
+   "name": "m1",
+   "expr": "Expectation(target=RV(name='Y', continuous=True), given=(Eq(X, 1), Z), over=())",
+   "params": []
+  },
+  {
+   "name": "pi1",
+   "expr": "Prob(event=Eq(X, 1), given=(Z,))",
+   "params": []
+  },
+  {
+   "name": "m0",
+   "expr": "Expectation(target=RV(name='Y', continuous=True), given=(Eq(X, 0), Z), over=())",
+   "params": []
+  },
+  {
+   "name": "pi0",
+   "expr": "Prob(event=Eq(X, 0), given=(Z,))",
+   "params": []
+  }
+ ],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

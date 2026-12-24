@@ -1,0 +1,7 @@
+{
+ "case": "C01_cox_beta_ift",
+ "violated_check": "from_dict|model.structured_assumptions_ declares the conditional independence T \u27c2 Delta | X, but model kind _ compiles its tangent space from no factor parent sets, so the independence would be recorded and the",
+ "src": "C01_cox_beta_ift__be4e7e3b9f18e84854b7",
+ "model": "Claude Sonnet 5.5",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[1] declares the conditional independence T \u27c2 Delta | X, but model kind 'cox_proportional_hazards' compiles its tangent space from no factor parent sets, so the independence would be recorded and then ignored by the tangent space"
+}

@@ -1,0 +1,45 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.11"
+      UV_PYTHON_DOWNLOADS: never
+      UV_CACHE_DIR: ${{ github.workspace }}/.cache/uv
+      UV_PROJECT_ENVIRONMENT: ${{ github.workspace }}/.venv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Set up pinned uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.7.13"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+          cache-local-path: ${{ github.workspace }}/.cache/uv
+      - name: Install with docs extras
+        run: uv sync --locked --extra docs
+      - name: Build Sphinx HTML
+        # -W: warnings are errors, so documentation rot fails the build.
+        # --keep-going: report every warning in one run rather than stopping at
+        # the first, which is what makes -W workable.
+        #
+        # -n (nit-picky) is off: it demands a resolvable target for every `py:`
+        # cross-reference in every docstring, including types that neither this
+        # project nor the intersphinx inventories in docs/conf.py document.
+        run: uv run --no-sync sphinx-build -b html -W --keep-going docs docs/_build/html
+      - name: Upload built HTML
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docs-html
+          path: docs/_build/html

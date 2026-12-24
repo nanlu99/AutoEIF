@@ -1,0 +1,7 @@
+{
+ "case": "A13_iterated_mean",
+ "violated_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+ "src": "A13_iterated_mean__76ae5805e99449579aba",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'model.structured_assumptions[1].of' must be a plain identifier (letters, digits, underscore); got 'Y^2'"
+}

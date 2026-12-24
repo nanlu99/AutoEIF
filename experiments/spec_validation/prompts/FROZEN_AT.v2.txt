@@ -1,0 +1,5 @@
+Prompt v2 frozen 2026-12-17T20:56:44Z.
+Prompt: prompts/m1_llm.v2.txt (sha256 72d068fcdbbe776473be8d1cadb04a5ff1cf75fe43b3a500972511aba9c1e36a); format table: prompts/v2_format_table.json (sha256 62dc44c854b8b351af1de7391f8a600fefa38c5c2442ed89db3ec92b50f0a2bf).
+Requests (295) are rendered from the prompt by provenance/scripts/v2_render_requests.py: prompt.replace("<<SPEC>>\n", input text); requests_index.jsonl holds the sha256 of the request, the input and the prompt of each.
+The format documentation inside the prompt is generated from the table; the EXAMPLES block is the one of the first prompt version.
+Checks before the freeze: text checks (16 groups) and kernel checks (6 groups, on the final kernel): 0 failures. No case id and no input file name appear in the prompt.

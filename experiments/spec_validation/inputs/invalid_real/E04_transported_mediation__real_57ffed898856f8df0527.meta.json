@@ -1,0 +1,7 @@
+{
+ "case": "E04_transported_mediation",
+ "violated_check": "from_dict|estimand.program: expectation requires exactly these fields: body, law, op, over",
+ "src": "E04_transported_mediation__57ffed898856f8df0527",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: estimand.program: expectation requires exactly these fields: body, law, op, over"
+}

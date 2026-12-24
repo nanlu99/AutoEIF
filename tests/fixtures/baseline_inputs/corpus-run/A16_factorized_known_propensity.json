@@ -1,0 +1,80 @@
+{
+  "benchmark_id": "A16_factorized_known_propensity",
+  "family": "A",
+  "short_name": "Known propensity block (restricted tangent)",
+  "expected_behavior": "REFUSE_OUTSIDE_MODEL_COVERAGE",
+  "difficulty": "medium",
+  "declared_entry_surface": "typed_spec",
+  "started_at": 1790412051.3828716,
+  "finished_at": 1790412052.0445278,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "PASS_CORRECT_REFUSAL",
+  "equivalence_level": "NA",
+  "comparison_status": "NOT_ATTEMPTED",
+  "numerical_status": "NOT_ATTEMPTED",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "typed_spec",
+  "runtime_seconds": 0.6616250402294099,
+  "derivation_seconds": 0.655863402877003,
+  "raw_output": "Y_star - Expectation(Y)",
+  "normalized_output": "Y_star - Expectation(Y)",
+  "latex_output": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+  "expression_size": {
+    "ops": 2,
+    "nodes": 6,
+    "chars": 23
+  },
+  "profile": {},
+  "comparison": {},
+  "numerical": {},
+  "reference_selfcheck": "NOT_ATTEMPTED",
+  "autoeif_verdict": "CANDIDATE_NOT_EFFICIENT_FOR_MODEL",
+  "autoeif_route": "",
+  "tangent_status": "{'status': 'TANGENT_UNVERIFIED', 'describe': 'T = T_X \u2295 T_Y \u228a L\u00b2\u2080(P); block(s) A removed as known \u2014 p(X) unrestricted; p(A | X) known; p(Y | X, A) unrestricted', 'is_full': False, 'formal_entry_point': 'candidate_isEIF_of_membership', 'membership': 'NOT_IN_TANGENT', 'max_membership_residual': '118803/4747808', 'projection_laws': 'OK', 'laws': ['uniform', 'skewed', 'near-degenerate'], 'obligations': ['The candidate must lie IN the tangent space T. A restricted model admits many influence functions and only the one inside T is efficient, so this is a separate obligation from representing the derivative.', 'The blocks T_j are mutually orthogonal and their sum is closed. This is the standard orthogonal decomposition for a chain factorisation; it is NOT formally verified here, which is why the compiled tangent space is reported as TANGENT_UNVERIFIED.', 'p(A | X) is known exactly. If it were in fact estimated, the true tangent space would be larger and this bound would be optimistic.'], 'excluded_directions_checked': 3, 'failures': [\"law 'skewed': the candidate is NOT in the tangent space (\u2016\u03c6 \u2212 \u03a0_T \u03c6\u2016\u00b2 = 135323/164384220). On a restricted model only the influence function lying in T is the efficient one, so this candidate is an influence function but not the EIF for this model.\", \"law 'near-degenerate': the candidate is NOT in the tangent space (\u2016\u03c6 \u2212 \u03a0_T \u03c6\u2016\u00b2 = 118803/4747808). On a restricted model only the influence function lying in T is the efficient one, so this candidate is an influence function but not the EIF for this model.\"], 'warnings': []}",
+  "assumptions": [
+    "Observations are i.i.d. draws from P.",
+    "The treatment mechanism p(A | X) is known exactly, not estimated."
+  ],
+  "warnings": [
+    "the derived candidate lies outside this model's tangent space, so it is an influence function but not the efficient one, and no closed-form projection is available to replace it: no closed-form projection is encoded for tangent kind 'factorized'. A compiled factorisation projects with differences of CONDITIONAL expectations E[f | v1..vj] \u2212 E[f | v1..vj-1]; the IR models those (ir.CondExp), but no projection is encoded for this tangent kind, and integral_linearity.is_omega_free still raises on CondExp, so such a candidate reaches no route that decomposes through it. See docs/adding-a-primitive.md.",
+    "continuous numerical verification not attempted: the continuous layer has no score directions for tangent kind 'factorized': its directions are defined by an L\u00b2(P) projection that is currently implemented only for finitely supported laws. The discrete layer covers this model.",
+    "the derived candidate represents the derivative correctly -- both numerical layers agree -- but it does not lie in the declared tangent space, so it is an influence function and not the EFFICIENT one for this model. No closed-form projection onto this tangent space is encoded, so nothing exact could be substituted: no closed-form projection is encoded for tangent kind 'factorized'. A compiled factorisation projects with differences of CONDITIONAL expectations E[f | v1..vj] \u2212 E[f | v1..vj-1]; the IR models those (ir.CondExp), but no projection is encoded for this tangent kind, and integral_linearity.is_omega_free still raises on CondExp, so such a candidate reaches no route that decomposes through it. See docs/adding-a-primitive.md.",
+    "law 'skewed': the candidate is NOT in the tangent space (\u2016\u03c6 \u2212 \u03a0_T \u03c6\u2016\u00b2 = 135323/164384220). On a restricted model only the influence function lying in T is the efficient one, so this candidate is an influence function but not the EIF for this model."
+  ],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "a formula was returned together with an established objection to candidate validity ['CANDIDATE_NOT_EFFICIENT_FOR_MODEL']"
+  ],
+  "adjudication": {
+    "formula_agreement": "NO_MACHINE_READABLE_REFERENCE",
+    "obstruction_evidence": "{\"computation_failed\": [], \"declined\": \"\", \"discharged_conditions\": [], \"engine_verdict\": \"CANDIDATE_NOT_EFFICIENT_FOR_MODEL\", \"established_obstructions\": [\"CANDIDATE_NOT_EFFICIENT_FOR_MODEL\"], \"has_established_obstruction\": true, \"has_justification_gap\": false, \"has_open_condition\": false, \"has_typed_mathematical_reason\": true, \"justification_gaps\": [], \"open_conditions\": [], \"regularity_status\": \"\", \"undecided\": [], \"unsupported_capability\": []}",
+    "numerical_evidence": "NOT_ATTEMPTED",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [
+      "CANDIDATE_NOT_EFFICIENT_FOR_MODEL"
+    ],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "48c16b51ca81d812602343b0e745f2af2e1cb55a",
+    "commit_short": "48c16b5",
+    "dirty": false,
+    "tree_digest": "6e340b9cffb37a98",
+    "measured_at": "2026-09-26T08:40:52+00:00"
+  }
+}

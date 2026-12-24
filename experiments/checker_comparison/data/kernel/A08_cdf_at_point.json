@@ -1,0 +1,209 @@
+{
+ "case": "A08_cdf_at_point",
+ "correct": {
+  "cand_id": "A08_cdf_at_point#sys",
+  "own_node_same_as_frozen_text_object": true,
+  "outcome": "certified",
+  "seconds": 141.80000734329224,
+  "result": {
+   "verdict": "FORMALLY_VERIFIED",
+   "route": "representer_full_tangent",
+   "error": "",
+   "route_unsupported_reason": "",
+   "formal_not_completed_reason": "",
+   "formal_not_completed_detail": "",
+   "candidate_sha": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a",
+   "candidate_ir": "(+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step (+ (* (const -1/1) (obs Y)) (const 1/2))))",
+   "warnings": [],
+   "numerical_status": "PASS",
+   "numerical_detail": {
+    "reason": ""
+   },
+   "numerical_continuous_status": "PASS",
+   "tangent_status": "TANGENT_STRUCTURAL",
+   "tangent_membership": "NOT_APPLICABLE",
+   "numerical_failures": [],
+   "numerical_incomplete_check": "",
+   "numerical_errors": {
+    "max_mean_zero_error": 0.0,
+    "max_derivative_error": 0.0,
+    "max_relative_error": 0.0
+   },
+   "gate_reasons": [],
+   "formal_status": "VERIFIED",
+   "formal_reason": "",
+   "formal_type_checked": true,
+   "formal_artifact_path": "<path>",
+   "certification_basis": "COMPILED_DERIVATIVE",
+   "certified": true,
+   "candidate_withheld": {},
+   "candidate_is_derived": true,
+   "projected": false
+  },
+  "candidate_sha": "f919eb29fdf7e322bda692d280f6204ee5b7f73b3fcac76431bec636377c474a"
+ },
+ "wrong": {
+  "A08_cdf_at_point#ctl:uncentered_indicator": {
+   "outcome": "rejected_numerical",
+   "seconds": 41.2859148979187,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "representer_full_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "04918e6822850d702fc920a22450cde9c85d8e0be466c58a2207462018081f04",
+    "candidate_ir": "",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not the centred representer `h \u2212 E[h]` for this estimand; most likely it is simply wrong",
+     "continuous numerical verification FAILED: law 'uniform': E_P[\u03c6] = 7.500e-01 \u2260 0; law 'smooth-unimodal': E_P[\u03c6] = 7.657e-01 \u2260 0",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_FAIL, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "FAIL",
+    "numerical_detail": {
+     "reason": "12 check(s) contradict the candidate"
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [
+     "[uniform] E_P[phi] = 3.333e-01 != 0",
+     "[uniform] point_mass at (Fraction(0, 1),): dPsi/dt=0.666667 vs phi=1.000000 (err 3.333e-01, errors ['3.33e-01', '3.33e-01', '3.33e-01', '3.33e-01'])",
+     "[uniform] point_mass at (Fraction(1, 1),): dPsi/dt=-0.333333 vs phi=0.000000 (err 3.333e-01, errors ['3.33e-01', '3.33e-01', '3.33e-01', '3.33e-01'])",
+     "[uniform] point_mass at (Fraction(2, 1),): dPsi/dt=-0.333333 vs phi=0.000000 (err 3.333e-01, errors ['3.33e-01', '3.33e-01', '3.33e-01', '3.33e-01'])",
+     "[skewed] E_P[phi] = 1.667e-01 != 0"
+    ],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.9900990099009901,
+     "max_derivative_error": 0.9900990099009901,
+     "max_relative_error": 0.9900990099009901
+    },
+    "gate_reasons": [
+     "NUMERICAL_FAIL",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_FAIL",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "04918e6822850d702fc920a22450cde9c85d8e0be466c58a2207462018081f04",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "04918e6822850d702fc920a22450cde9c85d8e0be466c58a2207462018081f04",
+   "reused_pool_run": false
+  },
+  "A08_cdf_at_point#ctl:strict_inequality": {
+   "outcome": "rejected_lean",
+   "seconds": 41.73018836975098,
+   "result": {
+    "verdict": "FORMAL_PROOF_FAILED",
+    "route": "representer_full_tangent",
+    "error": "",
+    "route_unsupported_reason": "",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "2266e5c2579647ed294702cc820e7e3f62266a59c29f0c7ed9e17dfd0d29f0f1",
+    "candidate_ir": "(+ (* (E (step (+ (* (const -1/1) (obs Y)) (const 1/2)))) (const -1/1)) (step> (+ (* (const -1/1) (obs Y)) (const 1/2))))",
+    "warnings": [
+     "proof-failure diagnostic: the candidate is not the centred representer `h \u2212 E[h]` for this estimand; most likely it is simply wrong"
+    ],
+    "numerical_status": "PASS",
+    "numerical_detail": {
+     "reason": ""
+    },
+    "numerical_continuous_status": "PASS",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [],
+    "formal_status": "PROOF_FAILED",
+    "formal_reason": "Lean reported errors; the generated proof does not check",
+    "formal_type_checked": false,
+    "formal_artifact_path": "<path>",
+    "certification_basis": "NONE",
+    "certified": false,
+    "candidate_withheld": {},
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "2266e5c2579647ed294702cc820e7e3f62266a59c29f0c7ed9e17dfd0d29f0f1",
+   "reused_pool_run": false
+  },
+  "A08_cdf_at_point#ctl:quantile_confusion_density_weight": {
+   "outcome": "rejected_numerical",
+   "seconds": 0.06619572639465332,
+   "result": {
+    "verdict": "NUMERICAL_VERIFICATION_FAILED",
+    "route": "",
+    "error": "",
+    "route_unsupported_reason": "proof route 'representer_full_tangent' cannot render this candidate: the candidate contains a marginal density at a point, which no proof route renders (an opaque spelling would hide the density-positivity hypothesis the functional needs) [LEAN_RENDER_UNSUPPORTED_MARGINAL_DENSITY_AT_POINT]",
+    "formal_not_completed_reason": "",
+    "formal_not_completed_detail": "",
+    "candidate_sha": "c39528a26d182f837a2e5c96c81016be824c902f4a1edf29f540479b3e55bc4d",
+    "candidate_ir": "",
+    "warnings": [
+     "the discrete (exact) numerical layer is inapplicable to this estimand: the candidate contains the marginal density f_Y at a point; a finitely supported law has no Lebesgue density, and a functional whose derivative involves one is not pathwise differentiable on such a law. The continuous layer is the applicable falsifier. The continuous layer did not establish a PASS either, so the candidate has NOT been independently corroborated.",
+     "continuous numerical verification FAILED: law 'uniform', score 'Y', path 'affine': d\u03a8/dt = -0.1875 but \u222b\u03c6\u00b7s dP = -0.375; error 1.875e-01 does not shrink with the step size; law 'uniform', score 'Y', path 'exp_tilt': d\u03a8/dt = -0.18749998 but \u222b\u03c6\u00b7s dP = -0.375; error 1.875e-01 does not shrink with the step size",
+     "OUTPUT_GATE: candidate_withheld -- NUMERICAL_UNSUPPORTED, CONTINUOUS_REFUTATION"
+    ],
+    "numerical_status": "UNSUPPORTED",
+    "numerical_detail": {
+     "reason": "the candidate contains the marginal density f_Y at a point; a finitely supported law has no Lebesgue density, and a functional whose derivative involves one is not pathwise differentiable on such a law. The continuous layer is the applicable falsifier."
+    },
+    "numerical_continuous_status": "FAIL",
+    "tangent_status": "TANGENT_STRUCTURAL",
+    "tangent_membership": "NOT_APPLICABLE",
+    "numerical_failures": [],
+    "numerical_incomplete_check": "",
+    "numerical_errors": {
+     "max_mean_zero_error": 0.0,
+     "max_derivative_error": 0.0,
+     "max_relative_error": 0.0
+    },
+    "gate_reasons": [
+     "NUMERICAL_UNSUPPORTED",
+     "CONTINUOUS_REFUTATION"
+    ],
+    "formal_status": null,
+    "formal_reason": null,
+    "formal_type_checked": null,
+    "formal_artifact_path": null,
+    "certification_basis": null,
+    "certified": false,
+    "candidate_withheld": {
+     "status": "WITHHELD",
+     "reason_codes": [
+      "NUMERICAL_UNSUPPORTED",
+      "CONTINUOUS_REFUTATION"
+     ],
+     "candidate_sha256": "c39528a26d182f837a2e5c96c81016be824c902f4a1edf29f540479b3e55bc4d",
+     "reason": "No candidate is released: a required check refuted it (see the verdict and the preserved verification diagnostics)."
+    },
+    "candidate_is_derived": false,
+    "projected": false
+   },
+   "candidate_sha": "c39528a26d182f837a2e5c96c81016be824c902f4a1edf29f540479b3e55bc4d",
+   "reused_pool_run": false
+  }
+ },
+ "kernel_head": "release src/"
+}

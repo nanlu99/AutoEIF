@@ -1,0 +1,40 @@
+{
+ "estimand": {
+  "kind": "modified_treatment_policy_mean",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "L",
+  "levels": [
+   0,
+   1,
+   2
+  ],
+  "covariate_levels": [],
+  "policy": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "A",
+   "L"
+  ],
+  "assumptions": [
+   "E[Y^2] < \\infty.",
+   "Support condition: there is a constant c > 0 such that, for P-almost every l and each a \\in {0, 1}, if P(A = a | L = l) > 0 then P(A = a + 1 | L = l) >= c."
+  ]
+ }
+}

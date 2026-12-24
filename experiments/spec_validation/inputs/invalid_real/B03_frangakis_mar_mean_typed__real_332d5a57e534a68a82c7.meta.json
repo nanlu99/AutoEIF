@@ -1,0 +1,7 @@
+{
+ "case": "B03_frangakis_mar_mean_typed",
+ "violated_check": "from_dict|unknown fields in model.structured_assumptions_ (positivity): _",
+ "src": "B03_frangakis_mar_mean_typed__332d5a57e534a68a82c7",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: unknown fields in model.structured_assumptions[0] (positivity): ['indicator']"
+}

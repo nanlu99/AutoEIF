@@ -1,0 +1,370 @@
+--- runs/D01/Statement.lean (statement given to the prover)
++++ D01/Statement.lean (emitted by `autoeif proof-task emit`)
+@@ -1,18 +1,22 @@
+ /-
+-  FROZEN STATEMENT FILE -- AutoEIF end-to-end LLM-proof feasibility test, case D01_ipsi_single.
+-
+-  Produced by `gen/generate_statement.py` (see HOW_GENERATED.md). Layout:
+-
+-    1. imports (the default certificate's, plus those of the inlined preludes);
+-    2. the DEFAULT CERTIFICATE of 2026-12-05, verbatim (its `import` lines hoisted
+-       to the top, nothing else touched): `AutoEIF.Generated.autoeif_certificate`
+-       proves that the candidate is the EIF of `dψ = ⟨hRepr, ·⟩` on the full tangent space;
++  FROZEN STATEMENT FILE -- target-derivative proof task, kind `incremental_propensity_mean`.
++
++  Layout:
++
++    1. imports (those of the default certificate and of the inlined preludes);
++    2. the default certificate, verbatim except that its `import` lines are moved
++       to the top: `AutoEIF.Generated.autoeif_certificate` proves that the
++       candidate is the EIF of `dψ = ⟨hRepr, ·⟩` on the full tangent space;
+     3. reusable source-derivative preludes, inlined verbatim from `lean/proofs/`;
+     4. the TARGET BLOCK: `psiFun` (Ψ as a functional of the measure, every nuisance
+-       recomputed under that measure), the theorem `target_derivative` whose proof
++       recomputed under that measure), the theorem `target_derivative`, whose proof
+        is the ONLY `sorry` in this file, and the joined theorem
+-       `autoeif_certificate_joined` assembled from 2 and `target_derivative`.
++       `autoeif_certificate_joined`, assembled from 2 and `target_derivative`.
++
++  The blocks between the BEGIN / END BOUNDED-SCORE BRIDGE marker lines are
++  system-generated and frozen like the rest.
+ 
+   The proof of `target_derivative` is the only editable region (between the
+-  BEGIN PROOF / END PROOF marker lines). `check.sh` enforces this.
++  BEGIN PROOF / END PROOF marker lines). `autoeif proof-task check` accepts a
++  proof file only if everything outside that region is byte-identical to this file.
+ -/
+@@ -29,3 +33,3 @@
+ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+--- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the independently reviewed statement) =====
++-- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the statement template) =====
+ import StatLean.AsymptoticStatistics.Core.MassMethod
+@@ -42,6 +46,7 @@
+ WHAT THIS FILE IS FOR. `PsiDeriv.lean` differentiates a functional Ψ along the
+-affine paths `dP_t = (1 + t·s) dP` with a bounded mean-zero score `s`, and says
+-in so many words that this is not StatLean's pathwise differentiability and
+-that no theorem bridges the two. This file is that bridge, for ONE class of
+-submodels and no more.
++affine paths `dP_t = (1 + t·s) dP` with a bounded mean-zero score `s`, and states
++that no theorem there bridges this to `PathwiseDifferentiableAt` (all QMD paths).
++This file bridges it instead to StatLean's selected-path notion
++`NondominatedPathwiseDifferentiableAt`, for ONE class of submodels; the bridge to
++all QMD paths stays absent.
+ 
+@@ -52,3 +57,4 @@
+ quotients along those paths. For the nonparametric model his Example 25.16 uses
+-exactly the paths `dP_t = (1 + t·g) dP` with `g` bounded. StatLean has that
++the paths `dP_t = (1 + t·g) dP` with `g` bounded (alongside the exponential
++tilts). StatLean has that
+ definition, with the submodels selected explicitly:
+@@ -91,3 +97,3 @@
+ 
+-WHAT IT DOES *NOT* ESTABLISH — read this before citing it.
++SCOPE AND LIMITS.
+ 
+@@ -541,3 +547,3 @@
+ 
+--- ===== BEGIN default certificate, verbatim minus `import` lines (source file sha256 59b2615def9f85dd5e63d13d33647ce4a3d69d804dbf4b992a130181291887f4) =====
++-- ===== BEGIN default certificate, verbatim minus `import` lines (source file sha256 a5e40c0b564a4e841345c86027cc5b72ab080ab61223c71ee9cfc714ca0354e0) =====
+ /-
+@@ -557,5 +563,4 @@
+   than transcribed, so the two were produced together by one generator
+-  in one run. That is a statement about how this file was made, not a
+-  check performed on it: this comment is a comment, and the kernel
+-  never reads it.
++  in one run. This records how the file was made; it is a comment and
++  the kernel never reads it.
+ 
+@@ -573,3 +578,3 @@
+ # The analytic core, and the certificate, for the incremental propensity
+-  score intervention (D01 / D03)
++  score intervention
+ 
+@@ -603,9 +608,8 @@
+   representer is `Y` (an identity in `ℝ`, no hypothesis), so `ψ₁ = E[Y]` and the
+-  candidate is `Y − E[Y]`. This is the plan's "the whole candidate must reduce
+-  to `Y − EY`", proved rather than matched term by term.
+-
+-## Where the trust boundary is — `docs/trust-model.md`
++  candidate is `Y − E[Y]`, proved rather than matched term by term.
++
++## Scope — `docs/trust-model.md`
+ 
+ Lean verification begins at the compiled derivative. `hRepr` is the
+-representer the trusted symbolic layer compiled (the law-dependent policy's
++representer the symbolic layer compiled (the law-dependent policy's
+ chain term included); nothing here re-proves that it is the Gâteaux derivative
+@@ -619,4 +623,4 @@
+ probability is. The generic lemmas of §2 are `AutoEIF.SelectedMaximum`'s,
+-restated, because generated certificates inline their prelude and
+-`lean/proofs/*.lean` are not built into oleans.
++restated, because generated certificates inline their prelude's text, so
++it must stand alone.
+ 
+@@ -919,2 +923,68 @@
+ 
++/-- `A` is integrable (bounded, measurable). -/
++theorem A_integrable (h : IPSILaw P m mX δ pi A Y mu1 mu0) : Integrable A P := by
++  have hA : AEStronglyMeasurable A P :=
++    ((h.A_meas.mono h.sigmaXA_le).aestronglyMeasurable)
++  have hA2 : MemLp A 2 P := by
++    refine MemLp.mono (memLp_const (1 : ℝ)) hA ?_
++    filter_upwards [A_abs_le h] with ω hω
++    simpa [Real.norm_eq_abs] using hω
++  exact hA2.integrable (by norm_num)
++
++/-- **A zero propensity forces the control arm, almost surely.** `π = E[A | σ(X)]`
++and `A ≥ 0`: on the `σ(X)`-set `{π = 0}` the integral of `A` is `∫ π = 0`, so `A = 0`
++a.e. there. This is what lets a candidate that divides by `π` be proved equal to the
++bounded representer without a positivity hypothesis: the pole is only ever met on a
++null set. -/
++theorem A_zero_of_pi_zero_ae (h : IPSILaw P m mX δ pi A Y mu1 mu0) :
++    ∀ᵐ ω ∂P, pi ω = 0 → A ω = 0 := by
++  have hmX : mX ≤ m₀ := h.sigmaX_le.trans h.sigmaXA_le
++  have hAint := A_integrable h
++  have hB : MeasurableSet[mX] {ω | pi ω = 0} :=
++    h.pi_meas.measurable (measurableSet_singleton (0 : ℝ))
++  have hB' : MeasurableSet {ω | pi ω = 0} := hmX _ hB
++  have h1 : ∫ ω in {ω | pi ω = 0}, A ω ∂P = 0 := by
++    rw [← setIntegral_condExp hmX hAint hB]
++    have : ∫ ω in {ω | pi ω = 0}, (P[A | mX]) ω ∂P = ∫ ω in {ω | pi ω = 0}, (0 : ℝ) ∂P :=
++      setIntegral_congr_ae hB' (by
++        filter_upwards [h.nuisance_pi] with ω e hmem
++        rw [e]; exact hmem)
++    rw [this]; simp
++  have hnn : 0 ≤ᵐ[P.restrict {ω | pi ω = 0}] A :=
++    Filter.Eventually.of_forall fun ω => by
++      rcases h.A_binary ω with e | e <;> rw [e] <;> norm_num
++  have h2 := (setIntegral_eq_zero_iff_of_nonneg_ae hnn hAint.integrableOn).1 h1
++  rw [Filter.EventuallyEq, ae_restrict_iff' hB'] at h2
++  filter_upwards [h2] with ω hω hπ
++  exact hω hπ
++
++/-- **A unit propensity forces the treated arm, almost surely** (the mirror of
++`A_zero_of_pi_zero_ae`, for `1 − A ≥ 0`). -/
++theorem A_one_of_pi_one_ae (h : IPSILaw P m mX δ pi A Y mu1 mu0) :
++    ∀ᵐ ω ∂P, pi ω = 1 → A ω = 1 := by
++  have hmX : mX ≤ m₀ := h.sigmaX_le.trans h.sigmaXA_le
++  have hAint := A_integrable h
++  have hB : MeasurableSet[mX] {ω | pi ω = 1} :=
++    h.pi_meas.measurable (measurableSet_singleton (1 : ℝ))
++  have hB' : MeasurableSet {ω | pi ω = 1} := hmX _ hB
++  have h1 : ∫ ω in {ω | pi ω = 1}, (1 - A ω) ∂P = 0 := by
++    rw [integral_sub (integrable_const (1 : ℝ)).integrableOn hAint.integrableOn,
++      ← setIntegral_condExp hmX hAint hB]
++    have : ∫ ω in {ω | pi ω = 1}, (P[A | mX]) ω ∂P = ∫ ω in {ω | pi ω = 1}, (1 : ℝ) ∂P :=
++      setIntegral_congr_ae hB' (by
++        filter_upwards [h.nuisance_pi] with ω e hmem
++        rw [e]; exact hmem)
++    rw [this]; simp
++  have hnn : 0 ≤ᵐ[P.restrict {ω | pi ω = 1}] fun ω => 1 - A ω :=
++    Filter.Eventually.of_forall fun ω => by
++      show (0 : ℝ) ≤ 1 - A ω
++      rcases h.A_binary ω with e | e <;> rw [e] <;> norm_num
++  have h2 := (setIntegral_eq_zero_iff_of_nonneg_ae hnn
++    ((integrable_const (1 : ℝ)).sub hAint).integrableOn).1 h1
++  rw [Filter.EventuallyEq, ae_restrict_iff' hB'] at h2
++  filter_upwards [h2] with ω hω hπ
++  have := hω hπ
++  simp only [Pi.zero_apply] at this
++  linarith
++
+ theorem plug_memLp (h : IPSILaw P m mX δ pi A Y mu1 mu0) :
+@@ -1132,6 +1202,6 @@
+   rw [show (((((pi (X ω))) ^ (2 : ℕ)) * (((delta)) ^ (2 : ℕ))) + ((((pi (X ω))) ^ (2 : ℕ)) * (-2 : ℝ) * (delta)) + ((-2 : ℝ) * (pi (X ω))) + ((2 : ℝ) * (pi (X ω)) * (delta)) + (((pi (X ω))) ^ (2 : ℕ)) + (1 : ℝ)) = (delta * pi (X ω) + 1 - pi (X ω)) * (delta * pi (X ω) + 1 - pi (X ω)) by ring]
+-  generalize hDdef : (delta * pi (X ω) + 1 - pi (X ω)) = dd at hD0 ⊢
+-  field_simp
+-  subst hDdef
+-  ring
++  first
++    | (generalize hDdef : (delta * pi (X ω) + 1 - pi (X ω)) = dd at hD0 ⊢; field_simp; subst hDdef; first | ring1 | (ring_nf; done))
++    | (rcases h.A_binary ω with hA | hA <;>
++        (simp only [hA]; generalize hDdef : (delta * pi (X ω) + 1 - pi (X ω)) = dd at hD0 ⊢; field_simp; subst hDdef; first | ring1 | (ring_nf; done)))
+ 
+@@ -1180,8 +1250,11 @@
+ do not establish *which* proposition. This declaration elaborates only if
+-`AutoEIF.Generated.autoeif_certificate` has exactly the type the proof route declared it would prove, which
+-is what binds this certificate to the declared functional, tangent space,
+-derivative and candidate.
+-
+-It is part of the artifact rather than a check performed outside it, so anyone
+-re-checking this file with `lean` re-checks the binding too. -/
++`AutoEIF.Generated.autoeif_certificate` has exactly the type the proof route declared it would prove: the
++declared functional, tangent space, derivative and candidate.
++
++This copy lets anyone re-checking this file with `lean` re-check the binding. It
++is generated together with the theorem, so it is not the check the verdict rests
++on: AutoEIF's audit re-elaborates the same declared type outside this file, in
++an environment rebuilt from the pinned imports where this file's own syntax and
++elaborator extensions are not active, and accepts the certificate only if that
++elaboration succeeds. -/
+ theorem AutoEIF.Generated.autoeif_certificate_binds_declared_statement :
+@@ -1202,3 +1275,3 @@
+ Verbatim, so this certificate is self-contained: a reader re-checking
+-it needs only `lean` and the pinned StatLean, not this worktree. -/
++it needs only `lean` and the pinned StatLean, not an AutoEIF checkout. -/
+ namespace AutoEIF.PsiDeriv
+@@ -1219,3 +1292,3 @@
+ 
+-/-! ## Why the global-positivity hypothesis was vacuous -/
++/-! ## Why a global-positivity hypothesis is vacuous -/
+ 
+@@ -1223,5 +1296,5 @@
+ 
+-Kept as a theorem, not a comment: it is the precise reason the earlier version
+-of `psiMean_hasDerivAt` established nothing, and a regression test asserts this
+-declaration still exists. -/
++Stated as a theorem, not a comment: it is the precise reason a derivative
++theorem with that hypothesis establishes nothing, and a test asserts that this
++declaration exists. -/
+ theorem forall_t_pos_forces_zero (s : Ω → ℝ)
+@@ -1294,4 +1367,4 @@
+ base-point factors into honest baseline moments. A generated proof that could
+-not perform this step would have to *assume* the baseline value, which is the
+-frozen-mean error §5.3 of the remediation guide names explicitly. -/
++not perform this step would have to *assume* the baseline value, that is, freeze
++a moment at the baseline instead of differentiating it along the path. -/
+ theorem psiMean_affinePath_zero (P : Measure Ω) (Y s : Ω → ℝ) :
+@@ -1370,5 +1443,5 @@
+ never meet — and a bridge that never reaches the headline is decorative: deleting
+-it leaves the headline provable. Measured, on a generated `mean` certificate,
+-before this existed: with the entire `psiFun` block removed the file still
+-compiled and still reported only the three standard axioms.
++it leaves the headline provable. Without this lemma, a generated `mean`
++certificate with the entire `psiFun` block removed still compiles and still
++reports only the three standard axioms.
+ 
+@@ -1408,3 +1481,3 @@
+ WHAT THIS FILE IS FOR. `autoeif.ir.CondExp(body, given)` denotes the random
+-function `E_P[body | σ(given)]`, and `formal/lean_codegen.lean_expr` renders it
++function `E_P[body | σ(given)]`, and `autoeif.formal.lean_codegen.lean_expr` renders it
+ as Mathlib's `condExp` applied to the observation. That rendering is only
+@@ -1430,4 +1503,4 @@
+   * `condExp_residual_score` — `E[g·s|G] − E[g|G]·E[s|G] = E[(g − E[g|G])·s|G]`,
+-    the identity that turns the derivative of the Bayes formula into the shape
+-    the remediation guide §6.3 writes.
++    the identity that turns the derivative of the Bayes formula into the
++    residual form of the derivative rule below.
+ 
+@@ -1435,3 +1508,3 @@
+     `d/dt (A + t·B)/(1 + t·C)|₀ = B − A·C`. With `A = E[g|G]`, `B = E[g·s|G]`,
+-    `C = E[s|G]` and `condExp_residual_score`, that is the guide §6.3 rule
++    `C = E[s|G]` and `condExp_residual_score`, that is the derivative rule
+     `d/dt E_{P_t}[g|G]|₀ = E_P[(g − E_P[g|G])·s | G]`.
+@@ -1439,4 +1512,4 @@
+   * `residual_condExp_eq_zero`, `residual_orthogonal` — `E[Y − E[Y|G] | G] = 0`
+-    and its consequence, which is the cancellation the guide's §6.4 acceptance
+-    case `Ψ(P) = E[(Y − m_P(Z))²]` turns on.
++    and its consequence, which is the cancellation the estimand
++    `Ψ(P) = E[(Y − m_P(Z))²]` turns on.
+ 
+@@ -1451,3 +1524,3 @@
+ 
+-WHAT IT DOES *NOT* ESTABLISH — read this before citing it.
++SCOPE AND LIMITS.
+ 
+@@ -1463,9 +1536,8 @@
+     `t ↦ E_{P_t}[g|G]` pointwise in `ω` needs the common-null-set form and must
+-    therefore supply it itself. `hasDerivAt_condExp_path_pointwise` does not: it
+-    is deliberately a statement about the CLOSED FORM `t ↦ (A ω + tB ω)/(1 + tC
+-    ω)` at a fixed `ω`, which is `t`-independent data, and that is why it is
+-    legitimate as stated.
++    therefore supply it itself. `hasDerivAt_condExp_path_pointwise` does not need
++    it: it is a statement about the CLOSED FORM `t ↦ (A ω + tB ω)/(1 + tC ω)`
++    at a fixed `ω`, which is `t`-independent data, so no common null set is
++    needed.
+   * BOUNDED INTEGRAND. `g` is assumed bounded, which is what makes every
+-    interchange below elementary. The guide explicitly sanctions starting
+-    there; the unbounded case is not covered.
++    interchange below elementary; the unbounded case is not covered.
+   * `hasDerivAt_condExp_ratio` differentiates the CLOSED FORM the Bayes
+@@ -1756,4 +1828,4 @@
+ 
+-The bridge between the derivative of the Bayes formula and the shape the
+-remediation guide §6.3 writes. Pull-out is what does the work: `E[g|G]` is
++The bridge between the derivative of the Bayes formula and the residual form
++of the derivative rule. Pull-out is what does the work: `E[g|G]` is
+ `G`-measurable, so it comes out of the inner conditional expectation. -/
+@@ -1787,3 +1859,3 @@
+ 
+-SCOPE. Combined with `condExp_affinePath` this is the guide's §6.3 rule for a
++SCOPE. Combined with `condExp_affinePath` this is the derivative rule for a
+ `t`-independent integrand. It differentiates the closed form at a fixed `ω`; it
+@@ -1802,3 +1874,3 @@
+ 
+-/-- **The guide §6.3 rule, assembled.**
++/-- **The conditional-expectation derivative rule, assembled.**
+ 
+@@ -1809,5 +1881,4 @@
+ closed form is `B − A·C`) and `condExp_residual_score` (`B − A·C` IS
+-`E[(g − E[g|G])·s | G]`). Stated as a theorem rather than left as prose,
+-because "these two lemmas combine to give §6.3" is exactly the kind of claim a
+-reader should not have to reconstruct.
++`E[(g − E[g|G])·s | G]`). Stated as a theorem so that Lean checks the
++combination of the two lemmas.
+ 
+@@ -1989,3 +2060,3 @@
+ The outer variation is the first summand. Mean-zero scores additionally give
+-probability paths by the existing PsiDeriv adapter; the calculus holds even for
++probability paths by the PsiDeriv adapter; the calculus holds even for
+ the finite positive tilted measures when that statistical restriction is absent. -/
+@@ -2023,3 +2094,3 @@
+ the chosen conditional version to Q. A coordinate-domain Q_X needs a separate
+-map/representative bridge and is deliberately not claimed by this theorem.
++map/representative bridge and is not claimed by this theorem.
+ The derivative contains no variation of the outer law. -/
+@@ -2173,3 +2244,3 @@
+ bounded measurable mean-zero score. Statistical probability-path legality is
+-the separate existing PsiDeriv affine adapter, not an all-QMD claim. -/
++the separate PsiDeriv affine adapter, not an all-QMD claim. -/
+ theorem hasDerivAt_condExp_square_centered {m : MeasurableSpace Ω} (hm : m ≤ m₀)
+@@ -2221,3 +2292,3 @@
+ 
+-/-! ## The §6.4 cancellation -/
++/-! ## The residual cancellation -/
+ 
+@@ -2238,3 +2309,3 @@
+ 
+-This is the cancellation the guide's §6.4 acceptance case turns on: the terms
++This is the cancellation the estimand `Ψ(P) = E[(Y − m_P(Z))²]` turns on: the terms
+ carrying the derivative of `m_P` are integrated against the residual and
+@@ -2266,4 +2337,4 @@
+ A theorem whose hypotheses nothing interesting satisfies compiles, prints clean
+-axioms, and says nothing — this project shipped exactly that once, and
+-`PsiDeriv.lean`'s header records it. The instance below is the refutation, on
++axioms, and says nothing (compare `PsiDeriv.forall_t_pos_forces_zero`). The
++instance below shows these hypotheses are satisfiable, on
+ the smallest space where every ingredient is non-degenerate at once:
+@@ -2283,4 +2354,3 @@
+ 
+-WHAT THIS INSTANCE DOES NOT REPAIR — and it is the more dangerous of the two
+-gaps, so it is stated here rather than left to a reader.
++LIMITATION OF THIS INSTANCE.
+ 
+@@ -2959,3 +3029,3 @@
+ 
+-/-! ## TARGET BLOCK (opt-in end-to-end clause; statement frozen, proof by an LLM)
++/-! ## TARGET BLOCK (the end-to-end clause; the statement is frozen, the proof is the prover's)
+ 
+@@ -2973,3 +3043,3 @@
+ 
+-/-- `μ₁_Q = E_Q[Y | A = 1, X]`, recomputed under `Q`, written the way the existing
++/-- `μ₁_Q = E_Q[Y | A = 1, X]`, recomputed under `Q`, written the way the
+ target routes write a fixed-event conditional mean: the ratio
+@@ -3018,3 +3088,3 @@
+ /-- `dψ g` as an integral against `hRepr`, for a pointwise representative `s` of
+-the tangent vector `g`. (The same lemma the existing target routes emit.) -/
++the tangent vector `g`. (The same lemma the target routes emit.) -/
+ theorem deriv_apply_eq_integral [m₀ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X A Y : Ω → ℝ) (pi mu1 mu0 : ℝ → ℝ) (delta : ℝ)
+@@ -3040,4 +3110,4 @@
+ where `dψ = ⟨hRepr, ·⟩` is exactly the functional the default certificate is
+-about. Same shape as the second clause of the existing joined headline
+-(`expression_target_derivative_full_tangent`). -/
++about. Same shape as the second clause of the joined headline of the route
++`expression_target_derivative_full_tangent`. -/
+ theorem target_derivative (mXA mX : MeasurableSpace Ω) [m₀ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X A Y : Ω → ℝ) (pi mu1 mu0 : ℝ → ℝ) (delta : ℝ)
+@@ -3113,3 +3183,3 @@
+ #print axioms AutoEIF.Generated.autoeif_certificate_joined_binds_declared_statement
+--- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the independently reviewed statement) =====
++-- ===== BEGIN BOUNDED-SCORE BRIDGE (system-generated; not part of the statement template) =====
+ namespace AutoEIF.Generated

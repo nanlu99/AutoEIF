@@ -1,0 +1,6 @@
+{
+ "case": "A12_ate",
+ "violated_check": "from_dict|_ are identical, so the contrast is identically zero; that is not an average treatment effect",
+ "intended": "out_of_range_parameter",
+ "desc": "estimand.levels repeats a level"
+}

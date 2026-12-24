@@ -1,0 +1,26 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y"
+  ],
+  "assumptions": [
+   "E_P[Y^2] < ∞."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "positivity",
+    "given": [
+     "1"
+    ]
+   }
+  ]
+ }
+}

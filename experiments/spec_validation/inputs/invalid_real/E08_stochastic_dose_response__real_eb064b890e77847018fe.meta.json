@@ -1,0 +1,7 @@
+{
+ "case": "E08_stochastic_dose_response",
+ "violated_check": "from_dict|model.structured_assumptions_ declares p(A | \u2026) known, but model kind _ leaves it unrestricted; declare model kind _ with that factor_known'",
+ "src": "E08_stochastic_dose_response__eb064b890e77847018fe",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[1] declares p(A | \u2026) known, but model kind 'nonparametric' leaves it unrestricted; declare model kind 'factorized' with that factor's status 'known'"
+}

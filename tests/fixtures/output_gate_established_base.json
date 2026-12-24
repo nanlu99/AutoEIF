@@ -1,0 +1,950 @@
+{
+ "mean_discrete_raw": {
+  "adjudication": {
+   "adjudicator_version": "autoeif.adjudication.v1",
+   "certified": false,
+   "controls": {},
+   "identification": "OBSERVED_DATA_TARGET",
+   "mechanism": "NONE",
+   "model_sha256": "bc70b6add8567906650934506d122b3cd0c7c21cf88773c4cdf5a3c99f9aa843",
+   "open_conditions": [],
+   "request_sha256": "ff94e63c7e408f726cfda68112e781f96c2dd5f9f27f99248666f335c9e568ed",
+   "scope": "NONE",
+   "search_complete": true,
+   "selected_by": "the declared model and the target; no candidate is read",
+   "structural_reason": "no full-data model is declared: the target is a functional of the observed-data law",
+   "target_sha256": "2264d80ef1281a8c5aad8e74bc85c9146beaf332afb0d46bf974e69f460f9468",
+   "theorem_reference": "",
+   "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+   "witness": {},
+   "witness_sha256": ""
+  },
+  "assumptions": [
+   "Y is discrete; integration uses counting measure."
+  ],
+  "candidate": {
+   "canonical_ir": "(+ (obs Y) (raw-integral {\"binder\":\"b0\",\"body\":{\"args\":[{\"op\":\"const\",\"value\":\"-1\"},{\"binder\":\"b0\",\"coordinate\":\"Y\",\"op\":\"bound\"},{\"args\":[{\"binder\":\"b0\",\"coordinate\":\"Y\",\"op\":\"bound\"}],\"binding\":{\"base\":\"f\",\"coordinates\":[\"Y\"],\"definition_srepr\":\"Function('f')(Symbol('Y', real=True))\",\"definition_str\":\"f(Y)\",\"integrated_out\":[],\"modality\":[\"discrete\"],\"name\":\"f\",\"perturbed\":true,\"reference_measure\":[\"counting\"],\"role\":\"joint_density\"},\"law\":\"P\",\"op\":\"density\",\"source_binding\":{\"base\":\"f\",\"coordinates\":[\"Y\"],\"definition_srepr\":\"Function('f')(Symbol('Y', real=True))\",\"definition_str\":\"f(Y)\",\"integrated_out\":[],\"modality\":[\"discrete\"],\"name\":\"f\",\"perturbed\":true,\"reference_measure\":[\"counting\"],\"role\":\"joint_density\"}}],\"op\":\"mul\"},\"coordinate\":\"Y\",\"domain\":\"declared_coordinate_domain\",\"finite_domain\":null,\"lower\":null,\"measure\":\"counting\",\"op\":\"integral\",\"upper\":null}))",
+   "latex": "Y_{star} + \\int\\limits_{-\\infty}^{\\infty} \\left(- Y f{\\left(Y \\right)}\\right)\\, dY",
+   "raw_replay": "{\"node\":{\"args\":[{\"name\":\"Y\",\"op\":\"obs\"},{\"binder\":\"b0\",\"body\":{\"args\":[{\"op\":\"const\",\"value\":\"-1\"},{\"binder\":\"b0\",\"coordinate\":\"Y\",\"op\":\"bound\"},{\"args\":[{\"binder\":\"b0\",\"coordinate\":\"Y\",\"op\":\"bound\"}],\"binding\":{\"base\":\"f\",\"coordinates\":[\"Y\"],\"definition_srepr\":\"Function('f')(Symbol('Y', real=True))\",\"definition_str\":\"f(Y)\",\"integrated_out\":[],\"modality\":[\"discrete\"],\"name\":\"f\",\"perturbed\":true,\"reference_measure\":[\"counting\"],\"role\":\"joint_density\"},\"law\":\"P\",\"op\":\"density\",\"source_binding\":{\"base\":\"f\",\"coordinates\":[\"Y\"],\"definition_srepr\":\"Function('f')(Symbol('Y', real=True))\",\"definition_str\":\"f(Y)\",\"integrated_out\":[],\"modality\":[\"discrete\"],\"name\":\"f\",\"perturbed\":true,\"reference_measure\":[\"counting\"],\"role\":\"joint_density\"}}],\"op\":\"mul\"},\"coordinate\":\"Y\",\"domain\":\"declared_coordinate_domain\",\"finite_domain\":null,\"lower\":null,\"measure\":\"counting\",\"op\":\"integral\",\"upper\":null}],\"op\":\"add\"},\"sha256\":\"d3502a819e04b8165c8de39065a4911a396d50f1d70b3bd3715656752c9da9cc\",\"version\":1}",
+   "replay_json": "{\"node\":{\"args\":[{\"name\":\"Y\",\"op\":\"obs\"},{\"binder\":\"b0\",\"body\":{\"args\":[{\"op\":\"const\",\"value\":\"-1\"},{\"binder\":\"b0\",\"coordinate\":\"Y\",\"op\":\"bound\"},{\"args\":[{\"binder\":\"b0\",\"coordinate\":\"Y\",\"op\":\"bound\"}],\"binding\":{\"base\":\"f\",\"coordinates\":[\"Y\"],\"definition_srepr\":\"Function('f')(Symbol('Y', real=True))\",\"definition_str\":\"f(Y)\",\"integrated_out\":[],\"modality\":[\"discrete\"],\"name\":\"f\",\"perturbed\":true,\"reference_measure\":[\"counting\"],\"role\":\"joint_density\"},\"law\":\"P\",\"op\":\"density\",\"source_binding\":{\"base\":\"f\",\"coordinates\":[\"Y\"],\"definition_srepr\":\"Function('f')(Symbol('Y', real=True))\",\"definition_str\":\"f(Y)\",\"integrated_out\":[],\"modality\":[\"discrete\"],\"name\":\"f\",\"perturbed\":true,\"reference_measure\":[\"counting\"],\"role\":\"joint_density\"}}],\"op\":\"mul\"},\"coordinate\":\"Y\",\"domain\":\"declared_coordinate_domain\",\"finite_domain\":null,\"lower\":null,\"measure\":\"counting\",\"op\":\"integral\",\"upper\":null}],\"op\":\"add\"},\"sha256\":\"d3502a819e04b8165c8de39065a4911a396d50f1d70b3bd3715656752c9da9cc\",\"version\":1}",
+   "representation": "raw",
+   "sha256": "d3502a819e04b8165c8de39065a4911a396d50f1d70b3bd3715656752c9da9cc",
+   "sympy": "Y_star + Integral(-Y*f(Y), (Y, -oo, oo))"
+  },
+  "compiled_derivative": {
+   "canonical_ir": "(+ (obs Y) (raw-integral {\"binder\":\"b0\",\"body\":{\"args\":[{\"op\":\"const\",\"value\":\"-1\"},{\"binder\":\"b0\",\"coordinate\":\"Y\",\"op\":\"bound\"},{\"args\":[{\"binder\":\"b0\",\"coordinate\":\"Y\",\"op\":\"bound\"}],\"binding\":{\"base\":\"f\",\"coordinates\":[\"Y\"],\"definition_srepr\":\"Function('f')(Symbol('Y', real=True))\",\"definition_str\":\"f(Y)\",\"integrated_out\":[],\"modality\":[\"discrete\"],\"name\":\"f\",\"perturbed\":true,\"reference_measure\":[\"counting\"],\"role\":\"joint_density\"},\"law\":\"P\",\"op\":\"density\",\"source_binding\":{\"base\":\"f\",\"coordinates\":[\"Y\"],\"definition_srepr\":\"Function('f')(Symbol('Y', real=True))\",\"definition_str\":\"f(Y)\",\"integrated_out\":[],\"modality\":[\"discrete\"],\"name\":\"f\",\"perturbed\":true,\"reference_measure\":[\"counting\"],\"role\":\"joint_density\"}}],\"op\":\"mul\"},\"coordinate\":\"Y\",\"domain\":\"declared_coordinate_domain\",\"finite_domain\":null,\"lower\":null,\"measure\":\"counting\",\"op\":\"integral\",\"upper\":null}))",
+   "sha256": "d3502a819e04b8165c8de39065a4911a396d50f1d70b3bd3715656752c9da9cc"
+  },
+  "contract_binding": {
+   "candidate_ir_sha256": "d3502a819e04b8165c8de39065a4911a396d50f1d70b3bd3715656752c9da9cc",
+   "candidate_is_derived": true,
+   "contract_sha256": "9b2117a81c7645740d889f2493a8927391b00458dcd90a9f74477f0e81aa425b",
+   "derived_candidate_ir_sha256": "d3502a819e04b8165c8de39065a4911a396d50f1d70b3bd3715656752c9da9cc",
+   "projected": false,
+   "returned_expression_sha256": "afb870f7d36375de480bbdf8227004a277ca3fcfd3ad04cf0147eaaae8a801b6",
+   "source_spec_sha256": "ff94e63c7e408f726cfda68112e781f96c2dd5f9f27f99248666f335c9e568ed"
+  },
+  "dependency_contract": {
+   "assumptions": [],
+   "available": true,
+   "by_head": [
+    [
+     "f",
+     "law"
+    ]
+   ],
+   "conditions": [],
+   "contract_sha256": "9b2117a81c7645740d889f2493a8927391b00458dcd90a9f74477f0e81aa425b",
+   "density_bindings": {},
+   "free_symbols": [],
+   "held_arguments": [],
+   "integration_variables": [
+    "Y"
+   ],
+   "nuisances": [],
+   "raw_semantics": {
+    "coordinates": [
+     {
+      "binding": "coordinate0",
+      "coordinate": "Y",
+      "reference_measure": "counting"
+     }
+    ],
+    "density_bindings": {
+     "f": {
+      "base": "f",
+      "coordinates": [
+       "Y"
+      ],
+      "definition_srepr": "Function('f')(Symbol('Y', real=True))",
+      "definition_str": "f(Y)",
+      "integrated_out": [],
+      "modality": [
+       "discrete"
+      ],
+      "name": "f",
+      "perturbed": true,
+      "reference_measure": [
+       "counting"
+      ],
+      "role": "joint_density"
+     },
+     "f_Y": {
+      "base": "f",
+      "coordinates": [
+       "Y"
+      ],
+      "definition_srepr": "Function('f')(Symbol('Y', real=True))",
+      "definition_str": "f(Y)",
+      "integrated_out": [],
+      "modality": [
+       "discrete"
+      ],
+      "name": "f_Y",
+      "perturbed": true,
+      "reference_measure": [
+       "counting"
+      ],
+      "role": "rv_marginal_of_joint"
+     }
+    },
+    "finite_domains": {},
+    "held_observations": [
+     "Y"
+    ],
+    "version": 1
+   },
+   "reason": "",
+   "schema": 2,
+   "sources": [
+    "law:P"
+   ],
+   "target": {
+    "expression": "{\"body\":{\"body\":{\"name\":\"Y\",\"op\":\"coord\"},\"law\":\"P\",\"op\":\"expectation\",\"over\":[\"Y\"]},\"definitions\":{},\"version\":1}",
+    "kind": "TargetProgram",
+    "sha256": "aa27a65fb6a3a300bbb7e60d269cad4c01981fbdd9b4c581be8d7457fa0c477d"
+   },
+   "trace": [
+    {
+     "sha256": "900f4871ea7db4fc38d02a922f0c0d31e74c75e7079bd8bd38dba8c400c2bf82",
+     "stage": "lowered_input"
+    },
+    {
+     "sha256": "afb870f7d36375de480bbdf8227004a277ca3fcfd3ad04cf0147eaaae8a801b6",
+     "stage": "sifted_derivative_before_refold"
+    },
+    {
+     "sha256": "afb870f7d36375de480bbdf8227004a277ca3fcfd3ad04cf0147eaaae8a801b6",
+     "stage": "returned_expression"
+    }
+   ],
+   "unresolved_obligations": [],
+   "varies_with_P": true
+  },
+  "error": "",
+  "estimand": "\u03a8(P) = E_P[Y; over Y]",
+  "formal_not_completed_detail": "",
+  "formal_not_completed_reason": "",
+  "formal_unsupported_reason": "formal verification skipped by caller",
+  "formal_verification": null,
+  "model": "nonparametric model on observation (Y); T = L\u00b2\u2080(P) (full; locally nonparametric model); explicitly discrete coordinates (Y) use counting measure",
+  "numerical_verification": {
+   "converged": true,
+   "exact_arithmetic": true,
+   "failures": [],
+   "laws": [
+    "y-law"
+   ],
+   "max_derivative_error": 0.0,
+   "max_mean_zero_error": 0.0,
+   "max_relative_error": 0.0,
+   "n_directions": 5,
+   "paths": [
+    "point_mass",
+    "model_scores"
+   ],
+   "reason": "",
+   "status": "PASS",
+   "step_sizes": [
+    "1/1000",
+    "1/2000",
+    "1/4000",
+    "1/8000"
+   ],
+   "warnings": []
+  },
+  "numerical_verification_continuous": null,
+  "open_conditions": [],
+  "projected_from_canonical_ir": "",
+  "projection": null,
+  "proof_route": "",
+  "proof_scope": null,
+  "sampling_design_scope": {
+   "clt_established": false,
+   "conditional_centering_established": false,
+   "confidence_interval_validity_established": false,
+   "declarations": {},
+   "design_declared": false,
+   "design_validity_established": false,
+   "iid_declared": false,
+   "policy_semantics_validated": false,
+   "scope": "population_only",
+   "sequential_efficiency_established": false,
+   "source_spec_sha256": "ff94e63c7e408f726cfda68112e781f96c2dd5f9f27f99248666f335c9e568ed",
+   "unsupported_design": false,
+   "unsupported_inference": false,
+   "warnings": [
+    "Sampling declarations are not proved. Applicable population claims remain relative to the target, model, and verification evidence.",
+    "Sampling design is NOT_DECLARED; no iid guarantee is established."
+   ]
+  },
+  "source_spec": {
+   "estimand": {
+    "kind": "expression",
+    "program": {
+     "body": {
+      "body": {
+       "name": "Y",
+       "op": "coord"
+      },
+      "law": "P",
+      "op": "expectation",
+      "over": [
+       "Y"
+      ]
+     },
+     "definitions": {},
+     "version": 1
+    }
+   },
+   "model": {
+    "assumptions": [],
+    "kind": "nonparametric",
+    "observation": [
+     "Y"
+    ],
+    "structured_assumptions": [
+     {
+      "kind": "discrete",
+      "of": "Y"
+     }
+    ]
+   }
+  },
+  "source_spec_sha256": "ff94e63c7e408f726cfda68112e781f96c2dd5f9f27f99248666f335c9e568ed",
+  "statistical_presentation": {
+   "checked_candidate_sha256": "d3502a819e04b8165c8de39065a4911a396d50f1d70b3bd3715656752c9da9cc",
+   "definitions": [],
+   "enabled": false,
+   "reason": "statistical naming is disabled for the raw candidate mode",
+   "status": null
+  },
+  "tangent_verification": {
+   "describe": "T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+   "excluded_directions_checked": 0,
+   "failures": [],
+   "formal_entry_point": "candidate_isEIF_of_full_tangent",
+   "is_full": true,
+   "laws": [
+    "y-law"
+   ],
+   "max_membership_residual": "0",
+   "membership": "NOT_APPLICABLE",
+   "obligations": [],
+   "projection_laws": "OK",
+   "status": "TANGENT_STRUCTURAL",
+   "warnings": []
+  },
+  "target_obstruction": {},
+  "verdict": "NUMERICALLY_VERIFIED_ONLY",
+  "warnings": []
+ },
+ "mean_nonparametric": {
+  "adjudication": {
+   "adjudicator_version": "autoeif.adjudication.v1",
+   "certified": false,
+   "controls": {},
+   "identification": "OBSERVED_DATA_TARGET",
+   "mechanism": "NONE",
+   "model_sha256": "061dce9ff348e9d54b1f6e490399c65cf741906b86b44275719c98ff5eaed017",
+   "open_conditions": [],
+   "request_sha256": "5672cb858a96013422dd5927849266dde19f36abce906804d55422b7bcc0d004",
+   "scope": "NONE",
+   "search_complete": true,
+   "selected_by": "the declared model and the target; no candidate is read",
+   "structural_reason": "no full-data model is declared: the target is a functional of the observed-data law",
+   "target_sha256": "2264d80ef1281a8c5aad8e74bc85c9146beaf332afb0d46bf974e69f460f9468",
+   "theorem_reference": "",
+   "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+   "witness": {},
+   "witness_sha256": ""
+  },
+  "assumptions": [],
+  "candidate": {
+   "canonical_ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+   "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+   "replay_json": "{\"node\":{\"args\":[{\"args\":[{\"body\":{\"name\":\"Y\",\"op\":\"obs\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"name\":\"Y\",\"op\":\"obs\"}],\"op\":\"add\"},\"sha256\":\"074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050\",\"version\":1}",
+   "sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "sympy": "Y_star - Expectation(Y)"
+  },
+  "compiled_derivative": {
+   "canonical_ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+   "sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050"
+  },
+  "contract_binding": {
+   "candidate_ir_sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "candidate_is_derived": true,
+   "contract_sha256": "fbb0c397e427bd0b5d19b222572dfabd231bd453015a7f67832e262142297608",
+   "derived_candidate_ir_sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "projected": false,
+   "returned_expression_sha256": "eda69ca11370d92f2ff160dbfefce55a57581cc724e4d467bbee00941b3fa355"
+  },
+  "dependency_contract": {
+   "assumptions": [],
+   "available": true,
+   "by_head": [
+    [
+     "f",
+     "law"
+    ]
+   ],
+   "conditions": [],
+   "contract_sha256": "fbb0c397e427bd0b5d19b222572dfabd231bd453015a7f67832e262142297608",
+   "density_bindings": {},
+   "free_symbols": [],
+   "held_arguments": [],
+   "integration_variables": [
+    "Y"
+   ],
+   "nuisances": [],
+   "reason": "",
+   "schema": 2,
+   "sources": [
+    "law:P"
+   ],
+   "target": {
+    "expression": "{\"body\":{\"body\":{\"name\":\"Y\",\"op\":\"coord\"},\"law\":\"P\",\"op\":\"expectation\",\"over\":[\"Y\"]},\"definitions\":{},\"version\":1}",
+    "kind": "TargetProgram",
+    "sha256": "aa27a65fb6a3a300bbb7e60d269cad4c01981fbdd9b4c581be8d7457fa0c477d"
+   },
+   "trace": [
+    {
+     "sha256": "900f4871ea7db4fc38d02a922f0c0d31e74c75e7079bd8bd38dba8c400c2bf82",
+     "stage": "lowered_input"
+    },
+    {
+     "sha256": "afb870f7d36375de480bbdf8227004a277ca3fcfd3ad04cf0147eaaae8a801b6",
+     "stage": "sifted_derivative_before_refold"
+    },
+    {
+     "sha256": "eda69ca11370d92f2ff160dbfefce55a57581cc724e4d467bbee00941b3fa355",
+     "stage": "returned_expression"
+    }
+   ],
+   "unresolved_obligations": [],
+   "varies_with_P": true
+  },
+  "error": "",
+  "estimand": "\u03a8(P) = E_P[Y; over Y]",
+  "formal_not_completed_detail": "",
+  "formal_not_completed_reason": "",
+  "formal_unsupported_reason": "formal verification skipped by caller",
+  "formal_verification": null,
+  "model": "nonparametric model on observation (Y); T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+  "numerical_verification": {
+   "converged": true,
+   "exact_arithmetic": true,
+   "failures": [],
+   "laws": [
+    "uniform",
+    "skewed",
+    "near-degenerate"
+   ],
+   "max_derivative_error": 0.0,
+   "max_mean_zero_error": 0.0,
+   "max_relative_error": 0.0,
+   "n_directions": 15,
+   "paths": [
+    "point_mass",
+    "model_scores"
+   ],
+   "reason": "",
+   "status": "PASS",
+   "step_sizes": [
+    "1/1000",
+    "1/2000",
+    "1/4000",
+    "1/8000"
+   ],
+   "warnings": []
+  },
+  "numerical_verification_continuous": null,
+  "open_conditions": [],
+  "projected_from_canonical_ir": "",
+  "projection": null,
+  "proof_route": "",
+  "proof_scope": null,
+  "sampling_design_scope": {
+   "clt_established": false,
+   "conditional_centering_established": false,
+   "confidence_interval_validity_established": false,
+   "declarations": {},
+   "design_declared": false,
+   "design_validity_established": false,
+   "iid_declared": false,
+   "policy_semantics_validated": false,
+   "scope": "population_only",
+   "sequential_efficiency_established": false,
+   "source_spec_sha256": "5672cb858a96013422dd5927849266dde19f36abce906804d55422b7bcc0d004",
+   "unsupported_design": false,
+   "unsupported_inference": false,
+   "warnings": [
+    "Sampling declarations are not proved. Applicable population claims remain relative to the target, model, and verification evidence.",
+    "Sampling design is NOT_DECLARED; no iid guarantee is established."
+   ]
+  },
+  "statistical_presentation": {
+   "checked_candidate_sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "definitions": [],
+   "enabled": true,
+   "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+   "reason": "no generated definition matched the raw expression",
+   "status": "REFOLDING_INCOMPLETE",
+   "sympy": "Y_star - Expectation(Y)"
+  },
+  "tangent_verification": {
+   "describe": "T = L\u00b2\u2080(P) (full; locally nonparametric model)",
+   "excluded_directions_checked": 0,
+   "failures": [],
+   "formal_entry_point": "candidate_isEIF_of_full_tangent",
+   "is_full": true,
+   "laws": [
+    "uniform",
+    "skewed",
+    "near-degenerate"
+   ],
+   "max_membership_residual": "0",
+   "membership": "NOT_APPLICABLE",
+   "obligations": [],
+   "projection_laws": "OK",
+   "status": "TANGENT_STRUCTURAL",
+   "warnings": []
+  },
+  "target_obstruction": {},
+  "verdict": "NUMERICALLY_VERIFIED_ONLY",
+  "warnings": []
+ },
+ "product_model_projected": {
+  "adjudication": {
+   "adjudicator_version": "autoeif.adjudication.v1",
+   "certified": false,
+   "controls": {},
+   "identification": "OBSERVED_DATA_TARGET",
+   "mechanism": "NONE",
+   "model_sha256": "f75c6a63dcb27a04b1985d47ac49436cbeafc34d86a70ad89118ebea96fd1937",
+   "open_conditions": [],
+   "request_sha256": "d20b6f320d3851c9b17358bebe9b75b278ae839dcdc220ec235a00089152c1ba",
+   "scope": "NONE",
+   "search_complete": true,
+   "selected_by": "the declared model and the target; no candidate is read",
+   "structural_reason": "no full-data model is declared: the target is a functional of the observed-data law",
+   "target_sha256": "75b84bea9a6985283b5cf8f9d626bcd92f797cc281b8cda2e3d51f2b43c3e4a2",
+   "theorem_reference": "",
+   "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+   "witness": {},
+   "witness_sha256": ""
+  },
+  "assumptions": [],
+  "candidate": {
+   "canonical_ir": "(+ (+ (* (E (+ (* (E (* (obs A) (obs W))) (const -1/1)) (* (obs A) (obs W)))) (const -1/1)) (E| (A) (+ (* (E (* (obs A) (obs W))) (const -1/1)) (* (obs A) (obs W))))) (+ (* (E (+ (* (E (* (obs A) (obs W))) (const -1/1)) (* (obs A) (obs W)))) (const -1/1)) (E| (W) (+ (* (E (* (obs A) (obs W))) (const -1/1)) (* (obs A) (obs W))))))",
+   "latex": "- 2 \\mathbb{E}\\!\\left[A W - \\mathbb{E}\\!\\left[A W\\right]\\right] + \\mathbb{E}\\!\\left[A W - \\mathbb{E}\\!\\left[A W\\right] \\;\\middle|\\; A_{star}\\right] + \\mathbb{E}\\!\\left[A W - \\mathbb{E}\\!\\left[A W\\right] \\;\\middle|\\; W_{star}\\right]",
+   "replay_json": "{\"node\":{\"args\":[{\"args\":[{\"args\":[{\"body\":{\"args\":[{\"args\":[{\"body\":{\"args\":[{\"name\":\"A\",\"op\":\"obs\"},{\"name\":\"W\",\"op\":\"obs\"}],\"op\":\"mul\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"args\":[{\"name\":\"A\",\"op\":\"obs\"},{\"name\":\"W\",\"op\":\"obs\"}],\"op\":\"mul\"}],\"op\":\"add\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"body\":{\"args\":[{\"args\":[{\"body\":{\"args\":[{\"name\":\"A\",\"op\":\"obs\"},{\"name\":\"W\",\"op\":\"obs\"}],\"op\":\"mul\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"args\":[{\"name\":\"A\",\"op\":\"obs\"},{\"name\":\"W\",\"op\":\"obs\"}],\"op\":\"mul\"}],\"op\":\"add\"},\"given\":[\"A\"],\"law\":\"P\",\"op\":\"condexp\"}],\"op\":\"add\"},{\"args\":[{\"args\":[{\"body\":{\"args\":[{\"args\":[{\"body\":{\"args\":[{\"name\":\"A\",\"op\":\"obs\"},{\"name\":\"W\",\"op\":\"obs\"}],\"op\":\"mul\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"args\":[{\"name\":\"A\",\"op\":\"obs\"},{\"name\":\"W\",\"op\":\"obs\"}],\"op\":\"mul\"}],\"op\":\"add\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"body\":{\"args\":[{\"args\":[{\"body\":{\"args\":[{\"name\":\"A\",\"op\":\"obs\"},{\"name\":\"W\",\"op\":\"obs\"}],\"op\":\"mul\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"args\":[{\"name\":\"A\",\"op\":\"obs\"},{\"name\":\"W\",\"op\":\"obs\"}],\"op\":\"mul\"}],\"op\":\"add\"},\"given\":[\"W\"],\"law\":\"P\",\"op\":\"condexp\"}],\"op\":\"add\"}],\"op\":\"add\"},\"sha256\":\"7574f7d54da3fd68afe533271d1ae50db95718ff5b11d9214fd2f5f5fc9ef22e\",\"version\":1}",
+   "sha256": "7574f7d54da3fd68afe533271d1ae50db95718ff5b11d9214fd2f5f5fc9ef22e",
+   "sympy": "-2*Expectation(A*W - Expectation(A*W)) + Expectation(A*W - Expectation(A*W), A_star) + Expectation(A*W - Expectation(A*W), W_star)"
+  },
+  "compiled_derivative": {
+   "canonical_ir": "(+ (* (E (* (obs A) (obs W))) (const -1/1)) (* (obs A) (obs W)))",
+   "sha256": "2effcd6094aa91242b073f3ff0fde746798203bd8992ee1a33196add9d89724b"
+  },
+  "contract_binding": {
+   "candidate_ir_sha256": "7574f7d54da3fd68afe533271d1ae50db95718ff5b11d9214fd2f5f5fc9ef22e",
+   "candidate_is_derived": false,
+   "contract_sha256": "ea022d7ae7fe8c7fc09e561f27778d4e6f5342a2842a97d5668a5cae6e8ff7b9",
+   "derived_candidate_ir_sha256": "2effcd6094aa91242b073f3ff0fde746798203bd8992ee1a33196add9d89724b",
+   "projected": true,
+   "returned_expression_sha256": "4205ea70a097a8e7961afc858051ab4974681fea0790d55704e1ae0327972191"
+  },
+  "dependency_contract": {
+   "assumptions": [],
+   "available": true,
+   "by_head": [
+    [
+     "f",
+     "law"
+    ]
+   ],
+   "conditions": [],
+   "contract_sha256": "ea022d7ae7fe8c7fc09e561f27778d4e6f5342a2842a97d5668a5cae6e8ff7b9",
+   "density_bindings": {},
+   "free_symbols": [],
+   "held_arguments": [],
+   "integration_variables": [
+    "A",
+    "W"
+   ],
+   "nuisances": [],
+   "reason": "",
+   "schema": 2,
+   "sources": [
+    "law:P"
+   ],
+   "target": {
+    "expression": "{\"body\":{\"body\":{\"args\":[{\"name\":\"A\",\"op\":\"coord\"},{\"name\":\"W\",\"op\":\"coord\"}],\"op\":\"mul\"},\"law\":\"P\",\"op\":\"expectation\",\"over\":[\"W\",\"A\"]},\"definitions\":{},\"version\":1}",
+    "kind": "TargetProgram",
+    "sha256": "41a6271c738a381113734529fb7905a21a3d71aaf6ddf79f254d24047efbd778"
+   },
+   "trace": [
+    {
+     "sha256": "b8042914b2b0cd416814bf2a1886106c3a51ea6526067b22510d5f9106defeaa",
+     "stage": "lowered_input"
+    },
+    {
+     "sha256": "c0f6c8fe8e6f1b6d2627459681b2dcb34beaa0402eda381f088a656726355bac",
+     "stage": "sifted_derivative_before_refold"
+    },
+    {
+     "sha256": "4205ea70a097a8e7961afc858051ab4974681fea0790d55704e1ae0327972191",
+     "stage": "returned_expression"
+    }
+   ],
+   "unresolved_obligations": [],
+   "varies_with_P": true
+  },
+  "error": "",
+  "estimand": "\u03a8(P) = E_P[(A * W); over W, A]",
+  "formal_not_completed_detail": "",
+  "formal_not_completed_reason": "",
+  "formal_unsupported_reason": "formal verification skipped by caller",
+  "formal_verification": null,
+  "model": "factorized model on observation (W, A); T = B(W | \u2205) \u2295 B(A | \u2205) \u228a L\u00b2\u2080(P); declared conditional independence: A \u27c2 W | \u2205 \u2014 p(W) unrestricted; p(A) unrestricted",
+  "numerical_verification": {
+   "converged": true,
+   "exact_arithmetic": true,
+   "failures": [],
+   "laws": [
+    "prod-0"
+   ],
+   "max_derivative_error": 0.0,
+   "max_mean_zero_error": 0.0,
+   "max_relative_error": 0.0,
+   "n_directions": 4,
+   "paths": [
+    "model_scores"
+   ],
+   "reason": "",
+   "restricted_model_efficiency": {
+    "checks": {
+     "ii_difference_orthogonal_to_tangent": "<phi - IF_np, b> = 0 exactly for every b in a complete basis of T",
+     "iii_derivative_identity_complete_basis": "dPsi(P_t)/dt = <phi, b> by finite differences along every b in a complete basis of T",
+     "projection_geometry": "verify_orthogonality on the complete basis of support indicators"
+    },
+    "failures": [],
+    "ii_difference_orthogonal_to_tangent": true,
+    "iii_derivative_identity_complete_basis": true,
+    "law_refusals": [],
+    "laws": [
+     "prod-0"
+    ],
+    "per_law": [
+     {
+      "basis": "tangent_basis: the projection of every support indicator onto each block, kept when independent (exact Gram-Schmidt)",
+      "basis_dimension": 4,
+      "checked": true,
+      "ii_difference_orthogonal_to_tangent": true,
+      "ii_max_abs_inner_product": "0",
+      "iii_derivative_identity_complete_basis": true,
+      "iii_directions": 4,
+      "iii_max_error": "0.000e+00",
+      "law": "prod-0",
+      "projection_geometry": {
+       "basis": "support indicators (complete basis of L\u00b2(P))",
+       "blocks": [
+        "W",
+        "A"
+       ],
+       "blocks_orthogonal": true,
+       "checked": true,
+       "failures": [],
+       "idempotent": true,
+       "joint_rank": 4,
+       "law": "prod-0",
+       "model_tangent_rank": 4,
+       "ok": true,
+       "range_equals_model_tangent": true,
+       "range_mean_zero": true,
+       "range_rank": 4,
+       "residual_orthogonal": true,
+       "self_adjoint": true,
+       "support_size": 9
+      },
+      "support_size": 9
+     }
+    ],
+    "phase": "report-only; no verdict reads this record",
+    "projection_geometry_ok": true,
+    "reference_influence_function": "the derivation's candidate before any override or projection (canonical-IR sha256 2effcd6094aa91242b073f3ff0fde746798203bd8992ee1a33196add9d89724b)",
+    "reference_is_candidate": false,
+    "status": "PASS",
+    "tangent": "T = B(W | \u2205) \u2295 B(A | \u2205) \u228a L\u00b2\u2080(P); declared conditional independence: A \u27c2 W | \u2205 \u2014 p(W) unrestricted; p(A) unrestricted",
+    "tangent_status": "TANGENT_UNVERIFIED",
+    "verdict_input": false
+   },
+   "status": "PASS",
+   "step_sizes": [
+    "1/1000",
+    "1/2000",
+    "1/4000",
+    "1/8000"
+   ],
+   "warnings": []
+  },
+  "numerical_verification_continuous": null,
+  "open_conditions": [],
+  "projected_from_canonical_ir": "(+ (* (E (* (obs A) (obs W))) (const -1/1)) (* (obs A) (obs W)))",
+  "projection": {
+   "available": true,
+   "dimension": 0,
+   "dropped_factors": [],
+   "factor_blocks": [
+    {
+     "given": [],
+     "of": "W",
+     "reads": [
+      "W"
+     ]
+    },
+    {
+     "given": [],
+     "of": "A",
+     "reads": [
+      "A"
+     ]
+    }
+   ],
+   "obligations": [
+    "The input candidate must be square-integrable under the evaluation law P.",
+    "The evaluation law must satisfy every declared conditional independence in the compiled factorization; outside that model this blockwise sum need not be a projection. Model validity is not checked by constructing IR.",
+    "This symbolic construction is not a proof of tangent membership, orthogonality, score attainability or EIF validity; it does not promote the compiled tangent's formal status.",
+    "The candidate must lie IN the tangent space T. A restricted model admits many influence functions and only the one inside T is efficient, so this is a separate obligation from representing the derivative.",
+    "The blocks B(v | pa(v)) are mutually orthogonal, and their sum is the model's tangent space, only AT LAWS OF THE MODEL: a later block is orthogonal to an earlier one because of the declared conditional independence(s) A \u27c2 W | \u2205. At a law that violates one of them the blockwise sum is not a projection, and the compiled projection refuses such a law. The decomposition is NOT formally verified by this compiler (TANGENT_UNVERIFIED); on a finite support each block is spanned by scores of submodels that rescale one factor, but score attainability in general is proved only for specific models, by the route that certifies them.",
+    "Declared conditional independence A \u27c2 W | \u2205: part of the MODEL. If the data-generating law violates it, the true tangent space is larger, this efficiency bound is optimistic, and the efficient influence function of this model need not even be an influence function for that law."
+   ],
+   "reason": "conditional-expectation sum over retained unrestricted factor blocks; a projection only for square-integrable inputs at laws of the declared model"
+  },
+  "proof_route": "",
+  "proof_scope": null,
+  "sampling_design_scope": {
+   "clt_established": false,
+   "conditional_centering_established": false,
+   "confidence_interval_validity_established": false,
+   "declarations": {},
+   "design_declared": false,
+   "design_validity_established": false,
+   "iid_declared": false,
+   "policy_semantics_validated": false,
+   "scope": "population_only",
+   "sequential_efficiency_established": false,
+   "source_spec_sha256": "d20b6f320d3851c9b17358bebe9b75b278ae839dcdc220ec235a00089152c1ba",
+   "unsupported_design": false,
+   "unsupported_inference": false,
+   "warnings": [
+    "Sampling declarations are not proved. Applicable population claims remain relative to the target, model, and verification evidence.",
+    "Sampling design is NOT_DECLARED; no iid guarantee is established."
+   ]
+  },
+  "statistical_presentation": {
+   "checked_candidate_sha256": "7574f7d54da3fd68afe533271d1ae50db95718ff5b11d9214fd2f5f5fc9ef22e",
+   "definitions": [],
+   "enabled": false,
+   "reason": "statistical naming is unavailable for a replaced candidate",
+   "status": null
+  },
+  "tangent_verification": {
+   "describe": "T = B(W | \u2205) \u2295 B(A | \u2205) \u228a L\u00b2\u2080(P); declared conditional independence: A \u27c2 W | \u2205 \u2014 p(W) unrestricted; p(A) unrestricted",
+   "excluded_directions_checked": 1,
+   "failures": [],
+   "formal_entry_point": "candidate_isEIF_of_membership",
+   "is_full": false,
+   "laws": [
+    "prod-0"
+   ],
+   "max_membership_residual": "0",
+   "membership": "IN_TANGENT",
+   "obligations": [
+    "The candidate must lie IN the tangent space T. A restricted model admits many influence functions and only the one inside T is efficient, so this is a separate obligation from representing the derivative.",
+    "The blocks B(v | pa(v)) are mutually orthogonal, and their sum is the model's tangent space, only AT LAWS OF THE MODEL: a later block is orthogonal to an earlier one because of the declared conditional independence(s) A \u27c2 W | \u2205. At a law that violates one of them the blockwise sum is not a projection, and the compiled projection refuses such a law. The decomposition is NOT formally verified by this compiler (TANGENT_UNVERIFIED); on a finite support each block is spanned by scores of submodels that rescale one factor, but score attainability in general is proved only for specific models, by the route that certifies them.",
+    "Declared conditional independence A \u27c2 W | \u2205: part of the MODEL. If the data-generating law violates it, the true tangent space is larger, this efficiency bound is optimistic, and the efficient influence function of this model need not even be an influence function for that law."
+   ],
+   "projection_laws": "OK",
+   "status": "TANGENT_UNVERIFIED",
+   "tangent_scope": {
+    "claim": "efficiency is assessed relative to the DECLARED DAG tangent space T = \u2295 B(v | pa(v)) of the declared factorisation, at laws of that model only; this is not a full-model (nonparametric) claim, and the decomposition is not formally verified here (TANGENT_UNVERIFIED)",
+    "connection": "DECLARED",
+    "declared_independences": [
+     "A \u27c2 W | \u2205"
+    ],
+    "full_model_claim": false,
+    "status": "TANGENT_UNVERIFIED",
+    "tangent": "declared_dag"
+   },
+   "warnings": []
+  },
+  "target_obstruction": {},
+  "verdict": "NUMERICALLY_VERIFIED_ONLY",
+  "warnings": [
+   "THE REPORTED EIF IS A PROJECTION. The derivation returns the nonparametric influence function, which for this restricted model is not the efficient one; it has been replaced by its projection onto the model's tangent space (conditional-expectation sum over retained unrestricted factor blocks; a projection only for square-integrable inputs at laws of the declared model). The expression that was derived is recorded under 'projected_from_canonical_ir'."
+  ]
+ },
+ "score_span_mean": {
+  "adjudication": {
+   "adjudicator_version": "autoeif.adjudication.v1",
+   "certified": false,
+   "controls": {},
+   "identification": "OBSERVED_DATA_TARGET",
+   "mechanism": "NONE",
+   "model_sha256": "cc95cd582607d598615dd4376b87204131f62d767519cc56c8d381d1e061d6aa",
+   "open_conditions": [],
+   "request_sha256": "b5b992093c60f0522cd8bca11815739f5778eb8f2bd18e986f493ab4ab04b824",
+   "scope": "NONE",
+   "search_complete": true,
+   "selected_by": "the declared model and the target; no candidate is read",
+   "structural_reason": "no full-data model is declared: the target is a functional of the observed-data law",
+   "target_sha256": "c5ad16eeb7cd7638ad1420feb615ec8604a063e1bdbaf199b157dd8fee172170",
+   "theorem_reference": "",
+   "verdict": "REGULAR_CANDIDATE_PROCEEDS",
+   "witness": {},
+   "witness_sha256": ""
+  },
+  "assumptions": [],
+  "candidate": {
+   "canonical_ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+   "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+   "replay_json": "{\"node\":{\"args\":[{\"args\":[{\"body\":{\"name\":\"Y\",\"op\":\"obs\"},\"law\":\"P\",\"op\":\"expectation\"},{\"op\":\"const\",\"value\":\"-1\"}],\"op\":\"mul\"},{\"name\":\"Y\",\"op\":\"obs\"}],\"op\":\"add\"},\"sha256\":\"074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050\",\"version\":1}",
+   "sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "sympy": "Y_star - Expectation(Y)"
+  },
+  "compiled_derivative": {
+   "canonical_ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+   "sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050"
+  },
+  "contract_binding": {
+   "candidate_ir_sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "candidate_is_derived": true,
+   "contract_sha256": "bfa5885e4a8f12fa7c2f4a926784678480adedf3e9c298df83313ef6a95be572",
+   "derived_candidate_ir_sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+   "projected": false,
+   "returned_expression_sha256": "eda69ca11370d92f2ff160dbfefce55a57581cc724e4d467bbee00941b3fa355"
+  },
+  "dependency_contract": {
+   "assumptions": [],
+   "available": true,
+   "by_head": [
+    [
+     "f",
+     "law"
+    ]
+   ],
+   "conditions": [],
+   "contract_sha256": "bfa5885e4a8f12fa7c2f4a926784678480adedf3e9c298df83313ef6a95be572",
+   "density_bindings": {},
+   "free_symbols": [],
+   "held_arguments": [],
+   "integration_variables": [
+    "Y"
+   ],
+   "nuisances": [],
+   "reason": "",
+   "schema": 2,
+   "sources": [
+    "law:P"
+   ],
+   "target": {
+    "expression": "Expectation(target=Y, given=(), over=())",
+    "kind": "Estimand",
+    "sha256": "b407a23a219317924eb1cf0d0c5e3f41e226e6353d5819c0d042a8ec6c2b1bc9"
+   },
+   "trace": [
+    {
+     "sha256": "900f4871ea7db4fc38d02a922f0c0d31e74c75e7079bd8bd38dba8c400c2bf82",
+     "stage": "lowered_input"
+    },
+    {
+     "sha256": "afb870f7d36375de480bbdf8227004a277ca3fcfd3ad04cf0147eaaae8a801b6",
+     "stage": "sifted_derivative_before_refold"
+    },
+    {
+     "sha256": "eda69ca11370d92f2ff160dbfefce55a57581cc724e4d467bbee00941b3fa355",
+     "stage": "returned_expression"
+    }
+   ],
+   "unresolved_obligations": [],
+   "varies_with_P": true
+  },
+  "error": "",
+  "estimand": "\u03a8(P) = E_P[Y]",
+  "formal_not_completed_detail": "",
+  "formal_not_completed_reason": "",
+  "formal_unsupported_reason": "formal verification skipped by caller",
+  "formal_verification": null,
+  "model": "score_span model on observation (Y); T = closure span{Y_centred} \u228a L\u00b2\u2080(P) (score span of Y; restricted model)",
+  "numerical_verification": {
+   "converged": true,
+   "exact_arithmetic": true,
+   "failures": [],
+   "laws": [
+    "uniform",
+    "skewed",
+    "near-degenerate"
+   ],
+   "max_derivative_error": 0.0,
+   "max_mean_zero_error": 0.0,
+   "max_relative_error": 0.0,
+   "n_directions": 3,
+   "paths": [
+    "model_scores"
+   ],
+   "reason": "",
+   "restricted_model_efficiency": {
+    "checks": {
+     "ii_difference_orthogonal_to_tangent": "<phi - IF_np, b> = 0 exactly for every b in a complete basis of T",
+     "iii_derivative_identity_complete_basis": "dPsi(P_t)/dt = <phi, b> by finite differences along every b in a complete basis of T",
+     "projection_geometry": "verify_orthogonality on the complete basis of support indicators"
+    },
+    "failures": [],
+    "ii_difference_orthogonal_to_tangent": true,
+    "iii_derivative_identity_complete_basis": true,
+    "law_refusals": [],
+    "laws": [
+     "uniform",
+     "skewed",
+     "near-degenerate"
+    ],
+    "per_law": [
+     {
+      "basis": "the declared span's centred generators, which span T by definition",
+      "basis_dimension": 1,
+      "checked": true,
+      "ii_difference_orthogonal_to_tangent": true,
+      "ii_max_abs_inner_product": "0",
+      "iii_derivative_identity_complete_basis": true,
+      "iii_directions": 1,
+      "iii_max_error": "0.000e+00",
+      "law": "uniform",
+      "projection_geometry": {
+       "checked": false,
+       "reason": "no verify_orthogonality for tangent kind 'spanned'"
+      },
+      "support_size": 3
+     },
+     {
+      "basis": "the declared span's centred generators, which span T by definition",
+      "basis_dimension": 1,
+      "checked": true,
+      "ii_difference_orthogonal_to_tangent": true,
+      "ii_max_abs_inner_product": "0",
+      "iii_derivative_identity_complete_basis": true,
+      "iii_directions": 1,
+      "iii_max_error": "0.000e+00",
+      "law": "skewed",
+      "projection_geometry": {
+       "checked": false,
+       "reason": "no verify_orthogonality for tangent kind 'spanned'"
+      },
+      "support_size": 3
+     },
+     {
+      "basis": "the declared span's centred generators, which span T by definition",
+      "basis_dimension": 1,
+      "checked": true,
+      "ii_difference_orthogonal_to_tangent": true,
+      "ii_max_abs_inner_product": "0",
+      "iii_derivative_identity_complete_basis": true,
+      "iii_directions": 1,
+      "iii_max_error": "0.000e+00",
+      "law": "near-degenerate",
+      "projection_geometry": {
+       "checked": false,
+       "reason": "no verify_orthogonality for tangent kind 'spanned'"
+      },
+      "support_size": 3
+     }
+    ],
+    "phase": "report-only; no verdict reads this record",
+    "projection_geometry_ok": null,
+    "reference_influence_function": "the derivation's candidate before any override or projection (canonical-IR sha256 074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050)",
+    "reference_is_candidate": true,
+    "status": "PASS",
+    "tangent": "T = closure span{Y_centred} \u228a L\u00b2\u2080(P) (score span of Y; restricted model)",
+    "tangent_status": "",
+    "verdict_input": false
+   },
+   "status": "PASS",
+   "step_sizes": [
+    "1/1000",
+    "1/2000",
+    "1/4000",
+    "1/8000"
+   ],
+   "warnings": []
+  },
+  "numerical_verification_continuous": null,
+  "open_conditions": [],
+  "projected_from_canonical_ir": "",
+  "projection": null,
+  "proof_route": "",
+  "proof_scope": null,
+  "sampling_design_scope": {
+   "clt_established": false,
+   "conditional_centering_established": false,
+   "confidence_interval_validity_established": false,
+   "declarations": {},
+   "design_declared": false,
+   "design_validity_established": false,
+   "iid_declared": false,
+   "policy_semantics_validated": false,
+   "scope": "population_only",
+   "sequential_efficiency_established": false,
+   "source_spec_sha256": "b5b992093c60f0522cd8bca11815739f5778eb8f2bd18e986f493ab4ab04b824",
+   "unsupported_design": false,
+   "unsupported_inference": false,
+   "warnings": [
+    "Sampling declarations are not proved. Applicable population claims remain relative to the target, model, and verification evidence.",
+    "Sampling design is NOT_DECLARED; no iid guarantee is established."
+   ]
+  },
+  "tangent_verification": {
+   "describe": "T = closure span{Y_centred} \u228a L\u00b2\u2080(P) (score span of Y; restricted model)",
+   "excluded_directions_checked": 0,
+   "failures": [],
+   "formal_entry_point": "candidate_isEIF_of_membership",
+   "is_full": false,
+   "laws": [
+    "uniform",
+    "skewed",
+    "near-degenerate"
+   ],
+   "max_membership_residual": "0",
+   "membership": "IN_TANGENT",
+   "obligations": [
+    "The candidate must lie IN the tangent space T, not merely represent the derivative on it \u2014 a restricted model admits many influence functions and only the one inside T is efficient.",
+    "The generators must span a closed subspace of L\u00b2\u2080(P)."
+   ],
+   "projection_laws": "OK",
+   "status": "TANGENT_STRUCTURAL",
+   "warnings": []
+  },
+  "target_obstruction": {},
+  "verdict": "NUMERICALLY_VERIFIED_ONLY",
+  "warnings": []
+ }
+}

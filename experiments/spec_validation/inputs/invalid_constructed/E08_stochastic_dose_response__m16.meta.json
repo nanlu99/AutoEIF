@@ -1,0 +1,6 @@
+{
+ "case": "E08_stochastic_dose_response",
+ "violated_check": "from_dict|_, _ and _ must name three distinct coordinates",
+ "intended": "wrong_role",
+ "desc": "estimand.treatment := Y (same coordinate in two roles)"
+}

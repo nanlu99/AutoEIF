@@ -1,0 +1,33 @@
+{
+ "estimand": {
+  "kind": "covariance",
+  "of": "Y",
+  "other": "Z"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "Z",
+   "Z"
+  ],
+  "assumptions": [
+   "Nonparametric model; only E_P[Y^4] and E_P[Z^4] < ∞.",
+   "Observations are i.i.d. draws from P.",
+   "Y and Z may be dependent in any way (no assumption of independence or product structure)."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^4] and E_P[Z^4] < ∞."
+   },
+   {
+    "kind": "other",
+    "text": "Y and Z may be dependent in any way (no assumption of independence or product structure)."
+   }
+  ]
+ }
+}

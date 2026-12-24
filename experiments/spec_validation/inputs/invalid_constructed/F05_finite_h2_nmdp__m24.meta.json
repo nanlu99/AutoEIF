@@ -1,0 +1,6 @@
+{
+ "case": "F05_finite_h2_nmdp",
+ "violated_check": "from_dict|_ must be a plain identifier (letters, digits, underscore); got _",
+ "intended": "bad_identifier",
+ "desc": "coordinate S0 renamed 'S0 1' everywhere"
+}

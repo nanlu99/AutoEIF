@@ -1,0 +1,116 @@
+AutoEIF arm C3 (template c3.v1). Do not use any tool. Answer from the information in this message only.
+
+You are a careful mathematical statistician. A software kernel has already differentiated the target functional for you. Your job is the remaining modelling step: use the model's tangent space.
+
+=== 1. THE PROBLEM (English) ===
+**Observed data.** We observe $n$ i.i.d. transitions $O = (S, A, R, S')$ drawn from an unknown distribution $P$. The state $S$ and the next state $S'$ take values in a general measurable space $\mathcal S$ equipped with a known $\sigma$-finite reference measure $\sigma_{\mathcal S}$; the action $A$ takes values in a measurable space $\mathcal A$ equipped with a known $\sigma$-finite reference measure $\sigma_{\mathcal A}$; $R$ is a real-valued reward. Each transition records a state, the action an unknown behaviour policy took there, the reward received, and the state that followed.
+
+**Statistical model.** $P$ has the form
+$$P(ds, da, dr, ds') = p(s)\,\sigma_{\mathcal S}(ds)\;\pi^b(a \mid s)\,\sigma_{\mathcal A}(da)\;P_R(dr \mid s, a)\;k(s' \mid s, a)\,\sigma_{\mathcal S}(ds'),$$
+so that $R$ and $S'$ are conditionally independent given $(S, A)$. The state density $p$, the behaviour density $\pi^b$, the reward kernel $P_R$ and the transition density $k$ are all unknown and otherwise unrestricted; in particular, the law of $S$ is not required to be stationary or to have any relation to the initial distribution $\nu_0$ below. The following conditions are part of the model:
+
+1. Positivity and base measure: $p(s) > 0$ for $\sigma_{\mathcal S}$-almost every $s$ (so $\sigma_{\mathcal S}$ is absolutely continuous with respect to the law of $S$), and $\pi^b(a \mid s) > 0$ for $\sigma_{\mathcal S} \otimes \sigma_{\mathcal A}$-almost every $(s, a)$.
+2. Bounded rewards: $0 \le R \le R_{\max}$ almost surely, for a known constant $R_{\max} < \infty$.
+3. Overlap: there is a constant $C < \infty$ such that $\pi^e(a \mid s) \le C\,\pi^b(a \mid s)$ for almost every $(s, a)$, and
+$$(1-\gamma)\sum_{t \ge 0}\gamma^t\,\Pr\big(S^e_t \in B\big) \;\le\; C\,P(S \in B)\qquad\text{for every measurable } B \subseteq \mathcal S,$$
+where $\pi^e$, $\gamma$ and the process $(S^e_t)$ are defined below.
+
+**Evaluation policy, initial distribution, discount.** $\pi^e$ is a known, fixed, time-invariant Markov kernel: $\pi^e(\cdot \mid s)$ is a probability density on $\mathcal A$ with respect to $\sigma_{\mathcal A}$ for each $s$. $\nu_0$ is a known, fixed probability distribution on $\mathcal S$. The discount factor is $\gamma = 1/2$. None of these depends on $P$.
+
+**Target functional.** Let $(S^e_t, A^e_t, R^e_t)_{t \ge 0}$ be the process that starts at $S^e_0 \sim \nu_0$ and, for every $t \ge 0$, draws $A^e_t \sim \pi^e(\cdot \mid S^e_t)$, then $R^e_t \sim P_R(\cdot \mid S^e_t, A^e_t)$ and $S^e_{t+1} \sim k(\cdot \mid S^e_t, A^e_t)\,\sigma_{\mathcal S}$, each draw conditionally independent of the rest of the past given the indicated arguments; the reward and transition laws are the same, time-invariant ones as in the data. The parameter of interest is the normalised discounted value of $\pi^e$,
+$$\psi(P) = (1-\gamma)\,E\Big[\sum_{t=0}^{\infty}\gamma^t R^e_t\Big],$$
+viewed as a functional of the observed-data distribution $P$ on the model above.
+
+=== 2. THE SAME PROBLEM AS A TYPED SPECIFICATION (JSON, exactly as the kernel reads it) ===
+{
+  "estimand": {
+    "kind": "discounted_policy_value",
+    "state": "S",
+    "action": "A",
+    "reward": "R",
+    "next_state": "S_next",
+    "policy": "pi_e",
+    "initial_law": "nu0",
+    "gamma": "1/2",
+    "state_measure": "lebesgue"
+  },
+  "model": {
+    "kind": "factorized",
+    "observation": [
+      "S",
+      "A",
+      "R",
+      "S_next"
+    ],
+    "conditional_independence": "declared",
+    "factors": [
+      {
+        "of": "S",
+        "given": [],
+        "status": "unrestricted"
+      },
+      {
+        "of": "A",
+        "given": [
+          "S"
+        ],
+        "status": "unrestricted"
+      },
+      {
+        "of": "R",
+        "given": [
+          "S",
+          "A"
+        ],
+        "status": "unrestricted"
+      },
+      {
+        "of": "S_next",
+        "given": [
+          "S",
+          "A"
+        ],
+        "status": "unrestricted"
+      }
+    ]
+  }
+}
+
+=== 3. THE KERNEL'S PATHWISE DERIVATIVE h ===
+The kernel computed, symbolically, a function h of the observation O with the property: for every regular one-dimensional submodel through P in the NONPARAMETRIC model (every mean-zero direction s is allowed), d/dt Psi(P_t) = E_P[h(O) s(O)]. h need not be centred. h - E_P[h] is therefore the nonparametric (unrestricted-model) influence function; it is in general NOT the efficient influence function of the model in section 4.
+Notation of the kernel (used for h and for your answer):
+  - X_star is the coordinate X of the observation O, i.e. the point at which the function is evaluated.
+  - Expectation(g) is E_P[g(O)]: a number; the coordinates written bare (without _star) inside g are the variables averaged over.
+  - Expectation(g, C1, C2) is the conditional mean E_P[g | C1, C2]. Written with C1_star, C2_star it is evaluated at the observation (a function of O). Written with bare C1, C2 inside an enclosing Expectation, it is a function of the averaged variables.
+  - Arithmetic: + - * / and integer powers (**).
+  - Observed coordinates: S, A, R, S_next (observation O = (S, A, R, S_next); S_next is the next state).
+  - Registered functions (functions of the argument values; densities are with respect to the reference measures of the spec; gamma = 1/2 as in the spec):
+      f_S(s)                    density of S under P
+      f_S_A(s, a)               joint density of (S, A) under P
+      pi_e(a, s)                the evaluation policy: density of action a given state s (known, does not depend on P)
+      nu0(s)                    the initial-state density (known, does not depend on P)
+      q(s, a)                   un-normalised action value of pi_e: q(s, a) = E[R | S = s, A = a] + gamma * E[v(S_next) | S = s, A = a]
+      v(s)                      un-normalised state value of pi_e: v(s) = integral over a of pi_e(a, s) q(s, a)
+      d_S(s)                    density of the normalised discounted state-occupancy of pi_e started from nu0
+      d_e(s, a)                 d_S(s) * pi_e(a, s)
+      w(s)                      d_S(s) / f_S(s)
+      eta(s, a)                 pi_e(a, s) / pi_b(a | s), with the behaviour policy pi_b(a | s) = f_S_A(s, a) / f_S(s)
+h is, in this notation:
+    h = (2*R_star - 2*Expectation(R, A_star, S_star) - Expectation(v(S_next), A_star, S_star) + v(S_next_star))*d_e(S_star, A_star)/(2*f_S_A(S_star, A_star))
+
+=== 4. THE MODEL'S TANGENT SPACE, AS THE KERNEL DECLARES IT ===
+T = B(S | ∅) ⊕ B(A | S) ⊕ B(R | S, A) ⊕ B(S_next | S, A) ⊊ L²₀(P); declared conditional independence: S_next ⟂ R | S, A — p(S) unrestricted; p(A | S) unrestricted; p(R | S, A) unrestricted; p(S_next | S, A) unrestricted
+In words: Here B(v | pa(v)) denotes the set of functions g(v, pa(v)) of the factor's variable v and its parents pa(v) with E_P[g | pa(v)] = 0 (the scores of that factor), and B(v | emptyset) the mean-zero functions of v. Each unrestricted factor contributes its own block; the blocks are as listed in the line above.
+
+=== 5. YOUR TASK ===
+Return the efficient influence function of Psi in the model of section 4, that is, the projection of h - E_P[h] onto the tangent space T (in L2(P)). Return it as a function of the observation O, in the notation of section 3, with every conditional mean, density and policy written as in h.
+
+=== 6. OUTPUT CONTRACT ===
+The reply is ONE JSON object with the single key "phi" and nothing else (no prose):
+  {"phi": "<expression>"}
+<expression> is one SymPy-syntax expression, the efficient influence function as a function of the observation O, written ONLY with:
+  - the observed coordinates at the observation, written with the suffix _star (for example S0_star);
+  - Expectation(g) and Expectation(g, C1, C2, ...) exactly as in section 3 (bare names for averaged variables, _star names for the observation);
+  - the registered functions listed in section 3, applied with exactly the argument orders listed there;
+  - rational numbers and the operators + - * / **.
+No other function, symbol, integral or sum may appear. The expression may be long; write it out in full.

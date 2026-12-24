@@ -1,0 +1,90 @@
+{
+ "spec_file": "ref_specs/A09_quantile__bracket_10.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "estimating_equation",
+   "parameter": "q",
+   "bracket": [
+    -10,
+    10
+   ],
+   "score": [
+    {
+     "indicators": [
+      {
+       "of": "Y",
+       "op": "<=",
+       "at": "parameter"
+      }
+     ]
+    },
+    {
+     "coeff": "-1/3"
+    }
+   ]
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "Y"
+   ],
+   "assumptions": [
+    "The distribution of Y has a density that is continuous and strictly positive at its 1/3-quantile."
+   ]
+  }
+ },
+ "seconds": 277.51826763153076,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "scalar_estimating_equation_threshold",
+ "candidate_sha": "02a211cd87143b917d83a5620ba43b67c69b6c0521692013d22d7c7f12a6bbc6",
+ "derivative_sha": "02a211cd87143b917d83a5620ba43b67c69b6c0521692013d22d7c7f12a6bbc6",
+ "candidate_sympy": "(1 - 3*Heaviside(-Y_star + q, 1))/(3*f_Y(q))",
+ "candidate_latex": "\\frac{1 - 3 \\theta\\left(- Y_{star} + q, 1\\right)}{3 f_{Y}{\\left(q \\right)}}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "the discrete (exact) numerical layer is inapplicable to this estimand: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U] is a marginal density that such a law does not have, and the functional is not pathwise differentiable there. The continuous layer is therefore the only independent falsification of the compiled derivative."
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "RELATIVE TO THE COMPILED DERIVATIVE \u2212L/A. The representer is built from the score and A is bound to \u2202\u03b8E_P[U] by hypothesis; the implicit-function step that \u2212L/A is the pathwise derivative of the root is not proved in Lean.",
+   "The candidate's density is spelled as the slope of the CDF and derived from hA inside the proof; no hypothesis equates the candidate's denominator with A.",
+   "The derivative AutoEIF compiled is the certified candidate itself (same canonical-IR hash); the kernel-checked EIF clause ties it to the certificate's derivative (hRepr) (binding: CERTIFIED_CANDIDATE_IDENTITY). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; the retained derivative is the compiler's implicit-function output -\u03c6_U/A (\u03c6_U the influence function of P \u21a6 E_P[U(\u03b8)] at fixed \u03b8, A = \u2202_\u03b8 E_P[U(\u03b8)] at the root); the hash check only excludes overrides/projections; binding requires the kernel's VERIFIED EIF clause on the full tangent space."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

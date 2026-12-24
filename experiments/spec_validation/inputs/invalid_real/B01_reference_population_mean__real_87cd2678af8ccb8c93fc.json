@@ -1,0 +1,47 @@
+{
+ "estimand": {
+  "kind": "fixed_reference_selected_mean",
+  "outcome": "Y",
+  "indicator": "R",
+  "covariate": "X",
+  "reference_density": "G0",
+  "reference_measure": "lebesgue"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "X",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "The marginal distribution of X under P is absolutely continuous with respect to Lebesgue measure on R^d.",
+   "G0 is dominated by the marginal distribution of X under P, in the quantitative sense that G0(B) <= C * P(X in B) for every Borel set B in R^d, for some constant C < infinity.",
+   "There is a constant c > 0 such that P(R = 1 | X = x) >= c for G0-almost every x.",
+   "E_P[R * Y^2] < infinity."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "known_component",
+    "of": "X"
+   },
+   {
+    "kind": "missing_at_random",
+    "indicator": "R",
+    "outcome": "Y"
+   },
+   {
+    "kind": "conditional_independence",
+    "left": [
+     "X"
+    ],
+    "right": [
+     "RY"
+    ],
+    "given": [
+     "R"
+    ]
+   }
+  ]
+ }
+}

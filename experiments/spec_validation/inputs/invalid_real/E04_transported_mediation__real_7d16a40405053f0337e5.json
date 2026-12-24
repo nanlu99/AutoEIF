@@ -1,0 +1,49 @@
+{
+ "estimand": {
+  "kind": "polynomial_moment",
+  "terms": [
+   {
+    "coeff": 1,
+    "moments": []
+   }
+  ]
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "S",
+   "A",
+   "W",
+   "Z",
+   "M",
+   "SY"
+  ],
+  "factors": [
+   {
+    "coordinate": "S",
+    "status": "known"
+   },
+   {
+    "coordinate": "A",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "W",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "Z",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "M",
+    "status": "unrestricted"
+   },
+   {
+    "coordinate": "SY",
+    "status": "known"
+   }
+  ],
+  "assumptions": []
+ }
+}

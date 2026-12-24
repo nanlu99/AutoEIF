@@ -1,0 +1,7 @@
+{
+ "case": "A12_ate",
+ "violated_check": "from_dict|estimand.terms_.moments__ must be a positive integer exponent",
+ "src": "A12_ate__87b6973b3439aa6900b0",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: estimand.terms[0].moments[1]['Z'] must be a positive integer exponent"
+}

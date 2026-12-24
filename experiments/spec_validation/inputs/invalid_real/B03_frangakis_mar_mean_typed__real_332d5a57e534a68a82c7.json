@@ -1,0 +1,47 @@
+{
+ "estimand": {
+  "kind": "iterated_mean",
+  "of": "Y",
+  "given": [
+   "R",
+   "Z"
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Z",
+   "R",
+   "RY"
+  ],
+  "assumptions": [
+   "E_P[R Y^2] < ∞",
+   "P(R = 1 | Z) ≥ c almost surely for some constant c > 0"
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "positivity",
+    "given": [
+     "Z"
+    ],
+    "indicator": "R"
+   },
+   {
+    "kind": "unconfoundedness",
+    "given": [
+     "Z"
+    ],
+    "outcome": "Y",
+    "indicator": "R"
+   },
+   {
+    "kind": "iod",
+    "outcome": "Y",
+    "given": [
+     "Z"
+    ],
+    "indicator": "R"
+   }
+  ]
+ }
+}

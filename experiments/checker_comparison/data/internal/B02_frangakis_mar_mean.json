@@ -1,0 +1,69 @@
+{
+ "case": "B02_frangakis_mar_mean",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "B02_frangakis_mar_mean#sys",
+  "ir": "(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance mu1 (obs X))) (* (const -1/1) (nuisance pi (obs X)) (param psi_plug)) (* (indicator (obs R) 1/1) (obs Y)) (* (nuisance mu1 (obs X)) (nuisance pi (obs X)))) (^ (nuisance pi (obs X)) -1))",
+  "ir_sha": "3239e0cb7634464fe16105ffdaaad9c674af4fbca135d6337b30b89d4776c781",
+  "run_candidate_sha": "3239e0cb7634464fe16105ffdaaad9c674af4fbca135d6337b30b89d4776c781",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{Y_{star} \\delta_{1 R_{star}} - \\psi_{plug} \\pi{\\left(X_{star} \\right)} + \\mu_{1}{\\left(X_{star} \\right)} \\pi{\\left(X_{star} \\right)} - \\mu_{1}{\\left(X_{star} \\right)} \\delta_{1 R_{star}}}{\\pi{\\left(X_{star} \\right)}}",
+  "sstr": "(Y_star*KroneckerDelta(1, R_star) - psi_plug*pi(X_star) + mu1(X_star)*pi(X_star) - mu1(X_star)*KroneckerDelta(1, R_star))/pi(X_star)",
+  "text_sha256": "debed6e184383a6698eb4f8bb81d145600109d1b790d39e24d8181b33418505f",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "B02_frangakis_mar_mean#ctl:ipw_only",
+   "key": "aed570523db705c421a1",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (^ (nuisance pi (obs X)) -1) (indicator (obs R) 1/1) (obs Y)) (* (const -1/1) (param psi_plug)))",
+   "ir_sha": "bf96e44ddca8e608d464503f6125d7d567fabf1afe94bdd80a6ded79f7716d9b",
+   "latex": "\\frac{Y_{star} \\delta_{1 R_{star}}}{\\pi{\\left(X_{star} \\right)}} - \\psi_{plug}",
+   "sstr": "Y_star*KroneckerDelta(1, R_star)/pi(X_star) - psi_plug",
+   "text_sha256": "302fe2ee47417c93f413705085eb71fd2523da8f550b8e4c41542b426f2f73ae"
+  },
+  {
+   "cand_id": "B02_frangakis_mar_mean#ctl:outcome_regression_only",
+   "key": "6438f00c0c4b0d282360",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (const -1/1) (param psi_plug)) (nuisance mu1 (obs X)))",
+   "ir_sha": "3419288b74d778e64018d910c3e9137ce55c7845e4eacd828010ea9826a7806e",
+   "latex": "- \\psi_{plug} + \\mu_{1}{\\left(X_{star} \\right)}",
+   "sstr": "-psi_plug + mu1(X_star)",
+   "text_sha256": "fb91e98c29d413ac6f9ee845152b32a28f406b0533c255a756abb52f8e68ca86"
+  },
+  {
+   "cand_id": "B02_frangakis_mar_mean#ctl:uncentered_aipw",
+   "key": "40637e537bc8fcb49a85",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (indicator (obs R) 1/1)) (nuisance mu1 (obs X)))",
+   "ir_sha": "101cf1350930badb3713854a4bb1bfa14733a9c462f5aeff06177d06b0af33ee",
+   "latex": "\\frac{\\left(Y_{star} - \\mu_{1}{\\left(X_{star} \\right)}\\right) \\delta_{1 R_{star}}}{\\pi{\\left(X_{star} \\right)}} + \\mu_{1}{\\left(X_{star} \\right)}",
+   "sstr": "(Y_star - mu1(X_star))*KroneckerDelta(1, R_star)/pi(X_star) + mu1(X_star)",
+   "text_sha256": "02b4a88f9f096ba13a36087a204832a960de3d5907c4bfcf09e252e8eab1636e"
+  },
+  {
+   "cand_id": "B02_frangakis_mar_mean#ctl:missing_covariate_term_b01_style",
+   "key": "b6fcdee3d362b94117da",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(* (+ (* (const -1/1) (nuisance mu1 (obs X))) (obs Y)) (^ (nuisance pi (obs X)) -1) (indicator (obs R) 1/1))",
+   "ir_sha": "a474df2b45e3f7b99dca875c34ea6ef6cc98fdc13bea149fc49400265aa466ff",
+   "latex": "\\frac{\\left(Y_{star} - \\mu_{1}{\\left(X_{star} \\right)}\\right) \\delta_{1 R_{star}}}{\\pi{\\left(X_{star} \\right)}}",
+   "sstr": "(Y_star - mu1(X_star))*KroneckerDelta(1, R_star)/pi(X_star)",
+   "text_sha256": "ad8d3915a5f1a8ccde31a7d9b1ba9d31c6a3f33b4746351e5600cd45827bff31"
+  }
+ ]
+}

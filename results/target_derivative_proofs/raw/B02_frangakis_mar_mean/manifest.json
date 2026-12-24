@@ -1,0 +1,83 @@
+{
+  "autoeif_commit": "5f6197415661e830df6e764c3219367f781a082a",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "bundle_layout_version": 1,
+  "candidate_bound": true,
+  "candidate_sha256": "3239e0cb7634464fe16105ffdaaad9c674af4fbca135d6337b30b89d4776c781",
+  "certificate_sha256": "3eda9a24c01b18ada08befd71a074af96956c6975bbb13c9f1b532e0e1a1254e",
+  "certificate_type_checked": true,
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certified_eif_relative_to_estimand_template": false,
+  "containment_mechanism": "bwrap user-namespace sandbox (allow-listed read-only paths, single writable workdir, private /tmp, no network, private PID namespace)",
+  "derivative_bound": true,
+  "elaboration_contained": true,
+  "estimand": "Ψ(P) = E_P[ E_P[Y | R=1, X] ]  (MAR / AIPW)",
+  "files": {
+    "AuditDriver.lean": "6e16e5ec2d7f2e6d94933d2769b3fe9f9ffde86d8e81f76da38974b831c85112",
+    "PINNED_BUILD_REQUIRED.txt": "7aba6aeda418cf3a36557ec5d2c79770ad86c2960347bd6ada408739fd5378c7",
+    "axioms.txt": "a18070bf034f5ff6ded76ec66aa3e938bd803c088877dea733786649b1ee984b",
+    "candidate.json": "1d32d80ff0e2d9f8fb15623599b85b7becd94705ccf022ec5bf8dac959713c3d",
+    "canonical_ir.txt": "688ce6d05440f4c393cd54f30ce9b213298b772a7aa0270b1aac7d01071232db",
+    "certificate.lean": "3eda9a24c01b18ada08befd71a074af96956c6975bbb13c9f1b532e0e1a1254e",
+    "estimator.py": "89ecade1d0d2fb7ce88481b03bd0b457f16838e54ab4dcafc0302324fda72fc7",
+    "lean/AutoEIFCertificate_3239e0cb7634.lean": "3eda9a24c01b18ada08befd71a074af96956c6975bbb13c9f1b532e0e1a1254e",
+    "report.json": "23392a4262d5ca8cde396f8f3bf1d17ce4b421b2802ff70dcfb7fd3d6a673c75",
+    "report.md": "6a2b31aa18742272dda3f9a473470b63bc878be8e6632c7be6e63d0c8dc87f0b",
+    "spec.json": "2326a3874aca3920690f435a22be70c1af144ce980d5788cc41162ca3dbdb98c",
+    "verify_bundle.sh": "bca23c2fd57f7a466ff2cd2b0dd48478912c0fc5b378c9923d7b7ec73931a449"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.29.1",
+  "mathlib_rev": "5e932f97dd25",
+  "model": "nonparametric model on observation (X, R, Y); T = L²₀(P) (full; locally nonparametric model)",
+  "proof_route": "expression_target_derivative_full_tangent",
+  "proof_scope": {
+    "axiom_audit": "PASS",
+    "candidate_membership": "PROVED",
+    "candidate_representation": "PROVED",
+    "certification_basis": "COMPILED_DERIVATIVE",
+    "certified_eif_relative_to_compiled_derivative": true,
+    "contract_version": 3,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "functional_derivative_statement_bound": true,
+    "lean_typechecked": true,
+    "notes": [
+      "The headline ends in StatLean's own vocabulary: the declared target is pathwise differentiable at P relative to the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), and the candidate is the efficient influence function of that pathwise derivative. Not covered: other paths with the same score, unbounded-score paths, general QMD paths, restricted models.",
+      "Hypotheses of that theorem, stronger than plain positivity: for each selected arm, UNIFORM overlap E_P[1{arm} | Z] >= eps > 0 almost surely for some eps (not merely > 0); measurable indicator and conditioning coordinates; the selected outcome 1{arm}*Y is P-integrable; the retained derivative is in L2(P). The target is the observed-data functional; identification is not part of the theorem.",
+      "The proof connects the declared target (a conditional mean of the selected arm) to the compiled derivative and the candidate shown in this report, each rendered separately, by L1 calculus for conditional ratios and an explicit L2-membership proof. Like every certificate, it is accepted only if its headline type, its four binding equations (target, derivative map, compiled derivative and candidate), its prelude references and its axiom audit check.",
+      "The certificate's derivative (hRepr) is rendered directly from the derivative AutoEIF compiled; no symbolic comparison is involved (binding: LEAN_RENDERED). Side conditions: none."
+    ],
+    "retained_derivative_binding": "BOUND",
+    "symbolic_derivative": "TRUSTED_COMPILER",
+    "symbolic_derivative_numeric_check": "PASS",
+    "tangent_connection": "STRUCTURAL",
+    "undischarged": [
+      "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L²₀(P)); no Lean theorem connects T to the model.",
+      "Ψ → DΨ is proved in Lean only relative to the bounded-score affine paths dP_t = (1 + t g) dP. Not proved: differentiability along other paths with the same score (e.g. exponential tilts), along unbounded-score or general quadratic-mean-differentiable paths, in restricted models, or along every path the declared model admits (that would be PROVED_DECLARED_MODEL); nothing is claimed about an efficiency bound."
+    ]
+  },
+  "requires_pinned_build": [
+    "StatLean.AsymptoticStatistics.Core.NondominatedPathwise"
+  ],
+  "scope_contract_version": 3,
+  "spec_sha256": "2326a3874aca3920690f435a22be70c1af144ce980d5788cc41162ca3dbdb98c",
+  "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee",
+  "target_derivative_request": {
+    "fallback": false,
+    "functional_derivative_lean": "PROVED_BOUNDED_SCORE_PATH_CLASS",
+    "option": "--prove-target-derivative",
+    "path_class": "the bounded-score affine paths dP_t = (1 + t g) dP, whose scores are dense in L2_0(P), under the certificate's regularity hypotheses (listed in words under Assumptions and Proof scope)",
+    "reported_result": "JOINED_THEOREM",
+    "requested": true,
+    "route": "expression_target_derivative_full_tangent",
+    "schema": "autoeif_target_derivative_request_v1",
+    "status": "OBTAINED"
+  },
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "type_witness_theorem": "AutoEIF.Generated.autoeif_certificate_binds_declared_statement",
+  "verdict": "FORMALLY_VERIFIED",
+  "verification_command": "bash verify_bundle.sh ."
+}

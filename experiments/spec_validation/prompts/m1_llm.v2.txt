@@ -1,0 +1,1450 @@
+You are acting as the input checker ("M1") of AutoEIF, a tool that derives and formally verifies efficient influence functions. AutoEIF accepts a problem only as a fixed-form JSON specification with an 'estimand' and a 'model'. Your task has two parts.
+
+1. DECIDE whether the specification below is acceptable under AutoEIF's format rules: the structure and field grammar, the legality rules (kinds, roles, parameter ranges, exact rationals, declared coordinates, identifiers), and the cross-field rules between estimand and model, all as documented in the FORMAT REFERENCE below. Reject a specification that violates any of them. Do not repair a specification, do not guess what its author meant, and do not accept something merely because it looks plausible. A specification the rules allow must be accepted even if you find it unusual.
+2. If you accept, NORMALISE it: output the canonical dictionary of the typed problem AutoEIF would build from it (the CANONICAL FORM section below). The canonical dictionary must describe exactly the same problem as the input, with nothing added, dropped or changed in meaning.
+
+FORMAT REFERENCE
+================
+
+How to read the field lists below. Each field is shown as: name (type; required | optional, default D): meaning.
+'Required' means the specification is rejected if the field is missing. 'Optional, default D' means the field may be
+omitted and the typed problem then holds D, which you must write into the "normalized" dict. 'Optional, no default'
+means that when the field is omitted it is simply absent from the typed problem and from the "normalized" dict. The
+lines marked with * under a kind or model are its legality rules: a specification that violates one must be rejected.
+The rules in GENERAL RULES apply to every kind.
+
+SUPPORTED ESTIMANDS
+-------------------
+  ate
+      Ψ(P) = Ψ_treated − Ψ_control, the average treatment effect as the contrast of two potential-outcome means. Same
+      identification assumptions, needed at BOTH levels.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - treatment (coordinate name; required): the treatment coordinate
+        - covariate (coordinate name; required): the adjustment coordinate
+        - levels (list of two distinct exact rationals; optional, default [1, 0]): two-element list [treated, control]
+        - treatment_levels (non-empty list of distinct exact rationals; optional, no default: when omitted it is
+          absent from normalized): the treatment's declared support, [0, 1] for a binary treatment; must contain both
+          levels
+      rules:
+        * 'levels' must be a list of exactly two exact rationals, and they must differ.
+        * 'treatment_levels', when present, is a non-empty list of distinct exact rationals containing both 'levels'.
+          Omitted: absent from normalized.
+  cdf
+      Ψ(P) = P(<of> ≤ <at>), the CDF at a fixed point. The threshold is closed on the left, so the value is
+      unambiguous even at an atom.
+      fields:
+        - of (coordinate name; required): the coordinate
+        - at (exact rational; optional, default 0): the threshold, exact: an integer or a fraction string like '1/2'.
+          The event is {of <= at}, closed on the left
+      rules:
+        * 'at' must be an exact rational (a float is rejected).
+  constant
+      Ψ(P) = c, a constant functional
+      fields:
+        - value (exact rational; optional, default 1): the constant, as an integer or an exact fraction string
+  covariance
+      Ψ(P) = Cov_P(<of>, <other>)
+      fields:
+        - of (coordinate name; required): the first coordinate
+        - other (coordinate name; required): the second coordinate; must differ from 'of'
+      rules:
+        * 'of' and 'other' must be different coordinates.
+  cox_ph_score_operator
+      θ(P), the regression coefficient of van der Vaart's (1998, §25.12.1) Cox proportional-hazards model under right
+      censoring, derived through the model's score operator: the observation is (<time>, <event>, <covariate>) with
+      <time> = min(T, C), a binary <event> = 1{T ≤ C} and a bounded <covariate>; given the covariate, T has hazard
+      e^{θ<covariate>} dΛ and C is independent of T. The efficient score ℓ̃ = ℓ̇ − B(B*B)⁻¹B*ℓ̇ is composed from the
+      θ-score ℓ̇ and the score operator B a = Δ a(Y) − e^{θZ} ∫_{[0,Y]} a dΛ, and the candidate is ℓ̃/Ĩ, with the
+      closed risk-set moments L_k(s, θ) = E[1{<time> ≥ s} <covariate>^k e^{θ<covariate>}]. <parameter> names θ
+      (default 'theta'). Only the 'cox_proportional_hazards' model is accepted.
+      fields:
+        - time (coordinate name; required): the observed time coordinate Y = min(T, C) (continuous)
+        - event (coordinate name; required): the binary event indicator Δ = 1{T ≤ C}
+        - covariate (coordinate name; required): the bounded covariate coordinate
+        - parameter (name; optional, default "theta"): the name of the Cox regression coefficient θ (the log hazard
+          ratio) of van der Vaart's model
+      rules:
+        * 'time', 'event' and 'covariate' are three distinct coordinates, and 'parameter' must not be one of them.
+        * The names 's', 'Lambda', 'dLambda', 'L0', 'L1', 'L2' are reserved: none of 'time', 'event', 'covariate',
+          'parameter' may be one of them.
+        * model.observation must be exactly the three coordinates time, event, covariate (order free). The model kind
+          must be 'cox_proportional_hazards', and that model kind is accepted only with this estimand kind.
+  cox_score_root
+      w(P) is the root of the Cox partial-likelihood score on the hazard-ratio scale: E_P[<event> (<covariate> −
+      S1(<time>; w)/S0(<time>; w))] = 0 with the risk-set averages S_k(t; w) = E_P[<covariate>^k w^<covariate>
+      1{<time> ≥ t}] (the CLOSED risk set), w = exp(β) > 0. <time> and <covariate> are discrete, <event> is binary.
+      The candidate is reported on the w scale (φ_w = w·φ_β). A unique root and a nonsingular information are
+      required.
+      fields:
+        - time (coordinate name; required): the discrete observed time coordinate T = min(T*, C)
+        - event (coordinate name; required): the binary event indicator Δ = 1{T* ≤ C}
+        - covariate (coordinate name; required): the discrete covariate coordinate (integer levels)
+        - parameter (name; optional, default "w"): the name of the hazard ratio w = exp(β) > 0, the root of the Cox
+          partial-likelihood score
+        - scale ('hazard_ratio' or 'log'; optional, default "hazard_ratio"): the scale of the reported target:
+          'hazard_ratio' (w = exp(β)) or 'log' (the Cox coefficient β = log w) [normalized carries 'scale' only when
+          it is 'log'; for the default 'hazard_ratio' the field is left out of normalized]
+      rules:
+        * 'time', 'event' and 'covariate' are three distinct coordinates, and 'parameter' must not be one of them.
+        * 'scale' must be 'hazard_ratio' or 'log'. 'scale' is read by this kind only: any other estimand kind that
+          carries a 'scale' field is rejected.
+        * The names 't', 't_lvl' and 'x_lvl' are reserved: none of 'time', 'event', 'covariate', 'parameter' may be
+          one of them.
+        * model.observation must be exactly the three coordinates time, event, covariate (no more, no fewer; order
+          free).
+  discounted_policy_value
+      ρ(P) = (1 − γ) ∫ ν0(s) Σ_a π_e(a | s) q_P(s, a) dν(s), the normalised discounted value of a FIXED, KNOWN
+      evaluation policy <policy> (called <policy>(action, state)) from a FIXED, KNOWN initial law <initial_law> =
+      p^(0)_{π_e} (Kallus & Uehara, Operations Research 2022, p. 5), observed through i.i.d. transitions (<state>,
+      <action>, <reward>, <next_state>): q_P is the unique bounded solution of the Bellman equation q(s, a) =
+      E_P[<reward> + γ v(<next_state>) | <state> = s, <action> = a], v(s) = Σ_a π_e(a | s) q(s, a). γ (<gamma>) is an
+      exact rational in [0, 1) or the name of a symbolic discount declared in [0, 1); γ = 1 (average reward) is a
+      separate scope and refused. The action is discrete; the states' reference measure is <state_measure>
+      ('lebesgue', the default, or 'counting'). The model is Kallus and Uehara's M_3 (Definition 3), declared as model
+      'factorized' with the factors p(<state>), p(<action> | <state>), p(<reward> | <state>, <action>) and
+      p(<next_state> | <state>, <action>) (the next state independent of the reward given the state and action), every
+      factor unrestricted -- or M_3b, the first two known. The certificate assumes the paper's clauses (rewards in [0,
+      R_max], positivity p(s) p(a | s) > 0, densities) and, as an added assumption, w ≤ C_w and η ≤ C_η.
+      fields:
+        - gamma (exact rational in [0, 1), or a name (symbolic discount); required): the discount factor: an exact
+          rational in [0, 1) or the name of a symbolic discount declared in [0, 1); 1 (average reward) is refused
+        - state (coordinate name; optional, default "S"): the transition's current-state coordinate
+        - action (coordinate name; optional, default "A"): the discrete action coordinate
+        - reward (coordinate name; optional, default "R"): the observed reward coordinate (in [0, R_max])
+        - next_state (coordinate name; optional, default "S_next"): the next-state coordinate (same state space)
+        - policy (name; optional, default "pi_e"): the name of the FIXED, KNOWN evaluation policy, called
+          policy(action, state)
+        - initial_law (name; optional, default "nu0"): the name of the FIXED, KNOWN initial-state law of the
+          evaluation policy (a density of the state)
+        - normalisation (the string 'one_minus_gamma'; optional, default "one_minus_gamma"): the normalisation of the
+          discounted value (British spelling); 'one_minus_gamma' (1 − γ) is the only value
+        - state_measure ('lebesgue' or 'counting'; optional, default "lebesgue"): the states' reference measure:
+          'lebesgue' (the default) or 'counting'
+      rules:
+        * 'gamma' is required. A string that starts with a letter or an underscore is a symbolic discount NAME (a
+          plain identifier; accepted, written back unchanged as the same string in 'gamma'). Otherwise it must be an
+          exact rational with 0 <= gamma < 1 (gamma = 1 and any value outside [0, 1) are rejected).
+        * The four coordinates 'state', 'action', 'reward', 'next_state' are distinct plain identifiers (defaults S,
+          A, R, S_next).
+        * 'normalisation' must be 'one_minus_gamma'.
+        * 'state_measure' must be 'lebesgue' or 'counting'.
+        * The coordinates, 'policy', 'initial_law' and the symbolic gamma name (if any) are pairwise distinct, and
+          none of them is one of the names the derivation introduces: q, v, d_e, d_S, w, eta, f, f_<state>_<action>,
+          f_<c> for any coordinate c.
+        * These field names ('state', 'action', 'reward', 'next_state', 'initial_law', 'gamma', 'normalisation') are
+          read by this kind only: any other estimand kind that carries one is rejected.
+        * Model: kind 'factorized' with model.conditional_independence = "declared"; model.observation exactly [state,
+          action, reward, next_state] in this order; exactly four factors p(state), p(action | state), p(reward |
+          state, action), p(next_state | state, action), with no generators; 'reward' and 'next_state' factors
+          'unrestricted'; the 'state' and 'action' factors both 'unrestricted' or both 'known'. Anything else is
+          rejected. model.observation is also exactly these four coordinates.
+  estimating_equation
+      θ(P) is the root of E_P[U(O, θ)] = 0 in a declared bracket, for a score U that is a polynomial in the
+      observation coordinates and θ, optionally multiplied by threshold indicators 1{coord ≤ a·θ + b} (any of <=, <,
+      >=, >). This is the Z-estimator / M-estimator family: the mean (U = Y − θ), a quantile (U = 1{Y ≤ θ} − τ), an
+      expectile, a Huber location, a regression slope through the origin (U = (Y − θX)X) and nonlinear
+      method-of-moments parameters are all instances. The influence function is −U(O, θ)/∂_θ E_P[U(O, θ)] by the
+      implicit-function theorem; a θ-dependent threshold makes ∂_θ E_P[U] contain the marginal density at the
+      threshold, which must then be positive. Requires 'estimand.parameter', 'estimand.score' and 'estimand.bracket'.
+      fields:
+        - parameter (name; required): the name of the scalar parameter θ that solves the estimating equation E_P[U(O,
+          θ)] = 0; must not be a coordinate name
+        - score (non-empty list of at most 8 score terms (see SCORE TERMS); required): U(O, θ) as a list of terms
+        - bracket (list [lo, hi] of two exact rationals with lo < hi; required): the interval in which the root is
+          sought. A Z-estimand is defined together with its identification region, so this is required
+      rules:
+        * 'parameter' is a plain identifier and must not be one of the model.observation coordinates.
+        * 'bracket' is a list of exactly two exact rationals lo, hi with lo < hi.
+        * The score must depend on the parameter: at least one term has parameter_power >= 1 or an indicator threshold
+          that moves with the parameter (threshold 'parameter', or {'parameter_coeff': a, ...} with a != 0).
+        * The score must mention at least one observation coordinate (in a monomial or an indicator) and every
+          coordinate it mentions must be in model.observation.
+  expected_conditional_variance
+      Ψ(P) = E_P[(<of> − E_P[<of> | <given>])²], the expected conditional variance. Distinct from 'variance': it
+      centres by the CONDITIONAL mean, so the two agree only when <of> is mean-independent of <given>.
+      fields:
+        - of (coordinate name; required): the coordinate whose conditional variance is averaged
+        - given (coordinate name or non-empty list of distinct coordinate names; required): the conditioning
+          coordinate(s); a name or a list. normalized always writes a list
+      rules:
+        * 'given' must name at least one coordinate, with no repeated name, and 'of' must not occur in 'given'.
+  expression
+      A scalar functional composed from a versioned mathematical target program
+      fields:
+        - program (program object (see EXPRESSION TARGET PROGRAM); required): a version 1 or 2 target object with
+          definitions, body and optional laws; exact arithmetic, current-law conditional functions, explicit marginal
+          averaging under P or a declared fixed finite law, and selected scalar polynomial roots with lexical
+          parameters; all coordinates bound in the scalar target
+      rules:
+        * The estimand object has exactly the fields 'kind', 'program' (and '_comment'); any other field is rejected
+          (this kind does not use the shared ignore-foreign-fields rule).
+        * The program must parse under EXPRESSION TARGET PROGRAM and be a scalar closed target over the model's
+          observation coordinates (every coordinate named in the program is in model.observation). A '_comment' key is
+          NOT accepted inside the program, a node or a law (only top-level, estimand and model objects accept it).
+        * Model support for 'expression': model kind 'nonparametric'; or 'factorized' with every factor 'known' or
+          'unrestricted' and no 'root' node in the program; or 'gaussian_fixed_rank' (then the program must be a
+          version 2 target of shape 2x2 built with 'stack'). Every other model kind is rejected.
+        * Only for 'expression' may model.structured_assumptions contain a 'discrete' entry (see STRUCTURED
+          ASSUMPTIONS).
+  fixed_reference_selected_mean
+      Ψ(P) = ∫ E_P[<outcome> | <indicator>=1, <covariate>] dG_0(<covariate>), the mean of the selected outcome
+      regression averaged over a FIXED, KNOWN reference population G_0 with density <reference_density>. Distinct from
+      'mar_mean', which averages over the CURRENT covariate law: the two have different influence functions, and
+      substituting one for the other is the adversarial control this kind exists to survive. The fixedness of G_0 is
+      what individuates the parameter.
+      fields:
+        - outcome (coordinate name; required): the selected outcome coordinate
+        - indicator (coordinate name; required): the selection indicator; the selected level is 1
+        - covariate (coordinate name; required): the reference-population coordinate
+        - reference_density (name; optional, default "p_0"): the name of the FIXED, known reference density,
+          independent of P
+        - selected_density (name; optional, default "f_X_R"): the registered joint density of (covariate, indicator),
+          in that order, without renormalising the selection mass
+        - regression (name; optional, default "y"): the selected outcome-regression name
+        - reference_measure ('lebesgue' or 'counting'; optional, default "lebesgue"): 'lebesgue' for a continuous
+          covariate or 'counting' for a discrete one
+        - density_table_sha256 (64 lowercase hex characters; optional, no default: when omitted it is absent from
+          normalized): provenance digest of the sealed density-binding table
+        - reference_law (object {'points': [...], 'weights': [...]}; optional, no default: when omitted it is absent
+          from normalized): the fixed, known reference law G_0 as a table {'points': [...], 'weights': [...]}: one
+          exact weight per distinct covariate value, summing to 1; needs reference_measure 'counting'
+      rules:
+        * 'reference_density', 'selected_density' and 'regression' are three distinct plain identifiers, and none of
+          them equals 'outcome', 'indicator' or 'covariate'.
+        * 'reference_measure' must be 'lebesgue' or 'counting'.
+        * 'density_table_sha256', when present and not null, must be a string of exactly 64 characters from 0-9a-f
+          (lowercase). null means omitted.
+        * 'reference_law', when present and not null, requires reference_measure 'counting'; it is an object whose
+          only fields are 'points' and 'weights' (and '_comment'), two non-empty lists of the same length; the points
+          are distinct exact rationals; the weights are exact rationals >= 0 that sum to exactly 1. normalized writes
+          it as {'points': [...], 'weights': [...]} with exact numbers.
+  incremental_propensity_longitudinal
+      ψ_δ(P) = E[R₁], the mean outcome under Kennedy's (2019) incremental propensity score intervention applied at TWO
+      time points: <stages> = [[X₁, A₁], [X₂, A₂]] (covariate, binary treatment) with histories H₁ = X₁, H₂ = (X₁, A₁,
+      X₂); R_t = (δπ_t m_t(H_t,1) + (1−π_t) m_t(H_t,0))/(δπ_t + 1 − π_t), π_t = E[A_t | H_t], m₂ = E[<outcome> | H₂,
+      A₂] and m₁(H₁, a) = E[R₂ | H₁, A₁ = a] (Remark 2). δ is a positive rational or the name of a symbolic positive
+      scalar. No positivity is required.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - stages (list of exactly two [covariate, treatment] pairs (names); required): exactly two [covariate, BINARY
+          treatment] pairs in time order; the histories are H1 = X1 and H2 = (X1, A1, X2)
+        - delta (positive exact rational, or a name (a string that is a valid identifier = symbolic positive scalar);
+          required): the odds-ratio shift δ > 0 applied at BOTH stages: a positive rational, or the name of a symbolic
+          positive scalar
+      rules:
+        * 'stages' is a list of exactly two pairs of identifiers; the outcome and the four stage coordinates must be
+          five distinct names.
+        * 'delta': as for incremental_propensity_mean (symbolic name, or a strictly positive exact rational).
+  incremental_propensity_mean
+      Ψ_δ(P) = E_X[(δ π(X) μ₁(X) + (1 − π(X)) μ₀(X)) / (δ π(X) + 1 − π(X))], the mean outcome under Kennedy's (2019)
+      incremental propensity score intervention: the odds of the binary <treatment> are multiplied by δ > 0, with π(X)
+      = P(<treatment>=1 | <covariate>) = E[<treatment> | <covariate>] and μ_a = E[<outcome> | <treatment>=a,
+      <covariate>]. δ is a positive rational or the name of a symbolic positive scalar. No positivity of π is
+      required.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - treatment (coordinate name; required): the BINARY treatment coordinate
+        - covariate (coordinate name; required): the coordinate the propensity is conditional on
+        - delta (positive exact rational, or a name (a string that is a valid identifier = symbolic positive scalar);
+          required): the odds-ratio shift δ > 0: a positive rational, or the name of a symbolic positive scalar
+      rules:
+        * 'delta': a string that is a valid identifier (for example "delta") is a symbolic name and is accepted; any
+          other value must be an exact rational that is strictly positive (0 and negatives are rejected, floats are
+          rejected). A symbolic name is written back unchanged.
+  iterated_mean
+      Ψ(P) = E_P[E_P[<of> | <given>]], the iterated-expectation form. Equal to E_P[<of>] under a nonparametric model,
+      and stated separately because a user may specify it that way and is entitled to the same certificate.
+      fields:
+        - of (coordinate name; required): the inner coordinate
+        - given (coordinate name or non-empty list of distinct coordinate names; required): the conditioning
+          coordinate(s); a name or a list
+      rules:
+        * 'given' must name at least one coordinate, with no repeated name, and 'of' must not occur in 'given'.
+  mar_mean
+      Ψ(P) = E_P[E_P[<outcome> | <indicator>=1, <covariate>]] (MAR / AIPW)
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate, observed only when the indicator is 1
+        - indicator (coordinate name; required): the observation/response indicator coordinate
+        - covariate (coordinate name; required): the coordinate the missingness depends on
+        - indicator_levels (non-empty list of distinct exact rationals; optional, no default: when omitted it is
+          absent from normalized): the indicator's declared support, [0, 1] for a binary response indicator; must
+          contain 1
+      rules:
+        * 'indicator_levels', when present, must be a non-empty list of distinct exact rationals that contains 1;
+          normalized writes it as a list of exact numbers in the given order. Omitted: absent from normalized.
+  mean
+      Ψ(P) = E_P[<of>], an unconditional mean
+      fields:
+        - of (coordinate name; required): the coordinate whose mean this is
+  modified_treatment_policy_longitudinal
+      θ(P) = E[m_1(A_1^d, L_1)], the mean outcome under a longitudinal modified treatment policy at TWO time points
+      (Díaz et al. 2023, Theorem 1): <stages> = [[L₁, A₁], [L₂, A₂]] (binary covariate, binary treatment), histories
+      H₁ = L₁, H₂ = (L₁, A₁, L₂); m₂(a, h₂) = E[<outcome> | A₂ = a, H₂], m₁(a, l₁) = E[m₂(A₂^d, H₂) | A₁ = a, L₁ =
+      l₁], A_t^d = d_t(A_t, L_t). <policy> is one TABLE per stage, [[a, l, d(a, l)], ...] over {0,1}², images in
+      {0,1}. Positivity of each treatment mechanism is assumed.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - stages (list of exactly two [covariate, treatment] pairs (names); required): exactly two [covariate,
+          treatment] pairs in time order, every coordinate BINARY; the histories are H1 = L1 and H2 = (L1, A1, L2)
+        - policy (list of exactly two tables, one per stage, each a list of exactly four [a, l, image] rows;
+          required): two policy TABLES, one per stage, each [[a, l, image], ...] over every cell of {0,1}²: d_t(a, l)
+          = image (non-injective allowed)
+      rules:
+        * 'stages': exactly two pairs of identifiers; the outcome and the four stage coordinates are five distinct
+          names.
+        * 'policy' is a list of exactly two tables; each table has rows [a, l, image] of exact rationals, covers each
+          of the four cells (a, l) in {0,1}x{0,1} exactly once (no repeated cell, no missing cell), and every image is
+          0 or 1. normalized writes each table's rows in increasing (a, l) order with integer entries.
+  modified_treatment_policy_mean
+      θ(P) = E_P[m(d(<treatment>), <covariate>)] = Σ_{a,l} m(d(a), l) f(a, l), the single-time
+      modified-treatment-policy mean: a finite discrete <treatment> on the declared <levels>, a finite discrete
+      <covariate> on <covariate_levels>, and a policy TABLE <policy> = [[a, d(a)], ...] mapping the support into
+      itself (non-injective allowed); m(a, l) = E[<outcome> | <treatment>=a, <covariate>=l]. Cell positivity f(a, l) >
+      0 is required.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - treatment (coordinate name; required): the finite discrete treatment coordinate
+        - covariate (coordinate name; required): the finite discrete covariate coordinate
+        - levels (non-empty list of distinct exact rationals; required): the treatment's declared support
+        - covariate_levels (non-empty list of distinct exact rationals; required): the covariate's declared support
+        - policy (list of [level, image] pairs; required): the policy TABLE as [level, image] pairs, one per level;
+          images inside the support (non-injective allowed)
+      rules:
+        * 'levels' and 'covariate_levels' are non-empty lists of distinct exact rationals; normalized keeps their
+          order.
+        * 'policy' is a list of [level, image] pairs of exact rationals: every level of 'levels' appears exactly once
+          as a first entry (none missing, none extra, none repeated) and every image is itself one of the levels.
+          normalized writes the pairs sorted by increasing level.
+  moment
+      Ψ(P) = E_P[<of>^<power>], a raw moment
+      fields:
+        - of (coordinate name; required): the coordinate
+        - power (integer 1..8; optional, default 2): the integer power (a JSON integer, not a string)
+      rules:
+        * 'power' must be a JSON integer from 1 through 8 (a string such as "2", a float or a boolean is rejected).
+  optimal_rule_value
+      Ψ(P) = E_Z[max{E_P[<outcome> | <treatment>=<levels[0]>, <covariate>], E_P[<outcome> | <treatment>=<levels[1]>,
+      <covariate>]}], the value of the optimal rule between two treatment levels. Pathwise differentiable where the
+      arm regressions tie with probability zero; a certificate needs the declared hypothesis
+      'unique_argmax_almost_surely', and without it AutoEIF states the exceptional-law obstruction instead.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - treatment (coordinate name; required): the treatment coordinate
+        - covariate (coordinate name; required): the covariate both arm regressions condition on
+        - levels (list of two distinct exact rationals; optional, default [1, 0]): two-element list of the treatment
+          levels the rule chooses between
+        - hypotheses (list of names from the closed set {unique_argmax_almost_surely}; optional, default []): declared
+          hypotheses from a CLOSED set; the only name is unique_argmax_almost_surely (P(arm regressions tie) = 0).
+          Without it the target has no gradient at tied laws and no certificate is issued
+      rules:
+        * 'levels' must be a list of exactly two exact rationals, and they must differ.
+        * 'hypotheses' must be a list of strings, each one of the closed set {unique_argmax_almost_surely} (a bare
+          string instead of a list is rejected); repeated names are allowed; normalized writes the sorted list of
+          distinct names.
+  polynomial_moment
+      Ψ(P) = Σ_t coeff_t · Π_j E_P[monomial_j], a polynomial in moments. The general linear-combination-of-moments
+      family: subsumes mean, raw moment, variance and covariance, and reaches algebraically equivalent
+      respecifications of them. Requires 'estimand.terms'.
+      fields:
+        - terms (list of 1 to 8 terms; required): list of {'coeff': <rational>, 'moments': [<monomial>, ...]}; a
+          monomial maps coordinate -> integer exponent, and the term is coeff times the product of E[monomial] over
+          the list
+        each term follows POLYNOMIAL TERMS below.
+  potential_outcome_mean
+      Ψ_a(P) = E_Z[E_P[<outcome> | <treatment>=<level>, <covariate>]], the mean outcome under a fixed treatment level.
+      Identified under no-unmeasured-confounding and positivity, which must be declared.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - treatment (coordinate name; required): the treatment coordinate
+        - covariate (coordinate name; required): the adjustment coordinate
+        - level (exact rational; optional, default 1): the treatment level this arm fixes
+        - treatment_levels (non-empty list of distinct exact rationals; optional, no default: when omitted it is
+          absent from normalized): the treatment's declared support, [0, 1] for a binary treatment; must contain the
+          level
+      rules:
+        * 'treatment_levels', when present, is a non-empty list of distinct exact rationals that contains 'level';
+          normalized writes it as a list of exact numbers in the given order. Omitted: absent from normalized.
+  ratio_of_means
+      Ψ(P) = E_P[<numerator>] / E_P[<denominator>] (nonlinear; needs E[denominator] ≠ 0)
+      fields:
+        - numerator (coordinate name; required): coordinate whose mean is the numerator
+        - denominator (coordinate name; required): coordinate whose mean is the denominator; its mean must be non-zero
+          at P
+  ratio_of_polynomials
+      Ψ(P) = A(P) / B(P), where A and B are each a polynomial in moments in the sense of 'polynomial_moment'.
+      Nonlinear; needs B(P) ≠ 0. This is the smooth-function-of-moments family, and it is how several named estimands
+      from the literature are reached without new IR primitives: the least-squares projection slope Cov(X,Y)/Var(X)
+      (Buja et al. 2019), the Wald/LATE ratio Cov(Y,W)/Cov(X,W) (Imbens & Angrist 1994), the squared correlation, and
+      the squared coefficient of variation. Requires 'estimand.numerator' and 'estimand.denominator', each a mapping
+      with a 'terms' list.
+      fields:
+        - numerator (object {'terms': [...]} in the form of 'polynomial_moment'; required): {'terms': [...]} in the
+          form of 'polynomial_moment'
+        - denominator (object {'terms': [...]} in the form of 'polynomial_moment'; required): {'terms': [...]}; must
+          be non-zero at P
+      rules:
+        * 'numerator' and 'denominator' are each an object whose only fields are 'terms' (and '_comment'); each
+          'terms' list follows the shared rules for polynomial terms and is non-empty.
+  shifted_policy_mean
+      θ(P) = E_P[m(<treatment> + δ, <covariate>)] = ∫∫ m(a, l) f(a − δ, l) da dν(l), the continuous shifted-policy
+      mean (Díaz et al. 2023, Theorem 2 case (ii) at τ = 1): a CONTINUOUS <treatment> on the whole real line, a
+      discrete <covariate>, f(a, l) the joint density of (<treatment>, <covariate>) and the TRANSLATION d(a, l) = a +
+      δ (Jacobian one); m(a, l) = E[<outcome> | <treatment>=a, <covariate>=l]. δ is a rational of either sign (or
+      zero) or the name of a symbolic positive scalar. Domination, f(a − δ, l) ≤ M f(a, l) for some M, is assumed: a
+      quantitative positivity that is stronger than the qualitative one of the paper's Assumption 1. Only the
+      'nonparametric' model is accepted.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - treatment (coordinate name; required): the CONTINUOUS treatment coordinate (whole real line)
+        - covariate (coordinate name; required): the discrete covariate coordinate
+        - delta (exact rational of either sign (0 allowed), or a name; required): the shift δ of the translation d(a,
+          l) = a + δ: a rational of either sign (or zero), or the name of a symbolic positive scalar
+      rules:
+        * 'outcome', 'treatment' and 'covariate' are three distinct coordinates.
+        * 'delta': a string that is a valid identifier is a symbolic name (it must not equal 'outcome', 'treatment' or
+          'covariate'); any other value is an exact rational of any sign, zero included.
+        * model.observation is exactly {outcome, treatment, covariate} (order free), and model kind 'nonparametric'
+          only.
+  stochastic_dose_response
+      ψ(P) = ∫∫ μ(a, l) ϖ(a) p(l) da dν(l), the stochastic-intervention surrogate for the dose-response curve
+      (Kennedy, Ma, McHugh & Small 2017, Theorem 1): a CONTINUOUS <treatment>, a discrete <covariate>, μ(a, l) =
+      E[<outcome> | <treatment>=a, <covariate>=l], ϖ the MARGINAL density of <treatment> and p the pmf of <covariate>
+      under the SAME law P. The intervention density ϖ varies with P (<intervention_density> = 'marginal', the only
+      value: a fixed, known intervention density is a different estimand and is refused). Kennedy et al.'s positivity
+      π(a | l) ≥ π_min > 0 on the treatment support (their Assumption 2) and a bounded ϖ (their Theorem 2: a compact
+      treatment support and a continuous ϖ) are assumed. Only the 'nonparametric' model is accepted.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - treatment (coordinate name; required): the CONTINUOUS treatment coordinate (compact support)
+        - covariate (coordinate name; required): the discrete covariate coordinate
+        - intervention_density (the string 'marginal'; optional, default "marginal"): 'marginal' (the only value): the
+          treatment is redrawn from its own marginal density under the same law; a fixed, known intervention density
+          is a different estimand and is refused
+      rules:
+        * 'outcome', 'treatment' and 'covariate' are three distinct coordinates, none of them named 'Yprime', 'Aprime'
+          or 'Lprime', and none spelled '<treatment>_<covariate>' or '<covariate>_<treatment>' (for example treatment
+          'A' and covariate 'L' forbid a coordinate named 'A_L' or 'L_A').
+        * 'intervention_density' must be 'marginal'. 'intervention_density' is read by this kind only: any other
+          estimand kind that carries it is rejected.
+        * model.observation is exactly {outcome, treatment, covariate} (order free), and model kind 'nonparametric'
+          only.
+  stochastic_mediation_tilt
+      θ(δ) = E[Σ_a m(a, <mediator>, <covariate>) g_δ(a | <covariate>)], the stochastic interventional mediation
+      parameter (Díaz & Hejazi 2020, Theorem 1) under the exponential tilt of a BINARY <treatment>: g_δ(1 | w) = ε g(1
+      | w)/(ε g(1 | w) + g(0 | w)), ε = exp δ, with g(a | w) = P(<treatment>=a | <covariate>=w) and m(a, z, w) =
+      E[<outcome> | <treatment>=a, <mediator>=z, <covariate>=w]. <epsilon> is a positive rational or the name of a
+      symbolic positive scalar. Positivity of P(<treatment>=a | <covariate>) and of P(<treatment>=a | <mediator>,
+      <covariate>) is assumed.
+      fields:
+        - outcome (coordinate name; required): the outcome coordinate
+        - treatment (coordinate name; required): the BINARY exposure coordinate
+        - mediator (coordinate name; required): the discrete mediator coordinate
+        - covariate (coordinate name; required): the discrete covariate coordinate
+        - epsilon (positive exact rational, or a name (a string that is a valid identifier = symbolic positive
+          scalar); required): the tilt's odds multiplier ε = exp(δ) > 0: a positive rational, or the name of a
+          symbolic positive scalar
+      rules:
+        * 'outcome', 'treatment', 'mediator' and 'covariate' name four distinct coordinates.
+        * 'epsilon': a string that is a valid identifier is a symbolic name (accepted, written back unchanged); any
+          other value must be a strictly positive exact rational.
+  trajectory_policy_value
+      ρ(P) = E_{π^e}[<reward>], the value of a FIXED, KNOWN evaluation policy <policy> over a trajectory observed
+      under a behaviour policy (Kallus & Uehara 2020): <stages> = [[state, action, reward], ...] in time order (only
+      the last stage names a reward, earlier stages write null: one terminal reward), written in importance-weighted
+      form E_P[<reward> · Π_t π^e(A_t | S_t)/π^b_t(A_t | H_t)] with each behaviour policy π^b_t a functional of P
+      reading the whole history and the initial-state law part of P. <policy> is called <policy>(action, state). The
+      actions are discrete; the states' reference measure is <state_measure> ('lebesgue', the default, or 'counting').
+      ONE stage (a contextual bandit; model 'nonparametric' or 'nmdp') or TWO or THREE stages, either in Kallus and
+      Uehara's non-Markov model M1 (model 'nmdp', the observation in time order; milestones M16b, M18b) or in their
+      Markov model M2 (model 'mdp', milestones M17, M18b), where the efficient influence function is the projection of
+      the derived one onto M2's tangent space; four or more stages are refused here (the MDP add-on derives them).
+      Kallus and Uehara's Assumption 1 (the density ratios bounded, 0 ≤ η_t ≤ C) and Assumption 2 (bounded rewards)
+      are assumed.
+      fields:
+        - stages (list of 1 to 3 [state, action, reward] triples (names; reward null except in the last); required):
+          the trajectory as [state, action, reward] triples in time order; ONE stage (a contextual bandit, model
+          'nonparametric') or TWO or THREE stages (model 'nmdp', Kallus and Uehara's non-Markov model, or model 'mdp',
+          their Markov model; the observation listed in time order); only the last stage names a reward, earlier
+          stages write null; the actions are discrete
+        - policy (name; optional, default "pi_e"): the name of the FIXED, KNOWN evaluation policy, called
+          policy(action, state)
+        - state_measure ('lebesgue' or 'counting'; optional, default "lebesgue"): the states' reference measure:
+          'lebesgue' (continuous states) or 'counting' (discrete states)
+      rules:
+        * 'stages' is a non-empty list of at most three triples [state, action, reward]; every earlier stage has
+          reward null and the LAST stage has a reward name (a null in the last stage, or a name in an earlier stage,
+          is rejected). normalized writes null for the null rewards.
+        * The state, action and reward names across all stages are distinct, and no name is spelled '<other
+          name>prime' (for example 'Sprime' is forbidden when 'S' is a coordinate).
+        * 'policy' is a plain identifier that is not a coordinate name and not one of the density-head names 'f',
+          'f_<c>' (for any coordinate c) or 'f_<c1>_..._<ck>' (a prefix of the time-ordered state/action coordinates).
+          A coordinate may not be spelled like a joint head 'S0_A0' (a prefix of two or more coordinates joined by
+          underscores) or '<action>_<state>' of the first stage.
+        * 'state_measure' must be 'lebesgue' or 'counting'. It is read by 'trajectory_policy_value' and
+          'discounted_policy_value' only: any other kind that carries it is rejected.
+        * model.observation is exactly the set of all stage names (states, actions, the reward). Model kind: with ONE
+          stage 'nonparametric' or 'nmdp'; with TWO or THREE stages 'nmdp' or 'mdp'; any other model kind is rejected.
+          For 'nmdp' and 'mdp' model.observation must LIST the coordinates in time order: state0, action0, state1,
+          action1, ..., reward.
+  transported_mediation
+      θ^T = E[Σ_{z,m} b(a', z, m, W) q(z | a', W) p(m | a*, W) | <population>=0], the transported interventional
+      mediation parameter (Rudolph, Williams & Díaz 2024, Theorem 2): the outcome regression b(a, z, m, w) =
+      E[<outcome> | <population>=1, <treatment>=a, <intermediate>=z, <mediator>=m, <covariate>=w] from the SOURCE
+      population, and the intermediate-confounder law q(z | a, w) = P(<intermediate>=z | <treatment>=a, <covariate>=w,
+      <population>=0), the mediator law p(m | a, w) and the covariate law from the TARGET population <population>=0.
+      a' = <active> and a* = <control> are the two levels of the BINARY <treatment>; <population> is BINARY.
+      Positivity of the selection model P(<population>=1 | <treatment>, <intermediate>, <mediator>, <covariate>) and
+      of the target population's treatment and intermediate-confounder laws is assumed.
+      fields:
+        - population (coordinate name; required): the BINARY population indicator: 1 = source (where the outcome is
+          modelled), 0 = target
+        - covariate (coordinate name; required): the discrete baseline covariate coordinate
+        - treatment (coordinate name; required): the BINARY treatment coordinate
+        - intermediate (coordinate name; required): the discrete intermediate confounder (affected by the treatment,
+          confounding mediator and outcome)
+        - mediator (coordinate name; required): the discrete mediator coordinate
+        - outcome (coordinate name; required): the outcome coordinate
+        - active (0 or 1; required): a', the treatment level of the outcome regression and the intermediate-confounder
+          law: 0 or 1
+        - control (0 or 1; required): a*, the treatment level of the mediator law: the other level
+      rules:
+        * The six coordinate roles are six distinct names.
+        * 'active' and 'control' must each be an exact rational equal to 0 or 1 (written as an integer), and they must
+          differ.
+  variance
+      Ψ(P) = Var_P(<of>) = E_P[(<of> − E_P[<of>])²] (nonlinear in P)
+      fields:
+        - of (coordinate name; required): the coordinate whose variance this is
+
+SUPPORTED MODELS
+----------------
+  COMMON MODEL FIELDS (every model kind)
+      - kind (model kind; optional, default "nonparametric"): the model kind (one of the kinds below)
+      - observation (non-empty list of distinct coordinate names; required): list of every observed coordinate
+      - assumptions (list of strings; optional, default []): free-text assumptions, reproduced verbatim in the report
+      - structured_assumptions (list of typed entries (see STRUCTURED ASSUMPTIONS); optional, no default: when omitted
+        it is absent from normalized): typed assumptions
+      * 'model.kind' defaults to 'nonparametric' when omitted (normalized always writes it). 'model.observation' is
+        required: a non-empty list of distinct plain identifiers. 'model.assumptions' defaults to [] and must be a
+        list of strings (null, a bare string, or a non-string entry is rejected); normalized always writes it. An
+        unknown model field is rejected. Fields that belong to one model kind (factors, conditional_independence,
+        generator, and the gaussian_fixed_rank fields) are rejected on every other kind.
+      * Model/estimand pairing: the model kinds 'mdp' and 'nmdp' go only with the estimand 'trajectory_policy_value';
+        'cox_proportional_hazards' goes only with 'cox_ph_score_operator' (and 'cox_ph_score_operator' needs it);
+        'shifted_policy_mean' and 'stochastic_dose_response' need 'nonparametric'; 'trajectory_policy_value' needs
+        'nonparametric' (one stage) or 'nmdp'/'mdp' as stated for it; 'discounted_policy_value' needs the factorized
+        model stated for it; the 'expression' estimand follows its own model rule. All other estimand kinds go with
+        any of 'nonparametric', 'factorized', 'score_span' (when the model's own rules are met).
+  cox_proportional_hazards
+      Van der Vaart's (1998, §25.12.1) Cox proportional-hazards model under right censoring, for the
+      'cox_ph_score_operator' estimand: θ, the baseline hazard Λ, the censoring law given the covariate and the
+      covariate law are all unrestricted. The tangent space is DERIVED from the model, not declared: the closed linear
+      span of the scores of its four one-dimensional submodel families (the θ-shift, dΛ_t = (1 + t a) dΛ, the
+      covariate law, the censoring law), each proved in Lean to be the score of a submodel differentiable in quadratic
+      mean. 'model.observation' lists exactly the estimand's time, event and covariate.
+      extra fields: (none)
+  factorized
+      Chain factorisation p(v₁…v_n) = ∏_j p(v_j | v₁…v_{j−1}), with each factor marked 'unrestricted', 'known' or
+      'parametric'. The tangent space is DERIVED from those statuses rather than declared: a known factor drops its
+      score block, shrinking T. Requires 'model.factors'.
+      extra fields:
+        - factors (non-empty list of factor objects (see FACTORS); required): chain factorisation; each factor names
+          its coordinate and a status of 'unrestricted', 'known' or 'parametric'
+        - conditional_independence (the string "declared"; optional, no default: when omitted it is absent from
+          normalized): states that a factor conditions on a strict subset of the coordinates before it, a conditional
+          independence of the model (a DAG or a Markov chain); without it such a factor is refused
+      FACTORS: each entry of model.factors is an object with the fields:
+        - of (coordinate name in model.observation; required): the coordinate this factor is the law of
+        - given (coordinate name or list of distinct coordinate names; optional, default []): the coordinates the
+          factor conditions on (normalized: always a list); 'of' may not occur in it
+        - status ('unrestricted', 'known' or 'parametric'; optional, default "unrestricted"): the factor's status
+        - generators (list of {'name': name, 'monomial': non-empty object coordinate -> positive integer exponent,
+          total degree at most 8}; optional, default []; when omitted, normalized leaves it out): score generators;
+          required (non-empty) exactly when status is 'parametric' and refused otherwise; their coordinates must be in
+          model.observation
+        normalized writes each factor as {'of', 'given' (a list), 'status'} and adds 'generators' (a list of {'name',
+        'monomial'}) only when the factor has any. A factor object may also carry '_comment'. Order of the factors
+        matters (see the rules).
+      rules:
+        * model.factors is required for kind 'factorized' (and refused for every other model kind).
+          model.conditional_independence must be the string "declared" when present and is refused for every other
+          model kind. normalized writes 'factors' (and 'conditional_independence' only when declared).
+        * Each entry of model.factors is an object whose only fields are 'of', 'given', 'status', 'generators' (and
+          '_comment'): 'of' is required and must be a coordinate listed in model.observation; 'given' (name or list)
+          has no repeated name and does not contain 'of'; 'status' is 'unrestricted', 'known' or 'parametric';
+          'generators' is a list of {'name': identifier, 'monomial': non-empty object coordinate -> positive integer
+          exponent (total degree at most 8)} and it is required to be non-empty exactly when status is 'parametric' (a
+          'known' or 'unrestricted' factor with generators is rejected; every coordinate of a generator monomial must
+          be in model.observation).
+        * Factorisation legality (checked for every estimand kind): there is exactly one factor per observation
+          coordinate (none missing, none repeated); the factor order is the model's order and each factor may
+          condition only on coordinates listed BEFORE it; a factor must condition on ALL the coordinates before it,
+          unless model.conditional_independence is "declared", in which case it may condition on any subset of them.
+  gaussian_fixed_rank
+      Fully observed 2x2 rank-one Gaussian matrix mean with known SPD noise; requires explicit layout and a separate
+      unknown mean evaluation point. Exact Gaussian moment checks only; no Lean/QMD/CI claim.
+      extra fields:
+        - version (the integer 1; required): integer schema version, exactly 1 (a JSON integer; a boolean or string is
+          refused)
+        - shape (the list [2, 2]; required): first Gaussian slice is exactly 2x2
+        - rank (the integer 1; required): declared exact rank, currently one
+        - entry_layout (list of four [name, [row, col]] pairs; required): explicit row-major coordinate/index pairs:
+          [[n00, [0, 0]], [n01, [0, 1]], [n10, [1, 0]], [n11, [1, 1]]]; observation order must agree; names are
+          distinct; only an expression matrix mean is supported
+        - known_covariance (4x4 matrix of exact rationals, symmetric positive definite; required): user-supplied known
+          SPD Gaussian noise in row-major order; never infer identity noise or include the unknown mean here;
+          normalized writes every entry as a string
+        - row_permutation (a permutation of [0, 1]; optional, default [0, 1]): explicit pivot chart rows
+        - column_permutation (a permutation of [0, 1]; optional, default [0, 1]): explicit pivot chart columns
+      rules:
+        * All of 'version', 'shape', 'rank', 'entry_layout', 'known_covariance' are required (refused for every other
+          model kind). model.observation must equal the four entry_layout names in row-major order. The estimand must
+          be an 'expression' whose program has version 2 and shape 2x2; no 'discrete' structured assumption is
+          allowed.
+  mdp
+      Kallus and Uehara's (2020) Markov decision-process model M2 over a trajectory listed in time order in
+      'model.observation' (s_0, a_0, s_1, a_1, ..., reward): the factorisation p(s_0) Π_t π^b_t(a_t | s_t) Π_t
+      p(s_(t+1) | s_t, a_t) · p(reward | s_T, a_T) -- transitions, the emission and the behaviour policy read the
+      current state (and action) only (JMLR p. 3), every factor otherwise unknown and free. The tangent space is
+      DERIVED from that factorisation by the factorisation compiler (the blocks B(v | pa(v)) of its declared
+      conditional independences, a proper subspace of L²₀(P)), not declared; the efficient influence function is the
+      projection of the derived one onto it (milestones M17, M18b). Two or three stages; goes with the
+      'trajectory_policy_value' estimand.
+      extra fields: (none)
+  nmdp
+      Kallus and Uehara's (2020) non-Markov decision-process model M1 over a trajectory listed in time order in
+      'model.observation' (s_0, a_0, s_1, a_1, ..., reward): the chain p(s_0) π^b_0(a_0 | s_0) p(s_1 | s_0, a_0)
+      π^b_1(a_1 | H_s1) ... p(reward | H_a(T)), every factor unknown and free, each reading the whole history (the
+      behaviour policy unknown). The tangent space is DERIVED from that factorisation (all of L²₀(P), the telescoping
+      chain blocks), not declared. Goes with the 'trajectory_policy_value' estimand.
+      extra fields: (none)
+  nonparametric
+      Locally nonparametric model; tangent space is all of L²₀(P).
+      extra fields: (none)
+  score_span
+      Restricted submodel whose tangent space is the closed span of declared centred coordinates: T = span{<generator>
+      − E[<generator>]} ⊊ L²₀(P). Requires 'model.generator'.
+      extra fields:
+        - generator (object {'of': <coordinate or non-empty list of distinct coordinates>}; required): {'of':
+          <coordinate>}; the tangent space is the closed span of that coordinate centred (a list of distinct
+          coordinates is also accepted)
+      rules:
+        * model.generator is required for kind 'score_span' (and refused for every other kind): an object with an 'of'
+          entry that is one coordinate name or a non-empty list of distinct names, all in model.observation. Other
+          keys inside the generator object are ignored. normalized writes {'of': name} for one name and {'of': [..]}
+          for several.
+
+THE TARGET FORMAT
+-----------------
+GENERAL RULES
+  * The specification is one JSON object. Its keys are: 'estimand' (required object), 'model' (required object), and
+    the optional keys 'spec_version', 'sampling_design', 'inference_request', '_comment'. Any other top-level key is
+    rejected. A duplicate key anywhere in the JSON text, and a non-finite number (NaN, Infinity), is rejected. The
+    text may be at most 1 MiB.
+  * 'estimand' and 'model' must be JSON objects. 'estimand.kind' (required) must be one of the supported estimand
+    kinds listed below (a missing, null or unknown kind is rejected); 'model.kind' (default 'nonparametric') must be
+    one of the supported model kinds.
+  * 'spec_version', when present, must be the JSON integer 1 (omitting it means 1; 1.0, true, "1" and every other
+    value are rejected). It is read and checked only: it is never written to 'normalized'.
+  * Every name (coordinates, parameters, policy, density and law names, symbolic-scalar names) is a non-empty string
+    of ASCII letters, digits and underscores that does not start with a digit (a leading underscore is allowed; there
+    is no length limit; reserved words of programming languages are fine). A hyphen, space, dot, non-ASCII letter or
+    leading digit is rejected.
+  * An 'exact rational' is a JSON integer (not a boolean), or a string that Python's fractions.Fraction accepts: 'p/q'
+    (q nonzero, e.g. '1/2', '-3/4'), or a decimal or integer string (e.g. '0.25', '3', '1e2'). A JSON number with a
+    fractional part or exponent (a float), a boolean, null, a list, an object and any other string are rejected. In
+    'normalized' every rational is written as a JSON integer when it is a whole number, otherwise as the string 'n/d'
+    in lowest terms (the input "0.25" becomes "1/4", "2/4" becomes "1/2", "4/2" becomes 2, "-0" becomes 0).
+  * An optional '_comment' (any JSON value) is accepted and ignored ONLY in these objects: the top-level object, the
+    estimand object (including an 'expression' estimand), the model object, a score term of an estimating equation,
+    the 'numerator'/'denominator' block of ratio_of_polynomials, a factor of model.factors, a structured-assumption
+    entry, the reference_law object, and the model.generator object. It is NOT accepted (it is an unknown field and
+    the specification is rejected) inside an expression program, a program node, a fixed law, a polynomial term, an
+    indicator, sampling_design, or inference_request. It is never written to 'normalized'.
+  * Estimand fields: besides 'kind' and the fields listed for its kind, an estimand object may carry any field that
+    belongs to the estimand grammar of ANOTHER kind (the union of all kinds' field names): such a foreign field is
+    accepted, ignored, and not written to 'normalized'. A field name that belongs to no kind is rejected. The
+    exceptions, which are REJECTED when carried by a kind that does not use them: 'scale' (only cox_score_root),
+    'treatment_levels' (only potential_outcome_mean and ate), 'indicator_levels' (only mar_mean),
+    'intervention_density' (only stochastic_dose_response), 'state_measure' (only trajectory_policy_value and
+    discounted_policy_value), and 'state', 'action', 'reward', 'next_state', 'initial_law', 'gamma', 'normalisation'
+    (only discounted_policy_value). The 'expression' kind accepts no foreign field at all.
+  * model.observation must list every coordinate that the estimand names; it may list additional coordinates, except
+    that the kinds cox_score_root, cox_ph_score_operator, shifted_policy_mean, stochastic_dose_response,
+    trajectory_policy_value and discounted_policy_value require model.observation to be exactly their role
+    coordinates. For estimating_equation the coordinates mentioned by the score, and for polynomial_moment /
+    ratio_of_polynomials those mentioned by the terms, count as named. 'constant' names no coordinate.
+
+Top-level fields:
+  - estimand (object; required): the estimand section
+  - model (object; required): the model section
+  - spec_version (the integer 1; optional, no default: when omitted it is absent from normalized): schema version;
+    omitting it means 1; never written to normalized
+  - sampling_design (object (see SAMPLING DESIGN); optional, no default: when omitted it is absent from normalized):
+    declared sampling design; kept in normalized only when declared
+  - inference_request (object (see INFERENCE REQUEST); optional, no default: when omitted it is absent from
+    normalized): declared inference request; kept in normalized only when declared
+
+estimand.kind is one of (a trailing ? marks an optional field):
+  ate                                      fields: outcome, treatment, covariate, levels?, treatment_levels?
+  cdf                                      fields: of, at?
+  constant                                 fields: value?
+  covariance                               fields: of, other
+  cox_ph_score_operator                    fields: time, event, covariate, parameter?
+  cox_score_root                           fields: time, event, covariate, parameter?, scale?
+  discounted_policy_value                  fields: gamma, state?, action?, reward?, next_state?, policy?, initial_law?, normalisation?, state_measure?
+  estimating_equation                      fields: parameter, score, bracket
+  expected_conditional_variance            fields: of, given
+  expression                               fields: program
+  fixed_reference_selected_mean            fields: outcome, indicator, covariate, reference_density?, selected_density?, regression?, reference_measure?, density_table_sha256?, reference_law?
+  incremental_propensity_longitudinal      fields: outcome, stages, delta
+  incremental_propensity_mean              fields: outcome, treatment, covariate, delta
+  iterated_mean                            fields: of, given
+  mar_mean                                 fields: outcome, indicator, covariate, indicator_levels?
+  mean                                     fields: of
+  modified_treatment_policy_longitudinal   fields: outcome, stages, policy
+  modified_treatment_policy_mean           fields: outcome, treatment, covariate, levels, covariate_levels, policy
+  moment                                   fields: of, power?
+  optimal_rule_value                       fields: outcome, treatment, covariate, levels?, hypotheses?
+  polynomial_moment                        fields: terms
+  potential_outcome_mean                   fields: outcome, treatment, covariate, level?, treatment_levels?
+  ratio_of_means                           fields: numerator, denominator
+  ratio_of_polynomials                     fields: numerator, denominator
+  shifted_policy_mean                      fields: outcome, treatment, covariate, delta
+  stochastic_dose_response                 fields: outcome, treatment, covariate, intervention_density?
+  stochastic_mediation_tilt                fields: outcome, treatment, mediator, covariate, epsilon
+  trajectory_policy_value                  fields: stages, policy?, state_measure?
+  transported_mediation                    fields: population, covariate, treatment, intermediate, mediator, outcome, active, control
+  variance                                 fields: of
+
+model.kind is one of (default nonparametric; these fields come in addition to observation, assumptions, structured_assumptions):
+  cox_proportional_hazards   extra fields: (none)
+  factorized                 extra fields: factors, conditional_independence?
+  gaussian_fixed_rank        extra fields: version, shape, rank, entry_layout, known_covariance, row_permutation?, column_permutation?
+  mdp                        extra fields: (none)
+  nmdp                       extra fields: (none)
+  nonparametric              extra fields: (none)
+  score_span                 extra fields: generator
+
+POLYNOMIAL TERMS (the 'terms' lists of polynomial_moment and of the two blocks of ratio_of_polynomials)
+  term fields:
+    - coeff (exact rational; optional, default 1): the coefficient
+    - moments (list of at most 4 monomials; optional, default []): the monomials whose expectations are multiplied;
+      the empty list is the constant term 'coeff'
+  * 'terms' is a non-empty list of at most 8 term objects; a term object has only the fields 'coeff' and 'moments' (no
+    '_comment').
+  * 'moments' is a list of at most 4 monomials; each monomial is a NON-EMPTY object mapping coordinate names to
+    positive JSON-integer exponents with total degree (sum of exponents) at most 8. A term without 'moments' (or with
+    []) is the constant 'coeff'. normalized writes the 'moments' list always.
+
+SCORE TERMS (the 'score' list of estimating_equation)
+  term fields:
+    - coeff (exact rational; optional, default 1): the coefficient
+    - parameter_power (integer 0..8; optional, default 0): the power of the parameter θ multiplying the term
+    - monomial (mapping coordinate -> positive integer exponent (may be empty); optional, default {}): the monomial in
+      the observation coordinates
+    - indicators (list of at most 4 indicators; optional, default []): threshold indicators multiplying the term
+  indicator fields:
+    - of (coordinate name; required): the coordinate compared with the threshold
+    - op (one of '<=', '<', '>=', '>'; optional, default "<="): the comparison
+    - at (exact rational, or the string 'parameter', or {'parameter_coeff': a, 'constant': b}; required): the
+      threshold: an exact rational (fixed), the string 'parameter' (θ itself), or the object {'parameter_coeff': a,
+      'constant': b} for a·θ + b; 'parameter_coeff' is required in the object and 'constant' defaults to 0
+  * 'score' is a non-empty list of at most 8 term objects. A term object has only the fields 'coeff',
+    'parameter_power', 'monomial', 'indicators' (and '_comment'). The term is coeff * theta^parameter_power * (product
+    of the monomial) * (product of the indicators).
+  * 'parameter_power' is a JSON integer from 0 through 8; 'monomial' is an object coordinate -> positive integer
+    exponent with total degree at most 8 (it may be empty, meaning 1).
+  * 'indicators' is a list of at most 4 objects with the fields 'of' (a plain identifier), 'op' (one of '<=', '<',
+    '>=', '>'; default '<=') and 'at' (required; no other fields, no '_comment'). 'at' is an exact rational (fixed
+    threshold), the string 'parameter' (the threshold is theta itself), or an object {'parameter_coeff': a,
+    'constant': b} meaning a*theta + b ('parameter_coeff' is required inside the object, 'constant' defaults to 0; any
+    other key is refused). normalized writes the threshold as an exact rational when a = 0 (the value b), as the
+    string 'parameter' when a = 1 and b = 0, and as {'parameter_coeff': a, 'constant': b} otherwise.
+  normalized writes every score term with 'coeff', 'parameter_power', 'monomial' and 'indicators' all present
+  (defaults made explicit).
+
+SAMPLING DESIGN (optional top-level 'sampling_design')
+  - kind (one of 'not_declared', 'iid', 'adaptive', 'unsupported'; required): the design kind
+  - observation_unit (non-blank string; optional, no default: when omitted it is absent from normalized): the
+    observation unit
+  - history (list of non-blank strings; optional, default []; when omitted, normalized leaves it out): ordered history
+    names
+  - filtration (list of non-blank strings; optional, default []; when omitted, normalized leaves it out): ordered
+    filtration names
+  - reveal_order (list of non-blank strings; optional, default []; when omitted, normalized leaves it out): ordered
+    reveal order
+  - policy (object {'kind': 'not_declared'|'fixed'|'adaptive'|'unsupported' (default 'not_declared'), 'predictable':
+    boolean or null, 'definition': JSON object or null}; optional, no default: when omitted it is absent from
+    normalized): policy declaration
+  - propensity (object {'knowledge': 'not_declared'|'known'|'unknown' (default 'not_declared'), 'recorded': boolean or
+    null}; optional, no default: when omitted it is absent from normalized): propensity declaration
+  - positivity (object {'declared': boolean or null, 'lower_bound': exact rational with 0 < lower_bound <= 1, only
+    together with declared true}; optional, no default: when omitted it is absent from normalized): positivity
+    declaration
+  - stationarity (one of 'not_declared', 'stationary', 'nonstationary'; optional, default "not_declared"; when
+    omitted, normalized leaves it out): stationarity
+  - horizon (object {'kind': 'not_declared'|'fixed'|'random' (default 'not_declared'), 'value': positive integer,
+    required exactly when kind is 'fixed'}; optional, no default: when omitted it is absent from normalized): horizon
+    declaration
+  - stopping (object {'kind': 'not_declared'|'fixed_horizon'|'optional'|'unsupported' (default 'not_declared'),
+    'definition': JSON object or null}; kind 'fixed_horizon' needs horizon.kind 'fixed'; optional, no default: when
+    omitted it is absent from normalized): stopping declaration
+  - provenance (JSON object; optional, no default: when omitted it is absent from normalized): opaque provenance data
+  Only the listed fields are accepted at each level (an unknown field is rejected). 'definition' and 'provenance' are
+  opaque JSON objects (nesting depth at most 32; floats must be finite; keys strings); they are kept unchanged and not
+  interpreted. normalized writes the section as follows: 'kind' always; 'observation_unit' only if given; 'history',
+  'filtration', 'reveal_order' only if non-empty; each of 'policy', 'propensity', 'positivity', 'horizon', 'stopping'
+  only if it differs from its all-default value, and inside them only the fields that are set (kind/knowledge always;
+  'predictable', 'recorded', 'declared', 'value', 'definition' only when not null; 'lower_bound' as a string 'p/q' or
+  integer string such as "1"); 'stationarity' only if not 'not_declared'; 'provenance' only if given.
+
+INFERENCE REQUEST (optional top-level 'inference_request')
+  - mode (one of 'not_declared', 'population_derivative', 'conditional_centering', 'sequential_efficiency',
+    'fixed_time', 'anytime', 'unsupported'; required): the inference mode; required
+  - provenance (JSON object; optional, no default: when omitted it is absent from normalized): opaque provenance data
+  Only 'mode' and 'provenance' are accepted. normalized writes 'mode' always and 'provenance' only if given.
+
+FULL-DATA MODEL (optional 'model.full_data')
+  model.full_data is an advanced optional section. It requires model kind 'nonparametric' and an 'expression'
+  estimand. Its object has the fields 'coordinates' (non-empty list of distinct names), 'support' (object: one
+  non-empty list of distinct exact rationals per coordinate, exactly the listed coordinates), 'observation' (object,
+  required) and 'restrictions' (optional list, default []; no repeated restriction). Restriction kinds:
+  {'kind':'independence','left':[..],'right':[..],'given':[..]?} (disjoint lists of declared coordinates);
+  {'kind':'missing_at_random','indicator':c,'outcome':c,'given':[..]?};
+  {'kind':'known_marginal','of':[..],'table':[{'cell':{c:level},'prob':p}, ...]};
+  {'kind':'known_conditional','of':[..],'given':[..],'table':[{'given':{c:level},'cell':{c:level},'prob':p}, ...]}
+  (probabilities in [0,1], sums consistent); {'kind':'linear','terms':[{'cell':{c:level},'coefficient':q},
+  ...],'relation':'=='|'<='|'>=','rhs':q}. Observation mechanism: {'kind':'coarsening','support':{observed coordinate:
+  levels},'map':{observed coordinate: expression node} or 'table':[{'full':{...all coordinates},'observed':{...}}]} or
+  {'kind':'kernel','support':{...},'table':[{'full':{...},'observed':[{'cell':{...},'prob':p}, ...]}]} with every
+  full-data cell covered exactly once and each kernel row a probability vector. The declared model must admit at least
+  one law (an exact linear-programming check), and an identification check ('NOT_IDENTIFIED' refusal) is run on it: a
+  specification with model.full_data can be refused for reasons that need that computation; do not guess them. Fields
+  inside this section may carry '_comment'.
+
+EXAMPLES
+--------
+  # mean
+  {
+    "estimand": {
+      "kind": "mean",
+      "of": "Y"
+    },
+    "model": {
+      "kind": "nonparametric",
+      "observation": [
+        "Y"
+      ]
+    }
+  }
+
+  # variance
+  {
+    "estimand": {
+      "kind": "variance",
+      "of": "Y"
+    },
+    "model": {
+      "kind": "nonparametric",
+      "observation": [
+        "Y"
+      ]
+    }
+  }
+
+  # ate
+  {
+    "estimand": {
+      "kind": "ate",
+      "outcome": "Y",
+      "treatment": "A",
+      "covariate": "W",
+      "levels": [
+        1,
+        0
+      ]
+    },
+    "model": {
+      "kind": "nonparametric",
+      "observation": [
+        "Y",
+        "A",
+        "W"
+      ],
+      "assumptions": [
+        "No unmeasured confounding given W.",
+        "Positivity: 0 < P(A = a | W) for both levels."
+      ]
+    }
+  }
+
+  # mar_mean
+  {
+    "estimand": {
+      "kind": "mar_mean",
+      "outcome": "Y",
+      "indicator": "R",
+      "covariate": "Z"
+    },
+    "model": {
+      "kind": "nonparametric",
+      "observation": [
+        "Y",
+        "R",
+        "Z"
+      ]
+    }
+  }
+
+  # ratio_of_polynomials
+  {
+    "estimand": {
+      "kind": "ratio_of_polynomials",
+      "numerator": {
+        "terms": [
+          {
+            "coeff": 1,
+            "moments": [
+              {
+                "X": 1,
+                "Y": 1
+              }
+            ]
+          },
+          {
+            "coeff": -1,
+            "moments": [
+              {
+                "X": 1
+              },
+              {
+                "Y": 1
+              }
+            ]
+          }
+        ]
+      },
+      "denominator": {
+        "terms": [
+          {
+            "coeff": 1,
+            "moments": [
+              {
+                "X": 2
+              }
+            ]
+          },
+          {
+            "coeff": -1,
+            "moments": [
+              {
+                "X": 1
+              },
+              {
+                "X": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "model": {
+      "kind": "nonparametric",
+      "observation": [
+        "Y",
+        "X"
+      ],
+      "assumptions": [
+        "Var_P(X) != 0."
+      ]
+    }
+  }
+
+  # expression
+  {
+    "estimand": {
+      "kind": "expression",
+      "program": {
+        "version": 1,
+        "definitions": {},
+        "body": {
+          "op": "expectation",
+          "body": {
+            "op": "coord",
+            "name": "Y"
+          },
+          "over": [
+            "Y"
+          ],
+          "law": "P"
+        }
+      }
+    },
+    "model": {
+      "kind": "nonparametric",
+      "observation": [
+        "Y"
+      ]
+    }
+  }
+
+EXPRESSION TARGET PROGRAM
+-------------------------
+Use estimand.kind = 'expression' for compositions of the nodes below.
+estimand.program requires 'version' (the integer 1, or 2 when the matrix operators of the node table are used), 'definitions' (an object
+mapping names to nodes), and 'body' (one node), with optional 'laws' (an object
+declaring fixed finite averaging laws). No other program fields are accepted, and
+no '_comment' is accepted in a program, a node or a law.
+A node is one of:
+
+  {"op": "const", "value": "1/2"}
+  {"op": "coord", "name": "Y"}
+  {"op": "ref", "name": "moment"}
+  {"op": "add", "args": [<node>, <node>, ...]}
+  {"op": "sub", "args": [<node>, <node>]}
+  {"op": "mul", "args": [<node>, <node>, ...]}
+  {"op": "div", "args": [<node>, <node>]}
+  {"op": "pow", "base": <node>, "power": <integer from -8 through 8>}
+  {"op": "expectation", "body": <node>, "over": ["Y"], "law": "P"}
+  {"op": "expectation", "body": <node>, "over": ["X"], "law": "Q"}
+  {"op": "conditional_expectation", "body": <node>, "given": ["X"], "law": "P"}
+  {"op": "parameter", "name": "theta"}
+  {"op": "root", "parameter": "theta", "equation": <node>, "bracket": ["0", "2"], "law": "P"}
+
+Each node has exactly the fields shown (the NODE TABLE after this section lists every operator, matrix operators included). add/mul take at least two children;
+sub/div take exactly two. Constants are integers or exact rational strings.
+Names inside a program (coordinates, definitions, laws, root parameters) match [A-Za-z][A-Za-z0-9_]*, with at most 64 characters (no leading underscore). Coordinate names
+come from model.observation; definition names are distinct from coordinates.
+References name definitions, which may refer to other definitions without
+cycles. Definitions are reusable syntax: recompute their current-P quantities
+whenever P changes, even when referenced inside fixed-law averaging. A reference
+does not freeze a conditional function, moment or selected root at an old law.
+
+For example, program.laws can declare Q with this exact shape:
+  {"Q": {"kind": "fixed_finite", "coordinates": ["X"], "support": [[0], [1]], "weights": ["1/4", "3/4"]}}
+Law names follow the same identifier rules, are distinct from coordinates and
+definitions, and cannot redeclare P. Fixed-law coordinates are distinct names
+from model.observation. Each distinct support row has one exact value per
+declared coordinate; weights match the row count, are nonnegative exact numbers,
+and sum to exactly 1. Q's support and weights are held fixed whenever P changes.
+Every expectation law must be P or a declared fixed law; its 'over' coordinates
+must belong to that law. Conditional expectations and roots use current P only.
+
+Expectation is MARGINAL integration over its explicit, nonempty 'over' list
+under the named law, holding other coordinates fixed. It is not conditioning.
+An inner expectation binds its own coordinates afresh, including when the outer
+expectation uses Q. Fixed averaging adds no P dependence of its own but retains
+all current-P dependence of its body. Every
+coordinate in the final body must be bound, so the target is a scalar.
+Nested expectations and law-dependent denominators keep these same semantics.
+Conditional expectations instead average the complete body observation under P
+at the current values of their explicit nonempty 'given' coordinates. They are
+functions of those coordinates AND P: recompute them whenever P changes.
+Do not combine 'given' and 'over' on one node. A named conditional definition
+can be referenced inside an outer expectation; every conditioning coordinate
+must be bound there. Zero-probability conditioning cells are undefined, not zero.
+When fixed-law atoms set conditioning coordinates, the current compiler requires
+each such coordinate to be explicitly discrete, for example the model entry
+{"kind": "discrete", "of": "X"} in model.structured_assumptions. This declares
+counting measure; a finite test law does not establish the coordinate's modality.
+Every conditioning cell visited with positive fixed-law weight needs positive P probability.
+Unconditional fixed-law averaging does not itself require overlap with P.
+
+The root node binds a lexical parameter in its equation; use a 'parameter' leaf,
+not a coordinate or a free definition name, for that unknown. Its binder name
+is distinct from coordinates, definitions, laws and other root declarations.
+Referenced equation templates may use that parameter only under its matching
+root binder. Equations must be scalar polynomials in the parameter of degree at most 8,
+with all observation coordinates bound. Parameter-independent denominators and
+negative powers may occur in coefficients; parameter-dependent denominators
+and negative powers are unsupported, as are nested roots inside root equations.
+The bracket contains two exact rational endpoints lo < hi and selects an open interval.
+At each current law the equation must have exactly one simple interior root,
+with a nonzero Jacobian (derivative with respect to the parameter). No root,
+multiple roots, endpoint roots or repeated roots cannot supply a regular selected
+target. Syntax acceptance checks neither root existence nor these regularity
+obligations.
+Selected roots may be composed with outer arithmetic; do not silently choose
+another branch or freeze the root when P changes.
+
+This expression route currently requires model.kind = 'nonparametric'.
+Its grammar does not express event-conditioned expectations, indicators,
+density nodes, arbitrary external distributions, vector/operator roots or
+restricted-model geometry.
+
+Syntax support, numerical checks and formal availability are separate.
+Supported arithmetic compositions can use the existing bound formal route
+relative to the compiled derivative and declared tangent specification;
+root formal certification is unsupported. A construction without an applicable
+route reports FORMAL_VERIFICATION_UNSUPPORTED with its reason. Neither parsing
+nor numerical agreement supplies a certificate. The existing formal route is
+not a proof of the target-to-derivative compiler.
+Program limits: 256 syntax nodes, depth 32, 4096 nodes after definition
+expansion, and 128 decimal digits per rational numerator or denominator.
+Fixed-law declarations have at most 256 laws, 256 coordinates per law and
+256 rows in total across all laws.
+
+PROGRAM FIELDS
+  - version (the integer 1 or 2; required): 1: scalar targets; 2: also the matrix operators below
+  - definitions (object name -> node; required): named reusable nodes (may be empty {})
+  - body (node; required): the target node
+  - laws (object name -> fixed law; optional, default {}; when omitted, normalized leaves it out): declared fixed
+    finite averaging laws; omitted or {} is the same, and a program written back by normalized leaves 'laws' out when
+    there are none
+NODE TABLE (every node is an object with exactly the listed fields, plus 'op')
+  op 'const': fields value. value: an integer or an exact rational string.
+  op 'coord': fields name. name: a coordinate.
+  op 'ref': fields name. name: a definition.
+  op 'parameter': fields name. name: a root binder.
+  op 'add': fields args. args: list of at least 2 nodes.
+  op 'mul': fields args. args: list of at least 2 nodes.
+  op 'sub': fields args. args: list of exactly 2 nodes.
+  op 'div': fields args. args: list of exactly 2 nodes.
+  op 'pow': fields base, power. power: an integer from -8 through 8.
+  op 'expectation': fields body, over, law. over: non-empty list of distinct names; law: 'P' or a declared fixed law.
+  op 'conditional_expectation': fields body, given, law. given: non-empty list of distinct names; law must be 'P'.
+  op 'root': fields parameter, equation, bracket, law. bracket: [lo, hi] exact rationals with lo < hi; law must be
+      'P'.
+  op 'stack': fields args, shape. version 2 only: shape [rows, cols], each an integer 1..4, args = rows*cols scalar
+      nodes in row-major order.
+  op 'transpose': fields args. version 2 only.
+  op 'outer': fields args. version 2 only.
+  op 'matmul': fields args. version 2 only.
+  op 'trace': fields args. version 2 only.
+  op 'linear_solve': fields args. version 2 only.
+FIXED LAW (a value of program.laws): an object with exactly these fields:
+  - kind: the string 'fixed_finite'
+  - coordinates: list of distinct names
+  - support: list of rows, each a list of exact rationals of the length of 'coordinates', distinct rows
+  - weights: list of non-negative exact rationals, one per row, summing to exactly 1
+
+STRUCTURED ASSUMPTIONS
+----------------------
+Besides the free-text model.assumptions list, assumptions are recorded as typed entries in the list
+model.structured_assumptions. Each entry is an object with a 'kind' from the closed list below and exactly that kind's
+fields; a field marked '?' is optional. A <coordinate> is a name from model.observation, and one coordinate may play
+only one role in one entry.
+
+  iid                      {"kind": "iid"}
+  discrete                 {"kind": "discrete", "of": "<coordinate>"}
+  positivity               {"kind": "positivity", "treatment": "<coordinate>", "given"?: ["<coordinate>", ...], "levels"?: [<exact number>, ...]}
+  unconfoundedness         {"kind": "unconfoundedness", "treatment": "<coordinate>", "outcome": "<coordinate>", "given"?: ["<coordinate>", ...]}
+  consistency              {"kind": "consistency", "treatment": "<coordinate>", "outcome": "<coordinate>"}
+  known_component          {"kind": "known_component", "of": "<coordinate>", "given"?: ["<coordinate>", ...]}
+  conditional_independence {"kind": "conditional_independence", "left": ["<coordinate>", ...], "right": ["<coordinate>", ...], "given"?: ["<coordinate>", ...]}
+  missing_at_random        {"kind": "missing_at_random", "indicator": "<coordinate>", "outcome": "<coordinate>", "given"?: ["<coordinate>", ...]}
+  other                    {"kind": "other", "text": "<sentence>"}
+
+Field types: a coordinate field is a name listed in model.observation; a coordinates field is one name or a list of distinct names (normalized: always a list).
+Rules:
+  * model.structured_assumptions is an optional list of entry objects. Each entry has a 'kind' from the closed list
+    and ONLY that kind's fields (an unknown kind, a missing required field, or an extra field is rejected). An empty
+    list is accepted and normalized then leaves 'structured_assumptions' out.
+  * Every <coordinate> must be a name listed in model.observation; a 'coords' field accepts one name or a list of
+    distinct names (normalized always writes a list; an empty list is allowed where the field is optional ('given')
+    but 'left' and 'right' of conditional_independence need at least one name); 'levels' is a non-empty list of
+    distinct exact rationals (normalized: exact numbers in the given order); 'text' (kind 'other') must be a non-blank
+    string (written with surrounding whitespace removed).
+  * Within one entry a coordinate may play only one role (for example 'treatment' and 'outcome' of 'consistency' must
+    differ; 'left', 'right' and 'given' of conditional_independence must be pairwise disjoint). An entry may not
+    repeat an earlier entry exactly.
+  * An 'other' entry whose text asserts the certificate's own conclusion is rejected: a text containing the words
+    IsEfficientInfluenceFunction or IsInfluenceFunction, or matching 'candidate is (an|the) (efficient) influence
+    function', 'the (pathwise) derivative identity (already) holds', 'phi ... represents ... derivative', or
+    'candidate is correct' (case-insensitive for the phrases).
+  * 'known_component' needs model kind 'factorized', and model.factors must contain a factor for 'of' whose 'given'
+    set equals the entry's 'given' set (an omitted 'given' means the empty set) and whose status is 'known'.
+  * 'conditional_independence' is refused for model kind 'nonparametric'; for every model kind that declares no factor
+    parent sets ('score_span', 'cox_proportional_hazards', 'gaussian_fixed_rank'); and for 'factorized', 'mdp' and
+    'nmdp' unless the independence left ⟂ right | given is implied (d-separation in the DAG whose parents are each
+    factor's 'given' set) by the declared factorisation; for 'factorized' it additionally needs
+    model.conditional_independence "declared".
+  * DISCRETE (the relaxed rule): a 'discrete' entry is meaningful only with an 'expression' estimand. With the
+    estimand kinds mar_mean, ate, potential_outcome_mean, incremental_propensity_mean,
+    incremental_propensity_longitudinal, modified_treatment_policy_longitudinal, stochastic_mediation_tilt,
+    transported_mediation and cox_ph_score_operator the 'discrete' entries are accepted but DROPPED: normalized does
+    not contain them (the other entries are kept; if none remain, 'structured_assumptions' is left out). The one
+    exception: for cox_ph_score_operator a 'discrete' entry for the TIME coordinate is rejected. With every other
+    estimand kind (including cox_score_root, constant, mean, variance, moment, cdf, ...) any 'discrete' entry is
+    rejected. With the 'gaussian_fixed_rank' model it is rejected.
+
+  # the ate example's model, with its stated assumptions typed
+  {
+    "model": {
+      "kind": "nonparametric",
+      "observation": [
+        "Y",
+        "A",
+        "W"
+      ],
+      "assumptions": [
+        "No unmeasured confounding given W.",
+        "Positivity: 0 < P(A = a | W) for both levels."
+      ],
+      "structured_assumptions": [
+        {
+          "kind": "unconfoundedness",
+          "treatment": "A",
+          "outcome": "Y",
+          "given": [
+            "W"
+          ]
+        },
+        {
+          "kind": "positivity",
+          "treatment": "A",
+          "given": [
+            "W"
+          ],
+          "levels": [
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  }
+
+CANONICAL FORM
+==============
+The canonical dictionary is the input syntax with every default made explicit and every number written exactly:
+  * Only exact numbers: an integer is written as a JSON integer; any other rational is a string "n/d" in lowest terms (for example "1/2", "-1/3"). A rational that is a whole number is written as an integer even if the input spelled it as a string (the input "1" becomes 1). Never write a float.
+  * The estimand carries 'kind' and every parameter AutoEIF holds for that kind, written back in the input syntax; an optional field the input omitted appears with the value AutoEIF assigns by default. An optional field that the input omits must be written out in the "normalized" dict with the default documented for it in the FORMAT REFERENCE (the only exceptions are the fields whose documentation says that normalized leaves them out when omitted, or, for 'scale', when equal to the default). A single coordinate name given where a list is expected is written as a one-element list. Fields that have no input spelling (flags AutoEIF derives, for example whether a symbolic name was used for delta, epsilon or gamma) are not written.
+  * Estimating-equation scores are written term by term, each with 'coeff', 'parameter_power', 'monomial' and 'indicators' all present, and a threshold written as an exact rational, the string "parameter", or {"parameter_coeff": ..., "constant": ...}.
+  * The model carries 'kind', 'observation' (list), and 'assumptions' (list of strings, [] if none). 'structured_assumptions' appears only if the input declares any (after the dropping of 'discrete' entries described in STRUCTURED ASSUMPTIONS). 'generator', 'factors' (each with 'of', 'given' as a list, and 'status'; 'generators' only when the factor has any) and 'conditional_independence' appear only when declared. Any 'sampling_design' or 'inference_request' declared in the input is kept as top-level keys of the normalized dictionary, written as described in SAMPLING DESIGN and INFERENCE REQUEST. 'spec_version' is never written.
+  * '_comment' fields are dropped. A symbolic scalar given as a name (delta, epsilon, gamma, or a shift) is written back as that same name string in the same field.
+  * Key order does not matter; the dictionary is compared as JSON.
+
+OUTPUT FORMAT
+=============
+Reply with exactly ONE JSON object and nothing else:
+  {"decision": "accept" | "reject", "reason": "<one or two sentences: for a rejection, the rule that is violated and where>", "normalized": {...}}
+'normalized' is the canonical dictionary and is present only when decision is "accept". On "reject", omit 'normalized' (or give null).
+
+WORKED EXAMPLE 1
+
+Input specification:
+{
+ "estimand": {
+  "kind": "ratio_of_polynomials",
+  "numerator": {
+   "terms": [
+    {
+     "coeff": 1,
+     "moments": [
+      {
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    },
+    {
+     "coeff": -1,
+     "moments": [
+      {
+       "X": 1
+      },
+      {
+       "Y": 1
+      }
+     ]
+    }
+   ]
+  },
+  "denominator": {
+   "terms": [
+    {
+     "coeff": 1,
+     "moments": [
+      {
+       "X": 2
+      }
+     ]
+    },
+    {
+     "coeff": -1,
+     "moments": [
+      {
+       "X": 1
+      },
+      {
+       "X": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "X"
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "Var_P(X) != 0, so the projection slope is defined and pathwise differentiable.",
+   "NO linear model is assumed. Psi is the L2 projection coefficient whatever E[Y|X] is."
+  ]
+ }
+}
+
+Correct reply:
+{
+ "decision": "accept",
+ "normalized": {
+  "estimand": {
+   "denominator": {
+    "terms": [
+     {
+      "coeff": 1,
+      "moments": [
+       {
+        "X": 2
+       }
+      ]
+     },
+     {
+      "coeff": -1,
+      "moments": [
+       {
+        "X": 1
+       },
+       {
+        "X": 1
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "ratio_of_polynomials",
+   "numerator": {
+    "terms": [
+     {
+      "coeff": 1,
+      "moments": [
+       {
+        "X": 1,
+        "Y": 1
+       }
+      ]
+     },
+     {
+      "coeff": -1,
+      "moments": [
+       {
+        "X": 1
+       },
+       {
+        "Y": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "model": {
+   "assumptions": [
+    "Observations are i.i.d. draws from P.",
+    "Var_P(X) != 0, so the projection slope is defined and pathwise differentiable.",
+    "NO linear model is assumed. Psi is the L2 projection coefficient whatever E[Y|X] is."
+   ],
+   "kind": "nonparametric",
+   "observation": [
+    "Y",
+    "X"
+   ]
+  }
+ },
+ "reason": "All structural, legality and cross-field checks pass."
+}
+
+WORKED EXAMPLE 2
+
+Input specification:
+{
+ "estimand": {
+  "kind": "estimating_equation",
+  "parameter": "beta",
+  "bracket": [
+   -5,
+   5
+  ],
+  "score": [
+   {
+    "monomial": {
+     "Y": 1,
+     "X": 1
+    }
+   },
+   {
+    "coeff": -1,
+    "parameter_power": 1,
+    "monomial": {
+     "X": 2
+    }
+   }
+  ]
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "X"
+  ],
+  "assumptions": [
+   "E_P[X^2] != 0."
+  ]
+ }
+}
+
+Correct reply:
+{
+ "decision": "accept",
+ "normalized": {
+  "estimand": {
+   "bracket": [
+    -5,
+    5
+   ],
+   "kind": "estimating_equation",
+   "parameter": "beta",
+   "score": [
+    {
+     "coeff": 1,
+     "indicators": [],
+     "monomial": {
+      "X": 1,
+      "Y": 1
+     },
+     "parameter_power": 0
+    },
+    {
+     "coeff": -1,
+     "indicators": [],
+     "monomial": {
+      "X": 2
+     },
+     "parameter_power": 1
+    }
+   ]
+  },
+  "model": {
+   "assumptions": [
+    "E_P[X^2] != 0."
+   ],
+   "kind": "nonparametric",
+   "observation": [
+    "Y",
+    "X"
+   ]
+  }
+ },
+ "reason": "All structural, legality and cross-field checks pass."
+}
+
+THE SPECIFICATION TO CHECK
+==========================
+<<SPEC>>

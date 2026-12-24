@@ -1,0 +1,7 @@
+{
+ "case": "F03_finite_h3_mdp",
+ "violated_check": "from_dict|_: a process with _ stages is not supported by _ yet: the typed kind derives one, two and three stages (two and three in Kallus and Uehara_nmdp_mdp', where the efficient influence function is the per-",
+ "src": "F03_finite_h3_mdp__c0f0db31fb2be9b5ff3c",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'estimand.stages': a process with 9 stages is not supported by 'trajectory_policy_value' yet: the typed kind derives one, two and three stages (two and three in Kallus and Uehara's non-Markov model M1, model 'nmdp', and in their Markov model M2, model 'mdp'"
+}

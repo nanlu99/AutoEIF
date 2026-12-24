@@ -1,0 +1,24 @@
+{
+  "_comment": [
+    "Third central moment, E[(Y - E[Y])^3], written in the general",
+    "polynomial-in-moments grammar as E[Y^3] - 3 E[Y^2] E[Y] + 2 E[Y]^3.",
+    "No hand-written Lean is specific to this estimand: the Riesz representer is derived",
+    "from the terms below by the product rule, and the generated",
+    "integral-linearity lemmas relate it to the derived candidate."
+  ],
+  "estimand": {
+    "kind": "polynomial_moment",
+    "terms": [
+      {"coeff": 1,  "moments": [{"Y": 3}]},
+      {"coeff": -3, "moments": [{"Y": 2}, {"Y": 1}]},
+      {"coeff": 2,  "moments": [{"Y": 1}, {"Y": 1}, {"Y": 1}]}
+    ]
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y"],
+    "assumptions": [
+      "Observations are i.i.d. draws from P."
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "case": "E01_lmtp_single_time",
+ "violated_check": "from_dict|_ must be a non-empty list of levels",
+ "src": "E01_lmtp_single_time__0c12cec0260981ae1106",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: 'estimand.covariate_levels' must be a non-empty list of levels"
+}

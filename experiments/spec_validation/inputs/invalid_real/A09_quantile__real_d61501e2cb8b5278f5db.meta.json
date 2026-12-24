@@ -1,0 +1,7 @@
+{
+ "case": "A09_quantile",
+ "violated_check": "from_dict|estimand.program: coord requires exactly these fields: name, op",
+ "src": "A09_quantile__d61501e2cb8b5278f5db",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: estimand.program: coord requires exactly these fields: name, op"
+}

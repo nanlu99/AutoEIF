@@ -1,0 +1,22 @@
+{
+ "case": "A05_variance",
+ "kind": "variance",
+ "model": "nonparametric",
+ "observation": [
+  "Y"
+ ],
+ "discrete_coordinates": [],
+ "derive_seconds": 0.24514079093933105,
+ "raw": "Y_star**2 - 2*Y_star*Expectation(Y) + Expectation(Y)**2 - Expectation(Y**2 - 2*Y*Expectation(Y) + Expectation(Y)**2)",
+ "raw_srepr": "Add(Pow(Symbol('Y_star', real=True), Integer(2)), Mul(Integer(-1), Integer(2), Symbol('Y_star', real=True), Expectation(Symbol('Y', real=True))), Pow(Expectation(Symbol('Y', real=True)), Integer(2)), Mul(Integer(-1), Expectation(Add(Pow(Symbol('Y', real=True), Integer(2)), Mul(Integer(-1), Integer(2), Symbol('Y', real=True), Expectation(Symbol('Y', real=True))), Pow(Expectation(Symbol('Y', real=True)), Integer(2))))))",
+ "compiled": "Y_star**2 - 2*Y_star*Expectation(Y) + Expectation(Y)**2 - Expectation(Y**2 - 2*Y*Expectation(Y) + Expectation(Y)**2)",
+ "compiled_srepr": "Add(Pow(Symbol('Y_star', real=True), Integer(2)), Mul(Integer(-1), Integer(2), Symbol('Y_star', real=True), Expectation(Symbol('Y', real=True))), Pow(Expectation(Symbol('Y', real=True)), Integer(2)), Mul(Integer(-1), Expectation(Add(Pow(Symbol('Y', real=True), Integer(2)), Mul(Integer(-1), Integer(2), Symbol('Y', real=True), Expectation(Symbol('Y', real=True))), Pow(Expectation(Symbol('Y', real=True)), Integer(2))))))",
+ "raw_is_compiled": true,
+ "nuisance_names": [],
+ "param_names": [],
+ "nuisances": [],
+ "density_bindings": {},
+ "registered_measures": [],
+ "tangent_projection": false,
+ "conditions": []
+}

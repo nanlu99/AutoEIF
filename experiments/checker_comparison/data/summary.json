@@ -1,0 +1,248 @@
+{
+ "Claude Haiku 5.5|plain": {
+  "correct_accepted": 29,
+  "false_reject": 6,
+  "correct_unreadable": 0,
+  "false_accept": 4,
+  "wrong_rejected": 137,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "INCORRECT": 6,
+   "CORRECT": 29
+  },
+  "wrong_detail": {
+   "INCORRECT": 137,
+   "CORRECT": 4
+  }
+ },
+ "Claude Haiku 5.5|checklist": {
+  "correct_accepted": 33,
+  "false_reject": 2,
+  "correct_unreadable": 0,
+  "false_accept": 4,
+  "wrong_rejected": 137,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "CORRECT": 33,
+   "INCORRECT": 2
+  },
+  "wrong_detail": {
+   "INCORRECT": 137,
+   "CORRECT": 4
+  }
+ },
+ "Claude Sonnet 5.5|plain": {
+  "correct_accepted": 34,
+  "false_reject": 1,
+  "correct_unreadable": 0,
+  "false_accept": 2,
+  "wrong_rejected": 139,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "CORRECT": 34,
+   "INCORRECT": 1
+  },
+  "wrong_detail": {
+   "INCORRECT": 139,
+   "CORRECT": 2
+  }
+ },
+ "Claude Sonnet 5.5|checklist": {
+  "correct_accepted": 35,
+  "false_reject": 0,
+  "correct_unreadable": 0,
+  "false_accept": 6,
+  "wrong_rejected": 135,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "CORRECT": 35
+  },
+  "wrong_detail": {
+   "INCORRECT": 135,
+   "CORRECT": 6
+  }
+ },
+ "gpt-6-luna|plain": {
+  "correct_accepted": 15,
+  "false_reject": 20,
+  "correct_unreadable": 0,
+  "false_accept": 17,
+  "wrong_rejected": 124,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "INCORRECT": 20,
+   "CORRECT": 15
+  },
+  "wrong_detail": {
+   "INCORRECT": 124,
+   "CORRECT": 17
+  }
+ },
+ "gpt-6-luna|checklist": {
+  "correct_accepted": 18,
+  "false_reject": 17,
+  "correct_unreadable": 0,
+  "false_accept": 11,
+  "wrong_rejected": 130,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "INCORRECT": 17,
+   "CORRECT": 18
+  },
+  "wrong_detail": {
+   "INCORRECT": 130,
+   "CORRECT": 11
+  }
+ },
+ "deepseek-flash|plain": {
+  "correct_accepted": 34,
+  "false_reject": 1,
+  "correct_unreadable": 0,
+  "false_accept": 1,
+  "wrong_rejected": 140,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "CORRECT": 34,
+   "INCORRECT": 1
+  },
+  "wrong_detail": {
+   "INCORRECT": 140,
+   "CORRECT": 1
+  }
+ },
+ "deepseek-flash|checklist": {
+  "correct_accepted": 34,
+  "false_reject": 1,
+  "correct_unreadable": 0,
+  "false_accept": 0,
+  "wrong_rejected": 140,
+  "wrong_unreadable": 1,
+  "correct_detail": {
+   "CORRECT": 34,
+   "INCORRECT": 1
+  },
+  "wrong_detail": {
+   "INCORRECT": 140,
+   "TRUNCATED": 1
+  }
+ },
+ "Qwen3.8-27B|plain": {
+  "correct_accepted": 32,
+  "false_reject": 3,
+  "correct_unreadable": 0,
+  "false_accept": 3,
+  "wrong_rejected": 138,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "CORRECT": 32,
+   "INCORRECT": 3
+  },
+  "wrong_detail": {
+   "INCORRECT": 138,
+   "CORRECT": 3
+  }
+ },
+ "Qwen3.8-27B|checklist": {
+  "correct_accepted": 33,
+  "false_reject": 2,
+  "correct_unreadable": 0,
+  "false_accept": 1,
+  "wrong_rejected": 140,
+  "wrong_unreadable": 0,
+  "correct_detail": {
+   "CORRECT": 33,
+   "INCORRECT": 2
+  },
+  "wrong_detail": {
+   "INCORRECT": 140,
+   "CORRECT": 1
+  }
+ },
+ "Llama 3.1 70B|plain": {
+  "correct_accepted": 29,
+  "false_reject": 5,
+  "correct_unreadable": 1,
+  "false_accept": 84,
+  "wrong_rejected": 49,
+  "wrong_unreadable": 8,
+  "correct_detail": {
+   "CORRECT": 29,
+   "INCORRECT": 5,
+   "UNPARSEABLE": 1
+  },
+  "wrong_detail": {
+   "INCORRECT": 49,
+   "CORRECT": 84,
+   "UNPARSEABLE": 8
+  }
+ },
+ "Llama 3.1 70B|checklist": {
+  "correct_accepted": 27,
+  "false_reject": 7,
+  "correct_unreadable": 1,
+  "false_accept": 91,
+  "wrong_rejected": 47,
+  "wrong_unreadable": 3,
+  "correct_detail": {
+   "CORRECT": 27,
+   "INCORRECT": 7,
+   "UNPARSEABLE": 1
+  },
+  "wrong_detail": {
+   "CORRECT": 91,
+   "INCORRECT": 47,
+   "UNPARSEABLE": 3
+  }
+ },
+ "Llama 3.1 8B|plain": {
+  "correct_accepted": 13,
+  "false_reject": 8,
+  "correct_unreadable": 14,
+  "false_accept": 49,
+  "wrong_rejected": 44,
+  "wrong_unreadable": 48,
+  "correct_detail": {
+   "INCORRECT": 8,
+   "UNPARSEABLE": 14,
+   "CORRECT": 13
+  },
+  "wrong_detail": {
+   "CORRECT": 49,
+   "UNPARSEABLE": 48,
+   "INCORRECT": 44
+  }
+ },
+ "Llama 3.1 8B|checklist": {
+  "correct_accepted": 19,
+  "false_reject": 8,
+  "correct_unreadable": 8,
+  "false_accept": 44,
+  "wrong_rejected": 38,
+  "wrong_unreadable": 59,
+  "correct_detail": {
+   "UNPARSEABLE": 8,
+   "CORRECT": 19,
+   "INCORRECT": 8
+  },
+  "wrong_detail": {
+   "CORRECT": 44,
+   "UNPARSEABLE": 59,
+   "INCORRECT": 38
+  }
+ },
+ "Kernel (direct)": {
+  "correct_certified": 35,
+  "correct_detail": {
+   "certified": 35
+  },
+  "false_accept": 0,
+  "wrong_detail": {
+   "rejected_numerical": 131,
+   "rejected_lean": 2,
+   "rejected_tangent": 3,
+   "other:REQUIRED_CHECKS_INCOMPLETE": 5
+  },
+  "n_correct": 35,
+  "n_wrong": 141
+ }
+}

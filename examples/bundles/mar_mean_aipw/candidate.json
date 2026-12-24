@@ -1,0 +1,6 @@
+{
+  "canonical_ir": "(* (+ (* (const -1/1) (indicator (obs R) 1/1) (nuisance mu1 (obs Z))) (* (const -1/1) (nuisance pi (obs Z)) (param psi_plug)) (* (indicator (obs R) 1/1) (obs Y)) (* (nuisance mu1 (obs Z)) (nuisance pi (obs Z)))) (^ (nuisance pi (obs Z)) -1))",
+  "latex": "\\frac{Y_{star} \\delta_{1 R_{star}} - \\psi_{plug} \\pi{\\left(Z_{star} \\right)} + \\mu_{1}{\\left(Z_{star} \\right)} \\pi{\\left(Z_{star} \\right)} - \\mu_{1}{\\left(Z_{star} \\right)} \\delta_{1 R_{star}}}{\\pi{\\left(Z_{star} \\right)}}",
+  "sha256": "50d2b4a963c014de2990e65c3483ed98ba1207b05b7f754963830bc930a6686e",
+  "sympy": "(Y_star*KroneckerDelta(1, R_star) - psi_plug*pi(Z_star) + mu1(Z_star)*pi(Z_star) - mu1(Z_star)*KroneckerDelta(1, R_star))/pi(Z_star)"
+}

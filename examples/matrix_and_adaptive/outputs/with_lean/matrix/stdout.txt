@@ -1,0 +1,24 @@
+MATRIX EXAMPLE (rank-constrained matrix means)
+request: matrix_request.json sha256 38d822a838e764fa44eb7eeec97ae3d63b4f623d35470a02dd1834878082d836
+independent exact-rational recomputation (fractions only):
+  [ok] independent target == 301/6: 301/6
+  [ok] independent Jacobian == [7/3, 4, 6, 431/36]: ['7/3', '4', '6', '431/36']
+  [ok] independent coefficients == stated: ['-355/108', '1471/216', '2551/324', '7151/648']
+AutoEIF run (solve_request, family lowrank_gaussian):
+  [ok] AutoEIF status is a pass status: CONDITIONAL_CERTIFICATE
+  [ok] AutoEIF target == 301/6: 301/6
+  [ok] AutoEIF Jacobian == [7/3, 4, 6, 431/36]
+  [ok] AutoEIF coefficients == stated (-355/108, 1471/216, 2551/324, 7151/648): ['-355/108', '1471/216', '2551/324', '7151/648']
+  [ok] AutoEIF == independent recomputation
+  [ok] eight recorded Gaussian-moment checks, all true: 8/8
+  [ok] rank-one chart has three local coordinates
+  [ok] finite-difference residuals decrease under step refinement (3 directions x 2 radii)
+  [ok] scope: tangent is DECLARED, no model-tangent theorem, no CLT/CI claim
+  [ok] Lean: all six acceptance gates true: {"allowed_axioms": true, "candidate_bound": true, "contained": true, "kernel_status": true, "retained_derivative_bound": true, "statement_bound": true}
+  [ok] Lean: only standard axioms (no sorryAx): ['propext', 'Classical.choice', 'Quot.sound']
+AutoEIF leaf files: conditional_score.lean, conditional_score.lean.phases.json, report.json, request.json
+target value : 301/6
+EIF coefficients on (Y11-1, Y12-2, Y21-3, Y22-6): -355/108, 1471/216, 2551/324, 7151/648
+report status: CONDITIONAL_CERTIFICATE | formal: CONDITIONAL_CERTIFICATE
+proof scope  : {"axiom_audit": "PASS", "candidate_membership": "PROVED", "candidate_representation": "PROVED", "certification_basis": "COMPILED_DERIVATIVE", "certified_eif_relative_to_compiled_derivative": true, "contract_version": 3, "functional_derivative_lean": "NONE", "lean_typechecked": true, "notes": ["Conditional finite score-span certificate for every component and every fixed linear contrast on one shared experiment.", "The compiled-derivative-relative claim uses the independently retained native IR and the DECLARED score tangent. It does not establish that this tangent is the full statistical-model tangent."], "retained_derivative_binding": "BOUND", "symbolic_derivative": "TRUSTED_COMPILER", "symbolic_derivative_numeric_check": "PASS", "tangent_connection": "DECLARED", "undischarged": ["T is the tangent geometry the USER supplied. Every claim is relative to it: nothing here derives it from a structural factorisation, nor proves it is the full set of model scores.", "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."]}
+RESULT: PASS

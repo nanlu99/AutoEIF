@@ -1,0 +1,110 @@
+{
+ "_comment": [
+  "LLM input-translation cache (recorded translations).",
+  "Every raw reply is stored VERBATIM; it is parsed with",
+  "autoeif.nl.parse_response and validated with",
+  "autoeif.nl.spec_from_translation, exactly as the CLI does."
+ ],
+ "fresh_llama_run": {
+  "translator": "openai-compatible:llama-3.1-8b-instruct (local vLLM, OpenAI chat API)",
+  "call": "autoeif.nl.make_translator('openai-compatible', model='llama-3.1-8b-instruct', base_url='http://127.0.0.1:<port>/v1', max_tokens=4096)",
+  "sampling": "make_translator sets no temperature or seed, so the server defaults from the model's generation_config.json apply",
+  "weights": "/private/redacted",
+  "batch_job": "redacted",
+  "host": "redacted-host.invalid",
+  "time": "2026-10-11T00:22:53",
+  "autoeif_nl_file": "/private/redacted",
+  "records": [
+   {
+    "description_key": "A09_verbatim",
+    "description": "Observed data (Y, X, Z): outcome Y, binary treatment X (1 = treated, 0 = control), covariate Z. Assume no unmeasured confounding given Z, positivity at both levels and consistency. The estimand is the average treatment effect E[Y(1)] - E[Y(0)]. Nonparametric model.",
+    "trial": 1,
+    "prompt_sha256": "d0cb42f93db0b86910133f47982ef666ed252cb1019f3cf81e2b9da6832565ea",
+    "prompt_chars": 39673,
+    "raw_reply": "```json\n{\n  \"status\": \"ok\",\n  \"spec\": {\n    \"estimand\": {\n      \"kind\": \"ate\",\n      \"outcome\": \"Y\",\n      \"treatment\": \"X\",\n      \"covariate\": \"Z\",\n      \"levels\": [\n        1,\n        0\n      ]\n    },\n    \"model\": {\n      \"kind\": \"nonparametric\",\n      \"observation\": [\n        \"Y\",\n        \"X\",\n        \"Z\"\n      ],\n      \"assumptions\": [\n        \"No unmeasured confounding given Z.\",\n        \"Positivity at both levels.\",\n        \"Consistency.\"\n      ]\n    }\n  },\n  \"notes\": []\n}\n```",
+    "transport_error": "",
+    "latency_s": 9.89
+   },
+   {
+    "description_key": "A09_verbatim",
+    "description": "Observed data (Y, X, Z): outcome Y, binary treatment X (1 = treated, 0 = control), covariate Z. Assume no unmeasured confounding given Z, positivity at both levels and consistency. The estimand is the average treatment effect E[Y(1)] - E[Y(0)]. Nonparametric model.",
+    "trial": 2,
+    "prompt_sha256": "d0cb42f93db0b86910133f47982ef666ed252cb1019f3cf81e2b9da6832565ea",
+    "prompt_chars": 39673,
+    "raw_reply": "```json\n{\n  \"status\": \"ok\",\n  \"spec\": {\n    \"estimand\": {\n      \"kind\": \"ate\",\n      \"outcome\": \"Y\",\n      \"treatment\": \"X\",\n      \"covariate\": \"Z\",\n      \"levels\": [\n        1,\n        0\n      ]\n    },\n    \"model\": {\n      \"kind\": \"nonparametric\",\n      \"observation\": [\n        \"Y\",\n        \"X\",\n        \"Z\"\n      ],\n      \"assumptions\": [\n        \"No unmeasured confounding given Z.\",\n        \"Positivity: 0 < P(X = a | Z) for both levels.\",\n        \"Consistency: P(Y(1) = y | Z) = P(Y = y | X = 1, Z)\"\n      ]\n    }\n  },\n  \"notes\": [\n    \"Please confirm that the model is indeed nonparametric and that the assumptions are correct.\"\n  ]\n}\n```",
+    "transport_error": "",
+    "latency_s": 5.33
+   },
+   {
+    "description_key": "full_statement",
+    "description": "We observe n i.i.d. copies of O = (Z, X, Y) drawn from an unknown distribution P: Z is a covariate, X is a binary treatment (1 = treated, 0 = control) and Y is an outcome. The target is the average treatment effect E[Y(1)] - E[Y(0)]. Assume no unmeasured confounding given Z (Y(x) is independent of X given Z for x = 0, 1), positivity (0 < P(X = x | Z) for x = 0, 1) and consistency (Y = Y(X)). Apart from these, nothing is assumed about P: the model for the observed data is nonparametric.",
+    "trial": 1,
+    "prompt_sha256": "f9ae75908a43b3a927c38dc2f4afbdeb59a531d646342d7c6ff28b363d132c5b",
+    "prompt_chars": 39898,
+    "raw_reply": "```json\n{\n  \"status\": \"ok\",\n  \"spec\": {\n    \"estimand\": {\n      \"kind\": \"ate\",\n      \"outcome\": \"Y\",\n      \"treatment\": \"X\",\n      \"covariate\": \"Z\",\n      \"levels\": [\n        1,\n        0\n      ]\n    },\n    \"model\": {\n      \"kind\": \"nonparametric\",\n      \"observation\": [\n        \"Z\",\n        \"X\",\n        \"Y\"\n      ],\n      \"assumptions\": [\n        \"No unmeasured confounding given Z.\",\n        \"Positivity: 0 < P(X = x | Z) for x = 0, 1.\",\n        \"Consistency: Y = Y(X).\"\n      ]\n    }\n  },\n  \"notes\": [\n    \"Please verify that the model assumptions are correctly stated.\"\n  ]\n}\n```",
+    "transport_error": "",
+    "latency_s": 4.87
+   },
+   {
+    "description_key": "full_statement",
+    "description": "We observe n i.i.d. copies of O = (Z, X, Y) drawn from an unknown distribution P: Z is a covariate, X is a binary treatment (1 = treated, 0 = control) and Y is an outcome. The target is the average treatment effect E[Y(1)] - E[Y(0)]. Assume no unmeasured confounding given Z (Y(x) is independent of X given Z for x = 0, 1), positivity (0 < P(X = x | Z) for x = 0, 1) and consistency (Y = Y(X)). Apart from these, nothing is assumed about P: the model for the observed data is nonparametric.",
+    "trial": 2,
+    "prompt_sha256": "f9ae75908a43b3a927c38dc2f4afbdeb59a531d646342d7c6ff28b363d132c5b",
+    "prompt_chars": 39898,
+    "raw_reply": "```json\n{\n  \"status\": \"ok\",\n  \"spec\": {\n    \"estimand\": {\n      \"kind\": \"ate\",\n      \"outcome\": \"Y\",\n      \"treatment\": \"X\",\n      \"covariate\": \"Z\",\n      \"levels\": [\n        1,\n        0\n      ]\n    },\n    \"model\": {\n      \"kind\": \"nonparametric\",\n      \"observation\": [\n        \"Z\",\n        \"X\",\n        \"Y\"\n      ],\n      \"assumptions\": [\n        \"No unmeasured confounding given Z.\",\n        \"Positivity: 0 < P(X = x | Z) for x = 0, 1.\",\n        \"Consistency: Y = Y(X).\"\n      ]\n    }\n  },\n  \"notes\": [\"Note that the model is nonparametric, which means no assumptions are made about the distribution of the data beyond the identification assumptions mentioned above.\"]\n}\n```",
+    "transport_error": "",
+    "latency_s": 5.21
+   }
+  ]
+ },
+ "recorded_s102_pilot": {
+  "source": "probes/llm-pilot (branch exp/llm-hook-pilot; report section 10.2), requests.jsonl, 2026-10-07",
+  "description": "Observed data (Y, X, Z): outcome Y, binary treatment X (1 = treated, 0 = control), covariate Z. Assume no unmeasured confounding given Z, positivity at both levels and consistency. The estimand is the average treatment effect E[Y(1)] - E[Y(0)]. Nonparametric model.",
+  "description_source": "task A09 of the English task set (reused verbatim)",
+  "prompt_sha256": "d0cb42f93db0b86910133f47982ef666ed252cb1019f3cf81e2b9da6832565ea",
+  "prompt_chars": 34977,
+  "prompt_note": "built by autoeif.nl.translation_prompt on snapshot tree 024a641; the prompt has since grown (more estimand kinds), so its sha differs from today's",
+  "records": [
+   {
+    "translator": "claude-haiku-4-5 (Claude CLI, isolated single completion)",
+    "provider": "claude_cli",
+    "trial": 1,
+    "time": "2026-10-07T22:34:52",
+    "batch_job": "",
+    "prompt_sha256": "d0cb42f93db0b86910133f47982ef666ed252cb1019f3cf81e2b9da6832565ea",
+    "raw_reply": "```json\n{\n  \"status\": \"ok\",\n  \"spec\": {\n    \"estimand\": {\n      \"kind\": \"ate\",\n      \"outcome\": \"Y\",\n      \"treatment\": \"X\",\n      \"covariate\": \"Z\",\n      \"levels\": [1, 0]\n    },\n    \"model\": {\n      \"kind\": \"nonparametric\",\n      \"observation\": [\"Y\", \"X\", \"Z\"],\n      \"assumptions\": [\n        \"No unmeasured confounding given Z.\",\n        \"Positivity: 0 < P(X = x | Z) for x in {0, 1}.\",\n        \"Consistency: Y = Y(X).\"\n      ]\n    }\n  },\n  \"notes\": [\n    \"The treatment levels are explicitly [1, 0], so the ATE is E[Y(1)] − E[Y(0)] as stated.\",\n    \"All three identification assumptions (no unmeasured confounding, positivity, consistency) have been recorded in model.assumptions as you declared them.\"\n  ]\n}\n```",
+    "cost_usd": 0.023105
+   },
+   {
+    "translator": "claude-haiku-4-5 (Claude CLI, isolated single completion)",
+    "provider": "claude_cli",
+    "trial": 2,
+    "time": "2026-10-07T22:35:11",
+    "batch_job": "",
+    "prompt_sha256": "d0cb42f93db0b86910133f47982ef666ed252cb1019f3cf81e2b9da6832565ea",
+    "raw_reply": "```json\n{\n  \"status\": \"ok\",\n  \"spec\": {\n    \"estimand\": {\n      \"kind\": \"ate\",\n      \"outcome\": \"Y\",\n      \"treatment\": \"X\",\n      \"covariate\": \"Z\",\n      \"levels\": [1, 0]\n    },\n    \"model\": {\n      \"kind\": \"nonparametric\",\n      \"observation\": [\"Y\", \"X\", \"Z\"],\n      \"assumptions\": [\n        \"No unmeasured confounding given Z.\",\n        \"Positivity: 0 < P(X = x | Z) for both x ∈ {0, 1}.\",\n        \"Consistency.\"\n      ]\n    }\n  },\n  \"notes\": [\n    \"The estimand is the contrast E[Y(1)] − E[Y(0)], the ATE of binary treatment X on Y adjusted for covariate Z.\",\n    \"The three identification assumptions are stated in model.assumptions as declared by the user.\"\n  ]\n}\n```",
+    "cost_usd": 0.0023141
+   },
+   {
+    "translator": "llama-3.1-8b-instruct (local vLLM, nl.make_translator openai-compatible)",
+    "provider": "local_vllm_openai_compatible",
+    "trial": 1,
+    "time": "2026-10-07T23:29:34",
+    "batch_job": "",
+    "prompt_sha256": "d0cb42f93db0b86910133f47982ef666ed252cb1019f3cf81e2b9da6832565ea",
+    "raw_reply": "```json\n{\n  \"status\": \"ok\",\n  \"spec\": {\n    \"estimand\": {\n      \"kind\": \"ate\",\n      \"outcome\": \"Y\",\n      \"treatment\": \"X\",\n      \"covariate\": \"Z\",\n      \"levels\": [\n        1,\n        0\n      ]\n    },\n    \"model\": {\n      \"kind\": \"nonparametric\",\n      \"observation\": [\n        \"Y\",\n        \"X\",\n        \"Z\"\n      ],\n      \"assumptions\": [\n        \"No unmeasured confounding given Z.\",\n        \"Positivity at both levels.\",\n        \"Consistency.\"\n      ]\n    }\n  },\n  \"notes\": [\n    \"The treatment effect is averaged over two specific levels, 1 and 0.\"\n  ]\n}\n```",
+    "cost_usd": 0.0
+   },
+   {
+    "translator": "llama-3.1-8b-instruct (local vLLM, nl.make_translator openai-compatible)",
+    "provider": "local_vllm_openai_compatible",
+    "trial": 2,
+    "time": "2026-10-07T23:29:36",
+    "batch_job": "",
+    "prompt_sha256": "d0cb42f93db0b86910133f47982ef666ed252cb1019f3cf81e2b9da6832565ea",
+    "raw_reply": "```json\n{\n  \"status\": \"ok\",\n  \"spec\": {\n    \"estimand\": {\n      \"kind\": \"ate\",\n      \"outcome\": \"Y\",\n      \"treatment\": \"X\",\n      \"covariate\": \"Z\",\n      \"levels\": [\n        1,\n        0\n      ]\n    },\n    \"model\": {\n      \"kind\": \"nonparametric\",\n      \"observation\": [\n        \"Y\",\n        \"X\",\n        \"Z\"\n      ],\n      \"assumptions\": [\n        \"No unmeasured confounding given Z.\",\n        \"Positivity: 0 < P(X = a | Z) for both levels.\",\n        \"Consistency: Y(1) = Y for X = 1, Y(0) = Y for X = 0.\"\n      ]\n    }\n  },\n  \"notes\": [\"The user should check that the model assumptions are correctly stated.\"]\n}\n```",
+    "cost_usd": 0.0
+   }
+  ]
+ }
+}

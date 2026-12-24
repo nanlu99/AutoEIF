@@ -1,0 +1,27 @@
+{
+ "estimand": {
+  "kind": "trajectory_policy_value",
+  "stages": [
+   "S_0",
+   "A_0",
+   "S_1",
+   "A_1",
+   "R"
+  ],
+  "policy": "pi_e"
+ },
+ "model": {
+  "kind": "mdp",
+  "observation": [
+   "S_0",
+   "A_0",
+   "S_1",
+   "A_1",
+   "R"
+  ],
+  "assumptions": [
+   "Bounded rewards: 0 <= R <= R_max almost surely.",
+   "Overlap: a constant C < infinity such that pi^e_t(a | s) <= C * pi^b_t(a | s) for t = 0, 1 and almost every (s, a)."
+  ]
+ }
+}

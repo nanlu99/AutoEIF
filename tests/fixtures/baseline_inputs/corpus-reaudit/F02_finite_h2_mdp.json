@@ -1,0 +1,489 @@
+{
+  "benchmark_id": "F02_finite_h2_mdp",
+  "family": "F",
+  "short_name": "Finite-horizon MDP H=2 (Theorem 3)",
+  "expected_behavior": "DERIVE_AND_MATCH",
+  "difficulty": "frontier",
+  "declared_entry_surface": "mdp",
+  "started_at": 1790294578.907766,
+  "finished_at": 1790294583.9649663,
+  "environment": {
+    "python": "3.10.9",
+    "sympy": "1.14.0",
+    "platform": "Linux-4.18.0-553.155.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "hostname": "redacted-host.invalid",
+    "executable": "/private/redacted",
+    "lean": "unavailable",
+    "statlean_rev": "0e16c01ad98bfc76110491598c334ce8aec273ee"
+  },
+  "severity": "REFERENCE_MISMATCH",
+  "equivalence_level": "E",
+  "comparison_status": "INCORRECT",
+  "numerical_status": "FAIL",
+  "formal_status": "NOT_ATTEMPTED",
+  "entry_surface": "mdp",
+  "runtime_seconds": 5.0571527080610394,
+  "derivation_seconds": 1.7262502517551184,
+  "raw_output": "R_star*rho_0(A0_star, S0_star)*rho_1(A1_star, S1_star) - psi - EV_S0A0(S0_star, A0_star)*rho_0(A0_star, S0_star) - Q(S1_star, A1_star)*rho_0(A0_star, S0_star)*rho_1(A1_star, S1_star) + U(S0_star) + V(S1_star)*rho_0(A0_star, S0_star)",
+  "normalized_output": "R_star*rho_0(A0_star, S0_star)*rho_1(A1_star, S1_star) - psi - EV_S0A0(S0_star, A0_star)*rho_0(A0_star, S0_star) - Q(S1_star, A1_star)*rho_0(A0_star, S0_star)*rho_1(A1_star, S1_star) + U(S0_star) + V(S1_star)*rho_0(A0_star, S0_star)",
+  "latex_output": "\\text{(condition: [unverified] pi\\_e was not declared, and its derivative in P was taken to be zero. If pi\\_e is a functional of P this is wrong and the term it should have contributed is missing; declare it as a Nuisance to differentiate it, or as Fixed to assert it is exogenous.)}\\\\\nR^{\\ast} \\rho_{0}{\\left(A_{0 star},S_{0 star} \\right)} \\rho_{1}{\\left(A_{1 star},S_{1 star} \\right)} - \\psi - \\operatorname{EV}_{S0A0}{\\left(S_{0 star},A_{0 star} \\right)} \\rho_{0}{\\left(A_{0 star},S_{0 star} \\right)} - Q{\\left(S_{1 star},A_{1 star} \\right)} \\rho_{0}{\\left(A_{0 star},S_{0 star} \\right)} \\rho_{1}{\\left(A_{1 star},S_{1 star} \\right)} + U{\\left(S_{0 star} \\right)} + V{\\left(S_{1 star} \\right)} \\rho_{0}{\\left(A_{0 star},S_{0 star} \\right)}",
+  "expression_size": {
+    "ops": 21,
+    "nodes": 39,
+    "chars": 232
+  },
+  "profile": {},
+  "comparison": {
+    "status": "INCORRECT",
+    "level": "E",
+    "difference": "R*eta0*eta1 - R*mu1 - eta0*eta1*q1 + mu1*q1",
+    "identities_used": [],
+    "assumptions_used": [],
+    "unmapped_atoms": [],
+    "centering_note": "both already centred",
+    "detail": "\u03c6_auto \u2212 \u03c6_ref did not reduce to 0; see the numerical layer before concluding the mathematics differs"
+  },
+  "numerical": {
+    "laws": [
+      {
+        "law": "markovH2_0",
+        "psi": "50/81",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.3174009346848853,
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.0,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": 0.0,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": 0.038408779149519894,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 3,
+              "target_E_phi_s": 0.0,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 4,
+              "target_E_phi_s": 0.345679012345679,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.9696969696969697,
+        "auto_E_phi": "0"
+      },
+      {
+        "law": "markovH2_1",
+        "psi": "245/486",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.2491574793815306,
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.0027434842249657062,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": 0.0,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": 0.0387517146776406,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 3,
+              "target_E_phi_s": 0.0,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 4,
+              "target_E_phi_s": 0.3446502057613169,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 0.6666666666666666,
+        "auto_E_phi": "0"
+      },
+      {
+        "law": "markovH2_2",
+        "psi": "43/81",
+        "reference_E_phi": "0",
+        "reference_second_moment": 0.2958284342543602,
+        "reference_von_mises_affine": {
+          "path": "affine",
+          "scores": [
+            {
+              "score_index": 0,
+              "target_E_phi_s": 0.0,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 1,
+              "target_E_phi_s": 0.0,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 2,
+              "target_E_phi_s": 0.020061728395061727,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 3,
+              "target_E_phi_s": 0.0,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            },
+            {
+              "score_index": 4,
+              "target_E_phi_s": 0.35390946502057613,
+              "per_step": [
+                {
+                  "step": "1/10",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/100",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/1000",
+                  "abs_error": 0.0
+                },
+                {
+                  "step": "1/10000",
+                  "abs_error": 0.0
+                }
+              ],
+              "converging": true
+            }
+          ],
+          "converging": true
+        },
+        "max_abs_difference": 1.3968253968253967,
+        "auto_E_phi": "0"
+      }
+    ],
+    "reference_selfcheck": "PASS",
+    "status": "FAIL",
+    "max_abs_difference": 1.3968253968253967,
+    "unmapped_atoms": []
+  },
+  "reference_selfcheck": "PASS",
+  "autoeif_verdict": "",
+  "autoeif_route": "",
+  "tangent_status": "",
+  "assumptions": [
+    "definition: \u03c0^b_0(a0|s0) = f(s0, a0) / f(s0)",
+    "definition: \u03c0^b_1(a1|s0,a0,s1) = f(s0,a0,s1,a1) / f(s0,a0,s1)",
+    "definition: \u03c1_0(a, s) = \u03c0^e(a|s) / \u03c0^b_0(a|s)",
+    "definition: \u03c1_1(a, s) = \u03c0^e(a|s) / \u03c0^b_1(a|s)  (Markov: \u03c0^b_1 only depends on s)",
+    "Markov property: future reward depends on history only through (S_t, A_t)",
+    "definition: Q(s, a) = E_P[R | S_1 = s, A_1 = a]",
+    "Markov property",
+    "definition: V(s) = \u222b \u03c0^e(a|s) \u00b7 Q(s, a) da",
+    "importance-weighting: E[\u03c1_1 \u00b7 g(A_1) | S_t] = \u222b \u03c0^e(a|S_t) g(a) da",
+    "Markov property",
+    "definition: U(s_0) = \u222b \u03c0^e(a_0|s_0) \u00b7 E[V(S_1) | s_0, a_0] da_0",
+    "definition: EV_S0A0(s_0, a_0) = E_P[V(S_1) | S_0 = s_0, A_0 = a_0]",
+    "importance-weighting + tower property",
+    "definition: \u03a8(P) = E_P[\u03c1_0 \u00b7 \u03c1_1 \u00b7 R]  (target estimand)",
+    "[unverified] pi_e was not declared, and its derivative in P was taken to be zero. If pi_e is a functional of P this is wrong and the term it should have contributed is missing; declare it as a Nuisance to differentiate it, or as Fixed to assert it is exogenous."
+  ],
+  "warnings": [],
+  "error": "",
+  "traceback": "",
+  "notes": [
+    "restricted model: the point-mass path leaves the model, so a numerical pass here is evidence for 'a gradient', not for 'the efficient influence function'",
+    "differs from the published formula symbolically AND numerically"
+  ],
+  "adjudication": {
+    "formula_agreement": "INCORRECT",
+    "numerical_evidence": "FAIL",
+    "formal_certification": "NOT_ATTEMPTED",
+    "established_obstructions": [],
+    "undecided": [],
+    "unsupported_capability": [],
+    "computation_failed": [],
+    "open_conditions": [],
+    "justification_gaps": [],
+    "discharged_conditions": [],
+    "derivation_justification": "NO_OPEN_OBLIGATION_RECORDED"
+  },
+  "_shard_provenance": {
+    "commit": "4d57b76b8fbaee37e4ede2ee26c37c455470c0ab",
+    "commit_short": "4d57b76",
+    "dirty": true,
+    "tree_digest": "c57bfa8f5194a610",
+    "measured_at": "2026-09-25T00:03:04+00:00"
+  }
+}

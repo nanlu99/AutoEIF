@@ -1,0 +1,69 @@
+{
+ "case": "F01_bandit_h1",
+ "correct": {
+  "node_source": "the system's own candidate node (arm-E run on the release system)",
+  "cand_id": "F01_bandit_h1#sys",
+  "ir": "(* (+ (* (E (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)))) (const -1/1) (nuisance f_S0_A0 (obs S0) (obs A0))) (* (E| (A0 S0) (obs R)) (const -1/1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0))) (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)) (nuisance f_S0_A0 (obs S0) (obs A0))) (* (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1))",
+  "ir_sha": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+  "run_candidate_sha": "1e8dbf089fb242262e324057ad12ddf5acabd31dd2814900b06fab732cc07f06",
+  "same_as_run_candidate": true,
+  "latex": "\\frac{R_{star} f_{S0}{\\left(S_{0 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)} - \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0}\\right] f_{S0}{\\left(S_{0} \\right)}\\right] f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)} + \\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0 star}\\right] f_{S0}{\\left(S_{0 star} \\right)} f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)} - \\mathbb{E}\\!\\left[R \\;\\middle|\\; A_{0 star},\\,S_{0 star}\\right] f_{S0}{\\left(S_{0 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)}}{f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)}}",
+  "sstr": "(R_star*f_S0(S0_star)*pi_e(A0_star, S0_star) - Expectation(Expectation(R*pi_e(A0, S0)/f_S0_A0(S0, A0), S0)*f_S0(S0))*f_S0_A0(S0_star, A0_star) + Expectation(R*pi_e(A0, S0)/f_S0_A0(S0, A0), S0_star)*f_S0(S0_star)*f_S0_A0(S0_star, A0_star) - Expectation(R, A0_star, S0_star)*f_S0(S0_star)*pi_e(A0_star, S0_star))/f_S0_A0(S0_star, A0_star)",
+  "text_sha256": "b10cd1be43d66446c45138460929afaa93599632a4c3e47df49741f8b5cb0570",
+  "kernel_certified_arm_E": true
+ },
+ "wrong": [
+  {
+   "cand_id": "F01_bandit_h1#ctl:F01_uncentered",
+   "key": "4fef924fa3a238c14521",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A0 S0) (obs R)) (const -1/1)) (obs R)) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0))) (E| (S0) (* (E| (A0 S0) (obs R)) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0)))))",
+   "ir_sha": "bff51ef4971cb7d315bdd37885677297c94bbdf4aaec438ab19bfb34f3af19c6",
+   "latex": "\\frac{\\left(R_{star} - \\mathbb{E}\\!\\left[R \\;\\middle|\\; A_{0 star},\\,S_{0 star}\\right]\\right) f_{S0}{\\left(S_{0 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)}}{f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)}} + \\mathbb{E}\\!\\left[\\frac{\\mathbb{E}\\!\\left[R \\;\\middle|\\; A_{0},\\,S_{0}\\right] f_{S0}{\\left(S_{0} \\right)} \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0 star}\\right]",
+   "sstr": "(R_star - Expectation(R, A0_star, S0_star))*f_S0(S0_star)*pi_e(A0_star, S0_star)/f_S0_A0(S0_star, A0_star) + Expectation(Expectation(R, A0, S0)*f_S0(S0)*pi_e(A0, S0)/f_S0_A0(S0, A0), S0_star)",
+   "text_sha256": "4b1d4fc4821fc8e1d8a7abdd382bcd18ad51f0a947c654dafa4f09c24176da6a"
+  },
+  {
+   "cand_id": "F01_bandit_h1#ctl:F01_ipw_only",
+   "key": "7a8d51c9db4eaa3c68d2",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)))) (const -1/1)) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0)) (obs R)))",
+   "ir_sha": "aab4d195a786417c8985ac2d7fa48a6c454e6290bc695c39c2e71682ea5cc3d3",
+   "latex": "\\frac{R_{star} f_{S0}{\\left(S_{0 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)}}{f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)}} - \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0}\\right] f_{S0}{\\left(S_{0} \\right)}\\right]",
+   "sstr": "R_star*f_S0(S0_star)*pi_e(A0_star, S0_star)/f_S0_A0(S0_star, A0_star) - Expectation(Expectation(R*pi_e(A0, S0)/f_S0_A0(S0, A0), S0)*f_S0(S0))",
+   "text_sha256": "100223d73847429d53cdca0ca73f9f6ed15cff2d53a818f7b71db53799a3014c"
+  },
+  {
+   "cand_id": "F01_bandit_h1#ctl:F01_direct_method_only",
+   "key": "73bc258d3755507c0b44",
+   "status": "bridged",
+   "kernel_outcome": "rejected_numerical",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (E (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)))) (const -1/1)) (E| (S0) (* (E| (A0 S0) (obs R)) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0)))))",
+   "ir_sha": "9c3745a5c7ef4d1dcdfb3cfdf76abd2d682d2bc60aa1c0edea606a8e6bf538f4",
+   "latex": "- \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0}\\right] f_{S0}{\\left(S_{0} \\right)}\\right] + \\mathbb{E}\\!\\left[\\frac{\\mathbb{E}\\!\\left[R \\;\\middle|\\; A_{0},\\,S_{0}\\right] f_{S0}{\\left(S_{0} \\right)} \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0 star}\\right]",
+   "sstr": "-Expectation(Expectation(R*pi_e(A0, S0)/f_S0_A0(S0, A0), S0)*f_S0(S0)) + Expectation(Expectation(R, A0, S0)*f_S0(S0)*pi_e(A0, S0)/f_S0_A0(S0, A0), S0_star)",
+   "text_sha256": "391a75b095a045bb338f13389c4dac66f75c5f5a0de1006d8f734bdcb445dd2d"
+  },
+  {
+   "cand_id": "F01_bandit_h1#ctl:F01_inverted_ratio",
+   "key": "07f08300e414b0f398ee",
+   "status": "bridged",
+   "kernel_outcome": "rejected_lean",
+   "kernel_stage": "checked",
+   "ir_matches_pool_run": true,
+   "ir": "(+ (* (+ (* (E| (A0 S0) (obs R)) (const -1/1)) (obs R)) (^ (density S0 (obs S0)) -1) (^ (nuisance pi_e (obs A0) (obs S0)) -1) (nuisance f_S0_A0 (obs S0) (obs A0))) (* (E (* (E| (S0) (* (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (nuisance pi_e (obs A0) (obs S0)) (obs R))) (density S0 (obs S0)))) (const -1/1)) (E| (S0) (* (E| (A0 S0) (obs R)) (^ (nuisance f_S0_A0 (obs S0) (obs A0)) -1) (density S0 (obs S0)) (nuisance pi_e (obs A0) (obs S0)))))",
+   "ir_sha": "e2be6488982abfee2a03d04ad65711d6df56028cb503792671975b2f23474a2b",
+   "latex": "\\frac{\\left(R_{star} - \\mathbb{E}\\!\\left[R \\;\\middle|\\; A_{0 star},\\,S_{0 star}\\right]\\right) f_{S0 A0}{\\left(S_{0 star},A_{0 star} \\right)}}{f_{S0}{\\left(S_{0 star} \\right)} \\pi_{e}{\\left(A_{0 star},S_{0 star} \\right)}} - \\mathbb{E}\\!\\left[\\mathbb{E}\\!\\left[\\frac{R \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0}\\right] f_{S0}{\\left(S_{0} \\right)}\\right] + \\mathbb{E}\\!\\left[\\frac{\\mathbb{E}\\!\\left[R \\;\\middle|\\; A_{0},\\,S_{0}\\right] f_{S0}{\\left(S_{0} \\right)} \\pi_{e}{\\left(A_{0},S_{0} \\right)}}{f_{S0 A0}{\\left(S_{0},A_{0} \\right)}} \\;\\middle|\\; S_{0 star}\\right]",
+   "sstr": "(R_star - Expectation(R, A0_star, S0_star))*f_S0_A0(S0_star, A0_star)/(f_S0(S0_star)*pi_e(A0_star, S0_star)) - Expectation(Expectation(R*pi_e(A0, S0)/f_S0_A0(S0, A0), S0)*f_S0(S0)) + Expectation(Expectation(R, A0, S0)*f_S0(S0)*pi_e(A0, S0)/f_S0_A0(S0, A0), S0_star)",
+   "text_sha256": "6edecf7f25cf330845e5d4d0af8969c0454fb6a195d37b801fed4bff4f93c33b"
+  }
+ ]
+}

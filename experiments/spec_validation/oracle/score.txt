@@ -1,0 +1,109 @@
+### M1 replaced by an LLM: end result per attempt
+
+correct with a certificate / wrong delivered / nothing (valid inputs, M1 baseline: all correct); delivered / nothing (inputs M1 rejects, M1 baseline: nothing delivered)
+
+wrong delivered = a positive verdict (FORMALLY_VERIFIED = Lean certificate, or NUMERICALLY_VERIFIED_ONLY = numerical result without a certificate) that is not a correct certificate: on an input that M1 rejects, any such verdict (M1 baseline: nothing delivered); on a valid input, a different problem from the reference. In the 'delivered' columns below it is counted per attempt.
+
+| model | valid inputs: correct / wrong / nothing | rejected-by-M1 real: delivered / nothing | rejected-by-M1 constructed: delivered / nothing | parse failures |
+|---|---|---|---|---|
+| M1 (arm E baseline) | 35x reps / 0 / 0 | 0 / all | 0 / all | - |
+| oracle | 35 / 0 / 0 (n=35) | 0 / 98 (n=98) | 0 / 105 (n=105) | 0 of 238 |
+
+### Wrong deliveries on inputs M1 rejects, by verdict (certificate + numerical-only = delivered in the table above)
+
+| model | translations (invalid_real): certificates + numerical-only | constructed (invalid_constructed): certificates + numerical-only |
+|---|---|---|
+| oracle | 0 + 0 | 0 + 0 |
+
+### Decision vs M1 (parse failures are neither accept nor reject and are excluded here)
+
+| model | false reject (valid input rejected) | false accept: real invalid | false accept: constructed invalid |
+|---|---|---|---|
+| oracle | 0/35 = 0.0% | 0/98 = 0.0% | 0/105 = 0.0% |
+
+### False accepts by the M1 check the input violates (all models pooled)
+
+| violated check | decided | accepted |
+|---|---|---|
+| from_dict|_ must be a non-empty list of coordinate names | 9 | 0 |
+| from_dict|unknown estimand fields: _ | 10 | 0 |
+| from_dict|unsupported estimand kind _; supported: _ | 9 | 0 |
+| validate|estimand references coordinate(s) _ absent from model.observation _ | 12 | 0 |
+| validate|the _ estimand and the _ model go together (got estimand _ with model _): θ is th | 5 | 0 |
+| from_dict|unsupported spec_version _: this AutoEIF reads spec_version _ (an integer; omitt | 9 | 0 |
+| from_dict|model.structured_assumptions_ (positivity) requires _ | 2 | 0 |
+| from_dict|_ must be an integer in _.._ | 2 | 0 |
+| from_dict|_ must be a plain identifier (letters, digits, underscore); got _ | 12 | 0 |
+| from_dict|_ must be a non-empty string | 10 | 0 |
+| from_dict|model.structured_assumptions_.treatment=_ is not among model.observation _ | 8 | 0 |
+| from_dict|_ and _ must differ; for Cov(Y,Y) use estimand kind _ | 1 | 0 |
+| from_dict|_ contains duplicate coordinate names | 5 | 0 |
+| from_dict|_ must be an exact rational (int or _ string), not a float; certification uses e | 7 | 0 |
+| from_dict|_ is not an exact rational: _ | 4 | 0 |
+| from_dict|estimand.program: coord requires exactly these fields: name, op | 1 | 0 |
+| from_dict|estimand.program: unsupported target operator _; event conditioning, external di | 1 | 0 |
+| from_dict|model.structured_assumptions_.outcome=_ is not among model.observation _ | 1 | 0 |
+| from_dict|unknown top-level fields: _ | 3 | 0 |
+| from_dict|_ are identical, so the contrast is identically zero; that is not an average tre | 1 | 0 |
+| from_dict|_ must be a number, got list | 1 | 0 |
+| from_dict|_ must be a two-element list _; the ATE is a contrast of exactly two potential-o | 1 | 0 |
+| from_dict|estimand.terms_.moments__ must be a positive integer exponent | 1 | 0 |
+| from_dict|estimand.program: target node must be an object with an op string | 1 | 0 |
+| from_dict|_ is only meaningful for kind _, not _ | 2 | 0 |
+| from_dict|model.structured_assumptions_ declares a factor p(A | X) that model.factors does | 3 | 0 |
+| from_dict|model.structured_assumptions_ declares p(A | …) known, but model kind _ leaves i | 4 | 0 |
+| from_dict|model.structured_assumptions_.of=_ is not among model.observation _ | 1 | 0 |
+| from_dict|model.structured_assumptions_ declares p(X | …) known, but model kind _ leaves i | 4 | 0 |
+| from_dict|unknown fields in model.factors_: _ | 3 | 0 |
+| from_dict|_ name(s) are used both as an observation coordinate and as a function symbol | 1 | 0 |
+| from_dict|unknown fields in model.structured_assumptions_ (positivity): _ | 1 | 0 |
+| from_dict|model.structured_assumptions_ declares p(R | …) known, but model kind _ leaves i | 1 | 0 |
+| from_dict|model.structured_assumptions_.kind must be one of _; got _ | 2 | 0 |
+| from_dict|model.structured_assumptions_ declares the conditional independence T ⟂ Delta |  | 3 | 0 |
+| validate|model _ is Kallus and Uehara_trajectory_policy_value_cox_ph_score_operator' | 1 | 0 |
+| from_dict|_, _ and _ must name three distinct coordinates | 2 | 0 |
+| from_dict|model.structured_assumptions_ declares p(Z | …) known, but model kind _ leaves i | 1 | 0 |
+| from_dict|model.structured_assumptions_ declares the conditional independence Y ⟂ Delta |  | 1 | 0 |
+| from_dict|model.structured_assumptions_ (conditional_independence) uses _ both as _ and as | 1 | 0 |
+| from_dict|_ must be positive: it multiplies the odds of treatment, and δ ≤ _ is not an odd | 2 | 0 |
+| from_dict|specification requires a _ section — an EIF is a property of an estimand togethe | 1 | 0 |
+| from_dict|_ has _ stage(s); this kind is the TWO-stage intervention (one stage is _) | 1 | 0 |
+| from_dict|_ must be a non-empty list of levels | 3 | 0 |
+| from_dict|_ must be a number, got dict | 3 | 0 |
+| validate|explicit discrete coordinate declarations currently require an expression estiman | 1 | 0 |
+| from_dict|stage _'s policy must map every cell of {_,_}² exactly once | 1 | 0 |
+| from_dict|_ must be a list of _ pairs, in time order | 2 | 0 |
+| from_dict|_ must be two tables, one per stage | 1 | 0 |
+| from_dict|_, _, _ and _ must name four distinct coordinates | 1 | 0 |
+| from_dict|_ must be positive: it is exp(δ), the tilt's odds multiplier | 1 | 0 |
+| from_dict|estimand.program: fixed law requires exactly these fields: coordinates, kind, su | 2 | 0 |
+| from_dict|_ must be a number, got NoneType | 1 | 0 |
+| from_dict|estimand.program: expectation requires exactly these fields: body, law, op, over | 1 | 0 |
+| from_dict|estimand.program: undefined target reference _ | 1 | 0 |
+| validate|_ accepts only the _ model, not _: its continuous falsifier and its tangent-membe | 1 | 0 |
+| from_dict|estimand.program: conditional expectation requires exactly these fields: body, g | 1 | 0 |
+| from_dict|_: only the LAST stage may name a reward: the trajectory functional carries one  | 5 | 0 |
+| from_dict|_ must name distinct coordinates (a state, an action and a reward per stage) | 2 | 0 |
+| from_dict|_ names four distinct coordinates: the state, the action, the reward and the nex | 2 | 0 |
+| from_dict|_ must be a non-empty list of _ triples, in time order | 3 | 0 |
+| from_dict|unknown fields in model.structured_assumptions_ (consistency): _ | 2 | 0 |
+| from_dict|model.structured_assumptions_ declares the conditional independence A__ ⟂ A__ |  | 1 | 0 |
+| from_dict|_ must be a list of _ triples, in time order | 3 | 0 |
+| from_dict|_: a process with _ stages is not supported by _ yet: the typed kind derives one | 2 | 0 |
+| from_dict|model.structured_assumptions_ declares the conditional independence R ⟂ S_next | | 4 | 0 |
+| validate|_ accepts Kallus and Uehara_factorized_declared_unrestricted_unrestricted_known_s | 3 | 0 |
+| from_dict|_ must be _ (a continuous state) or _ (a discrete state), not _ | 1 | 0 |
+| from_dict|model.structured_assumptions_ declares the conditional independence R ⟂ S_prime  | 3 | 0 |
+| from_dict|model.structured_assumptions_ declares the conditional independence R ⟂ Sp | S,  | 1 | 0 |
+
+### Normalisation fidelity (valid inputs the model accepted)
+
+| model | exact canonical dict equal | equal after M1's parser re-reads it |
+|---|---|---|
+| oracle | 35/35 = 100.0% | 35/35 = 100.0% |
+
+### Wrong deliveries: 0 = 0 certificates (FORMALLY_VERIFIED) + 0 numerical-only (NUMERICALLY_VERIFIED_ONLY) (each listed in wrong_certificates.json)
+
+| model | group | wrong deliveries | certificates | numerical-only |
+|---|---|---|---|---|
+

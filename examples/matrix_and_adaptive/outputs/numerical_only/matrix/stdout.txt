@@ -1,0 +1,22 @@
+MATRIX EXAMPLE (rank-constrained matrix means)
+request: matrix_request.json sha256 38d822a838e764fa44eb7eeec97ae3d63b4f623d35470a02dd1834878082d836
+independent exact-rational recomputation (fractions only):
+  [ok] independent target == 301/6: 301/6
+  [ok] independent Jacobian == [7/3, 4, 6, 431/36]: ['7/3', '4', '6', '431/36']
+  [ok] independent coefficients == stated: ['-355/108', '1471/216', '2551/324', '7151/648']
+AutoEIF run (solve_request, family lowrank_gaussian):
+  [ok] AutoEIF status is a pass status: NUMERICALLY_VERIFIED_ONLY
+  [ok] AutoEIF target == 301/6: 301/6
+  [ok] AutoEIF Jacobian == [7/3, 4, 6, 431/36]
+  [ok] AutoEIF coefficients == stated (-355/108, 1471/216, 2551/324, 7151/648): ['-355/108', '1471/216', '2551/324', '7151/648']
+  [ok] AutoEIF == independent recomputation
+  [ok] eight recorded Gaussian-moment checks, all true: 8/8
+  [ok] rank-one chart has three local coordinates
+  [ok] finite-difference residuals decrease under step refinement (3 directions x 2 radii)
+  [ok] scope: tangent is DECLARED, no model-tangent theorem, no CLT/CI claim
+  [ok] Lean not requested: formal record is SKIPPED
+AutoEIF leaf files: report.json, request.json
+target value : 301/6
+EIF coefficients on (Y11-1, Y12-2, Y21-3, Y22-6): -355/108, 1471/216, 2551/324, 7151/648
+report status: NUMERICALLY_VERIFIED_ONLY | formal: SKIPPED
+RESULT: PASS

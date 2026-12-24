@@ -1,0 +1,6 @@
+{
+  "canonical_ir": "(+ (* (E (obs Y)) (const -1/1)) (obs Y))",
+  "latex": "Y_{star} - \\mathbb{E}\\!\\left[Y\\right]",
+  "sha256": "074a0c5213dca05af6f61a9da72a675fd16483bc459914b1bc9aa7c796dca050",
+  "sympy": "Y_star - Expectation(Y)"
+}

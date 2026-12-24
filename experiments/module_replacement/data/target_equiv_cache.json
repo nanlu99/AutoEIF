@@ -1,0 +1,210 @@
+{
+"A03_second_moment:ad60c44ebca0aad23a5e": [
+false,
+"Psi differs: 5/3 vs 1; 7/3 vs 4/3; 5/202 vs 3/202"
+],
+"A04_third_moment:9b1ebea5339dd2f3fc70": [
+false,
+"Psi differs: 3 vs 1; 13/3 vs 4/3; 9/202 vs 3/202"
+],
+"A09_quantile:6b0c53430563fb67917e": [
+false,
+"not applicable: DiscreteLayerInapplicable: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U"
+],
+"A10_mar_mean:64c011126544db9fecf6": [
+false,
+"not applicable: ValueError: tuple.index(x): x not in tuple"
+],
+"A03_second_moment:ff540bb435c8d94897ed": [
+false,
+"Psi differs: 5/3 vs 1; 7/3 vs 4/3; 5/202 vs 3/202"
+],
+"B03_frangakis_mar_mean_typed:bda02f3fb08713b6dd2b": [
+false,
+"not applicable: DiscreteLayerInapplicable: the fixed reference law G_0 was not declared ('estimand.reference_law'), so \u03a8 cannot be evaluated independently; nothing is assumed in its place"
+],
+"A03_second_moment:e831bf552fa93ac949ac": [
+false,
+"Psi differs: 5/3 vs 1; 7/3 vs 4/3; 5/202 vs 3/202"
+],
+"A05_variance:58017ebf5507b5168682": [
+false,
+"Psi differs: 2/3 vs 5/3; 5/9 vs 7/3; 1001/40804 vs 5/202"
+],
+"A09_quantile:2dd2e033ebecace68fa1": [
+false,
+"not applicable: DiscreteLayerInapplicable: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U"
+],
+"A09_quantile:62fbe3b69fc37a6523f8": [
+false,
+"not applicable: DiscreteLayerInapplicable: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U"
+],
+"A09_quantile:8c6cda74b86b22ceda5c": [
+false,
+"not applicable: DiscreteLayerInapplicable: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U"
+],
+"A09_quantile:6e88b84a5a279f112f68": [
+false,
+"not applicable: DiscreteLayerInapplicable: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U"
+],
+"A11_potential_outcome_mean:6973138b20db63da88f6": [
+false,
+"Psi differs: 1 vs 1; 10/7 vs 10/7; 1 vs 27/226"
+],
+"A11_potential_outcome_mean:a0e943a6341048d9ec78": [
+false,
+"Psi differs: 1 vs 1; 10/7 vs 10/7; 1 vs 27/226"
+],
+"A12_ate:e7bbf96a70b2062d2dd1": [
+false,
+"Psi differs: 0 vs 1; -181/1540 vs 10/7; 10348/11413 vs 1"
+],
+"B02_frangakis_mar_mean:38202e907c97f9be4f4e": [
+false,
+"not applicable: DiscreteLayerInapplicable: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+],
+"B02_frangakis_mar_mean:a46c86cd3544cfa603de": [
+false,
+"not applicable: DiscreteLayerInapplicable: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+],
+"B03_frangakis_mar_mean_typed:273490b5e28c8c539cf4": [
+false,
+"not applicable: ValueError: tuple.index(x): x not in tuple"
+],
+"D02_ipsi_longitudinal:79cd9ab13f75e975604d": [
+false,
+"not applicable: DiscreteLayerInapplicable: \u03b4 is symbolic; the pipeline evaluates the identity at each member of a stated \u03b4 family instead"
+],
+"D03_ipsi_delta_one:232f2c9f2e37ac267738": [
+false,
+"not applicable: DiscreteLayerInapplicable: \u03b4 is symbolic; the pipeline evaluates the identity at each member of a stated \u03b4 family instead"
+],
+"E01_lmtp_single_time:da8bff9b281f0754d2df": [
+false,
+"not applicable: DiscreteLayerInapplicable: the treatment is continuous and translated by \u03b4: a finitely supported law moves mass off its own support under the shift, so \u03b8 = E[m(A + \u03b4, L)] is not identifie"
+],
+"E02_lmtp_longitudinal:b4bafba137f563f9897b": [
+false,
+"Psi differs: 1 vs 1; 30441205/29715609 vs 151/147; 48/247 vs 48/247"
+],
+"A09_quantile:4ce8e4fee15a9340002b": [
+false,
+"not applicable: DiscreteLayerInapplicable: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U"
+],
+"A12_ate:b9d297319965db719e4f": [
+false,
+"Psi differs: 0 vs 1; -181/1540 vs 10/7; 10348/11413 vs 1"
+],
+"A12_ate:2241cc32a7e2f921efcb": [
+false,
+"Psi differs: 0 vs 1; -181/1540 vs 10/7; 10348/11413 vs 1"
+],
+"A16_factorized_known_propensity:3a2b211253e6a849e237": [
+false,
+"not applicable: a model is not nonparametric"
+],
+"B02_frangakis_mar_mean:d5cafa2f0d3d0a123c43": [
+false,
+"not applicable: ValueError: tuple.index(x): x not in tuple"
+],
+"B07_reference_population_mean_discrete:285c1a2f63ccbdb4fbda": [
+false,
+"not applicable: DiscreteLayerInapplicable: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+],
+"D02_ipsi_longitudinal:dfb955d23cb0fe196fb4": [
+false,
+"not applicable: DiscreteLayerInapplicable: \u03b4 is symbolic; the pipeline evaluates the identity at each member of a stated \u03b4 family instead"
+],
+"E08_stochastic_dose_response:07987d24e9fcc2d19ef6": [
+false,
+"not applicable: DiscreteLayerInapplicable: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so"
+],
+"A09_quantile:573ea455fb9f44a29f33": [
+false,
+"not applicable: a model is not nonparametric"
+],
+"A09_quantile:6910027c981165d8b4d5": [
+false,
+"not applicable: a model is not nonparametric"
+],
+"A09_quantile:3a318ad4bcaed350c87b": [
+false,
+"not applicable: DiscreteLayerInapplicable: the score has a threshold that moves with q, so under a finitely supported law E_P[U(O, q)] is a step function of q: the root is not an analytic root, \u2202_q E_P[U"
+],
+"A11_potential_outcome_mean:606fe496e4f268305966": [
+false,
+"Psi differs: 1 vs 1; 10/7 vs 10/7; 1 vs 27/226"
+],
+"A12_ate:aa6a7e941ae7e360bd51": [
+false,
+"Psi differs: 0 vs 1; -181/1540 vs 10/7; 10348/11413 vs 1"
+],
+"A12_ate:8376a34d44a8b3695026": [
+false,
+"Psi differs: 0 vs 1; -181/1540 vs 10/7; 10348/11413 vs 1"
+],
+"A12_ate:eb1f358629af20399f7d": [
+false,
+"Psi differs: 0 vs 1; -181/1540 vs 10/7; 10348/11413 vs 1"
+],
+"B01_reference_population_mean:482d25fe905477d90b41": [
+false,
+"not applicable: DiscreteLayerInapplicable: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+],
+"B02_frangakis_mar_mean:19a2091e5e67fd58e1b1": [
+false,
+"not applicable: DiscreteLayerInapplicable: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+],
+"B02_frangakis_mar_mean:5f254f57e279c92344ca": [
+false,
+"not applicable: DiscreteLayerInapplicable: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+],
+"B03_frangakis_mar_mean_typed:c78ebc555557a04e8115": [
+false,
+"not applicable: DiscreteLayerInapplicable: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+],
+"B07_reference_population_mean_discrete:6a5bc4917b7005a0d9f9": [
+false,
+"not applicable: DiscreteLayerInapplicable: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law"
+],
+"D02_ipsi_longitudinal:b3312c008863a1edc202": [
+false,
+"not applicable: DiscreteLayerInapplicable: \u03b4 is symbolic; the pipeline evaluates the identity at each member of a stated \u03b4 family instead"
+],
+"F02_finite_h2_mdp:89c9c63aa267631797b7": [
+false,
+"not applicable: a model is not nonparametric"
+],
+"A12_ate:ff108437ce8e2aba34da": [
+false,
+"Psi differs: 0 vs 1; -181/1540 vs 10/7; 10348/11413 vs 1"
+],
+"D02_ipsi_longitudinal:0056e8e1dcf27a568efb": [
+false,
+"not applicable: DiscreteLayerInapplicable: \u03b4 is symbolic; the pipeline evaluates the identity at each member of a stated \u03b4 family instead"
+],
+"A11_potential_outcome_mean:7e3fa0cf0c3f6d2c2110": [
+true,
+"Psi equal on 3 laws"
+],
+"E08_stochastic_dose_response:a21e179ad3d42dc3a140": [
+false,
+"not applicable: DiscreteLayerInapplicable: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so"
+],
+"E08_stochastic_dose_response:c8ec969a3f47fa6b1a6e": [
+false,
+"not applicable: DiscreteLayerInapplicable: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so"
+],
+"E08_stochastic_dose_response:21448f7301df052b9a04": [
+false,
+"not applicable: DiscreteLayerInapplicable: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so"
+],
+"E08_stochastic_dose_response:e7945ea176dafa532190": [
+false,
+"not applicable: DiscreteLayerInapplicable: the treatment is continuous and the intervention density \u03d6 is its Lebesgue marginal density, a functional of P: a finitely supported law has no such density, so"
+],
+"A16_factorized_known_propensity:624d8ead4fe0dc4e25d5": [
+false,
+"not applicable: a model is not nonparametric"
+]
+}

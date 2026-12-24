@@ -1,0 +1,6 @@
+{
+ "case": "F05_finite_h2_nmdp",
+ "violated_check": "from_dict|_: only the LAST stage may name a reward: the trajectory functional carries one terminal reward (Kallus and Uehara's r__ = ... = r_(T-_) = _, a member of every one of their models); write null for the",
+ "intended": "out_of_range_parameter",
+ "desc": "estimand.stages: one extra stage"
+}

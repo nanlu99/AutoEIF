@@ -1,0 +1,7 @@
+{
+ "case": "B01_reference_population_mean",
+ "violated_check": "from_dict|model.structured_assumptions_.of=_ is not among model.observation _",
+ "src": "B01_reference_population_mean__3bf65706d3c1342fa780",
+ "model": "Llama 3.1 70B",
+ "orig_detail": "the translated specification is not valid: model.structured_assumptions[1].of='G_0' is not among model.observation ['R', 'RY', 'X']"
+}

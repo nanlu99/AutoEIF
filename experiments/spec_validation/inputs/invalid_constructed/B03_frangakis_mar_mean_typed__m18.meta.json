@@ -1,0 +1,6 @@
+{
+ "case": "B03_frangakis_mar_mean_typed",
+ "violated_check": "from_dict|_ contains duplicate coordinate names",
+ "intended": "wrong_role",
+ "desc": "observation repeats Y"
+}

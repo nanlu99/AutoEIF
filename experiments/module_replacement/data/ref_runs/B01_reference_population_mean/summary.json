@@ -1,0 +1,77 @@
+{
+ "spec_file": "ref_specs/B01_reference_population_mean.json",
+ "complete": true,
+ "spec": {
+  "estimand": {
+   "kind": "fixed_reference_selected_mean",
+   "outcome": "Y",
+   "indicator": "R",
+   "covariate": "X",
+   "reference_density": "p_0",
+   "regression": "y",
+   "reference_measure": "lebesgue",
+   "density_table_sha256": "069f22b1bee49d39d41f473b785b7d3e16c35b0da2f29be74f9caba978656c70"
+  },
+  "model": {
+   "kind": "nonparametric",
+   "observation": [
+    "X",
+    "R",
+    "Y"
+   ]
+  }
+ },
+ "seconds": 213.86949729919434,
+ "verdict": "FORMALLY_VERIFIED",
+ "certified": true,
+ "route": "fixed_reference_selected_mean",
+ "candidate_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+ "derivative_sha": "2eb68de47451f270eba22fbb90e9a010d0dc8c2d9016c5eae9be4e13709f58dd",
+ "candidate_sympy": "(Y_star*p_0(X_star)*KroneckerDelta(1, R_star) - p_0(X_star)*y(X_star)*KroneckerDelta(1, R_star))/f_X_R(X_star, 1)",
+ "candidate_latex": "\\frac{Y_{star} p_{0}{\\left(X_{star} \\right)} \\delta_{1 R_{star}} - p_{0}{\\left(X_{star} \\right)} y{\\left(X_{star} \\right)} \\delta_{1 R_{star}}}{f_{X R}{\\left(X_{star},1 \\right)}}",
+ "candidate_withheld": {},
+ "eif_established": true,
+ "error": "",
+ "route_unsupported_reason": "",
+ "formal_not_completed_reason": "",
+ "target_obstruction": {},
+ "warnings": [
+  "the discrete (exact) numerical layer is inapplicable to this estimand: the reference density is with respect to Lebesgue measure, so \u03a8 is not defined on a finitely supported law The continuous layer is therefore the only independent falsification of the compiled derivative."
+ ],
+ "formal": {
+  "theorem": "AutoEIF.Generated.autoeif_certificate",
+  "status": "VERIFIED",
+  "type_checked": true,
+  "candidate_bound": true,
+  "derivative_bound": true,
+  "reason": "",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "scope": {
+  "symbolic_derivative": "TRUSTED_COMPILER",
+  "symbolic_derivative_numeric_check": "PASS",
+  "candidate_representation": "PROVED",
+  "tangent_connection": "STRUCTURAL",
+  "candidate_membership": "PROVED",
+  "axiom_audit": "PASS",
+  "functional_derivative_lean": "NONE",
+  "retained_derivative_binding": "BOUND",
+  "lean_typechecked": true,
+  "notes": [
+   "\u03a8 is not defined in Lean for this family, so this route yields no target-derivative certificate: the compiled derivative is the certificate's starting point (docs/trust-model.md), and \u03a8 \u2192 D\u03a8 is not proved in Lean. Concretely it means substituting the representer of a DIFFERENT functional would still yield a certificate the kernel accepts. The run does not certify it: the retained-derivative binding compares the template representer with the compiled derivative and refuses a mismatch; the hash-checked reduction in autoeif.score_calculus.score_action and the numerical layers check the same step. None of these is a Lean proof.",
+   "The proposition proved is identical for the continuous and discrete covariate instances; the certificates differ only in the bound `referenceMeasure` and `densityTableSha` strings. The continuous instance additionally carries the fixed-measure justification gap recorded in its report; the discrete one does not, because for a discrete covariate the point-mass path is legitimate. Neither fact is established by this certificate \u2014 the certificate does not use a point-mass path at all.",
+   "The certificate's derivative (hRepr) is the route's template; a SymPy comparison, not a Lean proof, shows it equal to the derivative AutoEIF compiled (binding: EQUAL). Side conditions: every tangent direction of the certificate is mean-zero (T is a submodule of L2_0(P)), so a P-constant difference does not change D_h(s) = <h, s>; SymPy cancellation assumes the denominators it cancels are nonzero; the route's positivity/overlap hypotheses state them; the compiled derivative agrees with the derivative along legal affine density paths (AGREES; shown by a SymPy computation, not by Lean): legal paths: f_t = f*(1+t*s), E_P[s]=0, |s|<=M, |t|<1/(2M) in the nonparametric model of dominated laws (ambient paths; not a restricted-model or all-QMD claim); the fixed averaging law is absolutely continuous w.r.t. the current conditioning marginal, with a specified conditional version; differentiation under the integrals and the Fubini steps are valid with integrable local envelopes; denominators are positive on the averaging domain; the representer has a finite second moment under P; the retained derivative is the refolded form (nuisance/definitional substitution, a symbolic step not checked by Lean) of the point-mass derivative compared here; engine obligation: differentiation under each marginal integral is valid on the specified local bounded affine path; engine obligation: each summand is integrable over its declared domain, so the integral of the sum splits; engine obligation: the retained integrands and extracted products are integrable on their declared reference domains; engine obligation: each split summand and its retained baseline products are integrable over their original declared reference domains; engine obligation: all conditional inverses at this fixed counting level are defined and the score-pairing summands are integrable; engine obligation: absolute integrability licenses all Fubini reorderings and finite-sum linearity in the raw score pairing; nuisance atoms f_X_R, p_0, y identified BY NAME within the typed kind's builder vocabulary (no definition check for this route)."
+  ],
+  "certified_eif_relative_to_compiled_derivative": true,
+  "certification_basis": "COMPILED_DERIVATIVE",
+  "undischarged": [
+   "Tangent space: concluded from the model declaration (a locally nonparametric model has T = L\u00b2\u2080(P)); no Lean theorem connects T to the model.",
+   "TARGET-DERIVATIVE CERTIFICATE NOT OBTAINED. Lean did not prove \u03a8 \u2192 D\u03a8 on this run. Where a Lean proof of it was attempted (the CLI requests it by default), the target_derivative_request record gives the reason it was not obtained. The core verdict does not rest on this certificate. The core certificate starts at the compiled derivative, which is checked by numerical falsification where that ran (docs/trust-model.md), and the Lean certificate is relative to it. Without this proof the report does not say that Lean verified the whole derivation."
+  ],
+  "contract_version": 3
+ }
+}

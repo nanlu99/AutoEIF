@@ -1,0 +1,50 @@
+{
+ "estimand": {
+  "kind": "mean",
+  "of": "Y"
+ },
+ "model": {
+  "kind": "factorized",
+  "observation": [
+   "X",
+   "A",
+   "Y"
+  ],
+  "factors": [
+   {
+    "of": "X",
+    "status": "unrestricted"
+   },
+   {
+    "of": "A",
+    "status": "known"
+   },
+   {
+    "of": "Y",
+    "status": "unrestricted"
+   }
+  ],
+  "assumptions": [
+   "Observations are i.i.d. draws from P.",
+   "The marginal law of X is unrestricted.",
+   "The conditional law of A given X is a known, fixed kernel pi_0(. | x), the same for every P in the model.",
+   "The conditional law of Y given (X, A) is unrestricted, subject only to E_P[Y^2] < infinity."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "iid"
+   },
+   {
+    "kind": "known_component",
+    "of": "A",
+    "given": [
+     "X"
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "E_P[Y^2] is finite."
+   }
+  ]
+ }
+}

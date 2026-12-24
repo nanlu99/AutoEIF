@@ -1,0 +1,30 @@
+{
+ "estimand": {
+  "kind": "incremental_propensity_mean",
+  "outcome": "Y",
+  "treatment": "A",
+  "covariate": "X",
+  "delta": "\\delta"
+ },
+ "model": {
+  "kind": "nonparametric",
+  "observation": [
+   "Y",
+   "A",
+   "X"
+  ],
+  "assumptions": [
+   "E_P[Y²] < ∞."
+  ],
+  "structured_assumptions": [
+   {
+    "kind": "unconfoundedness",
+    "treatment": "A",
+    "outcome": "Y",
+    "given": [
+     "X"
+    ]
+   }
+  ]
+ }
+}
