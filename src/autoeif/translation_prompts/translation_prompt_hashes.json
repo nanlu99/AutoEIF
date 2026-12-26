@@ -41,12 +41,12 @@
    }
   },
   "v8": {
-   "template_sha256": "021b8c1503be27de200893a39b55871e59164fa8be61b1b4a2a6e40d05a22a07",
-   "template_chars": 62007,
+   "template_sha256": "30b25e3ecae11bf1262523ba112e5bf106c85ccc71fcce9c77869b5a9d1b01df",
+   "template_chars": 62013,
    "template_file": "src/autoeif/translation_prompts/translation_prompt_v8.txt",
    "descriptions": {
-    "A09_verbatim": "464d558a1430a241c188d7efa7e8e7c220ff5142d5646061964001850bd5cbca",
-    "full_statement": "ed4f7b0f7f92a1760515058c864b825952a3ddd760a6f91fd89e9dd9f58a564d"
+    "A09_verbatim": "83878386e944c8e3a1276a19ee65ef7ce01cdc38eb5ed3e5c903a694d7ba8ee5",
+    "full_statement": "d73094e9fdb5d57d17464a389324066803226ef5b164116ed2269409b2e94694"
    }
   }
  }

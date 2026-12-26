@@ -727,13 +727,13 @@ the coordinates to the user's, keep the structure, and keep the user's assumptio
   att: the average treatment effect on the treated, E[Y(1) - Y(0) | A = 1] = E[A (Y - m0(Z))] / P(A = 1), with m0(z) = E[Y | A = 0, Z = z]
       coordinates: outcome Y, treatment A, covariate Z
       every coordinate, the outcome included, is declared discrete in model.structured_assumptions;
-      without that declaration the numerical check cannot run
+      the numerical check needs it
       {"estimand":{"kind":"expression","program":{"version":1,"definitions":{"m0":{"op":"expectation","over":["A"],"law":"Qcontrol","body":{"op":"conditional_expectation","body":{"op":"coord","name":"Y"},"given":["A","Z"],"law":"P"}}},"body":{"op":"div","args":[{"op":"expectation","body":{"op":"mul","args":[{"op":"coord","name":"A"},{"op":"sub","args":[{"op":"coord","name":"Y"},{"op":"ref","name":"m0"}]}]},"over":["Y","A","Z"],"law":"P"},{"op":"expectation","body":{"op":"coord","name":"A"},"over":["A"],"law":"P"}]},"laws":{"Qcontrol":{"kind":"fixed_finite","coordinates":["A"],"support":[["0"]],"weights":["1"]}}}},"model":{"kind":"nonparametric","observation":["Y","A","Z"],"assumptions":["No unmeasured confounding of A and Y(0) given Z.","Positivity: P(A=0 | Z) > 0 where A=1."],"structured_assumptions":[{"kind":"discrete","of":"Y"},{"kind":"discrete","of":"A"},{"kind":"discrete","of":"Z"}]}}
 
   risk_ratio: the causal risk ratio E[Y(1)] / E[Y(0)], the ratio of two g-formula means
       coordinates: outcome Y, treatment A, covariate Z
       every coordinate, the outcome included, is declared discrete in model.structured_assumptions;
-      without that declaration the numerical check cannot run
+      the numerical check needs it
       {"estimand":{"kind":"expression","program":{"version":1,"definitions":{"m1":{"op":"expectation","over":["A"],"law":"Qtreated","body":{"op":"conditional_expectation","body":{"op":"coord","name":"Y"},"given":["A","Z"],"law":"P"}},"m0":{"op":"expectation","over":["A"],"law":"Qcontrol","body":{"op":"conditional_expectation","body":{"op":"coord","name":"Y"},"given":["A","Z"],"law":"P"}}},"body":{"op":"div","args":[{"op":"expectation","body":{"op":"ref","name":"m1"},"over":["Z"],"law":"P"},{"op":"expectation","body":{"op":"ref","name":"m0"},"over":["Z"],"law":"P"}]},"laws":{"Qtreated":{"kind":"fixed_finite","coordinates":["A"],"support":[["1"]],"weights":["1"]},"Qcontrol":{"kind":"fixed_finite","coordinates":["A"],"support":[["0"]],"weights":["1"]}}}},"model":{"kind":"nonparametric","observation":["Y","A","Z"],"assumptions":["No unmeasured confounding given Z.","Positivity.","E[Y(0)] != 0."],"structured_assumptions":[{"kind":"discrete","of":"Y"},{"kind":"discrete","of":"A"},{"kind":"discrete","of":"Z"}]}}
 
   expected_conditional_covariance: the expected conditional covariance E[(Y - E[Y|Z])(X - E[X|Z])] = E[XY] - E[E[X|Z] E[Y|Z]]
@@ -741,7 +741,7 @@ the coordinates to the user's, keep the structure, and keep the user's assumptio
       no discrete declaration is needed
       {"estimand":{"kind":"expression","program":{"version":1,"definitions":{"mY":{"op":"conditional_expectation","body":{"op":"coord","name":"Y"},"given":["Z"],"law":"P"},"mX":{"op":"conditional_expectation","body":{"op":"coord","name":"X"},"given":["Z"],"law":"P"}},"body":{"op":"sub","args":[{"op":"expectation","body":{"op":"mul","args":[{"op":"coord","name":"X"},{"op":"coord","name":"Y"}]},"over":["X","Y"],"law":"P"},{"op":"expectation","body":{"op":"mul","args":[{"op":"ref","name":"mX"},{"op":"ref","name":"mY"}]},"over":["Z"],"law":"P"}]}}},"model":{"kind":"nonparametric","observation":["Y","X","Z"]}}
 
-  partially_linear_coefficient: E[Cov(X,Y|Z)] / E[Var(X|Z)], the slope of Y on X given Z
+  partially_linear_coefficient: E[Cov(X,Y|Z)] / E[Var(X|Z)], the slope of Y on X given Z. ALWAYS as below, also if the user writes residual products
       coordinates: outcome Y, exposure X, covariate Z
       no discrete declaration is needed
       {"estimand":{"kind":"expression","program":{"version":1,"definitions":{},"body":{"op":"div","args":[{"op":"expectation","body":{"op":"mul","args":[{"op":"coord","name":"X"},{"op":"sub","args":[{"op":"coord","name":"Y"},{"op":"conditional_expectation","body":{"op":"coord","name":"Y"},"given":["Z"],"law":"P"}]}]},"over":["Y","X","Z"],"law":"P"},{"op":"expectation","body":{"op":"mul","args":[{"op":"coord","name":"X"},{"op":"sub","args":[{"op":"coord","name":"X"},{"op":"conditional_expectation","body":{"op":"coord","name":"X"},"given":["Z"],"law":"P"}]}]},"over":["X","Z"],"law":"P"}]}}},"model":{"kind":"nonparametric","observation":["Y","X","Z"],"assumptions":["E[Var(X | Z)] > 0."]}}

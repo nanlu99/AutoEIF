@@ -1310,7 +1310,8 @@ EXPRESSION_RECIPES: Dict[str, Dict[str, Any]] = {
     # E[X (Y - E[Y|Z])] / E[X (X - E[X|Z])]: in this spelling the exact finite-law check
     # finishes; with the product of the two residuals it exceeds its work limit (exit 24).
     "partially_linear_coefficient": {
-        "what": "E[Cov(X,Y|Z)] / E[Var(X|Z)], the slope of Y on X given Z",
+        "what": "E[Cov(X,Y|Z)] / E[Var(X|Z)], the slope of Y on X given Z. ALWAYS as below, "
+                "also if the user writes residual products",
         "coordinates": "outcome Y, exposure X, covariate Z",
         "discrete": (),
         "spec": {
@@ -1435,7 +1436,7 @@ def _recipes_reference() -> str:
         if recipe["discrete"]:
             out.append("      every coordinate, the outcome included, is declared discrete in "
                        "model.structured_assumptions;")
-            out.append("      without that declaration the numerical check cannot run")
+            out.append("      the numerical check needs it")
         else:
             out.append("      no discrete declaration is needed")
         out.append("      " + json.dumps(recipe["spec"], separators=(",", ":")))

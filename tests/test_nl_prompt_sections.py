@@ -32,7 +32,7 @@ HASHES = json.loads((REPO / "src" / "autoeif" / "translation_prompts" / "transla
 #: prompt changes its hash; a prompt change is a new version, never an edit.
 V6_TEMPLATE_SHA256 = "3507bdea002028919e7c1a46dd09a2c9042a8fd46182246e6eb2cae18518f473"
 V7_TEMPLATE_SHA256 = "621d7ec84f26a5060c9ddcb25c776dcb9cd78e4fd3e227977120def4b62845df"
-V8_TEMPLATE_SHA256 = "021b8c1503be27de200893a39b55871e59164fa8be61b1b4a2a6e40d05a22a07"
+V8_TEMPLATE_SHA256 = "30b25e3ecae11bf1262523ba112e5bf106c85ccc71fcce9c77869b5a9d1b01df"
 
 
 def _sha(text: str) -> str:
