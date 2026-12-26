@@ -752,29 +752,6 @@ class EIFResult:
                 )
         return out
 
-    # ------------------------------------------------------------------
-    # Inference convenience methods (delegate to ``autoeif.inference``)
-    # ------------------------------------------------------------------
-    def point_estimate(self, df, nuisance_arrays, psi_plug):
-        """One-step estimator ψ_plug + mean(EIF). See ``autoeif.inference.point_estimate``."""
-        from .inference import point_estimate
-        return point_estimate(self, df, nuisance_arrays, psi_plug)
-
-    def confidence_interval(self, df, nuisance_arrays, psi_plug, alpha: float = 0.05):
-        """Asymptotic-normal CI. See ``autoeif.inference.confidence_interval``."""
-        from .inference import confidence_interval
-        return confidence_interval(self, df, nuisance_arrays, psi_plug, alpha)
-
-    def bootstrap_ci(self, df, nuisance_arrays, psi_plug, B: int = 1000, alpha: float = 0.05, seed=None):
-        """Percentile bootstrap CI. See ``autoeif.inference.bootstrap_ci``."""
-        from .inference import bootstrap_ci
-        return bootstrap_ci(self, df, nuisance_arrays, psi_plug, B, alpha, seed)
-
-    def cross_fit(self, df, nuisance_models, folds: int = 5, seed=None):
-        """K-fold cross-fitted nuisance estimation. See ``autoeif.inference.cross_fit``."""
-        from .inference import cross_fit
-        return cross_fit(self, df, nuisance_models, folds, seed)
-
     def to_martingale_form(self) -> "EIFResult":
         """Cosmetic rewrite of Cox-style martingale residuals.
 

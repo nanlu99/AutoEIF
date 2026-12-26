@@ -163,9 +163,8 @@ checked".
   truncated scores.
 * Claims about the sampling design are not adjudicated.
 * Continuous full-data coordinates are not supported, bilinear restrictions are
-  not used inside the LP, no candidate is constructed for an identified
-  full-data target, and `inference.confidence_interval` does not read a refusal
-  record.
+  not used inside the LP, and no candidate is constructed for an identified
+  full-data target.
 * There is no Lean lemma for `NOT_IDENTIFIED` (two members of `M` with equal
   `K p` and different targets exclude every `g` with `psi = g o K` on `M`;
   decidable on finite rational vectors), so every record says `certified: false`.

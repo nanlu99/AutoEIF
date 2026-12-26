@@ -52,17 +52,15 @@ This writes a report under `autoeif-out/`. Because `--no-formal` is explicit,
 the result is numerical evidence and not a Lean certificate: the verdict is
 `NUMERICALLY_VERIFIED_ONLY` and the exit status is `10`.
 
-The [quickstart](quickstart.md) describes the Python derivation and inference
-interfaces; its AIPW example requires the caller to provide data and fitted
+The [quickstart](quickstart.md) describes the Python
+interface; its AIPW example requires the caller to provide data and fitted
 nuisance predictions.
 
 ## Why AutoEIF?
 
 Libraries such as EconML and DoubleML implement *estimators* for *fixed*
 estimand families. AutoEIF derives the EIF for *your* estimand symbolically,
-then offers a runtime evaluator and inference helpers that follow the
-double/debiased machine-learning workflow. Once you have the EIF, the point
-estimate and confidence interval are one method call.
+which is where a double/debiased machine-learning estimator starts.
 
 ## Documentation
 

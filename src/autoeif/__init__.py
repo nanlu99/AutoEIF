@@ -603,12 +603,6 @@ def model() -> Model:
 
 from ._cache import session
 from ._version import __version__
-from .inference import (
-    bootstrap_ci,
-    confidence_interval,
-    cross_fit,
-    point_estimate,
-)
 from .mdp import (
     MDPModel,
     compact_dr_ope_eif,
@@ -669,10 +663,6 @@ __all__ = [
     "cond_expectation",
     "derive",
     "PathAdmissibilityError",
-    "cross_fit",
-    "point_estimate",
-    "confidence_interval",
-    "bootstrap_ci",
     "session",
     "MDPModel",
     "mdp_dr_ope_model",

@@ -51,13 +51,12 @@ and `lean-assist` in `src/autoeif/lean_assist/cli.py`.
 ## 2. Python entry points
 
 * Every name in `autoeif.__all__` (the DSL, `derive`, `derive_report`,
-  `EIFResult`, the tangent-space classes, the inference helpers `cross_fit`,
-  `point_estimate`, `confidence_interval`, `bootstrap_ci`, the MDP models, and
+  `EIFResult`, the tangent-space classes, the MDP models, and
   `__version__`). The test pins the list.
 * The modules documented in the [API reference](api/index.md):
   `autoeif.dsl`, `autoeif.result`, `autoeif.identities` (with its submodules
-  `cox`, `score`, `generic`, `expectation_recognition`), `autoeif.tangent` and
-  `autoeif.inference`, as far as their documented functions and classes go.
+  `cox`, `score`, `generic`, `expectation_recognition`) and `autoeif.tangent`,
+  as far as their documented functions and classes go.
 * The end-to-end entry points documented in
   [getting started](getting-started.md#using-it-as-a-library) and
   [public requests](system-generality/public-requests.md):

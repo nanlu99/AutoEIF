@@ -20,7 +20,7 @@ Each `ResidualIntegral` carries a heuristic hint — usually one of:
   {func}`autoeif.identities.score_based_identities`).
 - "leftover integral; substitute sp.Symbol('psi_plug') by hand to lambdify" → the
   centring Ψ-correction term cannot be simplified algebraically; pass
-  `psi_plug=` to `evaluate()` / `confidence_interval()`.
+  `psi_plug=` to `evaluate()`.
 
 The {class}`autoeif.SimplificationWarning` is also emitted at
 `derive()` time when density-bearing integrals survive — surface them
