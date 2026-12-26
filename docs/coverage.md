@@ -49,13 +49,15 @@ The artifacts are the typed grammar (`autoeif.spec`), the measured snapshot
 known-propensity restricted-model case in `results/evidence/a16-projection-01/`,
 the corpus manifest `benchmarks/literature_eif/manifest.yaml`
 ([estimand corpus](estimand-corpus.md)) and, for the proof routes, the example
-specifications in `examples/specs/`.
+specifications in `examples/specs/`. The row of the expected conditional variance
+has no recorded run: the generator derives it and checks it numerically.
 
 | Family | Representative estimands | Support |
 |---|---|---|
 | Moments and polynomial moment functionals | mean, raw moments, variance, covariance, central moments | Supported with a Lean certificate: typed input; Lean certificate; compact form |
 | Smooth functions and ratios of moments | ratio of means, OLS projection slope, unconditional Wald/LATE ratio | Supported with a Lean certificate: typed input; Lean certificate; continuous layer declines; compact form |
-| Nested conditional means | iterated mean, expected conditional variance | Supported with a Lean certificate: typed input; Lean certificate; compact form |
+| Nested conditional means | iterated mean | Supported with a Lean certificate: typed input; Lean certificate; compact form |
+| Conditional variances | expected conditional variance | Numerically verified only: typed input; no Lean proof yet; compact form |
 | Distributional functionals | CDF at a fixed point | Supported with a Lean certificate: typed input; Lean certificate; compact form |
 | Missing- and coarsened-data means | MAR / AIPW mean, two-phase sampling mean | Supported with a Lean certificate: typed input; Lean certificate; continuous layer declines; compact form |
 | Causal g-formula means | potential-outcome mean, average treatment effect | Supported with a Lean certificate: typed input; Lean certificate; continuous layer declines; compact form |
