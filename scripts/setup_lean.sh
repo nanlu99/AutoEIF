@@ -9,7 +9,8 @@
 #
 #   1. installs elan (pinned release, checksum verified) unless one is on PATH,
 #      and the exact toolchain leanprover/lean4:v4.29.1, checking its version,
-#      commit and (on x86_64 Linux) the sha256 of the `lean` binary;
+#      commit and the sha256 of the `lean` binary (pinned for x86_64 Linux and
+#      for macOS on Apple silicon and Intel);
 #   2. clones StatLean and checks out commit 0e16c01ad98b..., verifying the SHA,
 #      a clean tree, its `lean-toolchain` and the sha256 of its `lake-manifest.json`;
 #   3. fetches every Lake dependency at the revision that manifest pins
@@ -36,6 +37,8 @@ TOOLCHAIN="leanprover/lean4:v4.29.1"
 LEAN_VERSION="4.29.1"
 LEAN_COMMIT="f72c35b3f637c8c6571d353742168ab66cc22c00"
 LEAN_SHA256_X86_64_LINUX="3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf"
+LEAN_SHA256_ARM64_MACOS="b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997"
+LEAN_SHA256_X86_64_MACOS="1304a3dcdec4537a6d39a890a06931699ef3a1fe4db5271e436a1a715efeace3"
 STATLEAN_URL="https://github.com/StatLean/Stat-Lean"
 STATLEAN_REV="0e16c01ad98bfc76110491598c334ce8aec273ee"
 STATLEAN_MANIFEST_SHA256="67c42f035e6953200de4d0e09bfbe05710cd01e7e7259ee738e10196943c3f1c"
@@ -43,9 +46,11 @@ MATHLIB_REV="5e932f97dd25535344f80f9dd8da3aab83df0fe6"
 ELAN_VERSION="v4.5.0"
 ELAN_SHA256_X86_64_LINUX="797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4"
 ELAN_SHA256_AARCH64_LINUX="bcbd317af7c5b6a14c55cbaa601045f4bd2513ec36ae38cc0764bd894e270695"
+ELAN_SHA256_ARM64_MACOS="168e74a381e01c4d6d322f04dc72ab08fec416cbfb3aaa7805f209231f61acf6"
+ELAN_SHA256_X86_64_MACOS="bc2d0b6e303237480fe03080469f758748775a3f84d84c979e6ecce0517f425e"
 OWNER_MARKER=".autoeif-setup-owned"
 
-usage() { sed -n '2,31p' "$0"; exit 2; }
+usage() { sed -n '2,32p' "$0"; exit 2; }
 [ $# -eq 1 ] || usage
 case "$1" in -h|--help) usage ;; esac
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -57,9 +62,18 @@ T0=$(date +%s)
 
 say() { printf '[setup_lean %s] %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$LOG"; }
 die() { say "ERROR: $*"; exit 1; }
-for tool in git curl tar python3 sha256sum; do
+# Linux has `sha256sum`, macOS has `shasum`; both print "<hash>  <file>".
+if command -v sha256sum >/dev/null; then SHA256=(sha256sum); else SHA256=(shasum -a 256); fi
+for tool in git curl tar python3 "${SHA256[0]}"; do
   command -v "$tool" >/dev/null || die "required tool not found: $tool"
 done
+sha_of() { "${SHA256[@]}" "$1" | cut -d' ' -f1; }
+# The machine. In a terminal under Rosetta, `uname -m` says x86_64 on an Apple
+# silicon Mac; the build for Apple silicon is the one to install there.
+PLATFORM="$(uname -s)-$(uname -m)"
+if [ "$PLATFORM" = Darwin-x86_64 ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" = 1 ]; then
+  PLATFORM=Darwin-arm64
+fi
 # Nothing from the caller may redirect Lean or Git into another tree.
 unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT LAKE_HOME ELAN_TOOLCHAIN \
       GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
@@ -75,17 +89,19 @@ elif command -v elan >/dev/null; then
   ELAN="$(command -v elan)"
   say "using existing elan: $ELAN"
 else
-  case "$(uname -s)-$(uname -m)" in
+  case "$PLATFORM" in
     Linux-x86_64)  triple=x86_64-unknown-linux-gnu;  want=$ELAN_SHA256_X86_64_LINUX ;;
     Linux-aarch64) triple=aarch64-unknown-linux-gnu; want=$ELAN_SHA256_AARCH64_LINUX ;;
-    *) die "no pinned elan for $(uname -s)-$(uname -m); install elan $ELAN_VERSION yourself and rerun" ;;
+    Darwin-arm64)  triple=aarch64-apple-darwin;      want=$ELAN_SHA256_ARM64_MACOS ;;
+    Darwin-x86_64) triple=x86_64-apple-darwin;       want=$ELAN_SHA256_X86_64_MACOS ;;
+    *) die "no pinned elan for $PLATFORM; install elan $ELAN_VERSION yourself and rerun" ;;
   esac
   dl="$PREFIX/downloads"; mkdir -p "$dl"
   tgz="$dl/elan-$ELAN_VERSION-$triple.tar.gz"
   say "installing elan $ELAN_VERSION into $PREFIX/elan"
   curl -sSfL --retry 3 -o "$tgz" \
     "https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan-$triple.tar.gz"
-  echo "$want  $tgz" | sha256sum -c --quiet - || die "elan download checksum mismatch"
+  [ "$(sha_of "$tgz")" = "$want" ] || die "elan download checksum mismatch"
   tar -xzf "$tgz" -C "$dl"
   export ELAN_HOME="$PREFIX/elan"
   "$dl/elan-init" -y --no-modify-path --default-toolchain none >>"$LOG" 2>&1
@@ -100,10 +116,13 @@ case "$version" in
   *"version $LEAN_VERSION,"*"commit $LEAN_COMMIT"*) ;;
   *) die "unexpected toolchain: $version" ;;
 esac
-lean_sha="$(sha256sum "$LEAN_BIN/lean" | cut -d' ' -f1)"
-if [ "$(uname -s)-$(uname -m)" = Linux-x86_64 ]; then
-  [ "$lean_sha" = "$LEAN_SHA256_X86_64_LINUX" ] || die "lean binary sha256 $lean_sha != pinned"
-fi
+lean_sha="$(sha_of "$LEAN_BIN/lean")"
+case "$PLATFORM" in
+  Linux-x86_64) pinned="$LEAN_SHA256_X86_64_LINUX" ;;
+  Darwin-*)     pinned="$LEAN_SHA256_ARM64_MACOS $LEAN_SHA256_X86_64_MACOS" ;;  # an elan already here may hold either
+  *)            pinned="$lean_sha" ;;                                          # no pin for this platform
+esac
+case " $pinned " in *" $lean_sha "*) ;; *) die "lean binary sha256 $lean_sha != pinned" ;; esac
 say "toolchain OK: $version"
 # Use the toolchain's own lean/lake directly, never an elan proxy.
 export PATH="$LEAN_BIN:$PATH"
@@ -120,7 +139,7 @@ head="$(git -C "$SL" rev-parse HEAD)"
 [ "$head" = "$STATLEAN_REV" ] || die "StatLean HEAD $head != pinned $STATLEAN_REV"
 [ -z "$(git -C "$SL" status --porcelain --untracked-files=no)" ] || die "StatLean checkout has local modifications"
 [ "$(tr -d '[:space:]' < "$SL/lean-toolchain")" = "$TOOLCHAIN" ] || die "StatLean lean-toolchain differs from $TOOLCHAIN"
-echo "$STATLEAN_MANIFEST_SHA256  $SL/lake-manifest.json" | sha256sum -c --quiet - \
+[ "$(sha_of "$SL/lake-manifest.json")" = "$STATLEAN_MANIFEST_SHA256" ] \
   || die "StatLean lake-manifest.json differs from the pinned manifest"
 say "StatLean OK at $STATLEAN_REV"
 
@@ -185,8 +204,7 @@ if [ "${AUTOEIF_SETUP_NO_CACHE:-0}" != 1 ]; then
   say "mathlib cache: $cache_status"
 fi
 [ -z "$(git -C "$SL" status --porcelain --untracked-files=no)" ] || die "lake modified the StatLean checkout"
-cmp -s <(echo "$STATLEAN_MANIFEST_SHA256") <(sha256sum lake-manifest.json | cut -d' ' -f1) \
-  || die "lake rewrote lake-manifest.json"
+[ "$(sha_of lake-manifest.json)" = "$STATLEAN_MANIFEST_SHA256" ] || die "lake rewrote lake-manifest.json"
 
 # --- 4. build exactly the modules AutoEIF imports ---------------------------
 python3 -I - "$REPO" "$SL" > "$PREFIX/roots.txt" <<'PY'
@@ -205,7 +223,7 @@ def exists(module):
     return (base / (module.replace(".", "/") + ".lean")).is_file()
 print("\n".join(sorted(m for m in roots if exists(m))))
 PY
-mapfile -t roots < "$PREFIX/roots.txt"
+roots=(); while IFS= read -r m; do roots+=("$m"); done < "$PREFIX/roots.txt"   # macOS ships bash 3.2: no `mapfile`
 [ "${#roots[@]}" -gt 0 ] || die "no import roots found under $REPO"
 grep -qx 'StatLean.AsymptoticStatistics.Core.EIF' "$PREFIX/roots.txt" || die "import scan missed Core.EIF"
 say "building ${#roots[@]} root modules and their closure"
@@ -244,12 +262,12 @@ while read -r m; do
   ( cd "$REPO/lean/statlean_ext" && LEAN_PATH="$EXT_LP" lean -o "$LB/$rel.olean" -i "$LB/$rel.ilean" "$rel.lean" ) >>"$LOG" 2>&1 \
     || die "statlean_ext module $m failed to compile (see $LOG)"
 done < "$PREFIX/ext_order.txt"
-say "statlean_ext: $(wc -l < "$PREFIX/ext_order.txt") modules compiled"
+say "statlean_ext: $(grep -c . "$PREFIX/ext_order.txt") modules compiled"
 
 # --- 5. manifest and environment --------------------------------------------
 say "hashing built oleans"
 ( cd "$SL/.lake" && find . -name '*.olean' -type f -print0 | LC_ALL=C sort -z \
-    | xargs -0 sha256sum ) > "$PREFIX/oleans.sha256"
+    | xargs -0 "${SHA256[@]}" ) > "$PREFIX/oleans.sha256"
 python3 -I - "$PREFIX" "$SL" "$LEAN_BIN" "$TOOLCHAIN" "$version" "$lean_sha" \
     "$STATLEAN_URL" "$STATLEAN_REV" "$cache_status" > "$PREFIX/autoeif-lean-manifest.json" <<'PY'
 import hashlib, json, pathlib, sys, time
@@ -276,12 +294,9 @@ print(json.dumps({
     "compiled_dependencies_authenticated": False,
 }, indent=2, sort_keys=True))
 PY
-cat > "$PREFIX/env.sh" <<EOF
-export AUTOEIF_LEAN_BIN=$LEAN_BIN
-export AUTOEIF_LEAN_PREBUILT=$SL
-export AUTOEIF_STATLEAN_SRC=$SL
-export AUTOEIF_LEAN_LOCAL_BUILD=$SL/.lake/build/lib/lean
-EOF
+# %q: a directory name may hold a space (an external disk, for example).
+printf 'export %s=%q\n' AUTOEIF_LEAN_BIN "$LEAN_BIN" AUTOEIF_LEAN_PREBUILT "$SL" AUTOEIF_STATLEAN_SRC "$SL" \
+  AUTOEIF_LEAN_LOCAL_BUILD "$SL/.lake/build/lib/lean" > "$PREFIX/env.sh"
 say "done in $(( $(date +%s) - T0 ))s; manifest: $PREFIX/autoeif-lean-manifest.json"
 echo
 echo "# Add to your shell (or: source $PREFIX/env.sh)"

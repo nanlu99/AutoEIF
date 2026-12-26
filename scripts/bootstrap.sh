@@ -67,7 +67,8 @@ fi
 
 echo "==> synchronizing the locked project environment"
 cd "$REPO"
-"$UV" sync --locked --all-extras "${uv_args[@]}"
+# bash 3.2 (macOS) counts an empty array as unset, which `set -u` refuses.
+"$UV" sync --locked --all-extras ${uv_args[@]+"${uv_args[@]}"}
 
 echo
 echo "==> checking the environment"
