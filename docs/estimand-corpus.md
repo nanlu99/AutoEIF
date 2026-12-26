@@ -6,7 +6,7 @@ on whether AutoEIF reaches it, and, if not, **which gap** stops it (see
 [limits and planned work](ROADMAP.md)).
 
 These are examples, and AutoEIF takes more than this page lists. Write a target of your own as a formula of means and
-conditional means ([section 2](#2-your-own-formula-expression-programs)), or type it on the
+conditional means ([section 2](estimand-corpus.md#2-your-own-formula-expression-programs)), or type it on the
 [web page](https://huggingface.co/spaces/nlu99/AutoEIF).
 
 * A supported estimand names the test that exercises it.
