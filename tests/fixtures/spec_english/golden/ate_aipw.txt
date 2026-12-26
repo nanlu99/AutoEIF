@@ -38,7 +38,7 @@ It explains the specification and changes no verdict, certificate or report hash
    - Everything listed under 'Model assumptions' is taken as given. AutoEIF reproduces it in the report and establishes none of it.
    - The efficient influence function is derived for the stated target in the stated model, not in a different one.
    - Conditions the target itself needs in order to be defined or pathwise differentiable:
-      - Declared support: X ∈ {0, 1} (estimand.treatment_levels). The numerical test laws put mass only on these levels, so an identity that depends on the support (for {0, 1}: P(X=0 | ·) = 1 − P(X=1 | ·)) is tested where it holds. A declaration about the model; AutoEIF does not check it. Binary support in the certificate: the Lean theorem takes two explicit hypotheses, P-almost surely X ∈ {0, 1} and P-almost surely the registered propensities are complementary, π_0(Z) = 1 − π_1(Z) (0 = control, 1 = treated); they are what certifies a candidate written with 1 − π or 1 − 1{X=·}. Hypotheses, not facts the proof establishes.
+      - Declared support: X ∈ {0, 1} (estimand.treatment_levels). The numerical test laws put mass only on these levels, so an identity that depends on the support (for {0, 1}: P(X=0 | ·) = 1 − P(X=1 | ·)) is tested where it holds. A declaration about the model; AutoEIF does not check it.
 
 5. Fields not rendered
    (none)

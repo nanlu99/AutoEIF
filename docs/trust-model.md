@@ -843,13 +843,14 @@ driver's `loadReference`, `addGenerated`, `elabReference` and `refCheck`):
 ### Declared binary support is a stated hypothesis, not a trusted step
 
 For a specification that declares two levels (`treatment_levels` / `indicator_levels`), the
-contrast certificate carries two hypotheses about the law, `hbin` (the treatment takes one
+core contrast certificate carries two hypotheses about the law, `hbin` (the treatment takes one
 of its two declared levels, P-almost surely) and `hcompl` (the two registered propensities
 sum to one, P-almost surely). They narrow the theorem (it holds for laws satisfying them,
 which is what the declaration says) and they are listed in the certificate's assumptions and
 in the report. They are neither checked by AutoEIF nor used by any trusted step: the rewrite
 of a complement-form candidate to the canonical one is proved in Lean. For the MAR route the
-binary support is a theorem (the indicator is `Bool`-valued). A specification without the
+binary support is a theorem (the indicator is `Bool`-valued). The end-to-end certificate has no
+hypothesis about the support. A specification without the
 declaration is unchanged, byte for byte.
 
 ## Core scope and the target-derivative certificate

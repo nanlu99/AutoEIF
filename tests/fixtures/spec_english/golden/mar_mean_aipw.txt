@@ -35,7 +35,7 @@ It explains the specification and changes no verdict, certificate or report hash
    - Everything listed under 'Model assumptions' is taken as given. AutoEIF reproduces it in the report and establishes none of it.
    - The efficient influence function is derived for the stated target in the stated model, not in a different one.
    - Conditions the target itself needs in order to be defined or pathwise differentiable:
-      - Declared support: R ∈ {0, 1} (estimand.indicator_levels). The numerical test laws put mass only on these levels, so an identity that depends on the support (for {0, 1}: P(R=0 | ·) = 1 − P(R=1 | ·)) is tested where it holds. A declaration about the model; AutoEIF does not check it. Binary support in the certificate: R ∈ {0, 1} holds by construction (the response indicator is Bool-valued), so the Lean certificate proves it as a theorem and certifies a candidate written with 1{R=0} or 1 − 1{R=1}.
+      - Declared support: R ∈ {0, 1} (estimand.indicator_levels). The numerical test laws put mass only on these levels, so an identity that depends on the support (for {0, 1}: P(R=0 | ·) = 1 − P(R=1 | ·)) is tested where it holds. A declaration about the model; AutoEIF does not check it.
 
 5. Fields not rendered
    (none)

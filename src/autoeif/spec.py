@@ -1783,39 +1783,6 @@ class EstimandSpec:
                 out[self.params[role]] = self.params[key]
         return out
 
-    def _binary_support_note(self) -> str:
-        """What the Lean certificate does with a declared two-level support, in words.
-
-        Empty unless exactly two levels are declared AND the proof route for this kind
-        uses them: the contrast (``ate``) states them as hypotheses of the theorem; the
-        MAR adapter (``mar_mean``, and ``potential_outcome_mean`` at level 1) derives
-        the {0, 1} support from the ``Bool``-valued response, so there it is a theorem.
-        Every other kind or level carries no such statement, so none is claimed.
-        """
-        p = self.params
-        if self.kind == "ate":
-            support, coordinate = p.get("treatment_levels"), p["treatment"]
-            if support is None or len(support) != 2:
-                return ""
-            treated, control = p["levels"]
-            return (f" Binary support in the certificate: the Lean theorem takes two explicit "
-                    f"hypotheses, P-almost surely {coordinate} ∈ {{{support[0]}, {support[1]}}} "
-                    f"and P-almost surely the registered propensities are complementary, "
-                    f"π_{control}(Z) = 1 − π_{treated}(Z) ({control} = control, {treated} = treated); they are what "
-                    f"certifies a candidate written "
-                    f"with 1 − π or 1 − 1{{{coordinate}=·}}. Hypotheses, not facts the proof "
-                    f"establishes.")
-        if self.kind == "mar_mean" or (self.kind == "potential_outcome_mean" and p["level"] == 1):
-            role = "indicator" if self.kind == "mar_mean" else "treatment"
-            support = p.get(f"{role}_levels")
-            if support is None or set(support) != {Fraction(0), Fraction(1)}:
-                return ""
-            return (f" Binary support in the certificate: {p[role]} ∈ {{0, 1}} holds by "
-                    f"construction (the response indicator is Bool-valued), so the Lean "
-                    f"certificate proves it as a theorem and certifies a candidate written "
-                    f"with 1{{{p[role]}=0}} or 1 − 1{{{p[role]}=1}}.")
-        return ""
-
     def assumptions(self) -> Tuple[str, ...]:
         """Conditions the ESTIMAND itself carries, stated so a report shows them.
 
@@ -2017,8 +1984,7 @@ class EstimandSpec:
                         f"numerical test laws put mass only on these levels, so an identity "
                         f"that depends on the support (for {{0, 1}}: P({p[role]}=0 | ·) = "
                         f"1 − P({p[role]}=1 | ·)) is tested where it holds. A declaration "
-                        f"about the model; AutoEIF does not check it."
-                        + self._binary_support_note(),)
+                        f"about the model; AutoEIF does not check it.",)
         if self.kind != "estimating_equation":
             return ()
         p = self.params

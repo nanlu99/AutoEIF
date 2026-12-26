@@ -610,8 +610,8 @@ see "Binary support" below.
 ### Binary support (declared levels)
 
 When the specification declares exactly two levels for the treatment / response indicator,
-the certificate states the binary support and Lean uses it to rewrite complement forms to
-the canonical candidate. Nothing is added to the trusted base; a specification that declares
+the core certificate states the binary support and Lean uses it to rewrite complement forms to
+the canonical candidate. The end-to-end certificate has no hypothesis about the support. Nothing is added to the trusted base; a specification that declares
 no levels produces byte-identical certificates.
 
 * **Contrast (`ate`, route `contrast_of_arms`)**: the theorem gains two explicit hypotheses,
@@ -640,8 +640,8 @@ no levels produces byte-identical certificates.
   `nuisance_representer_full_tangent`) does not state the support; a complement form
   there is still refused.
 
-The report and the certificate's assumptions list state this in words (the model
-assumption "Declared support: ..." continues with "Binary support in the certificate: ...").
+The report and the certificate's assumptions list state this in words, in a line of their own that
+starts with "Binary support (declared by the specification".
 A candidate that needs more than these hypotheses (an uncentred or wrong-weight complement
 form) is still refused.
 

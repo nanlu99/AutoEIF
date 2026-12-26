@@ -7,7 +7,7 @@ correct answer that writes P(X=0 | Z) as 1 - pi1(Z) (or X for 1{X=1}) holds only
 ``ate``) and ``estimand.indicator_levels`` (``mar_mean``) declare the support, and the
 discrete numerical layer builds its laws on it.
 
-No Lean: every run here skips the formal layer.
+No Lean: every run here skips the formal layer or replaces the Lean call.
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ import sympy as sp
 
 from autoeif.assumptions import MODEL, normalise
 from autoeif.bundle import spec_record
+from autoeif.formal.runner import LeanResult
 from autoeif.ir import from_sympy
 from autoeif.numeric import default_laws
 from autoeif.pipeline import Verdict, run
@@ -238,19 +239,30 @@ def test_the_declaration_is_stated_in_the_report_as_a_model_assumption():
     (text,) = spec.estimand.assumptions()
     assert text.startswith("Declared support: X ∈ {0, 1} (estimand.treatment_levels)")
     assert [a.kind for a in normalise([text])] == [MODEL]
-    # the certificate's use of the declaration is stated in words (binary-support hypotheses)
-    assert "Binary support in the certificate" in text
-    assert "P-almost surely X ∈ {0, 1}" in text and "π_0(Z) = 1 − π_1(Z)" in text
+    # what a theorem assumes depends on the certificate, so the specification says nothing of it
+    assert text.endswith("A declaration about the model; AutoEIF does not check it.")
 
 
-def test_the_binary_support_note_follows_what_the_route_does():
-    # MAR mean / level-1 potential-outcome mean: derived (Bool-valued indicator), so a theorem
-    mar = ProblemSpec.from_dict(json.loads((SPECS / "mar_mean_aipw.json").read_text()))
-    (text,) = mar.estimand.assumptions()
-    assert "holds by construction" in text and "proves it as a theorem" in text
-    # a three-level declaration, or no declaration, claims nothing about the certificate
-    three = ProblemSpec.from_dict(_ate(treatment_levels=[0, 1, 2]))
-    assert "Binary support in the certificate" not in three.estimand.assumptions()[0]
+@pytest.mark.parametrize("name, core", [("ate_aipw", "hypothesis `hcompl`"),
+                                        ("mar_mean_aipw", "a theorem, not a hypothesis")])
+def test_the_report_states_the_binary_support_of_the_certificate_it_has(name, core, tmp_path, monkeypatch):
+    """The core certificates use the declared support and say how. The end-to-end theorem
+    has no hypothesis about it, so its report must not name one."""
+    sources = []
+
+    def stub(source, theorem, path, **kwargs):
+        sources.append(source)
+        return LeanResult(status="UNAVAILABLE", theorem=theorem, reason="stub: Lean not invoked")
+
+    monkeypatch.setattr("autoeif.pipeline.check_artifact", stub)
+    monkeypatch.setattr("autoeif.formal.requirement.require_lean", lambda config: None)
+    result = run(_load(name), artifact_dir=tmp_path / "core", skip_continuous=True)
+    (line,) = [a for a in result.assumptions if "Binary support" in a]
+    assert core in line
+    joined = run(_load(name), artifact_dir=tmp_path / "joined", skip_continuous=True, prove_target_derivative=True)
+    assert joined.route == "expression_target_derivative_full_tangent"
+    assert not any("Binary support" in a for a in joined.assumptions)
+    assert "hcompl" not in sources[-1] and "coordTrt_binary" not in sources[-1]
 
 
 def test_the_pipeline_report_carries_the_declared_support(tmp_path):
