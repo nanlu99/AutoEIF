@@ -83,8 +83,9 @@
 #                             StatLean modules built from the pinned source)
 #   AUTOEIF_STATLEAN_SRC      pinned StatLean *source* checkout, audited against
 #                             the revision recorded in the manifest
-#   AUTOEIF_ALLOW_UNCONTAINED=1    compile without the bubblewrap sandbox when it
-#                                  is unavailable (the result says so)
+#   AUTOEIF_ALLOW_UNCONTAINED=1    compile without the sandbox (bubblewrap on
+#                                  Linux, sandbox-exec on macOS) when it is
+#                                  unavailable (the result says so)
 #   AUTOEIF_DISABLE_CONTAINMENT=1  do not use the sandbox even where it is
 #                                  available (test use)
 set -u
@@ -116,6 +117,10 @@ prereq_missing() {
   exit 3
 }
 
+# Linux has `sha256sum`, macOS has `shasum`; both read and write the same format.
+if command -v sha256sum >/dev/null 2>&1; then SHA256=(sha256sum); else SHA256=(shasum -a 256); fi
+sha_of() { "${SHA256[@]}" "$1" | cut -d' ' -f1; }
+
 # Read one scalar from the manifest. The manifest is written by
 # `autoeif.bundle` with json.dumps(indent=2, sort_keys=True), so each scalar
 # sits alone on its line in a fixed shape; `tests/test_bundle.py` pins that
@@ -125,7 +130,7 @@ mfield() {
   sed -n "s/^  \"$1\": \"\\(.*\\)\",\\{0,1\\}$/\\1/p" "$MANIFEST" | head -1
 }
 mbool() {
-  sed -n "s/^  \"$1\": \\(true\\|false\\),\\{0,1\\}$/\\1/p" "$MANIFEST" | head -1
+  sed -nE "s/^  \"$1\": (true|false),?\$/\\1/p" "$MANIFEST" | head -1
 }
 mnum() {
   sed -n "s/^  \"$1\": \\([0-9][0-9]*\\),\\{0,1\\}$/\\1/p" "$MANIFEST" | head -1
@@ -138,7 +143,7 @@ sfield() {
   sed -n "s/^    \"$1\": \"\\(.*\\)\",\\{0,1\\}$/\\1/p" "$MANIFEST" | head -1
 }
 sbool() {
-  sed -n "s/^    \"$1\": \\(true\\|false\\),\\{0,1\\}$/\\1/p" "$MANIFEST" | head -1
+  sed -nE "s/^    \"$1\": (true|false),?\$/\\1/p" "$MANIFEST" | head -1
 }
 
 #: The proof-scope vocabulary this script knows how to interpret. A bundle
@@ -283,7 +288,8 @@ echo
 # --- 1. integrity ---------------------------------------------------------
 echo "=== 1. Bundle integrity ==================================="
 if [ -f "$BUNDLE/SHA256SUMS" ]; then
-  if ! (cd "$BUNDLE" && sha256sum -c --quiet SHA256SUMS); then
+  if ! SUMS_OUT="$(cd "$BUNDLE" && "${SHA256[@]}" -c SHA256SUMS 2>&1)"; then
+    printf '%s\n' "$SUMS_OUT" | grep -v ': OK$'
     fail "a bundle file does not match the hash recorded for it"
   fi
   echo "  OK  $(grep -c . "$BUNDLE/SHA256SUMS") file(s) match SHA256SUMS"
@@ -308,7 +314,7 @@ elif [ ! -f "$CERT" ]; then
   echo "        most numerical evidence, which is never a proof."
   exit 4
 fi
-ACTUAL_CERT_SHA="$(sha256sum "$CERT" | cut -d' ' -f1)"
+ACTUAL_CERT_SHA="$(sha_of "$CERT")"
 if [ -n "$CERT_SHA" ] && [ "$ACTUAL_CERT_SHA" != "$CERT_SHA" ]; then
   echo "  certificate.lean sha256 $ACTUAL_CERT_SHA"
   echo "  manifest says           $CERT_SHA"
@@ -362,7 +368,7 @@ if [ "$C3" = "1" ]; then
   echo "=== 1b. Statement and proof (written by a language model) =="
   STMT="$BUNDLE/Statement.lean"
   [ -f "$STMT" ] || fail "the bundle ships no Statement.lean"
-  ACTUAL_STMT_SHA="$(sha256sum "$STMT" | cut -d' ' -f1)"
+  ACTUAL_STMT_SHA="$(sha_of "$STMT")"
   if [ -n "$STATEMENT_SHA" ] && [ "$ACTUAL_STMT_SHA" != "$STATEMENT_SHA" ]; then
     fail "Statement.lean is not the statement the manifest names"
   fi
@@ -373,7 +379,7 @@ if [ "$C3" = "1" ]; then
     LIB_TEXT="$(mktemp)"
     awk '/^\/-! ## Library block/ {on=1} on {print} /^-- END LIBRARY BLOCK[ \t]*$/ {on=0}' "$STMT" > "$LIB_TEXT"
     [ -s "$LIB_TEXT" ] || { rm -f "$LIB_TEXT"; fail "the manifest names a library block ($LIB_SHA) but Statement.lean contains none"; }
-    GOT_LIB_SHA="$(sha256sum "$LIB_TEXT" | cut -d' ' -f1)"
+    GOT_LIB_SHA="$(sha_of "$LIB_TEXT")"
     if [ "$GOT_LIB_SHA" != "$LIB_SHA" ] || ! cmp -s "$LIB_TEXT" "$BUNDLE/Library.lean"; then
       rm -f "$LIB_TEXT"
       fail "the library block in Statement.lean is not the pinned one (manifest $LIB_SHA, found $GOT_LIB_SHA) or differs from Library.lean"
@@ -518,7 +524,7 @@ if [ -z "${LEAN_PATH:-}" ]; then
 fi
 LP=""
 IFS=: read -r -a path_entries <<< "$LEAN_PATH"
-for entry in "${path_entries[@]}"; do
+for entry in ${path_entries[@]+"${path_entries[@]}"}; do   # bash 3.2 (macOS): an empty array counts as unset
   [ -n "$entry" ] || continue
   if ! resolved="$(absolute_dir "$entry")"; then
     echo "  LEAN_PATH names a missing directory: $entry"
@@ -533,7 +539,7 @@ if [ -z "$LEAN_PATH" ]; then
   prereq_missing
 fi
 export LEAN_PATH
-echo "  LEAN_PATH: $(echo "$LEAN_PATH" | tr ':' '\n' | wc -l) entr(ies)"
+echo "  LEAN_PATH: $(echo "$LEAN_PATH" | tr ':' '\n' | grep -c .) entr(ies)"
 # `lean` only, never `lake`: lake treats .lake/packages as disposable and would
 # try to fetch or rebuild the dependencies instead of using the pinned build.
 
@@ -573,9 +579,10 @@ echo "=== 4. Re-running the Lean kernel ========================="
 # this script is about to elaborate a file you may not have written. Where the
 # host provides bubblewrap with unprivileged user namespaces, the compile and
 # the audit below run behind a read-only root with exactly one writable
-# directory ($WORK), no network and a private PID namespace. Where it does
-# not, this script REFUSES unless AUTOEIF_ALLOW_UNCONTAINED=1 is set -- and
-# then says, in the result, that the run was uncontained.
+# directory ($WORK), no network and a private PID namespace. On macOS the same
+# rules are a `sandbox-exec` profile (sandbox_exec_args below). Where the host
+# has neither, this script REFUSES unless AUTOEIF_ALLOW_UNCONTAINED=1 is set --
+# and then says, in the result, that the run was uncontained.
 # The namespace contains ONLY: /usr and /etc (read-only, with the merged-/usr
 # symlinks), the Lean toolchain and every LEAN_PATH entry (read-only), and the
 # one writable directory passed as $1. An allow-list, not "/ read-only": the
@@ -609,11 +616,79 @@ box_flags() {
   for p in $LEAN_PATH; do [ -n "$p" ] && bind_both "$p"; done
   printf '%s\n' --bind "$w" "$w" --chdir "$w" --setenv TMPDIR "$w" --setenv HOME "$w"
 }
+# macOS: the arguments of `sandbox-exec`, one per line, for the writable
+# directory $1 and the program $2 (both without symlinks). The same profile as
+# `_profile_args` in `autoeif.formal.containment`; a test compares the two. The
+# process may read the system libraries, the toolchain and the LEAN_PATH entries,
+# write in $1, and start no other program; every path goes in as a parameter.
+sandbox_exec_args() {
+  local p i=0 reads="" above=""
+  printf '%s\n' -D "WORKDIR=$1" -D "PROGRAM=$2"
+  while IFS= read -r p; do
+    printf '%s\n' -D "READ$i=$p"
+    reads="$reads (subpath (param \"READ$i\"))"; i=$((i + 1))
+  done < <(readable_paths)
+  i=0
+  while IFS= read -r p; do
+    printf '%s\n' -D "ABOVE$i=$p"
+    above="$above (literal (param \"ABOVE$i\"))"; i=$((i + 1))
+  done < <({ printf '%s\n' "$1" "$2"; readable_paths; } | with_parents | LC_ALL=C sort -u)
+  printf '%s\n' -p "(version 1) (deny default) (import \"system.sb\") (allow sysctl-read)\
+ (allow signal (target self)) (allow process-exec (literal (param \"PROGRAM\")))\
+ (allow file-read* (literal (param \"PROGRAM\"))) (allow file-read* file-map-executable$reads)\
+ (allow file-read-metadata$above) (allow file-read* file-write* (subpath (param \"WORKDIR\")))\
+ (deny process-fork) (deny network*)"
+}
+readable_paths() {   # the toolchain and every LEAN_PATH entry, each once
+  { absolute_dir "$(dirname "$LEAN")/.."; echo "$LEAN_PATH" | tr ':' '\n'; } | awk 'NF && !seen[$0]++'
+}
+with_parents() {
+  local p
+  while IFS= read -r p; do
+    while [ "$p" != / ]; do printf '%s\n' "$p"; p="$(dirname "$p")"; done
+    echo /
+  done
+}
+# Lines on stdin into the array ARGS (macOS ships bash 3.2, which has no `mapfile`).
+read_args() { local a; ARGS=(); while IFS= read -r a; do ARGS+=("$a"); done; }
+# The command that runs its arguments inside the box with $1 writable: into BOX.
+box_for() {
+  local path; path="$(dirname "$LEAN"):/usr/bin:/bin"
+  BOX=()
+  if [ "$BOX_STATE" = "bwrap" ]; then
+    read_args < <(box_flags "$1")
+    BOX=(bwrap "${ARGS[@]}" --setenv LEAN_PATH "$LEAN_PATH:$1" --setenv PATH "$path" --)
+  elif [ "$BOX_STATE" = "sandbox-exec" ]; then
+    read_args < <(sandbox_exec_args "$1" "$LEAN")
+    # LEAN_SYSROOT: without it the audit starts a second `lean` only to ask where it is installed.
+    BOX=(env -i LEAN_PATH="$LEAN_PATH:$1" PATH="$path" TMPDIR="$1" HOME="$1"
+         LEAN_SYSROOT="$(absolute_dir "$(dirname "$LEAN")/..")" "$SANDBOX_EXEC" "${ARGS[@]}")
+  fi
+}
 BOX=()
 BOX_STATE="uncontained"
-if [ "${AUTOEIF_DISABLE_CONTAINMENT:-}" != "1" ] && command -v bwrap >/dev/null 2>&1; then
+if [ "${AUTOEIF_DISABLE_CONTAINMENT:-}" != "1" ] && [ "$(uname -s)" = Darwin ] \
+   && SANDBOX_EXEC="$(command -v sandbox-exec)"; then
+  PROBE_DIR="$(absolute_dir "$(mktemp -d)")"; mkdir -p "$PROBE_DIR/work"; echo private > "$PROBE_DIR/private"
+  PROBE_CHECK=""
+  while IFS= read -r _p; do PROBE_CHECK="$PROBE_CHECK[ -e '$_p' ] && "; done < <(readable_paths)
+  # Shell built-ins only, and the attempt to start a program last: a shell that
+  # cannot fork gives up on the rest of its script.
+  read_args < <(sandbox_exec_args "$PROBE_DIR/work" /bin/bash)
+  PROBE_OUT="$(cd "$PROBE_DIR/work" && env -i PATH=/usr/bin:/bin HOME="$PROBE_DIR/work" TMPDIR="$PROBE_DIR/work" \
+    "$SANDBOX_EXEC" "${ARGS[@]}" /bin/bash -c "if ${PROBE_CHECK}true; then echo x > '$PROBE_DIR/outside'
+      read -r line < '$PROBE_DIR/private' && echo READ_OUTSIDE
+      echo x > inside && echo PROBE_OK; /bin/ls / && echo STARTED_A_PROGRAM; fi" 2>/dev/null)"
+  BOX_STATE="sandbox-exec"; box_for "$PROBE_DIR/work"
+  if ! { echo "$PROBE_OUT" | grep -q PROBE_OK && ! echo "$PROBE_OUT" | grep -qE 'READ_OUTSIDE|STARTED_A_PROGRAM' \
+         && [ ! -e "$PROBE_DIR/outside" ] && [ -e "$PROBE_DIR/work/inside" ] \
+         && ( cd "$PROBE_DIR/work" && "${BOX[@]}" "$LEAN" --version ) >/dev/null 2>&1; }; then
+    BOX_STATE="uncontained"
+  fi
+  rm -rf "$PROBE_DIR"
+elif [ "${AUTOEIF_DISABLE_CONTAINMENT:-}" != "1" ] && command -v bwrap >/dev/null 2>&1; then
   PROBE_DIR="$(mktemp -d)"; mkdir -p "$PROBE_DIR/work"
-  mapfile -t PROBE_FLAGS < <(box_flags "$PROBE_DIR/work")
+  read_args < <(box_flags "$PROBE_DIR/work"); PROBE_FLAGS=("${ARGS[@]}")
   # An exact rehearsal of the real invocation: box_flags already leads with
   # --clearenv (a second one here would clear the HOME/TMPDIR it sets), and
   # the command inside checks, by the names
@@ -634,9 +709,10 @@ $_p"; done
   rm -rf "$PROBE_DIR"
 fi
 if [ "$BOX_STATE" = "uncontained" ] && [ "${AUTOEIF_ALLOW_UNCONTAINED:-}" != "1" ]; then
-  fail "no elaboration containment on this host (bubblewrap with unprivileged
-      user namespaces not available). Compiling a certificate executes it, so
-      this script will not do so unprotected. Install bwrap, or set
+  fail "no elaboration containment on this host (Linux: bubblewrap with
+      unprivileged user namespaces; macOS: sandbox-exec). Compiling a certificate
+      executes it, so this script will not do so unprotected. Install bwrap (Linux)
+      or run this script from Terminal (macOS), or set
       AUTOEIF_ALLOW_UNCONTAINED=1 to proceed uncontained (the result will say so)"
 fi
 echo "  containment for THIS re-check: $BOX_STATE"
@@ -646,7 +722,7 @@ LOG="$(mktemp)"
 # once and inspecting that exact artifact is what makes the audit an audit of
 # this certificate, rather than of a second, separately elaborated copy of the
 # same bytes under a different filename.
-WORK="$(mktemp -d)"
+WORK="$(absolute_dir "$(mktemp -d)")"
 AUDIT=""
 trap 'rm -f "$LOG"; rm -rf "$WORK"; [ -n "$AUDIT" ] && rm -rf "$AUDIT"' EXIT
 cp "$CERT" "$WORK/AutoEIFCert.lean"
@@ -658,13 +734,9 @@ fi
 START=$(date +%s)
 # $WORK is created AFTER the boundary is chosen and is the single writable
 # path inside it; TMPDIR/HOME point there so Lean has somewhere to scratch.
-if [ "$BOX_STATE" = "bwrap" ]; then
-  mapfile -t BOX_FLAGS < <(box_flags "$WORK")
-  BOX=(bwrap "${BOX_FLAGS[@]}"
-       --setenv LEAN_PATH "$LEAN_PATH:$WORK" --setenv PATH "$(dirname "$LEAN"):/usr/bin:/bin" --)
-fi
+box_for "$WORK"
 ( cd "$WORK" && LEAN_PATH="$LEAN_PATH:$WORK" \
-    "${BOX[@]}" "$LEAN" -o "$WORK/AutoEIFCert.olean" "$WORK/AutoEIFCert.lean" ) >"$LOG" 2>&1
+    ${BOX[@]+"${BOX[@]}"} "$LEAN" -o "$WORK/AutoEIFCert.olean" "$WORK/AutoEIFCert.lean" ) >"$LOG" 2>&1
 RC=$?
 ELAPSED=$(( $(date +%s) - START ))
 if [ $RC -ne 0 ]; then
@@ -880,11 +952,11 @@ if [ -L "$OLEAN" ] || [ ! -f "$OLEAN" ]; then
   fail "the compiled module is not a regular file; a certificate that leaves
       something other than its own olean under that name is refused"
 fi
-AUDIT="$(mktemp -d)"
+AUDIT="$(absolute_dir "$(mktemp -d)")"
 cat "$OLEAN" > "$AUDIT/AutoEIFCert.olean"
 DRIVER_RUN="$AUDIT/AuditDriver.lean"
 cp "$DRIVER" "$DRIVER_RUN"
-ACTUAL_DRIVER_SHA256="$(sha256sum "$DRIVER_RUN" | cut -d" " -f1)"
+ACTUAL_DRIVER_SHA256="$(sha_of "$DRIVER_RUN")"
 if [ "$ACTUAL_DRIVER_SHA256" != "$EXPECTED_DRIVER_SHA256" ]; then
   echo "  expected AuditDriver.lean sha256 $EXPECTED_DRIVER_SHA256"
   echo "  found                           $ACTUAL_DRIVER_SHA256"
@@ -915,22 +987,19 @@ fi
 
 # `lean --run` spawns `lean`, so the toolchain has to be reachable by name too.
 # Boxed with $AUDIT -- not $WORK -- as the one writable path.
-BOX_AUDIT=()
-if [ "$BOX_STATE" = "bwrap" ]; then
-  mapfile -t BOX_AUDIT_FLAGS < <(box_flags "$AUDIT")
-  BOX_AUDIT=(bwrap "${BOX_AUDIT_FLAGS[@]}"
-       --setenv LEAN_PATH "$LEAN_PATH:$AUDIT" --setenv PATH "$(dirname "$LEAN"):/usr/bin:/bin" --)
-fi
+box_for "$AUDIT"
 AUDIT_OUT="$(cd "$AUDIT" && LEAN_PATH="$LEAN_PATH:$AUDIT" \
   PATH="$(dirname "$LEAN"):$PATH" \
-  "${BOX_AUDIT[@]}" "$LEAN" --run "$DRIVER_RUN" AutoEIFCert $AUDIT_DECLS 2>&1)"
+  ${BOX[@]+"${BOX[@]}"} "$LEAN" --run "$DRIVER_RUN" AutoEIFCert $AUDIT_DECLS 2>&1)"
 AUDIT_RC=$?
 if [ $AUDIT_RC -ne 0 ]; then
   echo "$AUDIT_OUT" | sed 's/^/      /'
   fail "the kernel audit did not run (exit $AUDIT_RC)"
 fi
 
-KERNEL_LINE="$(echo "$AUDIT_OUT" | grep "^AXIOMS $THEOREM\( \|$\)" || true)"
+# The audit's line about the declaration $1, compared as plain text.
+axioms_line() { echo "$AUDIT_OUT" | WANT="AXIOMS $1" awk '$0 == ENVIRON["WANT"] || index($0, ENVIRON["WANT"] " ") == 1'; }
+KERNEL_LINE="$(axioms_line "$THEOREM")"
 if [ -z "$KERNEL_LINE" ]; then
   echo "$AUDIT_OUT" | sed 's/^/      /'
   fail "the kernel reported nothing for $THEOREM; the declaration the manifest
@@ -1022,7 +1091,7 @@ else
     # transcript: `collectAxioms` answering about a declaration is proof that
     # the declaration is in the environment, which is to say that it elaborated.
     # A printed record would only be proof that the file printed something.
-    if echo "$AUDIT_OUT" | grep -q "^AXIOMS $WITNESS\( \|$\)"; then
+    if [ -n "$(axioms_line "$WITNESS")" ]; then
       BINDING_EVIDENCE="kernel_checked"
       echo "  OK  the typed witness $WITNESS_SHORT is declared in"
       echo "      certificate.lean and the kernel audited it, so the headline"

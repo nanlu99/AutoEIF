@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -176,13 +177,15 @@ def test_sha256sums_covers_the_bundle_and_is_checkable_by_sha256sum(tmp_path):
         for line in (root / "SHA256SUMS").read_text().splitlines() if line
     )
     assert set(listed) == set(m.files), "SHA256SUMS and the manifest disagree"
+    # The ordinary tool: `sha256sum` on Linux, `shasum` on macOS.
+    tool = ["sha256sum"] if shutil.which("sha256sum") else ["shasum", "-a", "256"]
 
-    ok = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"],
+    ok = subprocess.run([*tool, "-c", "SHA256SUMS"],
                         cwd=root, capture_output=True, text=True)
     assert ok.returncode == 0, ok.stdout + ok.stderr
 
     (root / "certificate.lean").write_text("-- tampered\n")
-    bad = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"],
+    bad = subprocess.run([*tool, "-c", "SHA256SUMS"],
                          cwd=root, capture_output=True, text=True)
     assert bad.returncode != 0, "a tampered bundle passed its own integrity check"
 

@@ -194,7 +194,8 @@ def test_the_command_end_to_end_with_recorded_replies_and_the_bundle_verifier(tm
         assert report["llm_lean"]["acceptance"]["axioms"] == ["propext", "Classical.choice", "Quot.sound"]
         assert KEY.encode() not in b"".join(p.read_bytes() for p in out.rglob("*") if p.is_file())
         bundle = out / "bundle"
-        sums = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=bundle, capture_output=True, text=True)
+        tool = ["sha256sum"] if shutil.which("sha256sum") else ["shasum", "-a", "256"]   # Linux, macOS
+        sums = subprocess.run([*tool, "-c", "SHA256SUMS"], cwd=bundle, capture_output=True, text=True)
         assert sums.returncode == 0, sums.stdout + sums.stderr
         verify = subprocess.run(["bash", "verify_bundle.sh", "."], cwd=bundle, capture_output=True, text=True, timeout=TIMEOUT)
         assert verify.returncode == 0, verify.stdout[-3000:] + verify.stderr[-1000:]

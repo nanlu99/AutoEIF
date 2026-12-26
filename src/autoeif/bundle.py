@@ -91,7 +91,7 @@ def write_matrix_bundle(result: MatrixPipelineResult, out_dir: Path | str) -> di
 set -euo pipefail
 bundle_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 cd "$bundle_dir"
-sha256sum -c SHA256SUMS
+if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi   # macOS: shasum
 "${PYTHON:-python3}" - report.json <<'PY'
 import json
 import sys
@@ -615,9 +615,10 @@ def _scope_section(scope: Optional[ProofScope], ships_certificate: bool) -> str:
         "Compiling a certificate EXECUTES it. This bundle records whether the "
         "run that produced it was contained (`elaboration_contained`, "
         "`containment_mechanism`), and `verify_bundle.sh` puts its own compile "
-        "behind the same kind of boundary where the host provides `bwrap` "
-        "with unprivileged user namespaces -- otherwise it refuses unless you "
-        "set AUTOEIF_ALLOW_UNCONTAINED=1, and then says so.",
+        "behind the same kind of boundary where the host provides one (`bwrap` "
+        "with unprivileged user namespaces on Linux, `sandbox-exec` on macOS) "
+        "-- otherwise it refuses unless you set AUTOEIF_ALLOW_UNCONTAINED=1, "
+        "and then says so.",
         "",
         "What no local check can re-derive is whether the *declared statement* "
         "is the right statement for the estimand in `spec.json`. That is "
@@ -744,7 +745,7 @@ _OPENING_NO_CERTIFICATE = (
 _REPRODUCE_NO_CERTIFICATE = """## 1. Check the files have not been altered
 
 ```bash
-sha256sum -c SHA256SUMS      # every file listed in manifest.json
+sha256sum -c SHA256SUMS      # every file listed in manifest.json (macOS: shasum -a 256 -c SHA256SUMS)
 ```
 
 `SHA256SUMS` and the `files` table of `manifest.json` list the same files:
@@ -779,7 +780,7 @@ proof route supplies that equation. {binding_note}
 ## 2. Check the certificate has not been altered
 
 ```bash
-sha256sum -c SHA256SUMS      # every file listed in manifest.json
+sha256sum -c SHA256SUMS      # every file listed in manifest.json (macOS: shasum -a 256 -c SHA256SUMS)
 sha256sum certificate.lean
 # expected: {certificate_sha}
 ```
