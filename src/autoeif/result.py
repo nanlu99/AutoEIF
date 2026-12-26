@@ -3,7 +3,7 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 from textwrap import wrap as _wrap
-from typing import TYPE_CHECKING, Any, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Iterable, List, Optional, Tuple
 
 import sympy as sp
 
@@ -581,9 +581,10 @@ class EIFResult:
             ``Function`` call appearing in ``self.raw`` (e.g. ``"pi"``,
             ``"mu1"``). Each array must be 1-D of length ``len(df)``.
         psi_plug : float, optional
-            Scalar plug-in estimate of Ψ used to substitute every
-            leftover ``sp.Integral`` Ψ-correction term. Required iff the
-            EIF references such residuals; otherwise ignored.
+            Plug-in estimate of Ψ, for an EIF that keeps Ψ itself as its
+            one leftover term. Required then, and ignored otherwise. An EIF
+            that keeps several expectations, such as ``E[X*Y]``, gets each
+            of them as its average over the rows of ``df``.
 
         Returns
         -------
@@ -597,7 +598,8 @@ class EIFResult:
             is missing a required key.
         ValueError
             If the EIF references ``psi_plug`` but the caller did not
-            pass one.
+            pass one, or if it keeps a term that no average over the rows
+            gives, such as a conditional mean without a name.
         """
         import numpy as np
 
@@ -656,7 +658,8 @@ class EIFResult:
         #    DataFrame length (lambdify may collapse a constant EIF to a
         #    Python scalar).
         # ------------------------------------------------------------------
-        out = fn(*col_arrays, *nuis_arrays, psi_value)
+        averages = [float(np.mean(g(*col_arrays, *nuis_arrays))) for g in cache["averaged"]]
+        out = fn(*col_arrays, *nuis_arrays, psi_value, *averages)
         out = np.asarray(out)
         if out.ndim == 0:
             out = np.full(len(df), float(out))
@@ -665,60 +668,67 @@ class EIFResult:
     def _build_evaluate_cache(self, key: str) -> dict:
         """Construct the lambdified callable + symbol roster for ``self.raw``.
 
-        Mirrors the substitution scheme used by ``codegen.to_python``:
-        leftover ``sp.Integral`` nodes are replaced by ``Symbol('psi_plug')``,
         ``KroneckerDelta(a, b)`` lowers to ``Piecewise``, named nuisance
         ``Function`` calls collapse to plain ``Symbol`` of the same name,
-        and ``X_star`` symbols rename to ``X`` (the DataFrame column).
+        and ``X_star`` symbols rename to ``X`` (the DataFrame column), as in
+        ``codegen.to_python``. The terms that the derivation left as numbers
+        of the law are replaced too: one of them is Ψ, which the caller
+        supplies as ``psi_plug``; several are averages over the rows.
         """
         from .codegen import _named_nuisance_calls, _star_symbols
         from .symbols import Expectation
 
+        def leftovers(e: sp.Basic) -> set[sp.Basic]:
+            """The outermost integrals and expectations in ``e``."""
+            if isinstance(e, (sp.Integral, Expectation)):
+                return {e}
+            return set().union(*(leftovers(a) for a in e.args))
+
         expr = self.raw
-
-        # Substitute leftover Ψ-correction Integrals with Symbol('psi_plug')
-        # — same contract as ``to_python``, but applied here so the
-        # callable is always buildable. ``needs_psi`` records whether such
-        # a substitution actually happened.
         psi_sym = sp.Symbol("psi_plug", real=True)
-        leftover_int = expr.atoms(sp.Integral)
-        leftover_exp = {
-            a for a in expr.atoms(sp.Function) if isinstance(a, Expectation)
-        }
-        leftovers = list(leftover_int) + list(leftover_exp)
-        needs_psi = bool(leftovers)
-        if needs_psi:
-            expr = expr.xreplace({it: psi_sym for it in leftovers})
+        kept = sorted(leftovers(expr), key=str)
+        is_psi = len(kept) == 1 and (isinstance(kept[0], sp.Integral) or len(kept[0].args) == 1)
+        averaged = [] if is_psi else kept
+        unknown = [e for e in averaged if isinstance(e, sp.Integral) or len(e.args) > 1
+                   or leftovers(e.args[0]) or _star_symbols(e)]
+        if unknown:
+            listing = "\n".join(f"    - {e}" for e in unknown)
+            raise ValueError(
+                "evaluate(): no average over the rows of df gives these terms of the "
+                f"EIF:\n{listing}\n"
+                "Name each conditional mean or density with a Nuisance, or put your "
+                "estimate into `raw`: `res.raw = res.raw.xreplace({...})`."
+            )
+        mean_syms = [sp.Dummy(f"mean_{k}", real=True) for k in range(len(averaged))]
+        expr = expr.xreplace({kept[0]: psi_sym} if is_psi else dict(zip(averaged, mean_syms)))
 
-        # Star symbols become DataFrame columns.
-        stars = _star_symbols(expr)
-        col_map = {s: sp.Symbol(s.name[: -len("_star")], real=True) for s in stars}
-        col_syms = [col_map[s] for s in stars]
-        col_names = [c.name for c in col_syms]
+        columns: set[str] = set()
+        nuisances: set[str] = set()
 
-        # Named nuisance calls collapse to a same-named Symbol.
-        nuis_calls = _named_nuisance_calls(expr)
-        nuis_syms = [sp.Symbol(c.func.__name__) for c in nuis_calls]
-        nuis_names = [s.name for s in nuis_syms]
-        nuis_sub = {call: sym for call, sym in zip(nuis_calls, nuis_syms)}
+        def lowered(e: sp.Expr, coordinates: Iterable[sp.Symbol]) -> sp.Expr:
+            """``e`` in the symbols of the columns and of the nuisance arrays."""
+            calls = {c: sp.Symbol(c.func.__name__) for c in _named_nuisance_calls(e)}
+            names = {c: c.name.removesuffix("_star") for c in coordinates}
+            columns.update(names.values())
+            nuisances.update(c.name for c in calls.values())
+            # Vectorisable KroneckerDelta lowering (matches to_python).
+            e = e.replace(sp.KroneckerDelta, lambda a, b: sp.Piecewise((1, sp.Eq(a, b)), (0, True)))
+            return e.xreplace(calls).xreplace({c: sp.Symbol(n, real=True) for c, n in names.items()})
 
-        # Vectorisable KroneckerDelta lowering (matches to_python).
-        expr_pw = expr.replace(
-            sp.KroneckerDelta,
-            lambda a, b: sp.Piecewise((1, sp.Eq(a, b)), (0, True)),
-        )
-        expr_lamb = expr_pw.xreplace(nuis_sub).xreplace(col_map)
+        body = lowered(expr, _star_symbols(expr))
+        bodies = [lowered(e.args[0], e.args[0].free_symbols) for e in averaged]
+        col_names, nuis_names = sorted(columns), sorted(nuisances)
 
         # Detect whether psi_plug actually survived all the rewrites
         # (it is possible for a user to pass a raw EIF that already
         # eliminated every Integral, in which case psi_plug is unused).
-        needs_psi = needs_psi and (psi_sym in expr_lamb.free_symbols)
+        needs_psi = is_psi and psi_sym in body.free_symbols
 
-        args = col_syms + nuis_syms + [psi_sym]
-        fn = sp.lambdify(args, expr_lamb, modules="numpy")
+        args = [sp.Symbol(c, real=True) for c in col_names] + [sp.Symbol(c) for c in nuis_names]
         return {
             "key": key,
-            "fn": fn,
+            "fn": sp.lambdify([*args, psi_sym, *mean_syms], body, modules="numpy"),
+            "averaged": [sp.lambdify(args, g, modules="numpy") for g in bodies],
             "col_names": col_names,
             "nuis_names": nuis_names,
             "needs_psi": needs_psi,
