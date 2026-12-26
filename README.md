@@ -46,13 +46,16 @@ where $Y$ is the outcome, $A \in \{0,1\}$ the treatment, $W$ covariates.
 Nonparametric model, i.i.d. data.
 ```
 
-gives the AIPW influence function and, about a minute later, the theorem that Lean proved:
+gives the AIPW influence function and, about a minute later, the theorem that Lean proved. In it,
+`m_a(W) = E[Y | A=a, W]` is the outcome regression and `π_a(W) = P(A=a | W)` the propensity score:
 
-![The web page's answer for the average treatment effect. First the efficient influence function φ in AIPW form, with the outcome regression and the propensity score explained. Then: numerical checks passed, φ matches the numerical derivative of Ψ for 3 discrete example distributions in 93 directions, in exact arithmetic. Then: proved in Lean, with the theorem. Let P be a distribution of (Y, A, W) with P(A=a | W) at least ε > 0 for a = 1, 0, finite first moment of Y and finite second moment of φ. Along the paths dP_t = (1 + t g) dP with g bounded and mean zero, Ψ is pathwise differentiable at P and φ is its efficient influence function: φ has mean zero, and the derivative of Ψ(P_t) at t = 0 equals E_P[φ g] for every such g. These g are dense in the tangent space of the nonparametric model.](docs/_static/web_ate_lean.png)
+![The theorem on the web page, headed "Proved in Lean". Let P be a distribution of (Y, A, W) with P(A=a | W) at least ε > 0 for a = 1, 0, finite first moment of Y and finite second moment of φ. Then φ(Y, A, W) = 1{A=1}/π_1(W) {Y − m_1(W)} − 1{A=0}/π_0(W) {Y − m_0(W)} + m_1(W) − m_0(W) − Ψ(P) is the efficient influence function of Ψ(P) = E[E[Y | A=1, W] − E[Y | A=0, W]]. That is, φ has mean zero, and along the paths dP_t = (1 + t g) dP with g bounded and mean zero, Ψ is pathwise differentiable at P with derivative E_P[φ g] at t = 0. These g are dense in the tangent space of the nonparametric model. Lean accepted the complete proof after 59 seconds.](docs/_static/web_ate_lean.png)
 
-The page has 42 examples, from difference in differences and quantiles to mediation, the Cox model and
-off-policy evaluation; 27 of them come with a Lean proof. The model runs on the page's own server and reads
-a typed question in a few seconds.
+The page shows ten examples, each with an end-to-end Lean proof, and you can type your own question: see
+[all supported estimands](docs/estimand-corpus.md#1-supported-estimands). Each answer says what Lean proved. Where it
+rests on the numerical checks, a language model can try to write the proof on your own computer, and Lean checks it:
+[install AutoEIF and Lean](docs/getting-started.md#install), then
+[connect the model through its API](docs/lean-assist.md#running-it).
 
 ## Quickstart
 
