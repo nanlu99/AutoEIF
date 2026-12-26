@@ -37,6 +37,9 @@ artifact:
   the semantic lift ``autoeif.lift`` to the typed kind;
 * ``benchmarks/literature_eif/manifest.yaml`` supplies each case's declared
   entry surface and the behaviour the literature says is correct;
+* a family in ``UNRECORDED`` has no recorded run: its specification is derived
+  (no Lean) when the page is generated, and ``select_route`` is asked whether a
+  registered proof route covers it;
 * where no recorded run speaks to the formal axis, the shipped example
   specifications (``examples/specs/*.json``) of the family's typed kinds are
   derived (no Lean) and ``autoeif.formal.routes.select_route`` names the
@@ -73,6 +76,15 @@ PROJECTION_RUN = REPO / "results/evidence/a16-projection-01"
 MANIFEST = REPO / "benchmarks" / "literature_eif" / "manifest.yaml"
 EXAMPLE_SPECS = REPO / "examples" / "specs"
 OUT = REPO / "docs" / "coverage.md"
+
+#: A family without a recorded run is measured on these specifications, one per
+#: typed kind, when the page is generated (Lean layer off).
+UNRECORDED = {
+    "expected_conditional_variance": {
+        "estimand": {"kind": "expected_conditional_variance", "of": "Y", "given": "X"},
+        "model": {"kind": "nonparametric", "observation": ["X", "Y"]},
+    },
+}
 
 
 # ---------------------------------------------------------------- taxonomy
@@ -121,10 +133,15 @@ FAMILIES: Tuple[Family, ...] = (
     ),
     Family(
         name="Nested conditional means",
-        representatives="iterated mean, expected conditional variance",
-        typed_kinds=("iterated_mean", "expected_conditional_variance"),
+        representatives="iterated mean",
+        typed_kinds=("iterated_mean",),
         snapshot_labels=("iterated_mean",),
         corpus_ids=("A13_iterated_mean",),
+    ),
+    Family(
+        name="Conditional variances",
+        representatives="expected conditional variance",
+        typed_kinds=("expected_conditional_variance",),
     ),
     Family(
         name="Distributional functionals",
@@ -257,6 +274,8 @@ class Evidence:
     #: of the family's typed kinds; consulted only where no recorded run speaks
     #: to the formal axis.
     routes: Tuple[str, ...] = ()
+    #: Set where the pipeline derives a candidate and no registered route takes it.
+    without_route: bool = False
     representation: str = "NOT_APPLICABLE"
     max_chars: int = 0
     surfaces: Tuple[str, ...] = ()
@@ -365,6 +384,26 @@ def registered_routes(kinds: Tuple[str, ...]) -> Tuple[str, ...]:
         if route is not None:
             found.add(route.name)
     return tuple(sorted(found))
+
+
+def _measure_unrecorded(fam: Family, ev: Evidence) -> None:
+    """Derive the family's ``UNRECORDED`` specifications and ask for a proof route."""
+    from autoeif.formal.routes import select_route
+    from autoeif.pipeline import run
+    from autoeif.spec import ProblemSpec
+
+    for kind in fam.typed_kinds:
+        spec = ProblemSpec.from_dict(UNRECORDED[kind])
+        result = run(spec, skip_formal=True, artifact_dir=REPO / "build" / "coverage-artifacts")
+        node = result.candidate_node
+        if node is None:
+            ev.derivation = "FAILED"
+            continue
+        ev.derivation, ev.num_attempted = "SUCCESS", True
+        passed = result.verdict == "NUMERICALLY_VERIFIED_ONLY"
+        ev.num_pass, ev.num_fail = ev.num_pass or passed, ev.num_fail or not passed
+        ev.max_chars = max(ev.max_chars, len(str(result.candidate_sympy)))
+        ev.without_route = ev.without_route or select_route(spec, node) is None
 
 
 def _worse(a: str, b: str, order: Sequence[str]) -> str:
@@ -488,6 +527,11 @@ def collect(fam: Family, grammar, snapshot, baseline, manifest) -> Evidence:
         ev.formal_missing = tuple((b, a) for b, a, _v, _t in lane if a != "VERIFIED")
         sources.append("formal-lane")
 
+    # --- no recorded run at all: measure the family's kinds now
+    if fam.typed_kinds and set(fam.typed_kinds) <= set(UNRECORDED):
+        _measure_unrecorded(fam, ev)
+        sources.append("measured-now")
+
     # --- a registered proof route, where no recorded run speaks to the formal axis
     if (ev.formal == "NOT_ATTEMPTED" and not ev.formal_missing
             and not fam.expects_refusal and fam.typed_kinds):
@@ -559,6 +603,8 @@ def phrase(fam: Family, ev: Evidence) -> str:
         tail.append(f"Lean proof route{'s' if plural else ''} {names} "
                     f"cover{'' if plural else 's'} the shipped example "
                     f"specifications; no formal run is on record")
+    elif ev.without_route:
+        tail.append("no Lean proof yet")
     else:
         tail.append("formal not attempted")
     if ev.continuous_declined:
@@ -632,7 +678,8 @@ The artifacts are the typed grammar (`autoeif.spec`), the measured snapshot
 known-propensity restricted-model case in `results/evidence/a16-projection-01/`,
 the corpus manifest `benchmarks/literature_eif/manifest.yaml`
 ([estimand corpus](estimand-corpus.md)) and, for the proof routes, the example
-specifications in `examples/specs/`.
+specifications in `examples/specs/`. The row of the expected conditional variance
+has no recorded run: the generator derives it and checks it numerically.
 
 """
 
