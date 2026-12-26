@@ -7,8 +7,8 @@ fetching. *This module* writes nowhere outside the artifact directory it owns.
 That is a claim about this module, not about the subprocess it starts. Lean
 elaborates the certificate, elaboration runs tactics, and a tactic can perform
 IO. So the compile -- and the audit that loads the resulting ``.olean`` -- run
-inside the OS boundary in ``containment.py``: a bubblewrap user-namespace
-sandbox whose filesystem holds only the toolchain, the dependency oleans and
+inside the OS boundary in ``containment.py`` (bubblewrap on Linux, sandbox-exec
+on macOS), which leaves them only the toolchain, the dependency oleans and
 one writable work directory. Without a boundary this module refuses to
 compile; ``AUTOEIF_ALLOW_UNCONTAINED=1`` overrides that, and the result then
 says ``contained=False`` everywhere it is reported. The restricted-language
@@ -1821,8 +1821,7 @@ def _check_artifact(
             status="UNAVAILABLE", theorem=theorem, artifact_path=str(out_path),
             reason=("no elaboration containment on this host "
                     f"({cont.reason}); compiling a certificate executes it, "
-                    "so the runner refuses. Install bubblewrap with "
-                    "unprivileged user namespaces, or set "
+                    f"so the runner refuses. {_containment.how_to_get_one()}, or set "
                     f"{_containment.ALLOW_UNCONTAINED_ENV}=1 to compile "
                     "uncontained -- the result is then reported as such"),
             statlean_rev=rev, lean_toolchain=tc, certificate_sha=cert_sha,

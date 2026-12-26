@@ -161,7 +161,9 @@ def test_an_elaboration_time_write_is_stopped_by_the_boundary_and_escapes_withou
         assert not target.exists(), "the boundary did not stop an elaboration-time write"
         assert boxed.status == "PROOF_FAILED", boxed.to_dict()
         text = ((boxed.stderr or "") + (boxed.stdout or "")).lower()
-        assert ("read-only file system" in text or "no such file" in text), boxed.to_dict()
+        # Linux: the path does not exist inside, or is read-only. macOS: refused.
+        assert any(m in text for m in ("read-only file system", "no such file",
+                                       "not permitted", "permission denied")), boxed.to_dict()
 
         # The control. Same source, same runner; only the boundary is gone,
         # and only because the operator said so twice.

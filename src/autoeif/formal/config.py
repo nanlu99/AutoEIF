@@ -13,8 +13,8 @@ cannot delete or re-clone anything the way ``lake`` does.
 This concerns dependency management only; containment is separate.
 Compiling a certificate elaborates it, elaboration runs tactics, and a tactic
 can perform IO; nothing in this configuration prevents that. Containment is the job of
-``autoeif.formal.containment``, which runs the compile and the audit inside a
-bubblewrap user-namespace boundary and refuses to compile without one unless
+``autoeif.formal.containment``, which runs the compile and the audit inside an OS
+boundary (bubblewrap on Linux, sandbox-exec on macOS) and refuses to compile without one unless
 ``AUTOEIF_ALLOW_UNCONTAINED=1`` is set.
 
 External paths are supplied by environment variable; ``lean`` can also be

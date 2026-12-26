@@ -97,6 +97,13 @@ def test_symlinks_planted_during_the_compile_cannot_redirect_the_trusted_writes(
                              tmp_path / "c.lean", expected_type="True",
                              timeout=1800)
         assert res.contained is True, res.to_dict()
+        if res.containment == containment.MECHANISM_SANDBOX_EXEC:
+            # macOS: no second program starts inside the box, so `ln` plants
+            # nothing and the certificate fails at the line that runs it.
+            assert "PLANTED_BOTH_LINKS" not in (res.stdout or ""), res.to_dict()
+            assert res.status == "PROOF_FAILED", res.to_dict()
+            assert victim.read_text() == "untouched"
+            return
         assert "PLANTED_BOTH_LINKS" in (res.stdout or ""), (
             "the certificate did not get to plant its links, so this test "
             "exercised nothing: " + str(res.to_dict()))
