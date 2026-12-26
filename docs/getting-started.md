@@ -23,6 +23,10 @@ bash scripts/setup_lean.sh "$HOME/autoeif-lean"
 source "$HOME/autoeif-lean/env.sh"
 ```
 
+This setup is for Linux (x86_64 or arm64). Lean runs inside the sandbox program `bubblewrap`: on Ubuntu or Debian, install it with
+`sudo apt install bubblewrap`. On a computer where `bubblewrap` is missing or blocked, set `AUTOEIF_ALLOW_UNCONTAINED=1`; the report then
+records that Lean ran without the sandbox.
+
 ## Check the environment
 
 ```bash

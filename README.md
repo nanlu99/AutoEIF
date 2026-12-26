@@ -132,7 +132,8 @@ known propensity, risk ratios, interventional mediation, policy interventions, d
 **Certify with Lean.** AutoEIF has Lean proofs for many targets, such as the ATE; for others, such as the ATT, it gives
 numerical evidence. The web page above has Lean ready to use. On your own computer, a run without
 `--no-formal` needs the pinned Lean toolchain plus StatLean, built once without sudo (about 9 GB of disk and about an hour;
-see [`lean/README.md`](lean/README.md)):
+see [`lean/README.md`](lean/README.md)). The setup is for Linux. Lean runs inside the sandbox program `bubblewrap`
+(`sudo apt install bubblewrap`); where that is missing or blocked, set `AUTOEIF_ALLOW_UNCONTAINED=1`:
 
 ```bash
 bash scripts/setup_lean.sh "$HOME/autoeif-lean"    # once
