@@ -43,14 +43,23 @@ def _reserve_worker(path, cap, start):
         os.close(ledger.fd)
 
 
+def _children():
+    """The processes this one has started and that still exist, as pid strings."""
+    listed = Path(f"/proc/self/task/{os.getpid()}/children")
+    if listed.exists():
+        return set(listed.read_text().split())
+    ps = subprocess.Popen(["ps", "-axo", "pid=,ppid="], stdout=subprocess.PIPE, text=True)   # macOS has no /proc
+    rows = [line.split() for line in ps.communicate()[0].splitlines()]
+    return {pid for pid, parent in rows if parent == str(os.getpid()) and pid != str(ps.pid)}
+
+
 def _run_control(module, function, *args):
     """Confine spawn's persistent resource tracker to a fresh interpreter.
 
     Never stop or reap preexisting children of the test session. Timeout
     cleanup targets only the new, owned process group.
     """
-    children = Path(f"/proc/self/task/{os.getpid()}/children")
-    before = set(children.read_text().split())
+    before = _children()
     code = ("import importlib, sys; sys.path.insert(0, sys.argv[1]); "
             "getattr(importlib.import_module(sys.argv[2]), sys.argv[3])(*sys.argv[4:])")
     process = subprocess.Popen([sys.executable, "-c", code, str(Path(__file__).parent),
@@ -67,7 +76,7 @@ def _run_control(module, function, *args):
         stdout, stderr = process.communicate()
         pytest.fail(f"isolated control timed out: {stdout[-2000:]} {stderr[-2000:]}")
     assert process.returncode == 0, stdout + stderr
-    assert set(children.read_text().split()) <= before, "control left a child in the pytest session"
+    assert _children() <= before, "control left a child in the pytest session"
 
 
 def _proxy_cap_control(cap, directory):
