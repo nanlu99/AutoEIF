@@ -54,7 +54,7 @@ gives the AIPW influence function and, about a minute later, the theorem that Le
 The page shows ten examples, each with an end-to-end Lean proof. They are only examples: AutoEIF also takes ratios,
 quantiles, hazard ratios, policy values and formulas of your own, and the [estimand survey](docs/estimand-corpus.md)
 has more from the literature. Each answer says what Lean proved. For many targets whose proof is still open, a
-stronger language model can try to write it on your own computer, and Lean checks it:
+language model of your choice can try to write it on your own computer, and Lean checks it:
 [install AutoEIF and Lean](docs/getting-started.md#install), then
 [connect the model through its API](docs/lean-assist.md#running-it).
 
