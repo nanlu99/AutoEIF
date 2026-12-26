@@ -300,8 +300,8 @@ remainder is controlled outright:
 =\frac{8}{15}\Big(\sup_N g_A\Big)\sqrt h\;\longrightarrow\;0 .
 ```
 
-*Obligation "every limit step": the only limits in the argument are
-$\sqrt h\to0$ and $h^{-1/2}\to\infty$, both elementary and both displayed.*
+*Obligation "every limit step":* the only limits in the argument are
+$\sqrt h\to0$ and $h^{-1/2}\to\infty$, both elementary and both displayed.
 
 ## 6. (S2): the two theorems, and exactly how they differ
 

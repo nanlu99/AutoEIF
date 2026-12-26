@@ -20,5 +20,6 @@ def test_markdown_leaves_the_formulas_alone(path):
     text = re.sub(r"^```.*?^```", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
     text = re.sub(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)", "", text, flags=re.S)
     assert "$$" not in text, "write a displayed formula as a ```math block"
+    assert ")$)" not in text, "GitHub leaves a formula in parentheses as text when it ends in a parenthesis"
     changed = [f for f in FORMULA.findall(text) if re.search(r"\\[^A-Za-z\s]|\*|[^\w\s]_", f)]
     assert not changed, "use \\thinspace, \\lbrace, \\lVert, \\ast, and \\mathcal M_x for \\mathcal{M}_x"

@@ -41,13 +41,13 @@ EIF identification to ordinary calculus.
    at $t = 0$. The CAS naturally executes the Quotient/Product/Chain
    rules across the entire AST.
 3. **`sifter.sift`** — evaluate every Dirac-bearing integral via four
-   rules: sifting ($\int g(v)\thinspace\delta(v - v^\ast)\thinspace dv = g(v^\ast)$),
-   indicator ($\delta(R - 1) \mapsto \mathbb{1}\lbrace R^\ast = 1\rbrace$),
-   integration-by-parts (derivative-sift, used for ADE), and residual
-   zeroing ($\int (h - E[h \mid Z]) f(v \mid Z)\thinspace dv = 0$).
+   rules: sifting, $\int g(v)\thinspace\delta(v - v^\ast)\thinspace dv = g(v^\ast)$;
+   indicator, $\delta(R - 1) \mapsto \mathbb{1}\lbrace R^\ast = 1\rbrace$;
+   integration-by-parts (derivative-sift, used for ADE); and residual
+   zeroing, $\int (h - E[h \mid Z]) f(v \mid Z)\thinspace dv = 0$.
 4. **`refolder.refold`** — pattern-match raw algebraic fractions
    (e.g. $\frac{f(1, z^\ast)}{f(z^\ast)}$) back into named `Nuisance`
-   atoms ($\pi(z^\ast)$). Surfaces a
+   atoms such as $\pi(z^\ast)$. Surfaces a
    {class}`autoeif.SimplificationWarning` if density-bearing
    integrals survive.
 5. **`identities.apply_identities`** (unified loop) — single
