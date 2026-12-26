@@ -218,7 +218,7 @@ what the model can and cannot do. Nothing in a report contacts a model, and a mo
 
 The core certificate proves that the candidate φ represents, on the tangent
 space T, the functional s ↦ ⟨h, s⟩ that the symbolic step compiled. Lean does not prove
-in that certificate that this functional is the derivative of the target Ψ. For the basic cases a stronger, joined theorem exists: one headline that
+in that certificate that this functional is the derivative of the target Ψ. For the basic cases and for further formulas written as an `expression` program a stronger, joined theorem exists: one headline that
 certifies the candidate **and** proves in Lean that Ψ has that derivative along
 bounded-score affine paths `dP_t = (1 + t g) dP` (g bounded, measurable,
 `E_P[g] = 0`). It is **on by default**; the explicit form is

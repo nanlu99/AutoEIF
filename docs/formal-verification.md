@@ -37,7 +37,7 @@ and still concern the wrong functional.
 The symbolic derivative Ψ→DΨ is a formal calculation by the compiler. The core
 certificate starts at the compiled derivative. The end-to-end certificate,
 requested by default in the CLI, proves the step in Lean along the bounded
-affine score paths where it is obtained (15 basic cases; proof-task cases with
+affine score paths where it is obtained (15 basic cases and further `expression` programs; proof-task cases with
 an accepted proof). Where it is requested and not obtained, the report says "requested, NOT
 obtained" with the reason, and the step is checked by numerical falsification,
 with the Lean certificate starting from the compiled derivative; see [trust-model.md](trust-model.md).

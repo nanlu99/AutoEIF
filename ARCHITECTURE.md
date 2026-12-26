@@ -10,8 +10,9 @@ compiled derivative. The end-to-end certificate proves the step in Lean along
 the bounded affine score paths for 15 basic cases (moments, variance,
 covariance, ratio of means, CDF at a point, MAR mean, potential-outcome mean,
 ATE, iterated mean, a fixed-reference selected mean and the one-stage policy
-value; listed in the [trust model](docs/trust-model.md#the-decision)), and for
-the four proof-task kinds (single-time incremental propensity intervention,
+value; listed in the [trust model](docs/trust-model.md#the-decision)), for
+further formulas written as `expression` programs (such as difference in
+differences and the Wald ratio), and for the four proof-task kinds (single-time incremental propensity intervention,
 single-time modified treatment policy, quantile, factorized model with a known
 mechanism) once a user or an LLM supplies the proof. Where the end-to-end certificate is requested and not
 obtained, the report says "requested, NOT obtained" with the reason, and the
@@ -113,7 +114,7 @@ scope, representation, output gate) rather than collapsed into one score; see
    compiler's formal calculation and Lean verification starts at the compiled
    derivative. Lean re-proving Ψ → DΨ is the end-to-end certificate: it is
    requested by default in the CLI (`--no-prove-target-derivative` turns it
-   off), obtained for the 15 basic cases and, with a user- or LLM-supplied
+   off), obtained for the 15 basic cases, for further `expression` programs and, with a user- or LLM-supplied
    proof (`autoeif proof-task`), for the four proof-task kinds, and falls back to
    the core certificate where it is not obtained (reported as "requested, NOT
    obtained" with the reason; the step is then checked by independent numerical

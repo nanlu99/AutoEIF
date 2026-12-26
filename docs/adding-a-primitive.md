@@ -162,7 +162,7 @@ the declared functional (the end-to-end certificate, on by default, does; see
 The symbolic derivative Ψ→DΨ is a formal calculation by the compiler; the core
 certificate starts at the compiled derivative. The end-to-end certificate
 (requested by default in the CLI) proves the step in Lean along the bounded
-affine score paths where it is obtained (15 basic cases; proof-task cases with an
+affine score paths where it is obtained (15 basic cases and further `expression` programs; proof-task cases with an
 accepted proof); where it is requested and not obtained, the report says "requested, NOT obtained" with
 the reason and the step is checked numerically, with the Lean certificate starting
 from the compiled derivative; see [trust-model.md](trust-model.md).

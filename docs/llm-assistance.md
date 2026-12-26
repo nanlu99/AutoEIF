@@ -470,7 +470,7 @@ and native request families (`request_execution`).
 on the tangent space, the functional `s ↦ ⟨h, s⟩` produced by the symbolic
 differentiation step. It does not prove that this functional is the
 derivative of the target Ψ ([trust model](trust-model.md)). For the fifteen
-basic cases of `--prove-target-derivative` the system proves that itself. For
+basic cases of `--prove-target-derivative` and for further `expression` programs the system proves that itself. For
 four other typed kinds it cannot, and this option lets a user (or an LLM, or
 any external prover) supply the missing Lean proof:
 

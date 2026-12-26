@@ -32,6 +32,7 @@ end-to-end certificate is **on by default** in the CLI;
 | 1 (15 basic cases) | mean, second and third moment, variance, covariance, ratio of means, CDF at a point, MAR mean (three specifications), potential-outcome mean, ATE, iterated mean, fixed-reference selected mean on a discrete covariate, one-stage policy value (A02–A08, A10–A13, B02, B03, B07, F01) | the system states **and proves** in Lean that `d/dt psiFun(P_t)\|₀ = ⟨h, g⟩` along bounded affine score paths `dP_t = (1 + t g) dP` |
 | 2 (proof tasks) | single-time incremental propensity mean, single-time modified treatment policy mean, 1/3-quantile, mean under a factorized model with a known mechanism (D01, E01, A09, A16) | the system **states** the theorem; a user or an LLM supplies the proof (`autoeif proof-task`), which Lean checks |
 | 3 | 15 further cases (`experiments/proof_end_to_end`) | LLM-written statements and proofs ship only as **experiment records**, not as system output; the system's own result for them is the core certificate |
+| further `expression` programs | formulas built from moments by sums, products and ratios, such as difference in differences, the Wald ratio (LATE) and the regression slope `Cov(X,Y)/Var(X)` | the system states and proves the same kind of theorem as in class 1 for the programs its route takes, and the report of the run says whether it did; the way a formula is written can decide ([an example](getting-started.md#the-same-estimand-different-spellings)) |
 | any other input | — | no end-to-end certificate is obtained: the step stays a formal symbolic calculation checked by numerical falsification, with the Lean representer / EIF certificate starting from the compiled derivative, and the report says "requested, NOT obtained" with the reason (for a verdict decided before any candidate exists, such as `NOT_IDENTIFIED`, only the JSON record says it; with `--no-formal` the default request does not apply, and an explicit `--prove-target-derivative` attempts no proof and leaves only the JSON record, `"attempted": false`) |
 
 ```text
@@ -323,7 +324,7 @@ It does **not** mean Lean verified the derivation from the input estimand.
 Unqualified wording of the form "Lean formally verifies the complete derivation
 from Ψ" is accurate only for `functional_derivative_lean =
 PROVED_DECLARED_MODEL`. Where the *end-to-end certificate* below was obtained
-(the 15 basic cases, or a proof-task case whose proof Lean accepted), the
+(the 15 basic cases, a further `expression` program, or a proof-task case whose proof Lean accepted), the
 wording must name the path class: "relative to the bounded-score affine paths"
 (and "inside the declared model" for `..._IN_MODEL`). Where it was not obtained,
 the Ψ → DΨ step is the only part of the chain that is not proved in Lean, and
@@ -904,7 +905,7 @@ core verdict:
   pathwise differentiability (`BoundedScorePath.lean`). With
   `prove_target_derivative=True` (the CLI default) this makes the certificate end
   to end **relative to the bounded-score affine paths** for the kinds it covers
-  (`PROVED_BOUNDED_SCORE_PATH_CLASS`, above; the 15 basic cases). It is not
+  (`PROVED_BOUNDED_SCORE_PATH_CLASS`, above; the 15 basic cases and further `expression` programs). It is not
   required for the core verdict: the core decision does not read it, and a
   fallback keeps the core certificate and its exit code.
 * the joined theorem requested by `--prove-target-derivative` (on by default in the CLI;

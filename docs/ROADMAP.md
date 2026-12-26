@@ -10,8 +10,8 @@ and `autoeif translate` names the gap when a description asks for one.
 **Lean proof of the symbolic derivative.** The step from the target Ψ to its
 derivative DΨ is a formal calculation by the compiler. The end-to-end
 certificate proves it in Lean along bounded-score affine paths for the 15 basic
-cases (`--prove-target-derivative`, on by default); the proof-task cases need a
-user- or LLM-supplied proof (both listed in the [trust model](trust-model.md#the-decision)). Where it is requested and not obtained, the report says
+cases and for further `expression` programs (`--prove-target-derivative`, on by default); the proof-task cases need a
+user- or LLM-supplied proof (all listed in the [trust model](trust-model.md#the-decision)). Where it is requested and not obtained, the report says
 "requested, NOT obtained" with the reason, the core certificate is reported,
 and the step is checked by numerical falsification, with the Lean certificate
 starting from the compiled derivative ([trust model](trust-model.md)). A proof over every path the model

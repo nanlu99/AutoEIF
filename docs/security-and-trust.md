@@ -25,7 +25,7 @@ independent numerical falsification and by AutoEIF's regression and mutation
 test suites; the Lean representer / EIF certificate starts from it and does not
 check it. In the core certificate Lean certifies downstream of the compiled derivative; where the
 end-to-end certificate is obtained (requested by default in the CLI; the 15 basic cases,
-and the proof-task cases once a proof is accepted) Lean also proves the
+further `expression` programs, and the proof-task cases once a proof is accepted) Lean also proves the
 derivative step along the bounded affine score paths. Where the end-to-end
 certificate is requested and not obtained, the report says "requested, NOT obtained" with the
 reason and the step is not proved in Lean — see [trust-model.md](trust-model.md),

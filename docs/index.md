@@ -21,8 +21,9 @@ target to its derivative is checked by independent numerical falsification and
 by AutoEIF's regression and mutation test suites; the Lean representer
 certificate starts at the compiled derivative. The end-to-end certificate, on by
 default in the CLI, also proves the step in Lean along bounded affine score
-paths for the 15 basic cases, and for the proof-task cases once a proof is
-supplied (both listed in the [trust model](trust-model.md#the-decision)). When the end-to-end proof is requested and not obtained, the report says "requested,
+paths for the 15 basic cases, for further formulas written as `expression` programs
+(such as difference in differences and the Wald ratio), and for the proof-task cases once a proof is
+supplied (all listed in the [trust model](trust-model.md#the-decision)). When the end-to-end proof is requested and not obtained, the report says "requested,
 NOT obtained" and gives the reason.
 
 **What a positive result contains.** A report with the verdict and the derived
