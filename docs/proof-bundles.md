@@ -132,8 +132,9 @@ not run must never read as a pass.
 the script runs its compile and its audit inside a bubblewrap user-namespace
 boundary: only `/usr`, `/etc`, the toolchain and the `LEAN_PATH` entries exist
 inside (read-only) plus one scratch directory, with no network and a private
-PID namespace. It prints `containment for THIS re-check: bwrap` when it has
-one. Where the host has no `bwrap` or no unprivileged user namespaces it
+PID namespace. On macOS a `sandbox-exec` profile gives the same limits. It prints
+`containment for THIS re-check: bwrap` (or `sandbox-exec`) when it has
+one. Where the host has neither it
 **refuses** to compile (exit `1`, with the reason) unless you set
 `AUTOEIF_ALLOW_UNCONTAINED=1` — and then the run is labelled uncontained. The
 manifest's `elaboration_contained` / `containment_mechanism` fields say how the

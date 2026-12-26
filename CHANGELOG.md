@@ -15,6 +15,9 @@ See `docs/versioning.md` for what is and is not part of the public interface.
 - **`EIFResult.evaluate`.** An EIF that keeps several expectations, such as that of E[(Y - E[Y|Z])(X - E[X|Z])], got `psi_plug` in place
   of each of them, which gave wrong values. Each one is now its average over the rows of the data. A conditional mean without a name is
   an error that says so.
+- **Lean on macOS.** `scripts/setup_lean.sh` installs the pinned Lean environment on macOS, and every Lean run there is inside a
+  `sandbox-exec` profile with the limits that bubblewrap gives on Linux. `scripts/bootstrap.sh` and `scripts/verify_bundle.sh` run with
+  the bash and the tools that macOS ships.
 
 ### Breaking changes
 

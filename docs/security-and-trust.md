@@ -342,8 +342,8 @@ The shell helpers and bundle verifier also accept `LEAN_PATH`; the Python
 configuration constructs its search path from the `AUTOEIF_*` roots above.
 
 The containment story itself is in
-[`formal/containment.py`](../src/autoeif/formal/containment.py): where `bwrap`
-and user namespaces are absent the runner **refuses to compile** unless the
+[`formal/containment.py`](../src/autoeif/formal/containment.py): where the host has
+no boundary (`bwrap` with user namespaces on Linux, `sandbox-exec` on macOS) the runner **refuses to compile** unless the
 operator opts out. A degraded run is allowed; a silently degraded run is not.
 
 ## Reproducing a verdict yourself

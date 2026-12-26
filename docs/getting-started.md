@@ -23,6 +23,10 @@ bash scripts/setup_lean.sh "$HOME/autoeif-lean"
 source "$HOME/autoeif-lean/env.sh"
 ```
 
+The setup works on Linux and macOS. Lean runs inside a sandbox. macOS has one built in, so there is nothing to install. On Linux
+the sandbox is the program `bubblewrap`; on Ubuntu or Debian, install it with `sudo apt install bubblewrap`. On a computer where the
+sandbox is missing or blocked, set `AUTOEIF_ALLOW_UNCONTAINED=1`; the report then records that Lean ran without it.
+
 ## Check the environment
 
 ```bash
@@ -652,7 +656,7 @@ A run with `--no-formal` needs none of them. `source <dir>/env.sh`, written by `
 | `AUTOEIF_LEAN_PREBUILT` | every command that runs Lean | the built StatLean tree whose libraries are imported |
 | `AUTOEIF_LEAN_LOCAL_BUILD` | every command that runs Lean | locally built `.olean` files, searched before the prebuilt ones (default: `lean/build/lib` of the checkout) |
 | `AUTOEIF_STATLEAN_SRC` | the StatLean revision check of reports and `verify_bundle.sh` | a StatLean source checkout whose revision is compared with the pinned one |
-| `AUTOEIF_ALLOW_UNCONTAINED` | every Lean compile, `verify_bundle.sh` | `1` compiles without the bubblewrap sandbox on a host that cannot provide one, and every result and report records the run as uncontained; without it such a host refuses to compile |
+| `AUTOEIF_ALLOW_UNCONTAINED` | every Lean compile, `verify_bundle.sh` | `1` compiles without the sandbox (bubblewrap on Linux, `sandbox-exec` on macOS) on a host that cannot provide one, and every result and report records the run as uncontained; without it such a host refuses to compile |
 | `AUTOEIF_DISABLE_CONTAINMENT` | every Lean compile, `verify_bundle.sh` | `1` turns the sandbox off even where it is available (a test switch); the run is recorded as uncontained |
 | `AUTOEIF_LEAN_TIMEOUT_SECONDS` | every command that runs Lean | wall-clock limit, in seconds, of one Lean compile and, separately, of one axiom audit (default 900); a command with a `--timeout` option uses that option instead. A run stopped by it is reported as not completed, never as a rejection |
 | `AUTOEIF_SYMBOLIC_TIMEOUT_SECONDS` | the bounded symbolic steps of a derivation | wall-clock limit of one bounded symbolic step, in seconds (default 120); a step that exceeds it is refused, never accepted |

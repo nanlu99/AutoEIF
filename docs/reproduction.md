@@ -57,9 +57,9 @@ certificate, and elaborating a Lean file runs tactics that can perform IO. So
 the script runs its compile and its audit inside a bubblewrap user-namespace
 boundary -- only `/usr`, `/etc`, the toolchain, the `LEAN_PATH` entries and one
 scratch directory exist inside, read-only except the scratch -- and it REFUSES
-to run them unboxed unless you set `AUTOEIF_ALLOW_UNCONTAINED=1`. `bwrap` and
-unprivileged user namespaces are required for the boxed path; the script prints
-which path it took.
+to run them unboxed unless you set `AUTOEIF_ALLOW_UNCONTAINED=1`. The boxed path
+needs `bwrap` and unprivileged user namespaces on Linux; on macOS it is a
+`sandbox-exec` profile with the same limits. The script prints which path it took.
 
 ### The correspondence being relied on, and where it stops
 
@@ -285,7 +285,7 @@ source they came from. The bundle states this up front.
 
 1. reads the claim out of `manifest.json` and prints it, including whether the
    certificate closes the chain to the **declared** estimand;
-2. `sha256sum -c SHA256SUMS` over every file in the bundle;
+2. `sha256sum -c SHA256SUMS` over every file in the bundle (macOS: `shasum -a 256 -c SHA256SUMS`);
 3. re-hashes `certificate.lean` against the manifest, and greps for the
    candidate's SHA-256 inside the Lean source. Note what that second check is
    worth: the hash sits in a **comment**, so the kernel never reads it. Its

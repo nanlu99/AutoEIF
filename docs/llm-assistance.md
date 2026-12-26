@@ -503,7 +503,7 @@ any external prover) supply the missing Lean proof:
   check that never says ACCEPTED and yields no scope;
 * **the proof file is executed.** It is Lean source, so it can run code at check
   time (`run_meta`, `run_tac`, `simproc`, `notation3` ... elaborate to code). The
-  defences are the sandbox (bubblewrap: read-only root, one writable work
+  defences are the sandbox (bubblewrap on Linux, `sandbox-exec` on macOS: listed paths read-only, one writable work
   directory, no network; an uncontained run is never accepted and the result
   records `contained` and the mechanism), the audit driver read before the
   compile, and a fresh audit directory per run. The text scans are early refusals,

@@ -277,7 +277,7 @@ Compiling a certificate executes it, and a tactic can perform IO --
 command heads, and measured on the pinned toolchain the write lands during
 elaboration with `lean` exiting 0. That is why the compile, and the audit that
 loads the resulting `.olean`, run inside an **OS boundary**
-(`autoeif.formal.containment`): bubblewrap over unprivileged user namespaces,
+(`autoeif.formal.containment`): on Linux, bubblewrap over unprivileged user namespaces,
 with a mount namespace containing only `/usr` and `/etc` (read-only), the Lean
 toolchain and each `LEAN_PATH` entry (read-only), one writable host-backed
 per-run directory, a private `/tmp`, no network and a private PID namespace.
@@ -291,6 +291,12 @@ the target's directory does not exist inside the namespace; `read-only file
 system` where it is a bound path) and nothing appears on the host. The driver's bytes are hash-pinned and read before
 the compile; the expected-statement file and the driver source do not exist
 inside the namespace at all.
+
+On macOS the boundary is a `sandbox-exec` profile, and the kernel refuses what
+the profile does not list. Lean may read the system libraries, its toolchain and
+the `LEAN_PATH` entries, and write in the per-run directory. A read or a write
+anywhere else fails with `operation not permitted`, there is no network, and no
+second program can start, which takes the place of the private PID namespace.
 
 Where no boundary is available the runner **refuses to compile**; the operator
 may set `AUTOEIF_ALLOW_UNCONTAINED=1`, and then `contained=False` travels into
@@ -538,11 +544,12 @@ What this moves in the trust picture, and what it does not:
   `binder_predicate`, `simproc`, `local instance`, `export`) but it does not
   block `open ... in`, `universe`/`variable`, `alias`, `irreducible_def`,
   `unseal`, `native_decide`, a closed-and-reopened namespace or an unterminated
-  comment, and it is not the defence. The defence is containment (bubblewrap:
-  read-only root, one writable directory, no network) and the fact that the
+  comment, and it is not the defence. The defence is containment (bubblewrap on
+  Linux, `sandbox-exec` on macOS: listed paths read-only, one writable directory,
+  no network) and the fact that the
   verdict is taken from a kernel replay and axiom walk in an environment the
   file cannot reach. An uncontained run (`AUTOEIF_ALLOW_UNCONTAINED=1`, or no
-  bubblewrap) is NEVER accepted by the proof task; the result records
+  sandbox) is NEVER accepted by the proof task; the result records
   `contained` and the mechanism. Residual: the audit driver loads an olean
   written by a process that ran prover code; a malformed olean is a
   memory-safety question for the Lean loader, inside the sandbox.
