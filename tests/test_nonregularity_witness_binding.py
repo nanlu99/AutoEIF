@@ -122,8 +122,8 @@ class TestWitnessLawBinding:
             "Non-identification",                # S1 named
             "Nonregularity",                     # S2 named
             "invalid singular candidate",        # S3 named
-            r"\mathcal{M}_{\mathrm{ae}}",        # the unrestricted model
-            r"\mathcal{M}_{\mathrm{cont}}",      # the version-restricted model
+            r"\mathcal M_{\mathrm{ae}}",         # the unrestricted model
+            r"\mathcal M_{\mathrm{cont}}",       # the version-restricted model
             "What remains unproved",             # the section on what remains unproved
             "coefficient condition",             # Theorem B's hypothesis
         ):
