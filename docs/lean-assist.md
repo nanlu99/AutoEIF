@@ -135,6 +135,8 @@ files in [LLM assistance](llm-assistance.md#provider-file-for-anthropic_messages
 The proof loop stops before it uses all its rounds when it is not getting anywhere, and says why. Each guard is an option; `0` switches it
 off. The stop is exit 10 with the reason code below in `report.json` (`llm_lean.reason_code`), a one-line `hint`, and the guard settings
 (`llm_lean.guards`); running the same command again continues from the recorded rounds.
+Raising `--max-rounds` or `--max-output-tokens` changes every request, so the proof starts again at round 1. Set both high enough before
+the first run.
 
 | reason code | what triggers it | what to do |
 |---|---|---|
