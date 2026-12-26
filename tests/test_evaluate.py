@@ -5,7 +5,9 @@ End-to-end coverage of the lambdify-then-apply convenience method:
 - AIPW round-trip on a 5k-row simulated DGP recovers the truth within
   ±2·SE (sanity gate; uses a fixed seed for reproducibility).
 - Caching: ``evaluate`` lambdifies once and reuses the callable.
-- Error paths: missing DataFrame column / missing nuisance dict key.
+- An EIF that keeps several expectations: each is its average over the rows.
+- Error paths: missing DataFrame column / missing nuisance dict key / a
+  conditional mean without a name.
 """
 from __future__ import annotations
 
@@ -179,3 +181,51 @@ def test_evaluate_raises_on_missing_nuisance_key():
     msg = str(exc.value)
     # AIPW EIF needs pi, mu1; either name is sufficient evidence.
     assert "pi" in msg or "mu1" in msg
+
+
+# ---------------------------------------------------------------------------
+# 5. An EIF that keeps several expectations
+# ---------------------------------------------------------------------------
+def _residual_data(n=20_000):
+    """Cov(Y, X | Z) = 1, with E[Y | Z] = 1.5 Z and E[X | Z] = Z."""
+    rng = np.random.default_rng(1)
+    z = rng.normal(size=n)
+    x = z + rng.normal(size=n)
+    y = 1.5 * z + (x - z) + rng.normal(size=n)
+    return pd.DataFrame({"Y": y, "X": x, "Z": z})
+
+
+def _residual_product(named=True):
+    """Ψ = E[(Y - E[Y|Z])(X - E[X|Z])]. Its EIF keeps E[XY] and three more expectations."""
+    from autoeif._pipeline.compiler import lower
+
+    reset_registry()
+    Y, X, Z = (RV(name, continuous=True) for name in "YXZ")
+    y, x, z = Y.symbol(), X.symbol(), Z.symbol()
+    psi = Estimand(E((y - lower(E(Y | (z,)))) * (x - lower(E(X | (z,))))))
+    return autoeif.derive(psi, nuisances=[Nuisance("ey", E(Y | (z,))), Nuisance("ex", E(X | (z,)))] if named else [])
+
+
+def test_evaluate_averages_each_expectation_that_the_eif_keeps():
+    df = _residual_data()
+    residuals = ((df.Y - 1.5 * df.Z) * (df.X - df.Z)).to_numpy()
+    phi = _residual_product().evaluate(df, nuisances={"ey": 1.5 * df.Z, "ex": df.Z})
+    np.testing.assert_allclose(phi, residuals - residuals.mean(), atol=1e-10)
+    assert abs(residuals.mean() + phi.mean() - 1) < 0.05  # the one-step estimate
+
+
+def test_evaluate_covariance():
+    """Here two of the expectations, E[Y] and E[X], multiply the data."""
+    from autoeif._pipeline.compiler import lower
+
+    reset_registry()
+    Y, X = (RV(name, continuous=True) for name in "YX")
+    res = autoeif.derive(Estimand(E((Y.symbol() - lower(E(Y))) * (X.symbol() - lower(E(X))))))
+    df = _residual_data(500)
+    products = ((df.Y - df.Y.mean()) * (df.X - df.X.mean())).to_numpy()
+    np.testing.assert_allclose(res.evaluate(df), products - products.mean(), atol=1e-10)
+
+
+def test_evaluate_asks_for_a_name_of_a_conditional_mean():
+    with pytest.raises(ValueError, match=r"(?s)Expectation\(.*Nuisance"):
+        _residual_product(named=False).evaluate(_residual_data(100), psi_plug=1.0)

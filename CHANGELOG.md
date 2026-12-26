@@ -12,6 +12,9 @@ See `docs/versioning.md` for what is and is not part of the public interface.
   model as an `expression` program, which ends in `NUMERICALLY_VERIFIED_ONLY`; `docs/causal-examples.md` has the
   specification. The translation prompt is `v8`, and `v7` stays selectable with `--prompt-version`. The partially linear
   model as a restriction on `P` is still out of scope.
+- **`EIFResult.evaluate`.** An EIF that keeps several expectations, such as that of E[(Y - E[Y|Z])(X - E[X|Z])], got `psi_plug` in place
+  of each of them, which gave wrong values. Each one is now its average over the rows of the data. A conditional mean without a name is
+  an error that says so.
 
 ### Breaking changes
 

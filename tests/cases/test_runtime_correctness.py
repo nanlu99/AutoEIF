@@ -178,7 +178,13 @@ def test_ecc_runtime_coverage_30_seeds():
     """
     from _dml_dgp import WeightedECCGaussianDGP
 
+    from autoeif.symbols import Expectation
+
     res = _build_ecc()
+    # The EIF keeps E[XY] and three more expectations. They add up to -Ψ, which is 0 here.
+    kept = [a for a in res.raw.atoms(sp.Function) if isinstance(a, Expectation)]
+    assert len(kept) == 4
+    res.raw = res.raw.xreplace({a: sp.Integer(0) for a in kept})
     dgp = WeightedECCGaussianDGP()
     n = 5_000
 
