@@ -5,6 +5,10 @@ stated precisely, with its efficient influence function and an explicit verdict
 on whether AutoEIF reaches it, and, if not, **which gap** stops it (see
 [limits and planned work](ROADMAP.md)).
 
+These are examples, and AutoEIF takes more than this page lists. Write a target of your own as a formula of means and
+conditional means ([section 2](#2-your-own-formula-expression-programs)), or type it on the
+[web page](https://huggingface.co/spaces/nlu99/AutoEIF).
+
 * A supported estimand names the test that exercises it.
 * The influence functions written here are the published ones, in the form the
   reference gives. Where a test checks the derived candidate against the formula,
@@ -20,7 +24,7 @@ functions are written centred, so `E_P[φ] = 0`.
 
 ---
 
-## 1. Supported estimands
+## 1. Examples with a built-in input kind
 
 ### 1.1 Moments and smooth functions of them
 
@@ -227,7 +231,7 @@ the model, and it is scored on the route (`scoring: route_outside_coverage`).
 
 ---
 
-## 2. Reachable through `expression` programs
+## 2. Your own formula: `expression` programs
 
 The ATT (§2.1), the risk ratio (§2.3) and the expected conditional covariance
 (§2.4) need no new IR node and no typed kind: each is written as an `expression`

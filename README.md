@@ -1,10 +1,11 @@
 # AutoEIF
 
 AutoEIF is a certifying system for deriving efficient influence functions
-(EIFs). Given a statistical or causal estimand and a model, it symbolically
-derives the EIF, tries to falsify it numerically, and, where a formal route
-applies, produces a Lean certificate for it. It is fail-closed: when a required
-check is missing, the candidate is withheld and no positive verdict is issued.
+(EIFs). Given a statistical or causal estimand and a statistical model, it
+symbolically derives a candidate EIF, tries to falsify it numerically, and, for
+many targets, proves all or part of the result in Lean, a program that checks
+mathematical proofs. It is fail-closed: when a required check is missing, the
+candidate is withheld and no positive verdict is issued.
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![python 3.10–3.12](https://img.shields.io/badge/python-3.10%E2%80%933.12-blue.svg)
@@ -19,11 +20,11 @@ Five modules run in order. **M1 Read the problem** turns a typed specification
 computes the derivative of the target symbolically. **M3 Use the model** projects it
 onto the model's score space when the model is restricted. **M4 Check** tries to
 refute the candidate numerically and, where a proof route exists, checks it in Lean.
-**M5 Decide and report** applies the final gate and writes the report. Optional
-language-model assistance can propose a typed request, a candidate formula or a proof
-body (plain-language input is a second way in, confirmed by you). It runs only if you
-turn it on, proposals never decide acceptance, and a result that depends on one is kept
-only if Lean certifies it; see [LLM assistance](docs/llm-assistance.md).
+**M5 Decide and report** applies the final gate and writes the report. Optionally, a
+language model can turn your plain-language question into a specification, which you
+confirm, or propose a candidate formula or a Lean proof. It runs only if you turn it on,
+and a proposed formula or proof is kept only if Lean certifies it; see
+[LLM assistance](docs/llm-assistance.md).
 
 > **Terms**
 >
@@ -31,14 +32,15 @@ only if Lean certifies it; see [LLM assistance](docs/llm-assistance.md).
 > - **EIF** (efficient influence function) φ: the function whose variance is the smallest asymptotic variance a regular estimator of Ψ can have in the model.
 > - **T**, the tangent space: the score directions the model allows; the EIF must lie in it (all mean-zero functions for a nonparametric model, fewer for a restricted one).
 > - **Certificate**: a Lean theorem, accepted by the Lean kernel, that φ has mean zero, lies in T and represents the functional produced by the differentiation step; the target-derivative certificate, where obtained, also proves that this functional is the derivative of Ψ along bounded-score affine paths.
-> - **Fail-closed**: a check that is missing or did not finish is never reported as a pass; the candidate is withheld instead.
+> - **Fail-closed**: a check that is missing or did not finish is never reported as a pass. When a required numerical check is missing, the candidate is withheld; when only the Lean proof is missing, the report says so and still shows the candidate.
 
 ## Try it in the browser
 
 **[AutoEIF on Hugging Face](https://huggingface.co/spaces/nlu99/AutoEIF)** is a free web version with AutoEIF, Lean
-and an open language model built in. Paste an estimand in TeX or English: the model turns it into a spec, you
-confirm the spec, and AutoEIF derives the EIF, tests it numerically and, where a proof route exists, proves it in
-Lean. For the average treatment effect (the page's **ATE** button), the input
+and an open language model built in. Paste an estimand in TeX or English: the language model turns it into a spec (a
+short file that states your question), you confirm the spec, and AutoEIF derives a candidate EIF, tests it numerically
+and, for many targets, proves all or part of the result in Lean. For the average treatment effect (the page's **ATE**
+button), the input
 
 ```tex
 $\Psi(P) = E\big[E[Y \mid A=1, W] - E[Y \mid A=0, W]\big]$,
@@ -51,10 +53,11 @@ gives the AIPW influence function and, about a minute later, the theorem that Le
 
 ![The theorem on the web page, headed "Proved in Lean". Let P be a distribution of (Y, A, W) with P(A=a | W) at least ε > 0 for a = 1, 0, finite first moment of Y and finite second moment of φ. Then φ(Y, A, W) = 1{A=1}/π_1(W) {Y − m_1(W)} − 1{A=0}/π_0(W) {Y − m_0(W)} + m_1(W) − m_0(W) − Ψ(P) is the efficient influence function of Ψ(P) = E[E[Y | A=1, W] − E[Y | A=0, W]]. That is, φ has mean zero, and along the paths dP_t = (1 + t g) dP with g bounded and mean zero, Ψ is pathwise differentiable at P with derivative E_P[φ g] at t = 0. These g are dense in the tangent space of the nonparametric model. Lean accepted the complete proof after 59 seconds.](docs/_static/web_ate_lean.png)
 
-The page shows ten examples, each with an end-to-end Lean proof. They are only examples: AutoEIF also takes ratios,
-quantiles, hazard ratios, policy values and formulas of your own, and the [estimand survey](docs/estimand-corpus.md)
-has more from the literature. Each answer says what Lean proved. For many targets whose proof is still open, a
-language model of your choice can try to write it on your own computer, and Lean checks it:
+The page shows ten examples, each with an end-to-end Lean proof. They are only examples: AutoEIF also takes quantiles,
+hazard ratios, mediation and many formulas made of means, variances and conditional means, and the
+[estimand survey](docs/estimand-corpus.md) has more from the literature. Each answer says what Lean proved. Some targets,
+such as the ATT, still lack a Lean proof in AutoEIF. For many of them a language model of your choice can try to write one
+on your own computer, and Lean checks it:
 [install AutoEIF and Lean](docs/getting-started.md#install), then
 [connect the model through its API](docs/lean-assist.md#running-it).
 
@@ -97,6 +100,7 @@ it. `autoeif derive-report --ask "…"` does both steps in one command. See
 [natural-language input](docs/natural-language-input.md).
 
 ```bash
+pip install anthropic && export ANTHROPIC_API_KEY=...        # your own key
 autoeif translate --text "the difference of the means of Y and Z, measured on the same units" \
     --provider anthropic --model claude-sonnet-5-5 --out my_spec.json
 ```
@@ -123,9 +127,10 @@ autoeif derive-report --spec my_spec.json --out-dir out --no-formal   # exit 10,
 your own), `autoeif explain-input --grammar` the fields of each kind, and `autoeif explain-spec --spec my_spec.json`
 a plain-English reading of your spec. [Getting started](docs/getting-started.md) continues
 from here; [causal examples](docs/causal-examples.md) has copyable specs (ATT, ATE with a
-known propensity, risk ratios, mediation, policy interventions, dynamic regimes).
+known propensity, risk ratios, interventional mediation, policy interventions, dynamic regimes).
 
-**Full certification with Lean.** The web page above has Lean ready to use. On your own computer, a run without
+**Certify with Lean.** AutoEIF has Lean proofs for many targets, such as the ATE; for others, such as the ATT, it gives
+numerical evidence. The web page above has Lean ready to use. On your own computer, a run without
 `--no-formal` needs the pinned Lean toolchain plus StatLean, built once without sudo (about 9 GB of disk and about an hour;
 see [`lean/README.md`](lean/README.md)):
 
@@ -149,8 +154,8 @@ falls back to a numerical-only result (`error: AutoEIF requires Lean … and it 
 
 ## Optional: LLM assistance
 
-AutoEIF works without any model, and a run is fully deterministic by default. Where the deterministic path cannot finish, you can
-opt into LLM assistance; a proposal is kept only if Lean certifies the result. If you turn assistance on, a model can
+AutoEIF works without a language model, and a run is fully deterministic by default. Where the deterministic path cannot finish, you
+can opt into LLM assistance; a proposed formula or proof is kept only if Lean certifies it. If you turn assistance on, a model can
 help in seven ways, one at a time. Nothing is sent anywhere unless you pass `--assist` with a provider file of your own, or run
 one of the commands below (`translate` and `derive-report --ask` call `--provider`, `anthropic` by default, with your key from the
 environment, `--api-key` or `--api-key-file`). No key ships. A report whose verdict is `NUMERICALLY_VERIFIED_ONLY`,
@@ -169,8 +174,8 @@ never calls a model.
 | 6 Target-derivative proof | writes the Lean proof of the theorem the system states for four typed kinds | `autoeif proof-task emit`, then `--target-derivative-proof Proof.lean`; or the loop `--assist --target-derivative-proof-assist` | four typed kinds only; the loop is experimental |
 | 7 Statement and proof, no route | writes the Lean statement that the system's candidate is the EIF, and its proof, for a nonparametric problem the system has no proof route for; you confirm the statement; an **LLM-assisted result**, never `FORMALLY_VERIFIED` | `autoeif lean-assist --spec S.json --provider-config provider.json`, then `--confirm-statement SHA256` | nonparametric models only; a frozen library of proved lemmas (derivatives of ratios of integrals, discrete covariates, expectiles along the affine path) is part of the statement file, and a run can still end without a proof: exit 10 (budget or stall guard), 20 (a statement waiting for your confirmation) or 21 (no statement passed the system's checks) ([details](docs/lean-assist.md)) |
 
-**The rule.** The model never decides acceptance. A result that depends on a proposal is kept
-only if Lean certifies it. A model's candidate formula (slots 3-4) or proof body (slots 5-6) is an assisted candidate or proof: the
+**The rule.** The model never decides acceptance. A proposed formula, proof or rewritten problem is kept
+only if Lean certifies it; a translation that you confirmed is simply your question. A model's candidate formula (slots 3-4) or proof body (slots 5-6) is an assisted candidate or proof: the
 Lean statement is generated by AutoEIF, the same runner checks it, and a kept result is `FORMALLY_VERIFIED` for the system's
 statement. `lean-assist` is the one separate command: its result is an LLM-assisted result of AutoEIF, labelled as written by a
 model and confirmed by you, never `FORMALLY_VERIFIED`. An uncertified proposal is recorded and not adopted, and the
@@ -211,23 +216,25 @@ A thinking model needs `"max_output_tokens": 24000` in `config`. The complete fi
 - **Input, two ways.** Write a typed JSON spec (or use the Python DSL), or describe the problem
   in English and let an LLM of your choice translate it into a spec that you confirm
   (`autoeif translate`, `derive-report --ask`; [details](docs/natural-language-input.md)).
-  Both give the same kind of spec. It covers moments and smooth functions of them, the
-  g-formula/AIPW family, Z-estimands, policy interventions, mediation, off-policy values, and
-  formulas of your own built from means and conditional means (the kind `expression`; the ATT and
+  Both give the same kind of spec. It covers, among others, moments and smooth functions of them, the
+  g-formula/AIPW family, Z-estimands, hazard ratios, policy interventions, interventional mediation
+  effects, off-policy values, and formulas of your own built from means and conditional means (the kind `expression`; the ATT and
   the risk ratio are [examples](docs/causal-examples.md)), on nonparametric, restricted or factorized
   models ([survey](docs/estimand-corpus.md), [structural classes](docs/structural-classes.md)).
-- **Output.** A candidate EIF, two independent numerical falsification layers and, where an
-  encoded route applies, a Lean theorem ([proof routes](docs/formal-verification.md#proof-routes)).
+- **Output.** A candidate EIF, one or two independent numerical tests (the report says which ran) and, where a
+  proof route exists, a Lean theorem ([proof routes](docs/formal-verification.md#proof-routes)).
   A measured table of 15 evaluation instances (one declared estimand on one declared model each) is in
   [docs/capability.md](docs/capability.md).
-- **Refused.** Unsupported inputs are rejected with a reason (exit 2); an estimand without an
-  encoded route gets numerical evidence and no Lean certificate ([blockers](docs/estimand-corpus.md#3-blocked-with-a-named-cause)).
+- **Refused.** Unsupported inputs are rejected with a reason (exit 2; [known gaps](docs/estimand-corpus.md#3-blocked-with-a-named-cause)).
+  An estimand without a proof route gets numerical evidence and no Lean certificate.
 
 ## How to read a verdict
 
+These are the exit codes of `derive-report` and `demo`; `lean-assist` has [its own](docs/lean-assist.md#exit-codes).
+
 | Exit | Verdict | In plain words |
 |---|---|---|
-| 0 | `FORMALLY_VERIFIED` | Lean accepted the certificate (no `sorryAx`) and the numerical layers agree |
+| 0 | `FORMALLY_VERIFIED` | Lean accepted the certificate (no `sorryAx`) and every numerical test that ran passed |
 | 10 | `NUMERICALLY_VERIFIED_ONLY` | numerical evidence, no certificate: `--no-formal`, or no proof route exists for this spec |
 | 11 | `FORMAL_VERIFICATION_UNSUPPORTED` | no route and no numerical corroboration; `derive-report` withholds such a candidate and exits 24 (`REQUIRED_CHECKS_INCOMPLETE`) instead |
 | 12 | partial certificate (`derive-report`) / `CONDITIONAL_CERTIFICATE` (`solve`, `execute-request`) | `derive-report`: the kernel accepted an artifact that certifies nothing (`certification_basis` `NONE`); `solve` / `execute-request`: certified relative to a declared tangent space |
