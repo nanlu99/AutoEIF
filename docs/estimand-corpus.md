@@ -96,8 +96,8 @@ Test: `tests/test_ratio_of_polynomials.py`.
 
 | Name | Ψ(P) | Input kind |
 |---|---|---|
-| MAR mean | `E_Z[E[Y | R=1, Z]]` | `mar_mean` |
-| Potential-outcome mean | `Ψ_a = E_Z[E[Y | X=a, Z]]` | `potential_outcome_mean` |
+| MAR mean | `E_Z[E[Y \| R=1, Z]]` | `mar_mean` |
+| Potential-outcome mean | `Ψ_a = E_Z[E[Y \| X=a, Z]]` | `potential_outcome_mean` |
 | Average treatment effect | `Ψ_1 − Ψ_0` | `ate` |
 
 With `π_a(Z) = P(X=a|Z)` and `m_a(Z) = E[Y|X=a,Z]`,
@@ -299,8 +299,8 @@ is `NUMERICALLY_VERIFIED_ONLY`.
 
 | Estimand | Ψ(P) | Reference | Blocker |
 |---|---|---|---|
-| Partially-linear coefficient (ratio of the expected conditional covariance to `E[Var(X|Z)]`) | `Ψ/E[Var(X|Z)]` | Robinson (1988), *Econometrica* 56(4); Chernozhukov et al. (2018), *Econometrics Journal* 21(1) | No typed-input kind. The numerator, the expected conditional covariance `E[(Y−E[Y|Z])(X−E[X|Z])]`, is reachable through the `expression` grammar (§2.4); the ratio with `E[Var(X|Z)]` has not been run |
-| Average derivative | `E[w(X,Z)·∂_x E[Y|X,Z]]` | Powell, Stock & Stoker (1989), *Econometrica* 57(6) | Conditional-expectation atom and density as a nuisance: needs the integration-by-parts sift at the IR level |
+| Partially-linear coefficient (ratio of the expected conditional covariance to `E[Var(X\|Z)]`) | `Ψ/E[Var(X\|Z)]` | Robinson (1988), *Econometrica* 56(4); Chernozhukov et al. (2018), *Econometrics Journal* 21(1) | No typed-input kind. The numerator, the expected conditional covariance `E[(Y−E[Y\|Z])(X−E[X\|Z])]`, is reachable through the `expression` grammar (§2.4); the ratio with `E[Var(X\|Z)]` has not been run |
+| Average derivative | `E[w(X,Z)·∂_x E[Y\|X,Z]]` | Powell, Stock & Stoker (1989), *Econometrica* 57(6) | Conditional-expectation atom and density as a nuisance: needs the integration-by-parts sift at the IR level |
 | Quantile treatment effect; covariate-adjusted quantiles | quantile of `E_Z[F_{Y\|A=a,Z}(·)]` | Firpo (2007), *Econometrica* 75(1) | Conditional-expectation atom and implicit parameters with a nuisance inside the score: the counterfactual CDF is an AIPW functional of a conditional mean, and the score grammar does not carry a nuisance inside `U`. The *unconditional* quantile is supported as an `estimating_equation` (§1.4), certified relative to the compiled derivative |
 | Integrated squared density | `∫ f²` | Bickel & Ritov (1988), *Sankhyā* A 50 | Density as a first-class nuisance |
 | Entropy, KL divergence | `−∫ f log f` | — | Density as a first-class nuisance, and a `log` atom |
