@@ -35,10 +35,10 @@ only if Lean certifies it; see [LLM assistance](docs/llm-assistance.md).
 
 ## Try it in the browser
 
-**[AutoEIF on Hugging Face](https://huggingface.co/spaces/nlu99/AutoEIF)** is a free web version. Paste an
-estimand in TeX or English: an open model turns it into a spec, you confirm the spec, and AutoEIF derives
-the EIF, tests it numerically and, where a proof route exists, proves it in Lean. For the average
-treatment effect (the page's **ATE** button), the input
+**[AutoEIF on Hugging Face](https://huggingface.co/spaces/nlu99/AutoEIF)** is a free web version with AutoEIF, Lean
+and an open language model built in. Paste an estimand in TeX or English: the model turns it into a spec, you
+confirm the spec, and AutoEIF derives the EIF, tests it numerically and, where a proof route exists, proves it in
+Lean. For the average treatment effect (the page's **ATE** button), the input
 
 ```tex
 $\Psi(P) = E\big[E[Y \mid A=1, W] - E[Y \mid A=0, W]\big]$,
@@ -51,9 +51,10 @@ gives the AIPW influence function and, about a minute later, the theorem that Le
 
 ![The theorem on the web page, headed "Proved in Lean". Let P be a distribution of (Y, A, W) with P(A=a | W) at least ε > 0 for a = 1, 0, finite first moment of Y and finite second moment of φ. Then φ(Y, A, W) = 1{A=1}/π_1(W) {Y − m_1(W)} − 1{A=0}/π_0(W) {Y − m_0(W)} + m_1(W) − m_0(W) − Ψ(P) is the efficient influence function of Ψ(P) = E[E[Y | A=1, W] − E[Y | A=0, W]]. That is, φ has mean zero, and along the paths dP_t = (1 + t g) dP with g bounded and mean zero, Ψ is pathwise differentiable at P with derivative E_P[φ g] at t = 0. These g are dense in the tangent space of the nonparametric model. Lean accepted the complete proof after 59 seconds.](docs/_static/web_ate_lean.png)
 
-The page shows ten examples, each with an end-to-end Lean proof, and you can type your own question: see
-[all supported estimands](docs/estimand-corpus.md#1-supported-estimands). Each answer says what Lean proved. Where it
-rests on the numerical checks, a language model can try to write the proof on your own computer, and Lean checks it:
+The page shows ten examples, each with an end-to-end Lean proof. They are only examples: AutoEIF also takes ratios,
+quantiles, hazard ratios, policy values and formulas of your own, and the [estimand survey](docs/estimand-corpus.md)
+has more from the literature. Each answer says what Lean proved. For many targets whose proof is still open, a
+stronger language model can try to write it on your own computer, and Lean checks it:
 [install AutoEIF and Lean](docs/getting-started.md#install), then
 [connect the model through its API](docs/lean-assist.md#running-it).
 
@@ -90,8 +91,8 @@ certificate. `Y_star` is the observation at which φ is evaluated, so φ = (Y �
 
 **Ask your own question.** You can describe it in English or write the spec yourself.
 
-*In English (optional, needs an LLM provider of your own).* `autoeif translate` turns a
-description into a spec and shows you what it understood; nothing runs until you confirm
+*In English (optional, needs an LLM provider of your own; the web page above has a model built in).*
+`autoeif translate` turns a description into a spec and shows you what it understood; nothing runs until you confirm
 it. `autoeif derive-report --ask "…"` does both steps in one command. See
 [natural-language input](docs/natural-language-input.md).
 
@@ -118,14 +119,14 @@ after treatment):
 autoeif derive-report --spec my_spec.json --out-dir out --no-formal   # exit 10, φ = Y_star - Z_star - Expectation(Y) + Expectation(Z)
 ```
 
-`autoeif list` prints the estimand kinds the installed package accepts, `autoeif
-explain-input --grammar` the fields of each kind, and `autoeif explain-spec --spec my_spec.json`
+`autoeif list` prints the estimand kinds the installed package accepts (the kind `expression` takes a formula of
+your own), `autoeif explain-input --grammar` the fields of each kind, and `autoeif explain-spec --spec my_spec.json`
 a plain-English reading of your spec. [Getting started](docs/getting-started.md) continues
 from here; [causal examples](docs/causal-examples.md) has copyable specs (ATT, ATE with a
 known propensity, risk ratios, mediation, policy interventions, dynamic regimes).
 
-**Full certification with Lean.** A run without `--no-formal` needs the pinned Lean
-toolchain plus StatLean, built once without sudo (about 9 GB of disk and about an hour;
+**Full certification with Lean.** The web page above has Lean ready to use. On your own computer, a run without
+`--no-formal` needs the pinned Lean toolchain plus StatLean, built once without sudo (about 9 GB of disk and about an hour;
 see [`lean/README.md`](lean/README.md)):
 
 ```bash
@@ -210,10 +211,11 @@ A thinking model needs `"max_output_tokens": 24000` in `config`. The complete fi
 - **Input, two ways.** Write a typed JSON spec (or use the Python DSL), or describe the problem
   in English and let an LLM of your choice translate it into a spec that you confirm
   (`autoeif translate`, `derive-report --ask`; [details](docs/natural-language-input.md)).
-  Both give the same kind of spec: moments and smooth functions of them, the
-  g-formula/AIPW family, Z-estimands, policy interventions, mediation and off-policy values,
-  on nonparametric, restricted or factorized models ([corpus](docs/estimand-corpus.md),
-  [structural classes](docs/structural-classes.md)).
+  Both give the same kind of spec. It covers moments and smooth functions of them, the
+  g-formula/AIPW family, Z-estimands, policy interventions, mediation, off-policy values, and
+  formulas of your own built from means and conditional means (the kind `expression`; the ATT and
+  the risk ratio are [examples](docs/causal-examples.md)), on nonparametric, restricted or factorized
+  models ([survey](docs/estimand-corpus.md), [structural classes](docs/structural-classes.md)).
 - **Output.** A candidate EIF, two independent numerical falsification layers and, where an
   encoded route applies, a Lean theorem ([proof routes](docs/formal-verification.md#proof-routes)).
   A measured table of 15 evaluation instances (one declared estimand on one declared model each) is in
