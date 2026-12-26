@@ -454,7 +454,7 @@ def _reachable_roots(program: TargetProgram) -> tuple[Node, ...]:
 
 
 def _evaluate_target_result(
-    program: TargetProgram, law: FiniteLaw, *, max_steps: int = 100_000,
+    program: TargetProgram, law: FiniteLaw, *, max_steps: int = 1_000_000,
     root_width: Fraction = Fraction(1, 2**128), probe_roots: bool = True,
 ) -> TargetEvaluation | MatrixTargetEvaluation:
     """Evaluate target syntax under current P with exact sums and enclosures.
@@ -833,7 +833,7 @@ def _evaluate_target_result(
 
 
 def evaluate_target_result(
-    program: TargetProgram, law: FiniteLaw, *, max_steps: int = 100_000,
+    program: TargetProgram, law: FiniteLaw, *, max_steps: int = 1_000_000,
     root_width: Fraction = Fraction(1, 2**128), probe_roots: bool = True,
 ) -> TargetEvaluation:
     """Evaluate a scalar target, including a scalar matrix composition.
@@ -849,7 +849,7 @@ def evaluate_target_result(
 
 
 def evaluate_matrix_target_result(
-    program: TargetProgram, law: FiniteLaw, *, max_steps: int = 100_000,
+    program: TargetProgram, law: FiniteLaw, *, max_steps: int = 1_000_000,
     root_width: Fraction = Fraction(1, 2**128), probe_roots: bool = True,
 ) -> MatrixTargetEvaluation:
     """Independently evaluate the original fixed-shape matrix target syntax."""
@@ -861,7 +861,7 @@ def evaluate_matrix_target_result(
 
 
 def evaluate_target(
-    program: TargetProgram, law: FiniteLaw, *, max_steps: int = 100_000,
+    program: TargetProgram, law: FiniteLaw, *, max_steps: int = 1_000_000,
 ) -> Fraction:
     """The exact target value; raises when the value is only enclosed.
 

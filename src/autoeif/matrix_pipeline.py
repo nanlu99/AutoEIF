@@ -73,7 +73,7 @@ __all__ = ["MatrixPipelineResult", "run_matrix", "replay_matrix_report"]
 _TOL = Fraction(1, 10**6)
 _STEPS = tuple(Fraction(1, denominator) for denominator in (1000, 2000, 4000, 8000))
 _ROOT_WIDTH = Fraction(1, 2**128)
-_TARGET_WORK = 100_000
+_TARGET_WORK = 1_000_000
 _FORMAL = {"status": "UNSUPPORTED", "reason": "No joint matrix Lean theorem is supplied."}
 _ASSURANCES = {"matrix_efficiency_established": False, "clt_established": False,
                "confidence_interval_validity_established": False}
