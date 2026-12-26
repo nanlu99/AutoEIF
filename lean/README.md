@@ -26,7 +26,7 @@ dependencies.
 ## Build setup
 
 `scripts/setup_lean.sh` builds this environment into a directory you choose
-(no sudo). Budget about 9 GB of disk (about 138,000 files) and about an hour: measured 59 minutes on 8 cores, of which about 14 minutes were the Mathlib cache step below. It installs elan and the exact toolchain, clones
+(no sudo). It runs on Linux and macOS. Budget about 10 GB of disk (about 138,000 files) and up to an hour: measured 59 minutes on 8 cores under Linux, of which about 14 minutes were the Mathlib cache step below, and 3 minutes on a Mac (M4 Pro, 12 cores, macOS 27.2). It installs elan and the exact toolchain, clones
 StatLean at the pinned commit, fetches Mathlib and the other Lake dependencies
 at the revisions in StatLean's `lake-manifest.json`, downloads prebuilt Mathlib
 oleans (`lake exe cache get`; where that prebuilt binary cannot run, e.g. RHEL 8 / glibc 2.28, the script runs the cache program in the Lean interpreter instead, which is slower but needs nothing from you; only if that fails does it build Mathlib from source, which takes much longer; the log line `mathlib cache: ok|ok-interpreted|failed` says which happened), and builds only

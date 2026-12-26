@@ -5,7 +5,8 @@
 #
 # Into PREFIX (created if missing; no sudo, nothing written outside it except
 # when an existing `elan` on PATH is reused, which installs the toolchain into
-# that elan's own home) this script
+# that elan's own home, and except the files Mathlib downloads, 0.4 GB, which it
+# keeps in ~/.cache/mathlib or in MATHLIB_CACHE_DIR if set) this script
 #
 #   1. installs elan (pinned release, checksum verified) unless one is on PATH,
 #      and the exact toolchain leanprover/lean4:v4.29.1, checking its version,
@@ -50,7 +51,7 @@ ELAN_SHA256_ARM64_MACOS="168e74a381e01c4d6d322f04dc72ab08fec416cbfb3aaa7805f2092
 ELAN_SHA256_X86_64_MACOS="bc2d0b6e303237480fe03080469f758748775a3f84d84c979e6ecce0517f425e"
 OWNER_MARKER=".autoeif-setup-owned"
 
-usage() { sed -n '2,32p' "$0"; exit 2; }
+usage() { sed -n '2,33p' "$0"; exit 2; }
 [ $# -eq 1 ] || usage
 case "$1" in -h|--help) usage ;; esac
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
