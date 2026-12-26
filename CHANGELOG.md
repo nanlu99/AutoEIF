@@ -13,6 +13,12 @@ See `docs/versioning.md` for what is and is not part of the public interface.
   specification. The translation prompt is `v8`, and `v7` stays selectable with `--prompt-version`. The partially linear
   model as a restriction on `P` is still out of scope.
 
+### Breaking changes
+
+- **Estimation helpers removed.** `confidence_interval`, `bootstrap_ci`, `point_estimate` and `cross_fit`, also as methods of `EIFResult`,
+  are gone, and so is the module `autoeif.inference`: the package ends at the influence function. `evaluate` and `to_python` stay, and
+  so does the `estimator.py` in a proof bundle.
+
 ## [0.5.1-beta] - 2026-12-23
 
 First public release (package version `0.5.1`).

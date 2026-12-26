@@ -67,7 +67,7 @@ EIF identification to ordinary calculus.
    iteration once auto-recognise has lifted the matching integrals.
 
 The result is packaged as an {class}`autoeif.EIFResult` which exposes
-`to_latex()`, `to_python()`, `evaluate()`, and the inference helpers.
+`to_latex()`, `to_python()` and `evaluate()`.
 
 ## Why this approach
 

@@ -12,6 +12,5 @@ dsl
 result
 identities
 tangent
-inference
 pipeline
 ```
