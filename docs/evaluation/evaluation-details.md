@@ -41,17 +41,17 @@ Of 160 constructed incorrect controls, 141 are converted to internal expressions
 
 ## Literature formula comparisons
 
-Formula comparison is distinct from certificate acceptance (35 of the 40 cases are certified). Exact matches allow notation alignment; equivalent forms additionally use declared identities. Refusal records the expected behavior of the formula-comparison implementation. Both Cox references use the coefficient scale. Of 34 matching formulas, 32 also pass numerical comparison; the continuous reference-population mean and continuous shift have symbolic evidence only.
+Formula comparison is distinct from certificate acceptance (35 of the 40 cases are certified). Exact matches allow notation alignment; equivalent forms additionally use declared identities. Refusal records the expected behavior of the formula-comparison implementation. Both Cox references use the coefficient scale. Of 35 matching formulas, 33 also pass numerical comparison; the continuous reference-population mean and continuous shift have symbolic evidence only.
 
 | Literature family | Exact match | Equivalent | Refusal |
 |---|---:|---:|---:|
-| Moments, missing data, causal means, restricted models | 14 | 0 | 1 |
+| Moments, missing data, causal means, restricted models | 15 | 0 | 0 |
 | Deductive-derivation examples and counterexamples | 4 | 0 | 3 |
 | Cox score root and score operator | 2 | 0 | 0 |
 | Incremental propensity interventions | 2 | 1 | 0 |
 | Modified policies, mediation, continuous treatment | 3 | 3 | 2 |
 | Bandit and sequential off-policy values | 5 | 0 | 0 |
-| Total | 30 | 4 | 6 |
+| Total | 31 | 4 | 5 |
 
 ## Derivative replacement: full outcome partition
 
