@@ -10,6 +10,7 @@ check is missing, the candidate is withheld and no positive verdict is issued.
 ![python 3.10–3.12](https://img.shields.io/badge/python-3.10%E2%80%933.12-blue.svg)
 [![Lean v4.29.1](https://img.shields.io/badge/Lean-v4.29.1-informational.svg)](lean-toolchain)
 ![status: beta](https://img.shields.io/badge/status-beta-orange.svg)
+[![Try it in the browser](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-try%20it%20in%20the%20browser-yellow.svg)](https://huggingface.co/spaces/nlu99/AutoEIF)
 
 ![AutoEIF workflow in four bands. The user's problem enters as a specification (JSON or Python) or as a plain-language description that an LLM translates into a specification and the user confirms. Five modules run in order: M1 Read the problem, M2 Differentiate, M3 Use the model (dashed: it projects onto the score space only for restricted models), M4 Check (a numerical test and a Lean proof with a core certificate and a target-derivative proof) and M5 Decide and report (the final gate). Between the modules the artifacts are the Specification, the Derivative L and D_P, the Score space T_P and Candidate EIF ϕ_cand, and the Evidence. Optional LLM assistance (rewrite the problem, propose ϕ_cand, write the Lean proof) is tried if the user turns it on and kept if Lean certifies the result; see docs/llm-assistance.md.](docs/_static/architecture.svg)
 
@@ -31,6 +32,27 @@ only if Lean certifies it; see [LLM assistance](docs/llm-assistance.md).
 > - **T**, the tangent space: the score directions the model allows; the EIF must lie in it (all mean-zero functions for a nonparametric model, fewer for a restricted one).
 > - **Certificate**: a Lean theorem, accepted by the Lean kernel, that φ has mean zero, lies in T and represents the functional produced by the differentiation step; the target-derivative certificate, where obtained, also proves that this functional is the derivative of Ψ along bounded-score affine paths.
 > - **Fail-closed**: a check that is missing or did not finish is never reported as a pass; the candidate is withheld instead.
+
+## Try it in the browser
+
+**[AutoEIF on Hugging Face](https://huggingface.co/spaces/nlu99/AutoEIF)** is a free web version. Paste an
+estimand in TeX or English: an open model turns it into a spec, you confirm the spec, and AutoEIF derives
+the EIF, tests it numerically and, where a proof route exists, proves it in Lean. For the average
+treatment effect (the page's **ATE** button), the input
+
+```tex
+$\Psi(P) = E\big[E[Y \mid A=1, W] - E[Y \mid A=0, W]\big]$,
+where $Y$ is the outcome, $A \in \{0,1\}$ the treatment, $W$ covariates.
+Nonparametric model, i.i.d. data.
+```
+
+gives the AIPW influence function and, about a minute later, the theorem that Lean proved:
+
+![The web page's answer for the average treatment effect. First the efficient influence function φ in AIPW form, with the outcome regression and the propensity score explained. Then: numerical checks passed, φ matches the numerical derivative of Ψ for 3 discrete example distributions in 93 directions, in exact arithmetic. Then: proved in Lean, with the theorem. Let P be a distribution of (Y, A, W) with P(A=a | W) at least ε > 0 for a = 1, 0, finite first moment of Y and finite second moment of φ. Along the paths dP_t = (1 + t g) dP with g bounded and mean zero, Ψ is pathwise differentiable at P and φ is its efficient influence function: φ has mean zero, and the derivative of Ψ(P_t) at t = 0 equals E_P[φ g] for every such g. These g are dense in the tangent space of the nonparametric model.](docs/_static/web_ate_lean.png)
+
+The page has 42 examples, from difference in differences and quantiles to mediation, the Cox model and
+off-policy evaluation; 27 of them come with a Lean proof. The model runs on the page's own server and reads
+a typed question in a few seconds.
 
 ## Quickstart
 
