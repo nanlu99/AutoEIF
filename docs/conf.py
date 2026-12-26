@@ -47,6 +47,10 @@ myst_enable_extensions = [
     "colon_fence",
 ]
 
+# A ```math block is a displayed formula here, as it is on GitHub. (Inside $$ ... $$ GitHub reads
+# \, \{ and \| as Markdown and drops the backslash.)
+myst_fence_as_directive = ["math"]
+
 source_suffix = {
     ".md": "markdown",
     ".rst": "restructuredtext",

@@ -62,9 +62,9 @@ its own verdict string says so; §8 records what it emits.
 ## 2. The observation and the targets as coded
 
 $O=(L,A,Y)$, with $L$ discrete on the two fixture levels
-$\mathcal{L}=\{0,1\}$, $A\in\mathbb{R}$ the continuous exposure/dose, and
+$\mathcal{L}=\lbrace0,1\rbrace$, $A\in\mathbb{R}$ the continuous exposure/dose, and
 $Y\in\mathbb{R}$. Write $f_{A,L}(a,l)$ for the joint exposure-covariate density
-against (Lebesgue $\times$ counting), $p_L(l)=\int f_{A,L}(a,l)\,da$,
+against (Lebesgue $\times$ counting), $p_L(l)=\int f_{A,L}(a,l)\thinspace da$,
 $g(a\mid l)=f_{A,L}(a,l)/p_L(l)$, $g_A=\sum_l f_{A,L}(\cdot,l)$ for the
 marginal exposure density, and $m_P(a,l)=E_P[Y\mid A=a,L=l]$. Let $c$ be the
 threshold / dose level.
@@ -84,17 +84,17 @@ inputs are pinned by alpha hash in
 `tests/test_continuous_nonregularity_point_evaluation.py`. The evidence files key
 their entries by these corpus ids (`psi05`, `E05_*` for $\Psi_{\mathrm{thr}}$;
 `psi07`, `E07_*` for $\Psi_{\mathrm{pt}}$). Transcribing the inputs literally,
-with $m(a,l)=\int y f(y,a,l)\,dy \big/ \int f(y,a,l)\,dy$ and
-$f_{A,L}(a,l)=\int f(y,a,l)\,dy$ as coded:
+with $m(a,l)=\int y f(y,a,l)\thinspace dy \big/ \int f(y,a,l)\thinspace dy$ and
+$f_{A,L}(a,l)=\int f(y,a,l)\thinspace dy$ as coded:
 
-$$
+```math
 \Psi_{\mathrm{thr}}(P)=\underbrace{\sum_{l}\int m_P(a,l)\,f_{A,L}(a,l)\,\mathbf{1}\{a\le c\}\,da}_{\text{smooth part}}
 \;+\;\underbrace{\sum_{l} m_P(c,l)\,P(A>c,\,L=l)}_{\text{point-evaluation part}},
-$$
+```
 
-$$
+```math
 \Psi_{\mathrm{pt}}(P)=\sum_{l} m_P(c,l)\,p_L(l).
-$$
+```
 
 Both evaluate the outcome regression at the single point $a=c$. In
 $\Psi_{\mathrm{thr}}$ that evaluation carries the coefficient
@@ -104,13 +104,13 @@ the two theorems below.**
 
 ## 3. Two models
 
-**$\mathcal{M}_{\mathrm{ae}}$ (unrestricted).** All laws of $O$ dominated by
-(counting $\times$ Lebesgue$^2$) with $p_L(l)>0$ for $l\in\mathcal{L}$,
+**$\mathcal M_{\mathrm{ae}}$ (unrestricted).** All laws of $O$ dominated by
+(counting $\times$ Lebesgue²) with $p_L(l)>0$ for $l\in\mathcal{L}$,
 $A\mid L=l$ absolutely continuous, and $E_P[Y^2]<\infty$. No condition is placed
 on the *version* of $m_P$.
 
-**$\mathcal{M}_{\mathrm{cont}}$ (the model in which the targets are
-functionals).** The sub-collection of $\mathcal{M}_{\mathrm{ae}}$ satisfying,
+**$\mathcal M_{\mathrm{cont}}$ (the model in which the targets are
+functionals).** The sub-collection of $\mathcal M_{\mathrm{ae}}$ satisfying,
 for some $\eta>0$ with $N=(c-\eta,c+\eta)$ and every $l\in\mathcal{L}$:
 
 - **(M1) support:** $p_L(l)>0$;
@@ -128,12 +128,12 @@ for some $\eta>0$ with $N=(c-\eta,c+\eta)$ and every $l\in\mathcal{L}$:
   quadratic mean at $\beta=0$ with a remainder $O(\beta^4)$ uniform over
   $a\in N,\ l\in\mathcal{L}$.
 
-$\mathcal{M}^-_{\mathrm{cont}}$ is the variant in which $N$ is replaced by the
+$\mathcal M_{\mathrm{cont}}^-$ is the variant in which $N$ is replaced by the
 one-sided neighbourhood $N^-=(c-\eta,c]$ in the continuity and positivity
 requirements of (M2) and in (M4); the bound $\sup_N g(\cdot\mid l)<\infty$ of
 (M2) and condition (M5) are kept on the two-sided $N$ wherever
-$g(\cdot\mid l)>0$. Every law of $\mathcal{M}_{\mathrm{cont}}$ belongs to
-$\mathcal{M}^-_{\mathrm{cont}}$.
+$g(\cdot\mid l)>0$. Every law of $\mathcal M_{\mathrm{cont}}$ belongs to
+$\mathcal M_{\mathrm{cont}}^-$.
 
 *Convention.* From §5 onward, continuity and positivity on $N$ are read on $N^-$
 in the one-sided model, while every supremum over $N$ and the constants of (M5)
@@ -144,32 +144,32 @@ upper-bounded away, $b_h(c)=h^{-1/2}$ and the coefficient $\kappa$, are
 unaffected.
 
 **Why (M4) makes the targets functionals.** Under (M2), $g(\cdot\mid l)>0$ on
-$N$, so "$P$-a.e. on $N$" and "Lebesgue-a.e. on $N$" coincide there. Two
+$N$, so $P$-a.e. on $N$ and Lebesgue-a.e. on $N$ coincide there. Two
 versions of $m_P(\cdot,l)$ continuous on $N$ that agree Lebesgue-a.e. on $N$
 agree at every point of $N$, $c$ included. Hence $m_P(c,l)$ is determined by
 $P$ and $\Psi_{\mathrm{thr}},\Psi_{\mathrm{pt}}$ are well defined on
-$\mathcal{M}_{\mathrm{cont}}$. The same holds on $\mathcal{M}^-_{\mathrm{cont}}$
+$\mathcal M_{\mathrm{cont}}$. The same holds on $\mathcal M_{\mathrm{cont}}^-$
 because $c$ is a limit point of $N^-$, so
 $m_P(c,l)=\lim_{a\uparrow c}m_P(a,l)$ is forced. Conditional means off the
 support of $A$ may be assigned arbitrarily; the density-weighted integrands
 there are defined to be $0$, so the coded ratios are not literal $0/0$.
 
-## 4. (S1): both targets fail to be functionals on $\mathcal{M}_{\mathrm{ae}}$
+## 4. (S1): both targets fail to be functionals on $\mathcal M_{\mathrm{ae}}$
 
 **Proposition 1 (non-identification; $\Psi_{\mathrm{pt}}$ and the
 point-evaluation part of $\Psi_{\mathrm{thr}}$).** Let
-$P\in\mathcal{M}_{\mathrm{ae}}$ and let $\kappa_0=\sum_l p_L(l)>0$ for
+$P\in\mathcal M_{\mathrm{ae}}$ and let $\kappa_0=\sum_l p_L(l)>0$ for
 $\Psi_{\mathrm{pt}}$, respectively $\kappa=P(A>c)$ for $\Psi_{\mathrm{thr}}$. If
 the relevant coefficient is nonzero, then for every $v\in\mathbb{R}$ there is an
 admissible version of $m_P$ under which the coded expression takes the value
 $v$. Hence neither coded expression defines a function of $P$ on
-$\mathcal{M}_{\mathrm{ae}}$.
+$\mathcal M_{\mathrm{ae}}$.
 
-*Proof.* $A\mid L=l$ is absolutely continuous, so $P(A=c)=0$ and $\{A=c\}$ is
+*Proof.* $A\mid L=l$ is absolutely continuous, so $P(A=c)=0$ and $\lbrace A=c\rbrace$ is
 $P$-null. If $m$ is a version of $E_P[Y\mid A,L]$ then so is $\tilde m$ with
 $\tilde m(a,l)=m(a,l)$ for $a\ne c$ and $\tilde m(c,l)=\lambda_l$ for arbitrary
 $\lambda_l\in\mathbb{R}$: the defining identity
-$E[Y\mathbf{1}_B]=E[\tilde m(A,L)\mathbf{1}_B]$ is unaffected by a change on a
+$E[Y\mathbf 1_B]=E[\tilde m(A,L)\mathbf 1_B]$ is unaffected by a change on a
 null set. The coded $\Psi_{\mathrm{pt}}$ then equals
 $\sum_l\lambda_l p_L(l)$ and the coded $\Psi_{\mathrm{thr}}$ changes by
 $\sum_l(\lambda_l-m(c,l))P(A>c,L=l)$; since the coefficients are nonzero, both
@@ -177,9 +177,9 @@ range over all of $\mathbb{R}$. The smooth part of $\Psi_{\mathrm{thr}}$ is
 unchanged, being an integral. $\square$
 
 This is (S1), and it is the *only* statement available in
-$\mathcal{M}_{\mathrm{ae}}$. It is not a nonregularity result: there is nothing
+$\mathcal M_{\mathrm{ae}}$. It is not a nonregularity result: there is nothing
 to differentiate. Everything below therefore works in
-$\mathcal{M}_{\mathrm{cont}}$, where Proposition 1 does not apply because (M4)
+$\mathcal M_{\mathrm{cont}}$, where Proposition 1 does not apply because (M4)
 removes exactly the freedom it exploits.
 
 ## 5. The submodel family, with every step executed
@@ -189,61 +189,61 @@ in the declared model, quadratic-mean differentiability, normalisation of the
 scores, the target along the path, and every limit step. Each is discharged
 below.
 
-Fix $P\in\mathcal{M}_{\mathrm{cont}}$ (resp. $\mathcal{M}^-_{\mathrm{cont}}$), let
+Fix $P\in\mathcal M_{\mathrm{cont}}$ (resp. $\mathcal M_{\mathrm{cont}}^-$), let
 
-$$
+```math
 K(u)=(1-u^2)^2\,\mathbf{1}\{|u|\le1\},\qquad
 b_h(a)=h^{-1/2}K\!\left(\frac{a-c}{h}\right),\qquad 0<h<\eta ,
-$$
+```
 
 and define $P_{t,h}$ by leaving the law of $(A,L)$ fixed and shifting the
 outcome conditional:
 
-$$
+```math
 f^{(t,h)}_{Y\mid A,L}(y\mid a,l)=f_{Y\mid A,L}\big(y-t\,b_h(a)\,\big|\,a,l\big),
 \qquad |t|<1 .
-$$
+```
 
 **(i) Model membership.** $K$ and $K'$ both vanish at $u=\pm1$, so
 $b_h\in C^1(\mathbb{R})$ with $\operatorname{supp}b_h=[c-h,c+h]\subset N$
-(because $h<\eta$), and $\|b_h\|_\infty=b_h(c)=h^{-1/2}<\infty$. The law of $(A,L)$ is untouched, so
+(because $h<\eta$), and $\lVert b_h\rVert_\infty=b_h(c)=h^{-1/2}<\infty$. The law of $(A,L)$ is untouched, so
 (M1), (M2) hold verbatim. The shift is a pure location shift, so
 
-$$
+```math
 m_{t,h}(a,l)=m_P(a,l)+t\,b_h(a)
 \tag{*}
-$$
+```
 
 *exactly*, which is continuous on $N$ (resp. $N^-$), so (M4) holds; and
-$E_{t,h}[Y^2]\le 2E_P[Y^2]+2\|b_h\|_\infty^2<\infty$, so (M3) holds. (M5) is
+$E_{t,h}[Y^2]\le 2E_P[Y^2]+2\lVert b_h\rVert_\infty^2<\infty$, so (M3) holds. (M5) is
 invariant under a location shift by a bounded function. Hence
-$P_{t,h}\in\mathcal{M}_{\mathrm{cont}}$ (resp. $\mathcal{M}^-_{\mathrm{cont}}$)
+$P_{t,h}\in\mathcal M_{\mathrm{cont}}$ (resp. $\mathcal M_{\mathrm{cont}}^-$)
 for every $|t|<1$ and every $0<h<\eta$. *Obligation "membership in the declared model": discharged.*
 
-**(ii) QMD of each fixed-$h$ submodel.** Write $\beta=t\,b_h(a)$ and let
+**(ii) QMD of each submodel with $h$ fixed.** Write $\beta=t\thinspace b_h(a)$ and let
 
-$$
+```math
 G(\beta)=\Big\|\sqrt{f(\cdot-\beta\mid a,l)}-\sqrt{f(\cdot\mid a,l)}
 -\tfrac{\beta}{2}\,\ell(\cdot\mid a,l)\sqrt{f(\cdot\mid a,l)}\Big\|^2_{L^2(dy)}
-$$
+```
 
 be the univariate location remainder. By (M5), $G(\beta)\le C\beta^4$ uniformly
 on $N\times\mathcal{L}$ for $|\beta|\le1$. Since only the $Y$-conditional moves,
 
-$$
+```math
 \Big\|\sqrt{p_{t,h}}-\sqrt{p_0}-\tfrac{t}{2}\,s_h\sqrt{p_0}\Big\|^2_{L^2(\mu)}
 =E_P\big[G\big(t\,b_h(A)\big)\big]
 \le C\,t^4\,E_P\big[b_h(A)^4\big]
 = O(t^4)=o(t^2)
-$$
+```
 
 for each *fixed* $h$, because
-$E_P[b_h(A)^4]=h^{-1}\int K^4(u)\,g_A(c+hu)\,du<\infty$. So $P_{t,h}$ is QMD at
+$E_P[b_h(A)^4]=h^{-1}\int K^4(u)\thinspace g_A(c+hu)\thinspace du<\infty$. So $P_{t,h}$ is QMD at
 $t=0$ with score
 
-$$
+```math
 s_h(O)=b_h(A)\,\ell(Y\mid A,L),\qquad E_P[s_h]=0 ,
-$$
+```
 
 the mean-zero property following from $E[\ell(Y\mid a,l)\mid A=a,L=l]=0$. No
 uniformity in $h$ is claimed or needed: QMD is required of each submodel
@@ -253,12 +253,12 @@ separately, while it is the *score norms* that must be uniform, and they are
 *The Gaussian instance, in closed form.* If $Y\mid A=a,L=l\sim N(m_P(a,l),1)$
 then $\ell(y\mid a,l)=y-m_P(a,l)$, $I\equiv1$, and $G$ is computable exactly
 from $\int\sqrt{\varphi_\beta\varphi_0}=e^{-\beta^2/8}$ and
-$\int\tfrac{\beta}{2}\,\varepsilon\sqrt{\varphi_0\varphi_\beta}=\tfrac{\beta^2}{4}e^{-\beta^2/8}$:
+$\int\tfrac{\beta}{2}\thinspace\varepsilon\sqrt{\varphi_0\varphi_\beta}=\tfrac{\beta^2}{4}e^{-\beta^2/8}$:
 
-$$
+```math
 G(\beta)=2+\frac{\beta^2}{4}-2e^{-\beta^2/8}-\frac{\beta^2}{2}e^{-\beta^2/8}
 =\frac{3}{64}\beta^4-\frac{5}{1536}\beta^6+O(\beta^8),
-$$
+```
 
 and $\sup_{0<|\beta|\le1}G(\beta)/\beta^4=3/64$. So (M5) holds with $C=3/64$.
 The $\beta^2$ terms cancel identically; that cancellation *is* quadratic mean
@@ -266,39 +266,39 @@ differentiability, and it is why the standard assertion is in fact true here.
 
 **(iii) Normalisation of the scores.**
 
-$$
+```math
 \|s_h\|_{L^2(P)}^2=E_P\big[b_h(A)^2\, I(A,L)\big]
 =\int K(u)^2\,\Big(\sum_l p_L(l)\,g(c+hu\mid l)\,I(c+hu,l)\Big)\,du
 \;\le\; I_{\max}\Big(\sup_{N}g_A\Big)\int_{-1}^{1}K^2 ,
-$$
+```
 
-with $\int_{-1}^{1}(1-u^2)^4\,du=\tfrac{256}{315}$. The bound is finite and
+with $\int_{-1}^{1}(1-u^2)^4\thinspace du=\tfrac{256}{315}$. The bound is finite and
 **independent of $h$**. At the witness law $P_0$ of §11 it is exact:
-$\|s_h\|^2=256/315$ for every $h$. *Obligation "normalisation": discharged.*
+$\lVert s_h\rVert^2=256/315$ for every $h$. *Obligation "normalisation": discharged.*
 
 **(iv) The target along the path, with no limit interchange.** By (*) and
 because the law of $(A,L)$ is fixed, both targets are *affine* in $t$:
 
-$$
+```math
 \Psi_{\mathrm{pt}}(P_{t,h})=\Psi_{\mathrm{pt}}(P)+t\,b_h(c)=\Psi_{\mathrm{pt}}(P)+t\,h^{-1/2},
-$$
+```
 
-$$
+```math
 \Psi_{\mathrm{thr}}(P_{t,h})=\Psi_{\mathrm{thr}}(P)
 +t\Big[\underbrace{\sum_l p_L(l)\int_{c-h}^{c} b_h(a)\,g(a\mid l)\,da}_{=:R_h}
 +\kappa\,h^{-1/2}\Big].
-$$
+```
 
-Affine, hence $\tfrac{d}{dt}\big|_{t=0}$ is exact and no differentiation under
+Affine, hence $\tfrac{d}{dt}\big\vert_{t=0}$ is exact and no differentiation under
 an integral sign, dominated convergence, or interchange of limits is used
 anywhere. *Obligation "target definition along the path": discharged.* The
 remainder is controlled outright:
 
-$$
+```math
 |R_h|\le\Big(\sup_N g_A\Big)\,h^{-1/2}\int_{c-h}^{c}K\!\left(\tfrac{a-c}{h}\right)da
 =\Big(\sup_N g_A\Big)\sqrt h\int_{-1}^{0}K
 =\frac{8}{15}\Big(\sup_N g_A\Big)\sqrt h\;\longrightarrow\;0 .
-$$
+```
 
 *Obligation "every limit step": the only limits in the argument are
 $\sqrt h\to0$ and $h^{-1/2}\to\infty$, both elementary and both displayed.*
@@ -307,88 +307,88 @@ $\sqrt h\to0$ and $h^{-1/2}\to\infty$, both elementary and both displayed.*
 
 Recall the definition being negated: $\Psi$ is pathwise differentiable at $P$
 relative to the tangent set $\mathcal{T}(P)$ of $\mathcal{M}$ iff there is
-$\phi\in L^2_0(P)$ with $\tfrac{d}{dt}\Psi(P_t)\big|_{t=0}=E_P[\phi\,s]$ for
-every QMD submodel $\{P_t\}\subset\mathcal{M}$ with score $s$. Such a $\phi$ is
+$\phi\in L^2_0(P)$ with $\tfrac{d}{dt}\Psi(P_t)\big\vert_{t=0}=E_P[\phi\thinspace s]$ for
+every QMD submodel $\lbrace P_t\rbrace\subset\mathcal{M}$ with score $s$. Such a $\phi$ is
 a gradient; an influence function is a gradient, and the EIF is the one lying in
 the closed linear span of $\mathcal{T}(P)$. No gradient $\Rightarrow$ no
 influence function $\Rightarrow$ no EIF.
 
-**Theorem A (point dose-response).** Let $P\in\mathcal{M}_{\mathrm{cont}}$
-(resp. $\mathcal{M}^-_{\mathrm{cont}}$) and let $\mathcal{M}$ be any model with
-$P\in\mathcal{M}\subseteq\mathcal{M}_{\mathrm{cont}}$
-(resp. $\mathcal{M}^-_{\mathrm{cont}}$) containing the submodels
-$\{P_{t,h}\}$ of §5 for all small $h>0$. Then $\Psi_{\mathrm{pt}}$ is not
+**Theorem A (point dose-response).** Let $P\in\mathcal M_{\mathrm{cont}}$
+(resp. $\mathcal M_{\mathrm{cont}}^-$) and let $\mathcal{M}$ be any model with
+$P\in\mathcal{M}\subseteq\mathcal M_{\mathrm{cont}}$
+(resp. $\mathcal M_{\mathrm{cont}}^-$) containing the submodels
+$\lbrace P_{t,h}\rbrace$ of §5 for all small $h>0$. Then $\Psi_{\mathrm{pt}}$ is not
 pathwise differentiable at $P$ relative to $\mathcal{T}(P)$, and has no
 influence function, in particular no efficient one, at $P$.
 
 *Proof.* Suppose $\phi\in L^2_0(P)$ were a gradient. By §5(iv) and
 Cauchy-Schwarz with §5(iii),
 
-$$
+```math
 h^{-1/2}=\Big|\tfrac{d}{dt}\Psi_{\mathrm{pt}}(P_{t,h})\big|_{t=0}\Big|
 =\big|E_P[\phi\,s_h]\big|\le\|\phi\|_2\,\|s_h\|_2
 \le\|\phi\|_2\Big(I_{\max}\,\sup_N g_A\cdot\tfrac{256}{315}\Big)^{1/2}=:C_\phi<\infty
-$$
+```
 
 for every $0<h<\eta$. Letting $h\downarrow0$ gives $\infty\le C_\phi$. $\square$
 
 **Remark A1 (unconditional within this model).** The coefficient of the point
 evaluation in $\Psi_{\mathrm{pt}}$ is $\sum_l p_L(l)=1$, which cannot vanish.
 There is therefore *no* cancelling law for $\Psi_{\mathrm{pt}}$ inside
-$\mathcal{M}_{\mathrm{cont}}$ or $\mathcal{M}^-_{\mathrm{cont}}$: Theorem A
+$\mathcal M_{\mathrm{cont}}$ or $\mathcal M_{\mathrm{cont}}^-$: Theorem A
 applies at every law of either model.
 
 **Theorem B (threshold policy).** In the same setting, assume additionally the
 **coefficient condition**
 
-$$
+```math
 \kappa=P(A>c)>0 .
-$$
+```
 
 Then $\Psi_{\mathrm{thr}}$ is not pathwise differentiable at $P$ relative to
 $\mathcal{T}(P)$, and has no influence function at $P$.
 
 *Proof.* As above, with
-$\big|\tfrac{d}{dt}\Psi_{\mathrm{thr}}(P_{t,h})\big|_{t=0}\big|
-\ge\kappa\,h^{-1/2}-\tfrac{8}{15}\big(\sup_N g_A\big)\sqrt h\to\infty$ while the
+$\big|\tfrac{d}{dt}\Psi_{\mathrm{thr}}(P_{t,h})\big\vert_{t=0}\big|
+\ge\kappa\thinspace h^{-1/2}-\tfrac{8}{15}\big(\sup_N g_A\big)\sqrt h\to\infty$ while the
 right-hand bound $C_\phi$ is the same finite constant. $\square$
 
 **Remark B1 (when the condition is automatic, and when it is not).** Under the
 two-sided (M2), $g(\cdot\mid l)>0$ on $(c,c+\eta)$ forces $\kappa>0$, so inside
-$\mathcal{M}_{\mathrm{cont}}$ the coefficient condition is automatic and
+$\mathcal M_{\mathrm{cont}}$ the coefficient condition is automatic and
 Theorem B is not vacuous at any law of that model. It is
-$\mathcal{M}^-_{\mathrm{cont}}$ (one-sided positivity, $c$ at the right edge of
+$\mathcal M_{\mathrm{cont}}^-$ (one-sided positivity, $c$ at the right edge of
 the exposure support) that admits $\kappa=0$. §7 exhibits such a law. This is
 precisely why Theorem B carries a hypothesis and Theorem A does not, and why
 neither is stated as a universal nonexistence claim.
 
 ## 7. The negative control: a law where the threshold target's point evaluation cancels
 
-**The law $P_1\in\mathcal{M}^-_{\mathrm{cont}}$.** $L$ fair on $\{0,1\}$;
+**The law $P_1\in\mathcal M_{\mathrm{cont}}^-$.** $L$ fair on $\lbrace0,1\rbrace$;
 $A\mid L=l\sim\mathrm{Uniform}[0,\tfrac12]$ (density $2$);
 $Y\mid A=a,L=l\sim N(a,1)$; $c=\tfrac12$. Then $g\equiv2>0$ on the support,
 $g\le2$ everywhere, and
 $m_{P_1}(a,l)=a$ is continuous on $N^-=(\tfrac12-\eta,\tfrac12]$, so
-(M2)$^-$, (M4)$^-$ and (M5) hold and $m_{P_1}(c,l)=\tfrac12$ is identified as
+$\mathrm{(M2)}^-$, $\mathrm{(M4)}^-$ and (M5) hold and $m_{P_1}(c,l)=\tfrac12$ is identified as
 $\lim_{a\uparrow c}a$. And $\kappa=P(A>\tfrac12)=0$.
 
 **Proposition 2.** At $P_1$:
 
-1. $\Psi_{\mathrm{thr}}(P_1)=\int_0^{1/2}a\cdot2\,da+\tfrac12\cdot0=\tfrac14=E_{P_1}[Y]$,
+1. $\Psi_{\mathrm{thr}}(P_1)=\int_0^{1/2}a\cdot2\thinspace da+\tfrac12\cdot0=\tfrac14=E_{P_1}[Y]$,
    and indeed the point-evaluation term of $\Psi_{\mathrm{thr}}$ vanishes
-   identically on a neighbourhood of $P_1$ in $\mathcal{M}^-_{\mathrm{cont}}$
+   identically on a neighbourhood of $P_1$ in $\mathcal M_{\mathrm{cont}}^-$
    with $\operatorname{supp}A\subseteq(-\infty,c]$, so there
    $\Psi_{\mathrm{thr}}(\cdot)\equiv E[Y]$, which *is* pathwise differentiable
    with influence function $Y-\Psi_{\mathrm{thr}}$.
 2. Along the very same paths $P_{t,h}$,
-   $\tfrac{d}{dt}\Psi_{\mathrm{thr}}(P_{t,h})\big|_{t=0}=2\sqrt h\cdot\tfrac{8}{15}=\tfrac{16}{15}\sqrt h\to0$
-   while $\|s_h\|^2=2\int_{-1}^{0}K^2=2\cdot\tfrac{128}{315}=\tfrac{256}{315}$,
-   so the ratio $\big|\tfrac{d}{dt}\Psi_{\mathrm{thr}}\big|/\|s_h\|_2$
+   $\tfrac{d}{dt}\Psi_{\mathrm{thr}}(P_{t,h})\big\vert_{t=0}=2\sqrt h\cdot\tfrac{8}{15}=\tfrac{16}{15}\sqrt h\to0$
+   while $\lVert s_h\rVert^2=2\int_{-1}^{0}K^2=2\cdot\tfrac{128}{315}=\tfrac{256}{315}$,
+   so the ratio $\big|\tfrac{d}{dt}\Psi_{\mathrm{thr}}\big|/\lVert s_h\rVert_2$
    *decreases* along the sequence $h\downarrow0$ and is bounded by its first
    entry. The Cauchy-Schwarz contradiction does not arise: the proof of
    Theorem B fails at $P_1$ exactly where its hypothesis fails.
 3. $\Psi_{\mathrm{pt}}(P_1)=\tfrac12$ and
-   $\tfrac{d}{dt}\Psi_{\mathrm{pt}}(P_{t,h})\big|_{t=0}=h^{-1/2}\to\infty$
+   $\tfrac{d}{dt}\Psi_{\mathrm{pt}}(P_{t,h})\big\vert_{t=0}=h^{-1/2}\to\infty$
    against the same bounded score norms. Theorem A still applies.
 
 Exact values are in
@@ -439,12 +439,12 @@ singular candidate alone never does.
 
 | Target | Model | Established | Not established here |
 |---|---|---|---|
-| $\Psi_{\mathrm{pt}}$ | $\mathcal{M}_{\mathrm{ae}}$ | (S1), Prop. 1 | none |
-| $\Psi_{\mathrm{pt}}$ | $\mathcal{M}_{\mathrm{cont}}$, $\mathcal{M}^-_{\mathrm{cont}}$ | (S2), Thm. A, every law of the model | laws violating (M5) |
+| $\Psi_{\mathrm{pt}}$ | $\mathcal M_{\mathrm{ae}}$ | (S1), Prop. 1 | none |
+| $\Psi_{\mathrm{pt}}$ | $\mathcal M_{\mathrm{cont}}$, $\mathcal M_{\mathrm{cont}}^-$ | (S2), Thm. A, every law of the model | laws violating (M5) |
 | $\Psi_{\mathrm{pt}}$ | the corpus input | (S3), §8 | none |
-| $\Psi_{\mathrm{thr}}$ | $\mathcal{M}_{\mathrm{ae}}$ | (S1) for the point term, Prop. 1 | none |
-| $\Psi_{\mathrm{thr}}$ | $\mathcal{M}_{\mathrm{cont}}$ | (S2), Thm. B ($\kappa>0$, automatic there) | laws violating (M5) |
-| $\Psi_{\mathrm{thr}}$ | $\mathcal{M}^-_{\mathrm{cont}}$, $\kappa=0$ | **regular**: Prop. 2, IF $=Y-\Psi_{\mathrm{thr}}$ | none |
+| $\Psi_{\mathrm{thr}}$ | $\mathcal M_{\mathrm{ae}}$ | (S1) for the point term, Prop. 1 | none |
+| $\Psi_{\mathrm{thr}}$ | $\mathcal M_{\mathrm{cont}}$ | (S2), Thm. B ($\kappa>0$, automatic there) | laws violating (M5) |
+| $\Psi_{\mathrm{thr}}$ | $\mathcal M_{\mathrm{cont}}^-$, $\kappa=0$ | **regular**: Prop. 2, IF $=Y-\Psi_{\mathrm{thr}}$ | none |
 | $\Psi_{\mathrm{thr}}$ | the corpus input | (S3), §8 | none |
 
 ## 10. What remains unproved
@@ -459,7 +459,7 @@ singular candidate alone never does.
    with non-smooth residual densities are outside both theorems.
 3. **No claim over all models.** Theorems A and B are relative to a declared
    model containing the stated paths. A smaller model can restore regularity;
-   Remark 2 gives the standard example. "$\Psi_{\mathrm{pt}}$ has no EIF", full
+   Remark 2 gives the standard example. To say that $\Psi_{\mathrm{pt}}$ has no EIF, full
    stop, would be false.
 4. **No estimator statement is proved here.** That absence of a gradient rules
    out regular asymptotically linear estimators, and hence
@@ -480,7 +480,7 @@ singular candidate alone never does.
    declaration, which the run records and does not establish.
 6. **The regularity claim of Proposition 2 is scoped.**
    $\Psi_{\mathrm{thr}}=E[Y]$ holds on the sub-collection of
-   $\mathcal{M}^-_{\mathrm{cont}}$ with $\operatorname{supp}A\subseteq(-\infty,c]$.
+   $\mathcal M_{\mathrm{cont}}^-$ with $\operatorname{supp}A\subseteq(-\infty,c]$.
    The largest model on which $\Psi_{\mathrm{thr}}$ is regular is not
    characterised.
 
@@ -500,10 +500,10 @@ forms and with each other. All arithmetic is exact (SymPy rationals and
 radicals); no floating point enters any assertion, and the only floating-point
 number recorded is the $\sup G/\beta^4$ grid value.
 
-**Replay of witness-01 at $P_0$** ($L$ fair on $\{0,1\}$,
+**Replay of witness-01 at $P_0$** ($L$ fair on $\lbrace0,1\rbrace$,
 $A\sim\mathrm{Unif}[0,1]$ independent of $L$, $Y\mid A=a\sim N(a,1)$,
 $c=1/2$; $\Psi_{\mathrm{thr}}=3/8$, $\Psi_{\mathrm{pt}}=1/2$, $\kappa=1/2$,
-$\|s_h\|^2=256/315$ for all $h$):
+$\lVert s_h\rVert^2=256/315$ for all $h$):
 
 | $h$ | $\lVert s_h\rVert^2$ | $\partial_t\Psi_{\mathrm{thr}}$ | $\partial_t\Psi_{\mathrm{pt}}$ | $\lvert\partial_t\Psi_{\mathrm{thr}}\rvert/\lVert s_h\rVert$ |
 |---|---|---|---|---|
@@ -523,10 +523,10 @@ $h^{-1/2}$.
 $=\tfrac{\beta^2}{4}e^{-\beta^2/8}$;
 $G(\beta)=\tfrac{\beta^4(72-5\beta^2)}{1536}+O(\beta^8)$;
 $\lim_{\beta\to0}G(\beta)/\beta^4=3/64$; the exact grid supremum over
-$\beta\in\{k/200\}_{k=1}^{200}$ equals $0.046874918\ldots<3/64=0.046875$.
+$\beta\in\lbrace k/200\rbrace_{k=1}^{200}$ equals $0.046874918\ldots<3/64=0.046875$.
 
 **Negative control at $P_1$** ($\kappa=0$; $\Psi_{\mathrm{thr}}=1/4=E[Y]$,
-$\Psi_{\mathrm{pt}}=1/2$, $\|s_h\|^2=256/315$):
+$\Psi_{\mathrm{pt}}=1/2$, $\lVert s_h\rVert^2=256/315$):
 
 | $h$ | $\partial_t\Psi_{\mathrm{thr}}$ | $\lvert\partial_t\Psi_{\mathrm{thr}}\rvert/\lVert s_h\rVert$ | $\partial_t\Psi_{\mathrm{pt}}$ |
 |---|---|---|---|
@@ -563,53 +563,53 @@ $A_j$-marginal $p_j$ be continuous, strictly positive and bounded on a
 neighbourhood $N$ of $a_0$. For a bounded measurable $w(o_{-j})$ and $h>0$ small
 enough that $[a_0-h,a_0+h]\subset N$, let
 
-$$
+```math
 s_{h,w}(O)=b_h(A_j)\,w(O_{-j})-E_P\big[b_h(A_j)\,w(O_{-j})\big],\qquad
 b_h(a)=h^{-1/2}K\!\left(\frac{a-a_0}{h}\right),
-$$
+```
 
-with $K$ as in §5, and let $dP_t=(1+t\,s_{h,w})\,dP$ for
-$|t|<1/(2\|s_{h,w}\|_\infty)$. Each such path is QMD at $t=0$ with score
+with $K$ as in §5, and let $dP_t=(1+t\thinspace s_{h,w})\thinspace dP$ for
+$|t|<1/(2\lVert s_{h,w}\rVert_\infty)$. Each such path is QMD at $t=0$ with score
 $s_{h,w}$, because $s_{h,w}$ is bounded.
 
 **Theorem C.** Let $\Psi$ be a well-defined functional on a model $\mathcal{M}$
 that contains the paths $P_t$ above for every bounded $w$ and every small $h>0$.
 Assume that the compiled point-mass derivative of $\Psi$ at $P$ has the form
-$\phi(o)+\gamma(o_{-j})\,\delta(a_j-a_0)$ with $\phi\in L^2(P)$ and
-$\int|\gamma(o_{-j})|\,p(a_0,o_{-j})\,do_{-j}<\infty$, and that it represents
+$\phi(o)+\gamma(o_{-j})\thinspace\delta(a_j-a_0)$ with $\phi\in L^2(P)$ and
+$\int|\gamma(o_{-j})|\thinspace p(a_0,o_{-j})\thinspace do_{-j}<\infty$, and that it represents
 the derivative along these paths:
 
-$$
+```math
 \frac{d}{dt}\Psi(P_t)\Big|_{t=0}
 =E_P\big[\phi\,s_{h,w}\big]+\int \gamma(o_{-j})\,s_{h,w}(a_0,o_{-j})\,p(a_0,o_{-j})\,do_{-j}.
 \tag{D}
-$$
+```
 
 If $\gamma$ is not zero $p(a_0,\cdot)$-almost everywhere, then $\Psi$ is not
 pathwise differentiable at $P$ relative to the tangent set of $\mathcal{M}$, and
 has no influence function, in particular no efficient one, at $P$.
 
-*Proof.* Write $T(w)=\int\gamma(o_{-j})\,w(o_{-j})\,p(a_0,o_{-j})\,do_{-j}$ and
+*Proof.* Write $T(w)=\int\gamma(o_{-j})\thinspace w(o_{-j})\thinspace p(a_0,o_{-j})\thinspace do_{-j}$ and
 $\mu_{h,w}=E_P[b_h(A_j)w(O_{-j})]$. Since $K(0)=1$, (D) gives
 
-$$
+```math
 \frac{d}{dt}\Psi(P_t)\Big|_{t=0}
 =h^{-1/2}\,T(w)+E_P\big[\phi\,s_{h,w}\big]-\mu_{h,w}\int\gamma(o_{-j})\,p(a_0,o_{-j})\,do_{-j}.
-$$
+```
 
-Here $|\mu_{h,w}|\le\|w\|_\infty\big(\sup_N p_j\big)\sqrt h\int_{-1}^{1}K$ and
-$\|s_{h,w}\|_2^2\le E_P[b_h(A_j)^2w(O_{-j})^2]\le\|w\|_\infty^2\big(\sup_N p_j\big)\tfrac{256}{315}$,
+Here $|\mu_{h,w}|\le\lVert w\rVert_\infty\big(\sup_N p_j\big)\sqrt h\int_{-1}^{1}K$ and
+$\lVert s_{h,w}\rVert_2^2\le E_P[b_h(A_j)^2w(O_{-j})^2]\le\lVert w\rVert_\infty^2\big(\sup_N p_j\big)\tfrac{256}{315}$,
 so the last two terms are bounded uniformly in $h$, and so is
-$\|s_{h,w}\|_2$. Take $w=\operatorname{sign}(\gamma)\,\mathbf{1}\{|\gamma|\le M\}$
+$\lVert s_{h,w}\rVert_2$. Take $w=\operatorname{sign}(\gamma)\thinspace\mathbf{1}\lbrace|\gamma|\le M\rbrace$
 with $M$ large enough that
-$T(w)=\int|\gamma|\,\mathbf{1}\{|\gamma|\le M\}\,p(a_0,\cdot)>0$; such an $M$
+$T(w)=\int|\gamma|\thinspace\mathbf{1}\lbrace|\gamma|\le M\rbrace\thinspace p(a_0,\cdot)>0$; such an $M$
 exists because $\gamma$ is not $p(a_0,\cdot)$-a.e. zero. If
 $\tilde\phi\in L^2_0(P)$ were a gradient, Cauchy-Schwarz would give
-$\big|\tfrac{d}{dt}\Psi(P_t)|_{t=0}\big|\le\|\tilde\phi\|_2\,\|s_{h,w}\|_2$, a
+$\big|\tfrac{d}{dt}\Psi(P_t)\vert_{t=0}\big|\le\lVert\tilde\phi\rVert_2\thinspace\lVert s_{h,w}\rVert_2$, a
 bound uniform in $h$, while the left-hand side is at least
 $h^{-1/2}T(w)-O(1)\to\infty$ as $h\downarrow0$. $\square$
 
-Only the single direction $w=\operatorname{sign}(\gamma)\mathbf{1}\{|\gamma|\le M\}$
+Only the single direction $w=\operatorname{sign}(\gamma)\mathbf{1}\lbrace|\gamma|\le M\rbrace$
 is used, and of the hypotheses on $p_j$ only its boundedness on $N$. For a model
 that also requires a continuous regression version, containing these tilts is
 an additional hypothesis. In the notation of §2, a tilt with $w$ depending on
@@ -620,7 +620,7 @@ there, and need not otherwise.
 **Remark C1 (what is assumed).** Hypothesis (D) states that the compiled
 point-mass derivative, paired with the score as a distribution, gives the
 derivative of $\Psi$ along the bounded affine score paths
-$dP_t=(1+t\,s)\,dP$. This is the path class on which the end-to-end certificate
+$dP_t=(1+t\thinspace s)\thinspace dP$. This is the path class on which the end-to-end certificate
 proves the derivative step for the basic cases ([trust model](trust-model.md)).
 For a singular compiled derivative there is no Lean representer certificate and
 no end-to-end certificate, and the route makes no numerical check of (D). So (D)
@@ -630,7 +630,7 @@ continuous version. The statement emitted for this criterion lists the
 hypotheses of Theorem C as open conditions, never as discharged ones: the
 density bound and the fixed version of $p$, the declared continuous version,
 the paths in the model, the form with $\phi\in L^2(P)$ and
-$\int|\gamma|\,p(a_0,\cdot)<\infty$, hypothesis (D), and the non-vanishing of
+$\int|\gamma|\thinspace p(a_0,\cdot)<\infty$, hypothesis (D), and the non-vanishing of
 $\gamma$. The run checks only the structural part of the form: that the
 compiled derivative has exactly one singular term on a continuous coordinate
 that the singular screen leaves uncleared, a Dirac at a fixed level that enters
@@ -646,22 +646,22 @@ they evaluate the derivative along the paths of §5 directly.
 two template shapes, `autoeif.nonregular_target` runs the Cauchy-Schwarz
 argument of §6 at one explicit law $W$ allowed by the declaration (continuous
 joint density, continuous regression; the declaration does not impose (M5)), along the tilted paths
-$dP_t=(1+t\,s_h)\,dP_W$ with $s_h=b_h(A)\,(Y-m(A,L))$ instead of the location
+$dP_t=(1+t\thinspace s_h)\thinspace dP_W$ with $s_h=b_h(A)\thinspace(Y-m(A,L))$ instead of the location
 shifts of §5, so (M5) is not used. At $W$ the residual $Y-m$ is bounded, so
 $s_h$ is bounded; $E[s_h\mid A,L]=0$, so the law of $(A,L)$ is unchanged and
-$m_t=m+t\,\sigma^2 b_h$ with $\sigma^2=\operatorname{Var}(Y\mid A,L)$. The
+$m_t=m+t\thinspace\sigma^2 b_h$ with $\sigma^2=\operatorname{Var}(Y\mid A,L)$. The
 target is then affine in $t$, and the module evaluates its derivative $D(s_h)$
 twice (from the law's moments, and from the lowered target at the tilted law)
-and checks $D(s_h)^2/\|s_h\|^2\ge C/h$ on $(0,1/4]$ as a polynomial inequality
+and checks $D(s_h)^2/\lVert s_h\rVert^2\ge C/h$ on $(0,1/4]$ as a polynomial inequality
 in exact arithmetic. This is a statement at the exhibited law; it requires that
 the declared model contain the tilted laws.
 
 The witness law $W$ (and $W_0$, used for the point evaluation when the declared
 support puts no mass above the level) has an Epanechnikov residual, whose
 location Fisher information is infinite. So $W$ violates (M5) and lies outside
-$\mathcal{M}_{\mathrm{cont}}$: the witness is not an instance of Theorem A or B
+$\mathcal M_{\mathrm{cont}}$: the witness is not an instance of Theorem A or B
 but a self-contained run of their Cauchy-Schwarz argument along tilted paths,
 and "§6, Theorem A/B" in its `theorem_reference` cites that argument. The two
-readings of $D(s_h)$ are compared at $h\in\{1/4,1/16\}$. The inequality on
+readings of $D(s_h)$ are compared at $h\in\lbrace1/4,1/16\rbrace$. The inequality on
 $(0,1/4]$, with $C=21/64$ for the point evaluation and $C=21/256$ for the
 threshold shape, is checked from the moment closed form.

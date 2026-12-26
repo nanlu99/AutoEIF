@@ -10,45 +10,45 @@ For supported nonparametric targets the command-line interface requests an origi
 
 ## A second example of projection
 
-Suppose $X$ and $Y$ are independent and square-integrable at $P$. Write $\mu_X=\mathbb{E}_P[X]$ and $\mu_Y=\mathbb{E}_P[Y]$. For $\psi(P)=\mathbb{E}_P[XY]$, the unrestricted EIF at this law is $XY-\mu_X\mu_Y$. In the independence model the EIF is
-$$
+Suppose $X$ and $Y$ are independent and square-integrable at $P$. Write $\mu_X=\mathbb E_P[X]$ and $\mu_Y=\mathbb E_P[Y]$. For $\psi(P)=\mathbb E_P[XY]$, the unrestricted EIF at this law is $XY-\mu_X\mu_Y$. In the independence model the EIF is
+```math
 \phi_{\mathrm{ind}}=\mu_Y(X-\mu_X)+\mu_X(Y-\mu_Y).
-$$
+```
 The removed product $(X-\mu_X)(Y-\mu_Y)$ is orthogonal to the independence model's tangent space.
 
 ## Differentiation and simplification
 
 **Input.** The validated statistical specification, including
-$\psi(P)=\mathbb{E}_P[m_1(Z)-m_0(Z)]$ and its distributional dependencies.
+$\psi(P)=\mathbb E_P[m_1(Z)-m_0(Z)]$ and its distributional dependencies.
 
 **Output.** The retained derivative representer $D_P$ and its simplified
 candidate $\phi_{\mathrm{ATE}}$. To compute them, the compiler represents the
 joint law by a density $f(z,a,y)$ and introduces
-$$
+```math
  q_a(z)=\int f(z,a,y)\,dy,\qquad
  n_a(z)=\int y f(z,a,y)\,dy,\qquad f_Z=q_0+q_1,
-$$
+```
 with sums replacing integrals for discrete variables, and expands
 $m_a=n_a/q_a$. For the choice $D_P=h_1-h_0$ with
-$h_a(O)=\frac{\mathbf 1\{A=a\}f_Z(Z)}{q_a(Z)}\bigl(Y-\frac{n_a(Z)}{q_a(Z)}\bigr)+\frac{n_a(Z)}{q_a(Z)}$,
-$\mathbb{E}_P[D_P]=\psi(P)$. The formal derivative along contamination
+$h_a(O)=\frac{\mathbf 1\lbrace A=a\rbrace f_Z(Z)}{q_a(Z)}\bigl(Y-\frac{n_a(Z)}{q_a(Z)}\bigr)+\frac{n_a(Z)}{q_a(Z)}$,
+$\mathbb E_P[D_P]=\psi(P)$. The formal derivative along contamination
 is the centered representer
-$\phi_{\mathrm{ATE}}(o)=D_P(o)-\psi(P)=\left.\partial_t\psi((1-t)P+t\delta_o)\right|_{t=0}$.
+$\phi_{\mathrm{ATE}}(o)=D_P(o)-\psi(P)=\left.\partial_t\psi((1-t)P+t\delta_o)\right\vert_{t=0}$.
 After differentiation and integration against the point mass, its density form is
-$$
+```math
 \begin{aligned}
  \phi_{\mathrm{ATE}}(O)={}\sum_{a=0}^1(2a-1)
  \frac{\mathbf{1}\{A=a\}f_Z(Z)}{q_a(Z)}
  \left(Y-\frac{n_a(Z)}{q_a(Z)}\right)\\
  &+\frac{n_1(Z)}{q_1(Z)}-\frac{n_0(Z)}{q_0(Z)}-\psi(P).
 \end{aligned}
-$$
+```
 Substituting $m_a=n_a/q_a$ and $e=q_1/f_Z$ gives the ATE EIF
-$$
+```math
 \phi_{\mathrm{ATE}}(O)=m_1(Z)-m_0(Z)+\frac{A\,(Y-m_1(Z))}{e(Z)}-\frac{(1-A)\,(Y-m_0(Z))}{1-e(Z)}-\psi(P).
-$$
+```
 The expressions are algebraically equivalent. Later checks retain the
-compiled derivative functional $L(s)=\mathbb{E}_P[D_P(O)s(O)]$ alongside the candidate.
+compiled derivative functional $L(s)=\mathbb E_P[D_P(O)s(O)]$ alongside the candidate.
 
 ## Execution of the symbolic rules
 
@@ -79,25 +79,25 @@ and check statuses.
 **Input.** The ATE EIF above, the original ATE target, and
 the finite test law $Z\equiv0$, $P(A=1)=1/2$,
 $Y\mid A=a\sim\operatorname{Bernoulli}((1+2a)/4)$.
-Use the centered score $s=(8/3)\mathbf{1}\{A=1,Y=1\}-1$ and step sizes
+Use the centered score $s=(8/3)\mathbf{1}\lbrace A=1,Y=1\rbrace-1$ and step sizes
 $t=10^{-3}$, $5\times10^{-4}$, and $2.5\times10^{-4}$.
 The perturbed laws $dP_{\pm t}=(1\pm ts)dP$ are nonnegative at these steps.
 
 **Output.** A numerical record of centering, derivative agreement, and
 membership at this test law. The checker recomputes both conditional means
 and their outer average under $P_t$ and $P_{-t}$, and records the residuals
-$$
+```math
  r_0(P)=\mathbb{E}_P[\phi_{\mathrm{ATE}}],\qquad
  r_s(P,t)=\frac{\psi(P_t)-\psi(P_{-t})}{2t}
              -\mathbb{E}_P[\phi_{\mathrm{ATE}}s].
-$$
+```
 The first measures departure from mean zero; the second compares the original
 target's finite-difference derivative with the candidate's score pairing.
 For this input, $\psi(P)=1/2$ and exact evaluation gives
-$$
+```math
  r_0(P)=0,\qquad \mathbb{E}_P[\phi_{\mathrm{ATE}}s]=\tfrac12,\qquad
  r_s(P,t)=\frac{t^2}{2(1-t^2)}.
-$$
+```
 The three absolute pairing errors are approximately $5.00\times10^{-7}$,
 $1.25\times10^{-7}$, and $3.13\times10^{-8}$.
 Thus centering is exact, and the pairing error falls by about a factor of
@@ -112,14 +112,14 @@ Given observations $(Z_i,A_i,Y_i)$ and user-supplied nuisance predictions
 $\widehat m_{a,i}$ and $0<\widehat e_i<1$, the exported one-step code, with
 plug-in $\widehat\psi_{\mathrm{plug}}=n^{-1}\sum_i(\widehat m_{1,i}-\widehat m_{0,i})$
 and matching centering constants, computes
-$$
+```math
  \widehat\psi_{\mathrm{AIPW}}
  =\frac1n\sum_{i=1}^n\left[
  \widehat m_{1,i}-\widehat m_{0,i}
  +\frac{A_i(Y_i-\widehat m_{1,i})}{\widehat e_i}
  -\frac{(1-A_i)(Y_i-\widehat m_{0,i})}{1-\widehat e_i}
  \right].
-$$
+```
 It also returns the sample standard deviation of the evaluated influence
 values divided by $\sqrt n$ as a standard-error estimate.
 Nuisance fitting and any cross-fitting occur outside the system.

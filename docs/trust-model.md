@@ -255,15 +255,15 @@ derivative bindings. Which routes may use this interpretation is fixed by the re
 template contracts (`TEMPLATE_DERIVATIVE_CONTRACTS`), not by a code path keyed
 to a case ID. The exact statement depends on the route, but the core ones are:
 
-$$
+```math
 D\Psi_P(s) = \langle \phi, s \rangle \quad \forall\, s \in T_P
-$$
+```
 
 and, where the model is restricted,
 
-$$
+```math
 \phi \in T_P
-$$
+```
 
 or equivalently the required tangent projection / efficient-score
 characterisation. StatLean's `IsEfficientInfluenceFunction` is the target

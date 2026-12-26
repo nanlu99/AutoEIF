@@ -13,10 +13,10 @@ efficient influence function is the gradient in the model's tangent space
 that has minimum $L^2(P)$ norm. AutoEIF's point-mass routine instead computes
 a symbolic candidate for the perturbation
 
-$$
+```math
 \left.\frac{d}{dt}\,\Psi\bigl((1 - t)\,P + t\,\delta_{O^*}\bigr)\right|_{t=0}
 = \text{candidate}(O^*; P).
-$$
+```
 
 This formal expression is the derivative in $t$ only if the map along this
 path is actually differentiable in the relevant sense. The symbolic
@@ -37,17 +37,17 @@ EIF identification to ordinary calculus.
 1. **`compiler.lower`** — rewrite `E[…]`, conditionals, and densities
    as nested integrals over the canonical joint density `f(*all_rvs)`.
 2. **Point-mass symbolic differentiation (`engine.gateaux_diff`)** — replace each `f(*rvs)` by
-   $f_t = (1-t) f + t\,\delta_{V^*}$, apply `sympy.diff(·, t)`, evaluate
+   $f_t = (1-t) f + t\thinspace\delta_{V^\ast}$, apply `sympy.diff(·, t)`, evaluate
    at $t = 0$. The CAS naturally executes the Quotient/Product/Chain
    rules across the entire AST.
 3. **`sifter.sift`** — evaluate every Dirac-bearing integral via four
-   rules: sifting ($\int g(v)\,\delta(v - v^*)\,dv = g(v^*)$),
-   indicator ($\delta(R - 1) \mapsto \mathbb{1}\{R^* = 1\}$),
+   rules: sifting ($\int g(v)\thinspace\delta(v - v^\ast)\thinspace dv = g(v^\ast)$),
+   indicator ($\delta(R - 1) \mapsto \mathbb{1}\lbrace R^\ast = 1\rbrace$),
    integration-by-parts (derivative-sift, used for ADE), and residual
-   zeroing ($\int (h - E[h \mid Z]) f(v \mid Z)\,dv = 0$).
+   zeroing ($\int (h - E[h \mid Z]) f(v \mid Z)\thinspace dv = 0$).
 4. **`refolder.refold`** — pattern-match raw algebraic fractions
-   (e.g. $\frac{f(1, z^*)}{f(z^*)}$) back into named `Nuisance`
-   atoms ($\pi(z^*)$). Surfaces a
+   (e.g. $\frac{f(1, z^\ast)}{f(z^\ast)}$) back into named `Nuisance`
+   atoms ($\pi(z^\ast)$). Surfaces a
    {class}`autoeif.SimplificationWarning` if density-bearing
    integrals survive.
 5. **`identities.apply_identities`** (unified loop) — single
@@ -57,7 +57,7 @@ EIF identification to ordinary calculus.
    current expression, then runs
    {func}`~autoeif.identities.expectation_recognition.recognise_expectations`
    as the always-on auto-identity that classifies every
-   $\int g \cdot \text{density}_a$ shape into a structured
+   $\int g \cdot p_a$ shape ($p_a$ a density) into a structured
    `Expectation` SymPy `Function` atom (with tower-property +
    scalar-collapse cleanup). The loop converges when the expression
    stops changing (max 10 outer iterations). Identities that target
