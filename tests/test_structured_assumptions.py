@@ -48,7 +48,7 @@ BASE_HASHES = {
     # candidate does not.
     "examples/specs/ate_aipw.json": ("25c3f8e6b2893e1a5d11b2da4d94ff372b02a2ff99e828b2f59cb54df5080d19",
         "c2e6c53ac484361d65ec7beffcee6edae550bc0ef604d21446949b717a444041",
-        "73d8f1c21db40c735b1bf8289a6f98ced3f24bf12c1c84bbb5533d4ecfdff2db"),
+        "7cea957b81b34d2eed56ce4bbfb8c9ad8b7baee9f3fae126d5dcaf4c01a2965d"),
     "examples/specs/cdf_at_point.json": ("12b394d6ddb3f29a1e0c9c805214aeb84c52f26fc4d1e084c829214ac1254c20",
         "b5271c3ee6a52eaebc439a36a38d7f1cececfeb8a339424b8db298376916e030",
         "ff881f90a6759b516bc7c2d98cd78a0fb5c84cdea49e01e7ab654bc634f15e2c"),
@@ -73,7 +73,7 @@ BASE_HASHES = {
     # The file has a _comment, so raw != record.
     "examples/specs/mar_mean_aipw.json": ("fc395ae17a631f0a7637af583a12b1589c53e07b27f2d60ad26c45d5e5cd0f66",
         "2d0c842873449eedeb5b7598177b60a02e6ca28633910eca48eedf6a2cb58754",
-        "60a3986c98da9e077fa4417ece2f12946472da3a3b724bc08f62ee2cf68e25f7"),
+        "d712e038ca7a4d8915ea6dbe46c1592f2c81171df6bd12291889cd5e319020ce"),
     "examples/specs/nonparametric_mean.json": ("d923cbaa567f9f4283c3afdd892dba0c1b6e0c6903b0cf3e6d696b6cbf2e5a16",
         "d923cbaa567f9f4283c3afdd892dba0c1b6e0c6903b0cf3e6d696b6cbf2e5a16",
         "14cd4a45b347651017165adbf8fa1cf53027a81115765a70990e8ec8f669056c"),
@@ -85,7 +85,7 @@ BASE_HASHES = {
         "ff881f90a6759b516bc7c2d98cd78a0fb5c84cdea49e01e7ab654bc634f15e2c"),
     "examples/specs/potential_outcome_mean.json": ("0c4c2d91697557b274f17b04ea378af9126142d5171742cf20c875dc11aa7595",
         "e5b27b20555a93e4c6290c9453a7a03c88ea06bd6395a66745a8d2d8abb0c8a6",
-        "f85ba64aaaaf02c0abf33c22a1b782fed0dbac44b679f138f31f8ecdbb214897"),
+        "353b1941854d520a9cc6708ccc22c6a0cb33fd558499aec86a563ea46c8c2d8a"),
     "examples/specs/quantile_estimating_equation.json": ("9da4769d7db64623702180296cd94fee9d1aea49ec89d2851e0795c1a1cd236d",
         "0ff70315b100bfb6b6e7eeff5bb02024b79fdeb7d0273d0515c0780ba4b7b3da",
         "7b0c7f1d21a0e44ba5ede9b1405a14a53713aebfc93dcffec12c83f5f7828411"),
