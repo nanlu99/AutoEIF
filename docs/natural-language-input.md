@@ -220,7 +220,7 @@ gives a valid specification of a different problem:
 Run `autoeif explain-input` for the full checklist, generated from the same
 field tables the prompt uses.
 
-The prompt is versioned (`autoeif.nl.PROMPT_VERSIONS`; the default is `v7`, and
+The prompt is versioned (`autoeif.nl.PROMPT_VERSIONS`; the default is `v8`, and
 `--prompt-version` selects a recorded one). A recorded version never changes its
 text; a change to what the prompt lists is a new version. The default carries
 sections that are generated from the parser's own tables, so they cannot describe a
@@ -241,7 +241,8 @@ grammar the parser does not accept:
   refused by every other kind; `estimand.treatment_levels` belongs to
   `potential_outcome_mean` and `ate`, `estimand.indicator_levels` to `mar_mean`;
 * **the estimands the expression grammar reaches**, with a complete program each: the
-  ATT, the causal risk ratio and the expected conditional covariance are supported
+  ATT, the causal risk ratio, the expected conditional covariance and the partially linear
+  coefficient are supported
   (`nl.EXPRESSION_RECIPES`; [estimand corpus](estimand-corpus.md), section 2);
 * the out-of-scope table of the corpus (`nl.BLOCKED_FAMILIES`).
 
@@ -253,11 +254,12 @@ model whose factors condition on a strict subset of the coordinates before them)
 supports `estimand.treatment_levels` (`potential_outcome_mean`, `ate`) and
 `estimand.indicator_levels` (`mar_mean`).
 
-The versions are `v1`, `v2`, `v6` and `v7`. The default `v7` is generated from the
+The versions are `v1`, `v2`, `v6`, `v7` and `v8`. The default `v8` is generated from the
 parser's tables. The recorded versions are `v1` (no structured-assumptions section),
-`v2` (with it) and `v6` (the sections above, with the kind descriptions and out-of-scope
-table of its record). The package data directory `autoeif/translation_prompts/` (in a
-checkout, `src/autoeif/translation_prompts/`) holds the text of each of the four versions
+`v2` (with it), `v6` (the sections above, with the kind descriptions and out-of-scope
+table of its record) and `v7` (the partially linear coefficient in the out-of-scope table).
+The package data directory `autoeif/translation_prompts/` (in a
+checkout, `src/autoeif/translation_prompts/`) holds the text of each of the five versions
 for an empty description, `translation_prompt_<version>.txt`, and its SHA-256,
 `translation_prompt_hashes.json`; a recorded version is sent from that text, checked against
 the hash, and the tests pin every hash. Without that directory a recorded version is refused
@@ -273,15 +275,16 @@ by name.
 | `needs_clarification` | Something in the list above was left open | Questions, one per open point |
 | `out_of_scope` | The question is clear; no kind expresses it | The family name, the missing primitive, the reference, and whether a symbolic derivation exists anyway |
 
-The third is the interesting one. Ask for the partially-linear coefficient (the
-expected conditional covariance divided by `E[Var(X|Z)]`) and you are told what it
-is, that no typed kind and no certified expression program exist for the ratio,
-that the reference is Robinson (1988), and that a symbolic derivation *does*
+The third is the interesting one. Ask for the weighted average derivative
+`E[w(X,Z)·∂ₓE[Y|X,Z]]` and you are told what it
+is, that it needs the density as a nuisance and an integration by parts,
+that the reference is Powell, Stock & Stoker (1989), and that a symbolic derivation *does*
 exist in the Python DSL — which produces a candidate but **not a verdict**: no
 canonical IR, no provenance hash, no independent falsification, no proof route.
-(The ATT, the causal risk ratio and the expected conditional covariance itself are
-not out of scope: the translation prompt maps them to an `expression` program, which
-ends in `NUMERICALLY_VERIFIED_ONLY`; see the [estimand corpus](estimand-corpus.md).)
+(The ATT, the causal risk ratio, the expected conditional covariance and the partially
+linear coefficient are in scope: the translation prompt maps them to an `expression`
+program, which ends in `NUMERICALLY_VERIFIED_ONLY`; see the
+[estimand corpus](estimand-corpus.md).)
 
 That distinction is the whole point. "Here is a derivation you should check" and
 "here is a machine-checked certificate" are different claims, and conflating
@@ -435,7 +438,7 @@ proposals ([LLM assistance](llm-assistance.md)).
 | `UNVERIFIED_TRANSLATION` | 11 | The translation parsed and is shown; nobody confirmed it (or `--yes` was refused by the audit) | Read the reading; rerun with `--yes` (and `--accept-semantic-risk`), or with `--confirmed-spec` |
 | `TRANSLATION_MISMATCH` | 11 | The translation parsed but differs from the `--confirmed-spec` you gave | Compare the two; confirm the new one or rerun |
 | `NEEDS_CLARIFICATION` | 11 | The model asked questions instead of translating | Answer them in the description file and rerun |
-| `MALFORMED_TRANSLATION` | 11 | The parser refused the reply, after the repair rounds | Read the refusal on stderr; rerun, raise `--max-repairs`, or use a stronger model |
+| `MALFORMED_TRANSLATION` | 11 | The parser refused the reply, after the repair rounds | Read the refusal on stderr; rerun, raise `--max-repairs`, or choose another model |
 | `UNSUPPORTED_CAPABILITY` | 11 | No translation: `--mode deterministic-only` has no model, or the model answered `out_of_scope` | Use `deterministic-first` with `--provider-config`, or write the specification |
 | `INFRASTRUCTURE_FAILURE` | 14 | The provider did not answer (a provider HTTP error is named on stderr with its status and message) | Check the provider file, the key and the limits |
 | `TYPED_TASK_CONFIRMED` | 0, 10, 12, ... | The translation was confirmed and run | The exit code is the execution's |

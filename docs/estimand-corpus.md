@@ -233,8 +233,9 @@ the model, and it is scored on the route (`scoring: route_outside_coverage`).
 
 ## 2. Your own formula: `expression` programs
 
-The ATT (§2.1), the risk ratio (§2.3) and the expected conditional covariance
-(§2.4) need no new IR node and no typed kind: each is written as an `expression`
+The ATT (§2.1), the risk ratio (§2.3), the expected conditional covariance
+(§2.4) and the partially linear coefficient (§2.5) need no new IR node and no typed
+kind: each is written as an `expression`
 program ([causal-examples.md](causal-examples.md) has runnable specs). They end in
 `NUMERICALLY_VERIFIED_ONLY`, because no Lean route encodes these program shapes.
 The ATT and the risk ratio compose conditional expectations (a conditional
@@ -293,13 +294,30 @@ with two conditional-expectation definitions derives it on a nonparametric model
 the printed candidate equals the finite-law pathwise derivative and the verdict
 is `NUMERICALLY_VERIFIED_ONLY`.
 
+### 2.5 Partially linear coefficient
+
+```
+Ψ = E[Cov(X, Y | Z)] / E[Var(X | Z)]
+  = E[X(Y − E[Y|Z])] / E[X(X − E[X|Z])]
+
+φ = (X − E[X|Z])·{Y − E[Y|Z] − Ψ·(X − E[X|Z])} / E[(X − E[X|Z])²]
+```
+
+References: Robinson (1988); Chernozhukov et al. (2018). `Ψ` is the slope of `Y` on `X`
+given `Z`, and it equals `θ` when `E[Y|X,Z] = θX + g(Z)`. An `expression` program in the
+second form derives it on a nonparametric model
+([runnable spec](causal-examples.md#partially-linear-coefficient)); the printed candidate equals
+`φ` and the verdict is `NUMERICALLY_VERIFIED_ONLY`. Test:
+`tests/test_partially_linear_coefficient.py`. For the partially linear model as a restriction on
+`P`, see §3.
+
 ---
 
 ## 3. Blocked, with a named cause
 
 | Estimand | Ψ(P) | Reference | Blocker |
 |---|---|---|---|
-| Partially-linear coefficient (ratio of the expected conditional covariance to `E[Var(X\|Z)]`) | `Ψ/E[Var(X\|Z)]` | Robinson (1988), *Econometrica* 56(4); Chernozhukov et al. (2018), *Econometrics Journal* 21(1) | No typed-input kind. The numerator, the expected conditional covariance `E[(Y−E[Y\|Z])(X−E[X\|Z])]`, is reachable through the `expression` grammar (§2.4); the ratio with `E[Var(X\|Z)]` has not been run |
+| `θ` in the partially linear **model**: `P` restricted to `E[Y\|X,Z] = θX + g(Z)` | `θ` | Robinson (1988), *Econometrica* 56(4); Chamberlain (1992), *Econometrica* 60(3); Chernozhukov et al. (2018), *Econometrics Journal* 21(1) | No typed model kind imposes this restriction. Under it the efficient influence function has weights `1/Var(Y\|X,Z)`. As a functional on a nonparametric model, the coefficient is supported (§2.5) |
 | Average derivative | `E[w(X,Z)·∂_x E[Y\|X,Z]]` | Powell, Stock & Stoker (1989), *Econometrica* 57(6) | Conditional-expectation atom and density as a nuisance: needs the integration-by-parts sift at the IR level |
 | Quantile treatment effect; covariate-adjusted quantiles | quantile of `E_Z[F_{Y\|A=a,Z}(·)]` | Firpo (2007), *Econometrica* 75(1) | Conditional-expectation atom and implicit parameters with a nuisance inside the score: the counterfactual CDF is an AIPW functional of a conditional mean, and the score grammar does not carry a nuisance inside `U`. The *unconditional* quantile is supported as an `estimating_equation` (§1.4), certified relative to the compiled derivative |
 | Integrated squared density | `∫ f²` | Bickel & Ritov (1988), *Sankhyā* A 50 | Density as a first-class nuisance |

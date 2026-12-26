@@ -1,10 +1,10 @@
 """The translation prompt's sections generated from the parser's own tables.
 
-The default prompt (v7) carries sections generated from ``autoeif.spec`` (which fields each
+The default prompt (v8) carries sections generated from ``autoeif.spec`` (which fields each
 nested object accepts, where ``discrete`` and the declared-support fields are accepted or
 refused) and from ``nl``'s tables (kind choice, the estimands reached through
 ``expression``, the out-of-scope table). Every statement the sections make is checked here
-against the parser. The recorded v6 prompt has the same sections and is pinned by hash.
+against the parser. The recorded v6 and v7 prompts have the same sections and are pinned by hash.
 """
 from __future__ import annotations
 
@@ -32,20 +32,22 @@ HASHES = json.loads((REPO / "src" / "autoeif" / "translation_prompts" / "transla
 #: prompt changes its hash; a prompt change is a new version, never an edit.
 V6_TEMPLATE_SHA256 = "3507bdea002028919e7c1a46dd09a2c9042a8fd46182246e6eb2cae18518f473"
 V7_TEMPLATE_SHA256 = "621d7ec84f26a5060c9ddcb25c776dcb9cd78e4fd3e227977120def4b62845df"
+V8_TEMPLATE_SHA256 = "021b8c1503be27de200893a39b55871e59164fa8be61b1b4a2a6e40d05a22a07"
 
 
 def _sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def test_v7_is_the_default_and_the_recorded_versions_stay_selectable():
-    assert nl.DEFAULT_PROMPT_VERSION == "v7" == nl.PROMPT_VERSIONS[-1]
-    assert nl.translation_prompt("x") == nl.translation_prompt("x", version="v7")
+def test_v8_is_the_default_and_the_recorded_versions_stay_selectable():
+    assert nl.DEFAULT_PROMPT_VERSION == "v8" == nl.PROMPT_VERSIONS[-1]
+    assert nl.translation_prompt("x") == nl.translation_prompt("x", version="v8")
     for version in nl.RECORDED_PROMPT_VERSIONS:
         assert nl.translation_prompt("x", version=version) != nl.translation_prompt("x")
 
 
-@pytest.mark.parametrize(("version", "golden"), [("v6", V6_TEMPLATE_SHA256), ("v7", V7_TEMPLATE_SHA256)])
+@pytest.mark.parametrize(("version", "golden"), [("v6", V6_TEMPLATE_SHA256), ("v7", V7_TEMPLATE_SHA256),
+                                                 ("v8", V8_TEMPLATE_SHA256)])
 def test_the_golden_hash_is_the_recorded_one(version, golden):
     template = nl.translation_prompt("", version=version)
     assert _sha(template) == golden == nl.prompt_sha256("", version=version)
@@ -80,10 +82,11 @@ def test_the_default_prompt_carries_the_generated_sections_and_the_out_of_scope_
     assert len(prompt.encode()) + 3072 < 65536
 
 
-def test_v6_has_the_sections_of_v7_in_the_same_order():
-    """v6 and v7 differ in the text of some descriptions and of the out-of-scope table.
+def test_v6_v7_and_v8_have_the_same_sections_in_the_same_order():
+    """v6 and v7 differ in the text of some descriptions and of the out-of-scope table; v8
+    moves the partially linear coefficient from that table to the expression programs.
 
-    The recorded v6 underlines two headings one character short; v7 underlines every
+    The recorded v6 underlines two headings one character short; v7 and v8 underline every
     heading at its full length."""
     def headings(prompt, slack):
         lines = prompt.splitlines()
@@ -91,7 +94,7 @@ def test_v6_has_the_sections_of_v7_in_the_same_order():
                 if a and set(b) in ({"-"}, {"="}) and 0 <= len(a) - len(b) <= slack]
     v6, v7 = (nl.translation_prompt("", version=v) for v in ("v6", "v7"))
     assert headings(v6, 1) == headings(v7, 0) and "KNOWN BUT OUT OF SCOPE" in headings(v7, 0)
-    assert headings(v7, 0) == headings(v7, 1)
+    assert headings(v7, 0) == headings(v7, 1) == headings(nl.translation_prompt("", version="v8"), 0)
     kind_guidance = nl._generated_sections()[0]
     title = kind_guidance.splitlines()[0]
     assert kind_guidance.replace("-" * len(title), "-" * (len(title) - 1), 1) in v6  # the same kind guidance
@@ -193,7 +196,8 @@ def test_every_expression_recipe_is_a_valid_specification(name):
 def test_the_outcome_is_declared_discrete_in_the_conditional_compositions():
     for name in ("att", "risk_ratio"):
         assert nl.EXPRESSION_RECIPES[name]["discrete"] == ("Y", "A", "Z")
-    assert nl.EXPRESSION_RECIPES["expected_conditional_covariance"]["discrete"] == ()
+    for name in ("expected_conditional_covariance", "partially_linear_coefficient"):
+        assert nl.EXPRESSION_RECIPES[name]["discrete"] == ()
     prompt = nl.translation_prompt("")
     assert "the outcome included, is declared discrete" in prompt
     assert "never answer out_of_scope for them" in prompt
@@ -205,22 +209,26 @@ def test_the_table_follows_the_corpus():
     corpus = (REPO / "docs" / "estimand-corpus.md").read_text("utf-8")
     names = {b.name for b in nl.BLOCKED_FAMILIES}
     # reachable through `expression` (corpus section 2) or typed (section 1.5): not blocked
-    assert not names & {"expected_conditional_covariance", "att", "risk_ratio", "cox_partial_likelihood"}
+    assert not names & {"expected_conditional_covariance", "partially_linear_coefficient", "att", "risk_ratio",
+                        "cox_partial_likelihood"}
     assert "### 2.4 Expected conditional covariance" in corpus and "### 2.1 Average treatment effect on the treated" in corpus
-    assert "partially_linear_coefficient" in names and "average_derivative" in names
+    assert "### 2.5 Partially linear coefficient" in corpus
+    # the partially linear MODEL, a restriction on P, is what stays out of scope (corpus section 3)
+    assert "partially_linear_model" in names and "average_derivative" in names
     assert not names & set(SUPPORTED_ESTIMANDS)
     text = nl.blocked_reference()
     assert "the IR has no conditional-expectation atom" not in text
-    assert "numerator alone IS supported" in text
+    assert "On a nonparametric model it IS supported -- see partially_linear_coefficient" in text
 
 
 def test_a_blocked_family_is_explained_by_the_command(monkeypatch, capsys):
-    reply = json.dumps({"status": "out_of_scope", "family": "partially_linear_coefficient",
-                        "why": "the ratio with E[Var(X|Z)]"})
+    reply = json.dumps({"status": "out_of_scope", "family": "partially_linear_model",
+                        "why": "the model restricts E[Y|X,Z]"})
     monkeypatch.setattr(nl, "make_translator", lambda provider, **kw: (lambda prompt: reply))
-    assert cli.main(["translate", "--text", "the partially linear coefficient", "--yes"]) == 2
+    assert cli.main(["translate", "--text", "theta in the model E[Y|X,Z] = theta X + g(Z)", "--yes"]) == 2
     err = capsys.readouterr().err
-    assert "family    partially_linear_coefficient" in err and "no typed kind" in err
+    assert "family    partially_linear_model" in err and "no model kind imposes this" in err
+    assert "On a nonparametric model it IS supported" in err
 
 
 # The command options ----------------------------------------------------------------------------
@@ -244,4 +252,4 @@ def test_translate_and_ask_send_the_default_prompt(monkeypatch, tmp_path):
     monkeypatch.setattr(nl, "make_translator", lambda provider, **kw: translator)
     cli.main(["translate", "--text", "the mean of Y"])
     cli.main(["derive-report", "--ask", "the mean of Y", "--out-dir", str(tmp_path)])
-    assert seen == [nl.translation_prompt("the mean of Y", version="v7")] * 2
+    assert seen == [nl.translation_prompt("the mean of Y", version="v8")] * 2

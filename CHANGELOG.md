@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 See `docs/versioning.md` for what is and is not part of the public interface.
 
+## [Unreleased]
+
+- **Partially linear coefficient.** `autoeif translate` now writes E[Cov(X, Y | Z)] / E[Var(X | Z)] on a nonparametric
+  model as an `expression` program, which ends in `NUMERICALLY_VERIFIED_ONLY`; `docs/causal-examples.md` has the
+  specification. The translation prompt is `v8`, and `v7` stays selectable with `--prompt-version`. The partially linear
+  model as a restriction on `P` is still out of scope.
+
 ## [0.5.1-beta] - 2026-12-23
 
 First public release (package version `0.5.1`).

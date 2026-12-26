@@ -16,6 +16,7 @@ mean is your claim.
 | [ATE, known propensity](#ate-with-a-known-propensity) | `ate`, `factorized` model | `NUMERICALLY_VERIFIED_ONLY`, 10 | 10, no proof route |
 | [ATT](#average-treatment-effect-on-the-treated) | `expression` | `NUMERICALLY_VERIFIED_ONLY`, 10 | 10, no proof route |
 | [Causal risk ratio](#causal-risk-ratio) | `expression` | `NUMERICALLY_VERIFIED_ONLY`, 10 | 10, no proof route |
+| [Partially linear coefficient](#partially-linear-coefficient) | `expression` | `NUMERICALLY_VERIFIED_ONLY`, 10 | 10, no proof route |
 | [Interventional mediation](#stochastic-interventional-mediation) | `stochastic_mediation_tilt` | `NUMERICALLY_VERIFIED_ONLY`, 10 | `FORMALLY_VERIFIED`, 0 |
 | [Incremental propensity score intervention](#incremental-propensity-score-intervention) | `incremental_propensity_mean` | `NUMERICALLY_VERIFIED_ONLY`, 10 | `FORMALLY_VERIFIED`, 0 |
 | [Modified treatment policy](#modified-treatment-policy) | `modified_treatment_policy_mean` | `NUMERICALLY_VERIFIED_ONLY`, 10 | `FORMALLY_VERIFIED`, 0 |
@@ -224,6 +225,92 @@ means. Coordinates declared discrete, as above.
 Exit **10**, `NUMERICALLY_VERIFIED_ONLY`. The printed candidate is a raw
 expression in `f(Y, A, Z)`; it equals φ = (φ₁ − Ψ·φ₀) / ψ₀ with
 φₐ = 1{A = a}(Y − mₐ(Z))/πₐ(Z) + mₐ(Z) − ψₐ.
+
+## Partially linear coefficient
+
+Ψ = E[Cov(X, Y | Z)] / E[Var(X | Z)], the slope of Y on X given Z. It equals θ when
+E[Y | X, Z] = θX + g(Z). The program writes it as E[X(Y − E[Y | Z])] / E[X(X − E[X | Z])], and
+it needs no `discrete` declaration.
+
+```json
+{
+  "estimand": {
+    "kind": "expression",
+    "program": {
+      "version": 1,
+      "definitions": {},
+      "body": {
+        "op": "div",
+        "args": [
+          {
+            "op": "expectation",
+            "body": {
+              "op": "mul",
+              "args": [
+                {"op": "coord", "name": "X"},
+                {
+                  "op": "sub",
+                  "args": [
+                    {"op": "coord", "name": "Y"},
+                    {
+                      "op": "conditional_expectation",
+                      "body": {"op": "coord", "name": "Y"},
+                      "given": ["Z"],
+                      "law": "P"
+                    }
+                  ]
+                }
+              ]
+            },
+            "over": ["Y", "X", "Z"],
+            "law": "P"
+          },
+          {
+            "op": "expectation",
+            "body": {
+              "op": "mul",
+              "args": [
+                {"op": "coord", "name": "X"},
+                {
+                  "op": "sub",
+                  "args": [
+                    {"op": "coord", "name": "X"},
+                    {
+                      "op": "conditional_expectation",
+                      "body": {"op": "coord", "name": "X"},
+                      "given": ["Z"],
+                      "law": "P"
+                    }
+                  ]
+                }
+              ]
+            },
+            "over": ["X", "Z"],
+            "law": "P"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "kind": "nonparametric",
+    "observation": ["Y", "X", "Z"],
+    "assumptions": ["E[Var(X | Z)] > 0."]
+  }
+}
+```
+
+Exit **10**, `NUMERICALLY_VERIFIED_ONLY`. The printed candidate equals the textbook function
+φ = (X − e(Z))·{Y − m(Z) − Ψ·(X − e(Z))} / E[(X − e(Z))²], with m(z) = E[Y | Z = z] and
+e(z) = E[X | Z = z] (Robinson 1988); `tests/test_partially_linear_coefficient.py` compares the two
+on finite laws in exact fractions.
+
+Keep this spelling. With the product (X − E[X | Z])(Y − E[Y | Z]) in the numerator, the exact
+finite-law check reaches its work limit and the run exits 24.
+
+This is the influence function on the nonparametric model. Under the restriction
+E[Y | X, Z] = θX + g(Z) on P, the efficient influence function has weights 1/Var(Y | X, Z)
+([estimand corpus](estimand-corpus.md#3-blocked-with-a-named-cause)).
 
 ## Stochastic interventional mediation
 
@@ -495,4 +582,4 @@ fails (exit 24), and
 runs (exit 10). Declaring `A` and `Z` but not `Y` fails in the same way. The same holds for the risk
 ratio and for `E_Z[m₁(Z)²]` with `m₁(z) = E[Y | A = 1, Z = z]`. A program whose conditional
 expectations are not composed with a fixed-level average, such as the expected conditional
-covariance `E[Cov(X, Y | Z)]`, needs no declaration.
+covariance `E[Cov(X, Y | Z)]` or the partially linear coefficient, needs no declaration.

@@ -2,8 +2,8 @@
 
 No network. Pins the SHA-256 of every prompt version in
 src/autoeif/translation_prompts/translation_prompt_hashes.json: the recorded versions v1 (no structured
-assumptions), v2 (adds the STRUCTURED ASSUMPTIONS section) and v6, which
-``nl.translation_prompt`` sends from their saved text, and the default v7, which it
+assumptions), v2 (adds the STRUCTURED ASSUMPTIONS section), v6 and v7, which
+``nl.translation_prompt`` sends from their saved text, and the default v8, which it
 generates from the tables. Also pins the section's content and the parsing of the cached
 v2 replies (tests/fixtures/baseline_inputs/walkthrough_cache/llm_translation_g1a_v2.json).
 """
@@ -33,17 +33,17 @@ def _sha(s: str) -> str:
 
 
 def test_versions_and_default():
-    assert nl.PROMPT_VERSIONS == ("v1", "v2", "v6", "v7")
-    assert nl.RECORDED_PROMPT_VERSIONS == ("v1", "v2", "v6")
-    assert nl.DEFAULT_PROMPT_VERSION == "v7" == HASHES["default_version"]
+    assert nl.PROMPT_VERSIONS == ("v1", "v2", "v6", "v7", "v8")
+    assert nl.RECORDED_PROMPT_VERSIONS == ("v1", "v2", "v6", "v7")
+    assert nl.DEFAULT_PROMPT_VERSION == "v8" == HASHES["default_version"]
     assert set(HASHES["versions"]) == set(nl.PROMPT_VERSIONS)
-    assert nl.translation_prompt("x") == nl.translation_prompt("x", version="v7")
+    assert nl.translation_prompt("x") == nl.translation_prompt("x", version="v8")
     for unknown in ("v0", "v3", "v4", "v5"):
         with pytest.raises(nl.TranslationError, match="unknown prompt version"):
             nl.translation_prompt("x", version=unknown)
 
 
-@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7"])
+@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7", "v8"])
 def test_the_recorded_prompt_is_the_prompt_the_code_sends(version):
     rec = HASHES["versions"][version]
     tmpl = nl.translation_prompt("", version=version)
@@ -60,7 +60,7 @@ def _descriptions():
             for r in data["fresh_llama_run"]["records"]}
 
 
-@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7"])
+@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7", "v8"])
 def test_per_description_hashes(version):
     descs = _descriptions()
     rec = HASHES["versions"][version]["descriptions"]
@@ -143,7 +143,7 @@ def test_a_recorded_version_is_its_saved_text_checked_against_the_hash(monkeypat
         path.write_bytes(path.read_bytes().replace(b"KNOWN BUT OUT OF SCOPE", b"KNOWN BUT OUT-OF-SCOPE"))
         with pytest.raises(nl.TranslationError, match="does not match its SHA-256"):
             nl.translation_prompt("", version="v6")
-        assert nl.translation_prompt("") == nl.translation_prompt("", version="v7")  # generated
+        assert nl.translation_prompt("") == nl.translation_prompt("", version="v8")  # generated
     finally:
         nl._recorded_template.cache_clear()
 
@@ -152,7 +152,7 @@ def test_a_recorded_version_without_its_text_is_refused_by_name(monkeypatch, tmp
     monkeypatch.setattr(nl, "_RECORDED_PROMPT_DIRS", (tmp_path / "absent",))
     nl._recorded_template.cache_clear()
     try:
-        with pytest.raises(nl.TranslationError, match="translation_prompt_v2.txt.*use prompt version v7"):
+        with pytest.raises(nl.TranslationError, match="translation_prompt_v2.txt.*use prompt version v8"):
             nl.translation_prompt("x", version="v2")
         assert "KNOWN BUT OUT OF SCOPE" in nl.translation_prompt("x")
     finally:
@@ -168,10 +168,10 @@ def test_cutting_the_estimand_list_to_one_kind_is_the_generated_prompt_for_it(ki
     """The cut a recorded version uses for ``kind`` reproduces, on the generated default,
     exactly what the generator writes for ``kind``."""
     full = nl.translation_prompt("")
-    assert nl._recorded_for_kind(full, kind, "v7") == nl.translation_prompt("", kind=kind)
+    assert nl._recorded_for_kind(full, kind, "v8") == nl.translation_prompt("", kind=kind)
 
 
-@pytest.mark.parametrize("version", ["v1", "v2", "v6"])
+@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7"])
 def test_a_recorded_prompt_for_one_kind_lists_that_kind_alone(version):
     full = nl.translation_prompt("", version=version)
     kinds = [ln.strip() for ln in _estimand_list(full).split("\n")

@@ -540,24 +540,21 @@ class BlockedFamily:
 #: quantile should be told it needs an implicit scalar parameter and a density-positivity
 #: condition, not handed the list of every supported kind.
 #:
-#: The expected conditional covariance, the ATT and the causal risk ratio are NOT here:
-#: the expression grammar reaches them (:data:`EXPRESSION_RECIPES`). The Cox coefficient
-#: has typed kinds and routes (corpus 1.5), so it is not here either.
+#: The expected conditional covariance, the partially linear coefficient, the ATT and the
+#: causal risk ratio are NOT here: the expression grammar reaches them
+#: (:data:`EXPRESSION_RECIPES`). The Cox coefficient has typed kinds and routes (corpus
+#: 1.5), so it is not here either.
 #:
 #: `dsl=True` rows are checked by a test in `tests/cases/`; `tests/test_nl.py`
 #: asserts the named file exists, so this table cannot come to promise a DSL
 #: derivation that was deleted.
 BLOCKED_FAMILIES: Tuple[BlockedFamily, ...] = (
     BlockedFamily(
-        "partially_linear_coefficient",
-        "the partially-linear coefficient, the expected conditional covariance "
-        "E[(Y − E[Y|Z])(X − E[X|Z])] divided by E[Var(X|Z)]. The numerator alone IS "
-        "supported -- see expected_conditional_covariance under SUPPORTED THROUGH "
-        "EXPRESSION",
-        "no typed kind, and no certified expression program for the ratio with "
-        "E[Var(X|Z)]",
-        dsl=True, reference="Robinson (1988); Chernozhukov et al. (2018)",
-        test="tests/cases/test_case_ecc.py"),
+        "partially_linear_model",
+        "θ when the user assumes E[Y|X,Z] = θX + g(Z). On a nonparametric model it IS "
+        "supported -- see partially_linear_coefficient",
+        "no model kind imposes this; under it the EIF has weights 1/Var(Y|X,Z)",
+        dsl=False, reference="Chamberlain (1992)"),
     BlockedFamily(
         "average_derivative",
         "E[w(X,Z)·∂ₓE[Y|X,Z]], the weighted average derivative",
@@ -585,8 +582,7 @@ BLOCKED_FAMILIES: Tuple[BlockedFamily, ...] = (
         "mediation",
         "interventional direct and indirect effects other than the two typed kinds "
         "stochastic_mediation_tilt and transported_mediation, which ARE supported",
-        "expressible with the Python DSL but not with the typed JSON input: no typed "
-        "kind expresses the other effects",
+        "no typed kind expresses the other effects",
         dsl=True, reference="VanderWeele, Vansteelandt & Robins (2014)",
         test="tests/cases/test_case_mediation.py"),
     BlockedFamily(
@@ -1222,6 +1218,12 @@ def _coord(name: str) -> Dict[str, Any]:
     return {"op": "coord", "name": name}
 
 
+def _cond_mean(outcome: str, covariate: str) -> Dict[str, Any]:
+    """E[outcome | covariate]."""
+    return {"op": "conditional_expectation", "body": _coord(outcome), "given": [covariate],
+            "law": "P"}
+
+
 def _cond_mean_at_level(outcome: str, treatment: str, covariate: str, law: str) -> Dict[str, Any]:
     """E_{treatment ~ law}[ E[outcome | treatment, covariate] ]: the regression at a fixed level."""
     return {"op": "expectation", "over": [treatment], "law": law,
@@ -1304,6 +1306,28 @@ EXPRESSION_RECIPES: Dict[str, Dict[str, Any]] = {
                     _expect({"op": "mul", "args": [{"op": "ref", "name": "mX"},
                                                    {"op": "ref", "name": "mY"}]}, ["Z"])]}}},
             "model": {"kind": "nonparametric", "observation": ["Y", "X", "Z"]}},
+    },
+    # E[X (Y - E[Y|Z])] / E[X (X - E[X|Z])]: in this spelling the exact finite-law check
+    # finishes; with the product of the two residuals it exceeds its work limit (exit 24).
+    "partially_linear_coefficient": {
+        "what": "E[Cov(X,Y|Z)] / E[Var(X|Z)], the slope of Y on X given Z",
+        "coordinates": "outcome Y, exposure X, covariate Z",
+        "discrete": (),
+        "spec": {
+            "estimand": {"kind": "expression", "program": {
+                "version": 1,
+                "definitions": {},
+                "body": {"op": "div", "args": [
+                    _expect({"op": "mul", "args": [
+                        _coord("X"),
+                        {"op": "sub", "args": [_coord("Y"), _cond_mean("Y", "Z")]}]},
+                        ["Y", "X", "Z"]),
+                    _expect({"op": "mul", "args": [
+                        _coord("X"),
+                        {"op": "sub", "args": [_coord("X"), _cond_mean("X", "Z")]}]},
+                        ["X", "Z"])]}}},
+            "model": {"kind": "nonparametric", "observation": ["Y", "X", "Z"],
+                      "assumptions": ["E[Var(X | Z)] > 0."]}},
     },
 }
 
@@ -1425,23 +1449,24 @@ def _generated_sections() -> List[str]:
             "", _recipes_reference(), ""]
 
 
-#: Prompt versions. ``v7``, the default, is generated from the tables of this module and
+#: Prompt versions. ``v8``, the default, is generated from the tables of this module and
 #: of :mod:`autoeif.spec`: the checklist, the grammar with the expression programs, the
 #: structured-assumptions section, the sections of :func:`_generated_sections` (which
 #: kind to choose, the exact field names, where the ``discrete`` and declared-support
 #: declarations are accepted and refused, the estimands the expression grammar reaches)
 #: and the out-of-scope table (:data:`BLOCKED_FAMILIES`).
-#: ``v1``, ``v2`` and ``v6`` are recorded prompts (:data:`RECORDED_PROMPT_VERSIONS`):
+#: ``v1``, ``v2``, ``v6`` and ``v7`` are recorded prompts (:data:`RECORDED_PROMPT_VERSIONS`):
 #: ``v1`` has no structured-assumptions section and no expression programs, ``v2`` adds
-#: the structured-assumptions section, and ``v6`` has the sections of ``v7`` in the
-#: wording of its own record. The text each sends
+#: the structured-assumptions section, ``v6`` has the sections of ``v7`` in the wording of
+#: its own record, and ``v7`` is ``v8`` with the partially linear coefficient in the
+#: out-of-scope table. The text each sends
 #: for an empty description is stored verbatim in the package data file
 #: ``autoeif/translation_prompts/translation_prompt_<version>.txt``, with its SHA-256 in
 #: ``autoeif/translation_prompts/translation_prompt_hashes.json``; :func:`translation_prompt` sends
 #: that text after checking it against the hash, so a recorded version never changes.
-PROMPT_VERSIONS: Tuple[str, ...] = ("v1", "v2", "v6", "v7")
-RECORDED_PROMPT_VERSIONS: Tuple[str, ...] = ("v1", "v2", "v6")
-DEFAULT_PROMPT_VERSION = "v7"
+PROMPT_VERSIONS: Tuple[str, ...] = ("v1", "v2", "v6", "v7", "v8")
+RECORDED_PROMPT_VERSIONS: Tuple[str, ...] = ("v1", "v2", "v6", "v7")
+DEFAULT_PROMPT_VERSION = "v8"
 _CURRENT_FIELDS_VERSION = int(DEFAULT_PROMPT_VERSION[1:])
 
 #: Where the recorded prompts are read: the package data directory ``translation_prompts``

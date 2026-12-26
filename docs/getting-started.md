@@ -476,7 +476,7 @@ route covers the spec (often a list of every route that was considered and why i
 did not apply). In both cases the report states that no certificate was produced. Exit 10 with Lean on is common for
 specs outside the encoded routes: `expression` programs that condition on a fixed
 law or compose conditional expectations (the ATT, risk ratios, subpopulation
-means, the expected conditional covariance), the ATE and the MAR mean on a model
+means, the expected conditional covariance, the partially linear coefficient), the ATE and the MAR mean on a model
 with a known factor, and estimating equations with a moving threshold such as an
 expectile. The ATE on a nonparametric model, by contrast, exits 0.
 

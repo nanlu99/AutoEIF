@@ -172,7 +172,7 @@ def test_the_discrete_vocabulary_is_advertised_with_expression_programs_only():
     discrete_line = next(line for line in with_discrete.splitlines() if '"kind": "discrete"' in line)
     assert '"of":' in discrete_line and '"given"' not in discrete_line
     assert without in nl.translation_prompt("", version="v2")
-    for version in ("v6", "v7"):
+    for version in ("v6", "v7", "v8"):
         assert with_discrete in nl.translation_prompt("", version=version)
     assert '"kind": "discrete"' not in nl.translation_prompt("", version="v1")
     assert '"kind": "discrete"' not in nl.translation_prompt("", version="v2")

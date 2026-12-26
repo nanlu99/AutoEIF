@@ -1,8 +1,8 @@
 {
  "_comment": [
-  "SHA-256 of the exact UTF-8 text autoeif.nl.translation_prompt sends (nl.prompt_sha256). 'template' is the prompt for an empty description, saved verbatim as translation_prompt_<version>.txt; 'descriptions' are the SHA-256 of the prompt for each of the two test descriptions in tests/fixtures/baseline_inputs/walkthrough_cache/llm_translation.json. v1 has no STRUCTURED ASSUMPTIONS section; v2 adds it; v6 adds the expression grammar and the sections generated from the parser's tables; v7, the default, has the sections of v6 and is generated from the parser's tables; v6 keeps the wording of its own record. nl.translation_prompt sends the saved text of v1, v2 and v6 after checking it against template_sha256 and generates v7 from the tables; tests/test_nl_prompt_versions.py pins every hash."
+  "SHA-256 of the exact UTF-8 text autoeif.nl.translation_prompt sends (nl.prompt_sha256). 'template' is the prompt for an empty description, saved verbatim as translation_prompt_<version>.txt; 'descriptions' are the SHA-256 of the prompt for each of the two test descriptions in tests/fixtures/baseline_inputs/walkthrough_cache/llm_translation.json. v1 has no STRUCTURED ASSUMPTIONS section; v2 adds it; v6 adds the expression grammar and the sections generated from the parser's tables; v7 has the sections of v6, which keeps the wording of its own record; v8, the default, moves the partially linear coefficient from the out-of-scope table to the expression programs and is generated from the parser's tables. nl.translation_prompt sends the saved text of v1, v2, v6 and v7 after checking it against template_sha256 and generates v8 from the tables; tests/test_nl_prompt_versions.py pins every hash."
  ],
- "default_version": "v7",
+ "default_version": "v8",
  "versions": {
   "v1": {
    "template_sha256": "488d7e575da15dec91a7901cb83465f9c72a2bf17634eb7b14207687d782cbe0",
@@ -38,6 +38,15 @@
    "descriptions": {
     "A09_verbatim": "be13fc2ee901b4d4ca4e51a36b733660ebf068ede1ed0f6a1d9edd1b6227ebf1",
     "full_statement": "a39d500782f32c82eded64ac063e7445efe204ea4a3de706f96bac23cb28f4a3"
+   }
+  },
+  "v8": {
+   "template_sha256": "021b8c1503be27de200893a39b55871e59164fa8be61b1b4a2a6e40d05a22a07",
+   "template_chars": 62007,
+   "template_file": "src/autoeif/translation_prompts/translation_prompt_v8.txt",
+   "descriptions": {
+    "A09_verbatim": "464d558a1430a241c188d7efa7e8e7c220ff5142d5646061964001850bd5cbca",
+    "full_statement": "ed4f7b0f7f92a1760515058c864b825952a3ddd760a6f91fd89e9dd9f58a564d"
    }
   }
  }
